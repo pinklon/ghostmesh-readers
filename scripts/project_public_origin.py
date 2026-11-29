@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -76,6 +77,46 @@ def project_html(raw):
     return result
 
 
+def shell_asset_refs(raw, addressed):
+    """Only stylesheet/script transport attributes change; authored prose is untouched."""
+    text = raw.decode("utf-8")
+    tag_pattern = re.compile(r'<(?:link|script)\b[^>]*>', re.I)
+    ref_pattern = re.compile(r'\b(?:href|src)\s*=\s*(["\'])([^"\']+)\1', re.I)
+    def tag_ref(match):
+        tag = match.group(0)
+        if tag.lower().startswith("<link") and not re.search(r'\brel=["\']stylesheet["\']', tag, re.I):
+            return tag
+        def replace(ref):
+            url = urlsplit(ref.group(2))
+            if url.scheme or url.netloc:
+                return ref.group(0)
+            path = url.path
+            target = addressed.get(path.lstrip("/"))
+            if target is None:
+                return ref.group(0)
+            return ref.group(0).replace(ref.group(2), "/" + target, 1)
+        return ref_pattern.sub(replace, tag)
+    return tag_pattern.sub(tag_ref, text).encode("utf-8")
+
+
+def stage_shell_assets(root):
+    """Emit content-addressed copies beside their stable aliases in staging only."""
+    records = []
+    for asset in sorted((root / "assets").iterdir()):
+        if not asset.is_file() or asset.suffix not in {".css", ".js"}:
+            continue
+        data = asset.read_bytes()
+        sha = digest(data)
+        target = asset.with_name(f"{asset.stem}.{sha}{asset.suffix}")
+        if target.exists():
+            raise ValueError(f"Already addressed shell asset: {target.name}")
+        target.write_bytes(data)
+        records.append({"sourcePath": asset.relative_to(root).as_posix(),
+                        "path": target.relative_to(root).as_posix(),
+                        "sha256": sha, "bytes": len(data)})
+    return records
+
+
 def project(root: Path):
     """Project an isolated, fully-built public directory to its new origin."""
     root = root.resolve()
@@ -93,12 +134,22 @@ def project(root: Path):
     def put(rel, obj, compact=False):
         write(rel, encoded(obj, compact))
 
-    # HTML presentation only. No article text or reviewed source file changes.
+    # Project search's origin before fingerprinting the actual delivered JS.
+    path = "assets/reader-search.js"
+    raw = read(path)
+    if raw.count(OLD_HOST.encode()) != 2:
+        raise ValueError("Search origin validation changed; review projection")
+    write(path, raw.replace(OLD_HOST.encode(), NEW_HOST.encode()))
+    addressed_assets = stage_shell_assets(root)
+    addressed = {item["sourcePath"]: item["path"] for item in addressed_assets}
+
+    # One write per HTML file keeps original source and final projected digests
+    # bound together. No article text or reviewed source file changes.
     for path in sorted(root.rglob("*.html")):
         rel = path.relative_to(root).as_posix()
         raw = read(rel)
-        if OLD_HOST.encode() in raw:
-            write(rel, project_html(raw))
+        projected = project_html(raw) if OLD_HOST.encode() in raw else raw
+        write(rel, shell_asset_refs(projected, addressed))
 
     catalog = load("catalog.json")
     if catalog["host"] != OLD:
@@ -116,11 +167,6 @@ def project(root: Path):
     for row in reader_records:
         row["url"] = new_url(row["url"])
     put(path, index)
-    path = "assets/reader-search.js"
-    raw = read(path)
-    if raw.count(OLD_HOST.encode()) != 2:
-        raise ValueError("Search origin validation changed; review projection")
-    write(path, raw.replace(OLD_HOST.encode(), NEW_HOST.encode()))
 
     path = "map/relationships.json"
     model = load(path)
@@ -230,7 +276,8 @@ def project(root: Path):
                 raise ValueError(f"Unclassified legacy hostname: {rel}")
     receipt = {"schema": "ghostmesh-public-origin-projection-v1",
                "originalOrigin": OLD, "canonicalOrigin": NEW,
-               "scope": "delivery URLs and derived published-page digest bindings only",
+               "scope": "delivery URLs, content-addressed shell references and derived published-page digest bindings only",
+               "addressedAssets": addressed_assets,
                "files": [changes[key] for key in sorted(changes)]}
     (root / RECEIPT).write_bytes(encoded(receipt))
     return receipt
