@@ -8,7 +8,7 @@ from xml.etree import ElementTree as ET
 
 from scripts.build_unified_search_index import build
 from scripts.knowledge_contract import build_claim_register, validate_contract
-from scripts.project_public_origin import OLD, NEW, RECEIPT, project, project_html
+from scripts.project_public_origin import OLD, NEW, RECEIPT, project, project_html, shell_asset_refs
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -22,6 +22,21 @@ class PublicOriginTests(unittest.TestCase):
                     f'<img alt="{OLD}">'):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 project_html(raw.encode())
+
+    def test_only_shell_transport_attributes_are_addressed(self):
+        addressed = {"assets/theme.js": "assets/theme." + "a" * 64 + ".js",
+                     "assets/reader-chrome.css": "assets/reader-chrome." + "b" * 64 + ".css"}
+        raw = (b'<link rel="stylesheet" href="/assets/reader-chrome.css">'
+               b'<script src="/assets/theme.js"></script>'
+               b'<a href="/assets/theme.js">Original prose</a>'
+               b'<img src="/assets/reader-chrome.css" alt="fixture">'
+               b'<p>/assets/theme.js</p>')
+        expected = (f'<link rel="stylesheet" href="/{addressed["assets/reader-chrome.css"]}">'
+                    f'<script src="/{addressed["assets/theme.js"]}"></script>'
+                    '<a href="/assets/theme.js">Original prose</a>'
+                    '<img src="/assets/reader-chrome.css" alt="fixture">'
+                    '<p>/assets/theme.js</p>').encode()
+        self.assertEqual(shell_asset_refs(raw, addressed), expected)
 
     def test_real_public_projection_preserves_source_and_rebinds_knowledge(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -45,7 +60,16 @@ class PublicOriginTests(unittest.TestCase):
             receipt = project(output)
             after = {p.relative_to(output).as_posix(): p.read_bytes()
                      for p in output.rglob("*") if p.is_file()}
-            self.assertEqual(set(after) - set(before), {RECEIPT})
+            assets = receipt["addressedAssets"]
+            self.assertEqual(set(after) - set(before), {RECEIPT} | {x["path"] for x in assets})
+            addressed = {x["sourcePath"]: x["path"] for x in assets}
+            self.assertGreaterEqual(len(assets), 19)
+            for asset in assets:
+                payload = after[asset["path"]]
+                self.assertEqual(payload, after[asset["sourcePath"]])
+                self.assertEqual(asset["sha256"], hashlib.sha256(payload).hexdigest())
+                self.assertIn(asset["sha256"], asset["path"])
+
             self.assertEqual(set(x["path"] for x in receipt["files"]),
                              {p for p in before if before[p] != after[p]})
             for entry in receipt["files"]:
@@ -53,7 +77,7 @@ class PublicOriginTests(unittest.TestCase):
                 self.assertEqual(entry["sourceSha256"], hashlib.sha256(before[path]).hexdigest())
                 self.assertEqual(entry["projectedSha256"], hashlib.sha256(after[path]).hexdigest())
                 if path.endswith(".html"):
-                    self.assertEqual(after[path], before[path].replace(OLD.encode(), NEW.encode()))
+                    self.assertEqual(after[path], shell_asset_refs(before[path].replace(OLD.encode(), NEW.encode()), addressed))
             self.assertTrue(all(before[p] == after[p] for p in before if p.endswith("/receipt.json")))
             new_catalog = json.loads(after["catalog.json"])
             self.assertEqual(new_catalog, dict(catalog, host=NEW))
