@@ -1,4 +1,5 @@
-# Dependency-free static publishing, isolated from SharePlane Production.
+# Legacy rollback custody only. Skip automatic builds; the command fails closed if invoked.
 [build]
   publish = "site"
+  ignore = "exit 0"
   command = "python3 -m scripts.netlify_unified_search_build"

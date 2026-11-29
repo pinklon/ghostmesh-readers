@@ -1,8 +1,6 @@
-"""Compatibility entry point for existing Netlify deployments.
-
-The same provider-neutral build is used for Cloudflare preview qualification.
-"""
-from .build_public_site import main
+'''Retired compatibility entry point; never publish to the legacy provider.'''
+def main():
+    raise SystemExit("HOLD: Netlify publication retired. Use AGENTS.md and the canonical Cloudflare build.")
 
 if __name__ == "__main__":
     main()
