@@ -2,21 +2,21 @@
 
 The public, video-first companion to [SharePlane](https://shareplane.malott.ai/). The Readers site is deliberately separate from SharePlane Production and private ReasonPack processing.
 
-**Live canonical collection:** https://readers.ghostmesh.ai/ (Cloudflare Pages, verified November 28, 2026). **Legacy continuity:** https://youtube.shareplane.malott.ai/ (Netlify until authorized redirects). Reader #76 and later follow the Cloudflare transition in the release runbook when admitted to main.
+**Live canonical collection:** https://readers.ghostmesh.ai/ (Cloudflare Pages, verified November 28, 2026). **Legacy continuity:** https://youtube.shareplane.malott.ai/ permanently redirects to the canonical hostname, preserving path and query. Reader #76 and later publish exclusively through the Cloudflare release runbook.
 
-**Netlify project:** `shareplane-youtube` (existing site ID: `27352ed6-0f74-4756-832e-95ba49e31b09`). **Publish directory:** `site/`, configured by `netlify.toml`; the dependency-free build verifies and emits the public unified search index.
+**Publication authority:** Cloudflare Pages project `ghostmesh-readers`, branch `main`. The old Netlify project is rollback custody only, not an active publication or preview destination. See [AGENTS.md](AGENTS.md).
 
 ## Provider-neutral preview build
 
-Run `python3 -m scripts.build_public_site` from the repository root and serve the resulting `site/` directory. This is the same search-projection implementation invoked by the incumbent Netlify entry point. The output contains only public static files; no hosting credential is required. A Cloudflare preview must preserve canonical URLs, response headers, feed content type, search coverage, and the existing public evidence boundary. Cloudflare is the canonical production destination; Netlify runs only the legacy continuity build during transition. No DNS or provider refresh-hook change is made by this build.
+Run `python3 -m scripts.build_public_site` from the repository root and serve the resulting `site/` directory. For a hosted preview or release, use the canonical-output build below. The output contains only public static files; no hosting credential is required. A Cloudflare preview must preserve canonical URLs, response headers, feed content type, search coverage, and the existing public evidence boundary. Cloudflare is the sole production destination; Netlify builds are prohibited. No DNS or provider refresh-hook change is made by this build.
 
 The local Cloudflare Pages compatibility check uses `npx wrangler@4.121.0 pages dev site --compatibility-date=2026-08-11 --ip 127.0.0.1`. Verify canonical routes, decoded response bytes and security headers against the generated directory, plus the RSS content type and unknown-route 404. A hosted preview and DNS cutover remain separate from this local check.
 
 ## Canonical Reader destination
 
-For a new Cloudflare candidate, run `python3 -m scripts.build_public_site --canonical-output /path/to/new-directory`. The directory must not exist. The command uses the same verified static search build, then projects delivery URLs to `https://readers.ghostmesh.ai` in the separate output directory. It does not change authored Readers, historical release events, original receipts, selected artwork, or the incumbent `site/` files. Netlify continues to use its unchanged legacy build while the domain transition is qualified.
+For a new Cloudflare candidate, run `python3 -m scripts.build_public_site --canonical-output /path/to/new-directory`. The directory must not exist. The command uses the same verified static search build, then projects delivery URLs to `https://readers.ghostmesh.ai` in the separate output directory. It does not change authored Readers, historical release events, original receipts, selected artwork, or the authored `site/` files. The raw directory is not the canonical deployment artifact.
 
-The projection changes only known local URL attributes, discovery routes, Reader search URLs and derived page-hash bindings. The existing knowledge manifest is regenerated against the served projection; its source/schema hashes and semantic IDs stay intact. The generated `/.well-known/ghostmesh-origin-migration.json` binds the exact original and projected bytes for every changed file. Unexpected legacy hostname occurrences or mismatched prior page digests fail the build. Preview, production activation, old-domain redirects and Netlify cancellation remain distinct decisions.
+The projection changes only known local URL attributes, discovery routes, Reader search URLs and derived page-hash bindings. The existing knowledge manifest is regenerated against the served projection; its source/schema hashes and semantic IDs stay intact. The generated `/.well-known/ghostmesh-origin-migration.json` binds the exact original and projected bytes for every changed file. Unexpected legacy hostname occurrences or mismatched prior page digests fail the build. Preview and exact-head production activation remain distinct decisions. The old-domain redirect is already active.
 
 ## Small page and asset corrections
 
@@ -59,11 +59,11 @@ The public site is immutable, static Git content. Mac Studio, Hyperion and the G
 
 ## Hosting connection
 
-The canonical destination is Cloudflare Pages `ghostmesh-readers`, branch `main`, at `readers.ghostmesh.ai`. The generated `site/` directory is the source for the separate canonical-output projection. The incumbent Netlify project `shareplane-youtube` continues to serve the legacy hostname during migration. Use the existing provider-neutral build; the legacy refresh hook remains uncommissioned for Cloudflare. Do not change DNS or provider settings during a routine Reader release.
+The canonical destination is Cloudflare Pages `ghostmesh-readers`, branch `main`, at `readers.ghostmesh.ai`. The generated `site/` directory is the source for the separate canonical-output projection. The legacy hostname redirects at Cloudflare; the old Netlify project is retained only as rollback custody. Use the existing provider-neutral build; the legacy refresh hook is retired. Any future automatic Cloudflare refresh requires separate commissioning. Do not change DNS or provider settings during a routine Reader release.
 
 ## Recovery
 
-Restore a previous verified Cloudflare Pages deployment only under separate rollback authority, or revert a publication commit under the existing repository policy. Retain Netlify as migration recovery until retirement. Do not force push or delete the public history as a routine rollback.
+Restore a previous verified Cloudflare Pages deployment only under separate rollback authority, or revert a publication commit under the existing repository policy. Retain the prior Netlify deployment as rollback custody only until separately retired; never publish new bytes to it. Do not force push or delete the public history as a routine rollback.
 
 ## Public evidence boundary
 
@@ -76,7 +76,7 @@ may retain Tony's explicit conversational acceptance alongside the exact authore
 article and evidence-revision SHA-256 values. This is a transparent editorial
 declaration, **not** cryptographic authentication of the conversation. The
 existing native GitHub comment route remains supported. For Reader #48 onward, an explicit owner decision to **publish** the reviewed
-candidate may cover draft readiness, protected merge, and the existing Netlify
+candidate may cover draft readiness, protected merge, and the canonical Cloudflare
 Production deployment in one approval, provided the exact head and required
 checks remain valid. Editorial-only acceptance never implies publication.
 See the [v2 release contract](docs/READER_RELEASE_RUNBOOK.md#reader-release-contract-v2-owner-approved-november-9-2026).
@@ -91,7 +91,7 @@ python3 scripts/check_site.py
 python3 -m unittest discover -s tests -v
 ```
 
-Commit both inputs and generated `site/` files. Hosting still serves `site/` directly with no package installation. The build verifies the public unified search projection alongside the generated static Reader site. CI rejects drift. The declarative schema is `content/catalog.schema.json`; the standard-library checker additionally enforces cross-record identities, references, timestamps, privacy, all existing routes, sitemap, bounded homepage and the complete non-JavaScript archive.
+Commit both inputs and generated `site/` files. Hosting serves the canonical-output projection of `site/` with no runtime package installation. The build verifies the public unified search projection alongside the generated static Reader site. CI rejects drift. The declarative schema is `content/catalog.schema.json`; the standard-library checker additionally enforces cross-record identities, references, timestamps, privacy, all existing routes, sitemap, bounded homepage and the complete non-JavaScript archive.
 
 Each Reader now records a dated `relationshipReview` against the full catalog, its exact directed targets, and a substantive rationale. A Reader can have zero connections when the review explains why no local comparison qualifies. The release gate rejects missing, stale or inconsistent assessments. `/map/relationships.json` projects the catalog's reviewed local editorial routes for machines; `/map/`, each Reader's related section and its receipt project the same canonical edges. A topic route is navigation, not independent corroboration or SharePlane graph admission.
 
@@ -111,6 +111,6 @@ No U+2014 character is allowed in authored rendered prose, metadata, public rece
 
 Themes open in the established dark GhostMesh appearance and offer local `system`, `light` and `dark` preferences, with no external service. No-JavaScript Reader pages follow the system scheme; the homepage keeps its dark visual grammar. Three scoped visual variants (`fieldnotes`, `dossier`, `essay`) and three adaptive accent palettes keep the evidence hierarchy consistent while varying composition and typography. `tones.css` maps legacy colors; `knowledge.css` isolates new components. Validate at 390px and desktop in both schemes, with keyboard, reduced motion, blocked local storage, no-JavaScript and opt-in playback checks whenever changing theme or source controls.
 
-The normalization PR is source-only. Automatic Netlify PR preview is owner-authorized for this tranche; merging, production deployment, infrastructure and credentials remain outside scope. Review source and evidence before any separate promotion decision.
+Historical normalization PR (previous provider): the original tranche authorized an automatic Netlify preview only. That past authorization is not a current publishing route; all new previews and production releases follow the Cloudflare runbook. Review source and evidence before any separate promotion decision.
 
 The owner-approved canonical visual pattern has a forward-only code gate in `scripts/reader_canonical.py`. Readers dated November 11, 2026 or later must retain the shared evidence dossier, Related Thinking, secondary Work cards, source ledger and publication-status panel, with source chapter navigation when applicable. The Nate Herk reference itself is checked. `tests/test_reader_canonical.py` verifies that dropping required components fails. This structural check complements, but cannot replace, visual QA and independent editorial/source acceptance. Historical Readers remain unchanged.

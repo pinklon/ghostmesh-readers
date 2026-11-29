@@ -31,7 +31,7 @@ def needs_refresh(corpus_url, catalog_url, deployed_index_url):
     from urllib.parse import urlparse
     from urllib.request import urlopen
     parsed = urlparse(deployed_index_url)
-    if parsed.scheme != "https" or parsed.netloc != "youtube.shareplane.malott.ai":
+    if parsed.scheme != "https" or parsed.netloc != "readers.ghostmesh.ai":
         raise ValueError("Unexpected deployed Reader index host")
     try:
         with urlopen(deployed_index_url, timeout=25) as response:
@@ -52,7 +52,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--corpus-url", required=True)
     parser.add_argument("--catalog-url", default="https://shareplane.malott.ai/native/v3/assets/catalog.js")
-    parser.add_argument("--index-url", default="https://youtube.shareplane.malott.ai/readers/unified-search-index.json")
+    parser.add_argument("--index-url", default="https://readers.ghostmesh.ai/readers/unified-search-index.json")
     args = parser.parse_args()
     try:
         changed = needs_refresh(args.corpus_url, args.catalog_url, args.index_url)

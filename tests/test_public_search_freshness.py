@@ -32,7 +32,7 @@ class FreshnessTests(unittest.TestCase):
                        return_value=response):
             return needs_refresh("https://shareplane.malott.ai/corpus.json",
                                  "https://shareplane.malott.ai/catalog.js",
-                                 "https://youtube.shareplane.malott.ai/readers/unified-search-index.json")
+                                 "https://readers.ghostmesh.ai/readers/unified-search-index.json")
 
     def test_current_does_not_request_deploy(self):
         _, _, digest = sources()
@@ -40,11 +40,21 @@ class FreshnessTests(unittest.TestCase):
             "schema": "ghostmesh-unified-search-v1",
             "sources": {"SharePlane": {"sourceCatalogSha256": digest, "count": 119}}}))
 
-    def test_new_or_missing_source_requests_deploy(self):
+    def test_new_or_missing_source_reports_refresh(self):
         self.assertTrue(self.compare({
             "schema": "ghostmesh-unified-search-v1",
             "sources": {"SharePlane": {"sourceCatalogSha256": "0" * 64, "count": 119}}}))
         self.assertTrue(self.compare({"schema": "not-yet-unified"}))
+
+    def test_retired_hostname_cannot_be_a_production_witness(self):
+        catalog, corpus, _ = sources()
+        with patch("scripts.check_public_search_freshness.fetch_shareplane_bytes",
+                   side_effect=[catalog, corpus]), patch("urllib.request.urlopen") as fetch:
+            with self.assertRaisesRegex(ValueError, "Unexpected deployed Reader index host"):
+                needs_refresh("https://shareplane.malott.ai/corpus.json",
+                              "https://shareplane.malott.ai/catalog.js",
+                              "https://youtube.shareplane.malott.ai/readers/unified-search-index.json")
+            fetch.assert_not_called()
 
     def test_rejects_unqualified_corpus(self):
         catalog, corpus, _ = sources()
@@ -55,7 +65,7 @@ class FreshnessTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "qualification"):
                 needs_refresh("https://shareplane.malott.ai/corpus.json",
                               "https://shareplane.malott.ai/catalog.js",
-                              "https://youtube.shareplane.malott.ai/readers/unified-search-index.json")
+                              "https://readers.ghostmesh.ai/readers/unified-search-index.json")
 
 
 if __name__ == "__main__":

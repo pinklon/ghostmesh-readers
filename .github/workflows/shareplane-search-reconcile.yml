@@ -21,7 +21,6 @@ jobs:
         id: config
         env:
           CORPUS_URL: ${{ vars.SHAREPLANE_PUBLIC_CORPUS_URL }}
-          BUILD_HOOK_URL: ${{ secrets.NETLIFY_READERS_BUILD_HOOK_URL }}
           REFRESH_ACTIVE: ${{ vars.SHAREPLANE_REFRESH_ACTIVE }}
         run: |
           if [ "$REFRESH_ACTIVE" != "true" ]; then
@@ -29,8 +28,8 @@ jobs:
             echo "ready=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if [ -z "$CORPUS_URL" ] || [ -z "$BUILD_HOOK_URL" ]; then
-            echo "::error::Active refresh requires the canonical corpus URL and Netlify hook"
+          if [ -z "$CORPUS_URL" ]; then
+            echo "::error::Read-only reconciliation requires the canonical corpus URL"
             exit 1
           fi
           echo "ready=true" >> "$GITHUB_OUTPUT"
@@ -52,10 +51,7 @@ jobs:
             echo "::error::Public source verification failed; retain last-good deployment"
             exit 1
           fi
-      - name: Request verified Netlify rebuild
+      - name: Report verified search drift (no provider action)
         if: steps.compare.outputs.changed == 'true'
-        env:
-          BUILD_HOOK_URL: ${{ secrets.NETLIFY_READERS_BUILD_HOOK_URL }}
         run: |
-          curl --fail --silent --show-error --max-time 25 --request POST "$BUILD_HOOK_URL"
-          echo "Build requested; Netlify must validate again before deployment."
+          echo "::warning::Public search differs. Refresh only through the authorized canonical Cloudflare release path; no deployment requested."

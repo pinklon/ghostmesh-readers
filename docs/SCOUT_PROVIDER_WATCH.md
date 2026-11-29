@@ -23,6 +23,6 @@ The output is **unreviewed observation**, not validated capability intelligence.
 2. Record explicit source date, status, limits, pricing evidence, entitlement unknowns, applicability, risks and counterevidence. Do not turn source claims into independently measured outcomes.
 3. Draft original public-safe research for owner editorial approval.
 4. After #68's unified manifest is available, admit only reviewed records and a dated release event through the existing static generator and CI. Preserve editorial approval and exact-head merge authorization.
-5. Verify Netlify's production routes independently. The watch itself never mutates `content/scout-public.json`, `content/public-release-events.json`, `site/`, or deploy configuration.
+5. Verify canonical Cloudflare production routes independently. The watch itself never mutates `content/scout-public.json`, `content/public-release-events.json`, `site/`, or deploy configuration.
 
 The watch intentionally has **no token write permission**, no pull request creation, no site updates and no automatic publication. It does not inspect Tony's account, test provider features, or maintain a persistent semantic capability register. Source coverage and human-reviewed capability records are separate work; the artifacts are evidence intake, not the final intelligence report.

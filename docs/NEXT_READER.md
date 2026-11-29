@@ -1,6 +1,6 @@
 # Next Reader: one pass
 
-This is the short working checklist for the next Reader. The [release runbook](READER_RELEASE_RUNBOOK.md) remains authoritative. There is one publisher, one draft PR, one independent editorial/source/privacy acceptance, one owner publication decision, and the canonical Cloudflare deployment to https://readers.ghostmesh.ai/ (Reader #76 onward; see the destination transition in the runbook). This checklist creates no new gate. Historic Netlify references below describe the previous provider, not a new release destination.
+This is the short working checklist for the next Reader. The [release runbook](READER_RELEASE_RUNBOOK.md) remains authoritative. There is one publisher, one draft PR, one independent editorial/source/privacy acceptance, one owner publication decision, and the sole canonical Cloudflare deployment to https://readers.ghostmesh.ai/ (Reader #76 onward; see AGENTS.md and the release runbook). This checklist creates no new gate. Historic Netlify references below describe the previous provider, not a new release destination.
 
 ## Reader design contract: identity without sameness
 
@@ -17,7 +17,7 @@ Make five decisions inside the existing editorial/Creative Lock work, not a sepa
 
 Design to the argument: technical investigation may need annotated measurements; conceptual analysis may need restrained editorial typography; system architecture may need a dependency map; contested claims may benefit from side-by-side evidence. These are examples, never compulsory templates. Prefer a few meaningful changes in scale, density and whitespace over repetitive cards or unformatted bullet lists. Use actual HTML links rather than pasted URLs, and keep headings, body text, captions and source notes distinguishable in light and dark modes.
 
-Compare the **shared shell** to the chosen approved precedent for fidelity, and the **article body** to its own visual concept for distinctiveness. One consolidated desktop/mobile review covers both. Preserve the existing independent editorial/source/privacy acceptance, CI, exact-head owner approval and Netlify verification. No new generator, framework, component service, reviewer, release stage or retroactive restyling is authorized by this contract.
+Compare the **shared shell** to the chosen approved precedent for fidelity, and the **article body** to its own visual concept for distinctiveness. One consolidated desktop/mobile review covers both. Preserve the existing independent editorial/source/privacy acceptance, CI, exact-head owner approval and Cloudflare production verification. No new generator, framework, component service, reviewer, release stage or retroactive restyling is authorized by this contract.
 
 ## Reader #72 execution defaults (lessons from #71)
 

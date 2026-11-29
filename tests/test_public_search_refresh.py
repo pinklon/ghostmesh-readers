@@ -10,9 +10,10 @@ from test_unified_search_index import fixtures
 
 
 class PublicRefreshTests(unittest.TestCase):
-    def test_netlify_compatibility_entry_uses_same_build(self):
-        from scripts import build_public_site, netlify_unified_search_build
-        self.assertIs(netlify_unified_search_build.main, build_public_site.main)
+    def test_netlify_compatibility_entry_fails_closed(self):
+        from scripts import netlify_unified_search_build
+        with self.assertRaisesRegex(SystemExit, 'Netlify publication retired'):
+            netlify_unified_search_build.main()
 
     def test_incumbent_build_uses_canonical_public_feeds(self):
         from scripts import build_public_site as build
