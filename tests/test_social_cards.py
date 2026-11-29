@@ -12,6 +12,21 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from check_social import check, png_size
 from social_cards import HOST, approval, specs
+from generate_site import ensure_reader_description
+
+
+class ReaderDescription(unittest.TestCase):
+    def test_missing_description_uses_catalog_only(self):
+        reader = {"slug": "fixture", "overview": 'A & B "quoted".'}
+        raw = '<html><head><title>Fixture</title></head><body>Unchanged</body></html>'
+        self.assertEqual(
+            raw.replace('</head>', '<meta name="description" content="A &amp; B &quot;quoted&quot;."></head>'),
+            ensure_reader_description(raw, reader),
+        )
+
+    def test_existing_description_is_preserved(self):
+        raw = "<head><meta content='Authored' name='description'></head><body>Unchanged</body>"
+        self.assertEqual(raw, ensure_reader_description(raw, {"slug": "fixture", "overview": "Catalog"}))
 
 
 class SelectedSocialCards(unittest.TestCase):

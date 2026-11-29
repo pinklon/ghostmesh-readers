@@ -15,6 +15,15 @@ READER_COUNT=0
 MEDIA_SOURCE_FIELDS={'url','platform','mediaAspect','videoId','shortcode','channel','creator','creatorChapters','captionTrack','captionType','durationSeconds','title','uploadDate','publicationDate','dateNote','unknownAspectPlayerApproved'}
 def esc(x):return escape(str(x),quote=True)
 def dump(x):return json.dumps(x,indent=2,ensure_ascii=False)+'\n'
+def ensure_reader_description(raw,reader):
+ # Preserve existing authored metadata; fill only the missing description from the accepted catalog.
+ head=re.search(r'<head\b[^>]*>.*?</head>',raw,re.I|re.S)
+ if not head:raise ValueError('Missing Reader head: '+reader['slug'])
+ if re.search(r"""<meta\b[^>]*\bname\s*=\s*["']description["']""",head.group(),re.I):return raw
+ description=reader['overview'].strip()
+ if not description:raise ValueError('Missing catalog overview: '+reader['slug'])
+ end=head.end()-len('</head>')
+ return raw[:end]+'<meta name="description" content="'+esc(description)+'">'+raw[end:]
 def validate_text(value):
  if isinstance(value,str) and '\u2014' in value:raise ValueError('Em dash in catalog editorial string')
  if isinstance(value,dict):
@@ -631,7 +640,7 @@ html[data-layout-family="annotated-editorial"] .gm-share-button:focus-visible,ht
 @media print{html[data-layout-family="annotated-editorial"] .gm-sharebar,html[data-layout-family="annotated-editorial"] .gm-footer-links{display:none!important}}
 </style>'''
    raw=raw.replace('</head>',chrome+'</head>',1)
-  out[f'{r["slug"]}/index.html']=raw
+  out[f'{r["slug"]}/index.html']=ensure_reader_description(raw,r)
   receipt=dict(r.get('legacyReceipt') or {'schema':'ghostmesh-reader-receipt-v2','source':r['source'],'custody':{'status':'historical-public-account-only','note':'No private source pack was opened or reverified during normalization. See original provenance on the Reader.'}})
   receipt['normalization']={k:v for k,v in r.items() if k not in ['legacyReceipt','rank']}
   receipt.setdefault('editorial',{}).update({k:r[k] for k in ['overview','whyItMatters','ghostMeshTakeaway']})
