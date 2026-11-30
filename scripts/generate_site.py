@@ -677,9 +677,9 @@ html[data-layout-family="annotated-editorial"] .gm-share-button:focus-visible,ht
                '<section class="gm-feature" aria-label="Featured Reader">'+home_card(featured,1,True)+'</section>'
                '<h2>Continue reading</h2><div class="gm-cards">'+''.join(home_card(r,i) for i,r in enumerate(compact,2))+'</div></section>')
  home_browse=('<section class="gm-home-browse"><div class="gm-section-heading"><div><p class="gm-kicker">02 / Follow a question</p>'
-              '<h2>Find the thread you want to pull.</h2></div><p>Search only this published Reader library. Every title remains available in the no-JavaScript archive.</p></div>'
-              f'<form class="gm-home-search" role="search" action="/readers/" method="get"><label for="home-query">Search the {READER_COUNT} Readers</label><div><input id="home-query" name="q" type="search" placeholder="A claim, topic or Reader title"><button type="submit">Search Readers ↗</button></div></form>'
-              '<div class="gm-home-scope"><span>SEARCH SCOPE / READERS ONLY</span><a href="/readers/">Complete archive →</a><a href="/map/">Relationship map →</a><a href="/knowledge/">Source-only data →</a></div>'
+              '<h2>Find the thread you want to pull.</h2></div><p>Find GhostMesh Readers and, when available, SharePlane Works. Without JavaScript, browse the Reader archive.</p></div>'
+              '<form class="gm-home-search" role="search" action="/readers/" method="get"><label for="home-query">Search publications</label><div><input id="home-query" name="q" type="search" placeholder="A title, topic or passage"><button type="submit">Open Reader archive ↗</button></div></form>'
+              '<div class="gm-home-scope"><a href="/readers/">Complete archive →</a><a href="/map/">Relationship map →</a><a href="/knowledge/">Source-only data →</a></div>'
               +categories+'</section>')
  claim_count=sum(len(r['claims']) for r in readers);unverified_count=sum(c['status']=='unverified' for r in readers for c in r['claims'])
  home_method=('<section id="method" class="gm-method"><div class="gm-section-heading"><div><p class="gm-kicker">03 / The working method</p><h2>What you can actually inspect.</h2></div>'
