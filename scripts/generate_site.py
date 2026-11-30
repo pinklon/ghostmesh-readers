@@ -642,6 +642,10 @@ html[data-layout-family="annotated-editorial"] .gm-share-button:focus-visible,ht
    raw=raw.replace('</head>',chrome+'</head>',1)
   out[f'{r["slug"]}/index.html']=ensure_reader_description(raw,r)
   receipt=dict(r.get('legacyReceipt') or {'schema':'ghostmesh-reader-receipt-v2','source':r['source'],'custody':{'status':'historical-public-account-only','note':'No private source pack was opened or reverified during normalization. See original provenance on the Reader.'}})
+  # Internal commissioning records stay in source custody, outside public receipts.
+  intake=receipt.get('intake')
+  if isinstance(intake,str) and intake.startswith('https://github.com/pinklon/shareplane-control-tower/'):
+   receipt.pop('intake')
   receipt['normalization']={k:v for k,v in r.items() if k not in ['legacyReceipt','rank']}
   receipt.setdefault('editorial',{}).update({k:r[k] for k in ['overview','whyItMatters','ghostMeshTakeaway']})
   out[f'{r["slug"]}/receipt.json']=dump(receipt)
