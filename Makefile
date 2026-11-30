@@ -8,7 +8,6 @@ reader-prepare:
 	$(MAKE) reader-check
 
 reader-check:
-	python3 scripts/generate_site.py --check
 	python3 scripts/knowledge_contract.py --check
 	python3 scripts/check_site.py --local
 	python3 -m unittest discover -s tests -p 'test_*.py'

@@ -5,37 +5,26 @@ Exit codes: 0 = current, 10 = verified source changed, 1 = invalid source.
 A failed source check never triggers a deployment.
 """
 import argparse
-import hashlib
 import json
 import sys
+from urllib.parse import urlparse
 from urllib.error import HTTPError
 
-from .refresh_unified_public_search import fetch_shareplane_bytes
+from .build_unified_search_index import SCHEMA, validate_unique, work_records
+from .build_public_site import MIN_WORKS
+from .refresh_unified_public_search import fetch_public_bytes, fetch_work_corpus
 
 
 def needs_refresh(corpus_url, catalog_url, deployed_index_url):
-    catalog = fetch_shareplane_bytes(catalog_url)
-    source_sha = hashlib.sha256(catalog).hexdigest()
-    corpus = json.loads(fetch_shareplane_bytes(corpus_url))
-    if corpus.get("schemaVersion") != "shareplane.reader-public-works-snapshot.v1":
-        raise ValueError("Unsupported public corpus")
-    if corpus.get("sourceCatalogSha256") != source_sha:
-        raise ValueError("Public corpus and current catalog differ")
-    works = corpus.get("records")
-    if (not isinstance(works, list) or len(works) < 119 or
-            corpus.get("publicWorkCount") != len(works) or
-            corpus.get("verifiedPublicRouteCount") != len(works) or
-            not all(row.get("publiclyAccessible") is True for row in works)):
-        raise ValueError("Public corpus qualification or coverage incomplete")
+    corpus, source_sha = fetch_work_corpus(corpus_url, catalog_url)
+    expected = work_records(corpus, MIN_WORKS, source_sha)
+    validate_unique(expected)
     # Fetch only same-origin Readers static output, not an arbitrary endpoint.
-    from urllib.parse import urlparse
-    from urllib.request import urlopen
     parsed = urlparse(deployed_index_url)
     if parsed.scheme != "https" or parsed.netloc != "readers.ghostmesh.ai":
         raise ValueError("Unexpected deployed Reader index host")
     try:
-        with urlopen(deployed_index_url, timeout=25) as response:
-            deployed = json.loads(response.read(16 * 1024 * 1024))
+        deployed = json.loads(fetch_public_bytes(deployed_index_url, parsed.netloc))
     except HTTPError as error:
         if error.code == 404:
             return True
@@ -43,9 +32,18 @@ def needs_refresh(corpus_url, catalog_url, deployed_index_url):
     except json.JSONDecodeError:
         # Some static hosts serve the HTML fallback at an absent JSON route.
         return True
-    return (deployed.get("schema") != "ghostmesh-unified-search-v1" or
-            deployed.get("sources", {}).get("SharePlane", {}).get("sourceCatalogSha256") != source_sha or
-            deployed.get("sources", {}).get("SharePlane", {}).get("count") != len(works))
+    if not isinstance(deployed, dict) or deployed.get("schema") != SCHEMA:
+        return True
+    sources = deployed.get("sources")
+    metadata = sources.get("SharePlane") if isinstance(sources, dict) else None
+    if (not isinstance(metadata, dict) or metadata.get("sourceCatalogSha256") != source_sha
+            or metadata.get("count") != len(expected)):
+        return True
+    records = deployed.get("records")
+    if not isinstance(records, list) or not all(isinstance(row, dict) for row in records):
+        return True
+    actual = [row for row in records if row.get("source") == "SharePlane"]
+    return actual != sorted(expected, key=lambda row: row["title"])
 
 
 def main():

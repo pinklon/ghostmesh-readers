@@ -28,24 +28,37 @@ def fetch_shareplane_bytes(url):
             or parsed.username or parsed.password or parsed.query or parsed.fragment
             or not parsed.path.startswith("/")):
         raise ValueError("Only canonical public SharePlane HTTPS sources are permitted")
-    req = Request(url, headers={"User-Agent": "GhostMesh-Readers-Static-Index/1"})
-    with urlopen(req, timeout=25) as response:
-        final = urlparse(response.geturl())
-        if final.scheme != "https" or final.netloc != "shareplane.malott.ai":
-            raise ValueError("Public corpus redirected outside canonical SharePlane")
-        body = response.read(MAX_BYTES + 1)
-    if not body or len(body) > MAX_BYTES:
-        raise ValueError("Empty or oversized public SharePlane snapshot")
+    body = fetch_public_bytes(url, parsed.netloc)
+    if not body:
+        raise ValueError("Empty public SharePlane snapshot")
     return body
 
 
-def refresh(readers_path, corpus_url, catalog_url, output_path, min_readers, min_works, reader_catalog_path=None):
+def fetch_public_bytes(url, expected_host):
+    """Read bounded bytes from a caller-validated public endpoint."""
+    req = Request(url, headers={"User-Agent": "GhostMesh-Readers-Static-Index/1"})
+    with urlopen(req, timeout=25) as response:
+        final = urlparse(response.geturl())
+        if final.scheme != "https" or final.netloc != expected_host:
+            raise ValueError("Public source redirected outside its canonical host")
+        body = response.read(MAX_BYTES + 1)
+    if len(body) > MAX_BYTES:
+        raise ValueError("Oversized public snapshot")
+    return body
+
+
+def fetch_work_corpus(corpus_url, catalog_url):
     # Independent live-catalog bytes establish the expected digest. Never trust
     # the digest merely because the corpus asserts it.
     catalog = fetch_shareplane_bytes(catalog_url)
     source_sha = hashlib.sha256(catalog).hexdigest()
     corpus_bytes = fetch_shareplane_bytes(corpus_url)
     corpus = json.loads(corpus_bytes)
+    return corpus, source_sha
+
+
+def refresh(readers_path, corpus_url, catalog_url, output_path, min_readers, min_works, reader_catalog_path=None):
+    corpus, source_sha = fetch_work_corpus(corpus_url, catalog_url)
     readers = json.loads(Path(readers_path).read_text(encoding="utf-8"))
     output = build(readers, corpus, min_readers=min_readers,
                    min_shareplane=min_works, expected_source_sha=source_sha,

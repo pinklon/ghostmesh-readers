@@ -59,14 +59,8 @@ def reader_display(catalog, records):
     return result
 
 
-def build(readers, shareplane, *, min_readers=1, min_shareplane=1, expected_source_sha=None, reader_catalog=None):
-    if readers.get("schema") != "ghostmesh-public-reader-text-v1":
-        raise ValueError("Unsupported Reader search schema")
-    reader_items = readers.get("readers")
-    if not isinstance(reader_items, list) or len(reader_items) != readers.get("readerCount"):
-        raise ValueError("Reader index count mismatch")
-    if len(reader_items) < min_readers:
-        raise ValueError("Reader index is below required coverage")
+def work_records(shareplane, min_shareplane, expected_source_sha):
+    """Project the qualified public Works used by release and freshness checks."""
     if shareplane.get("schemaVersion") != "shareplane.reader-public-works-snapshot.v1":
         raise ValueError("Unsupported SharePlane public Work corpus schema")
     digest = shareplane.get("sourceCatalogSha256")
@@ -82,17 +76,6 @@ def build(readers, shareplane, *, min_readers=1, min_shareplane=1, expected_sour
     if len(works) < min_shareplane:
         raise ValueError(f"SharePlane coverage incomplete: {len(works)} < {min_shareplane}")
     records = []
-    editorial = reader_display(reader_catalog, reader_items) if reader_catalog is not None else {}
-    for x in reader_items:
-        if not x.get("title") or not x.get("text") or len(x["text"]) < 100:
-            raise ValueError("Reader missing searchable text")
-        records.append({
-            "id": x["id"], "source": "Readers", "title": x["title"],
-            "url": public_url(HOSTS["Readers"], x["url"]),
-            "category": x.get("category", "Reader"), "text": x["text"],
-            "indexDepth": "full-text",
-            **({"display": editorial[x["id"]]} if x["id"] in editorial else {}),
-        })
     for x in works:
         if not x.get("title") or not x.get("canonicalUrl") or not x.get("id"):
             raise ValueError("Published SharePlane Work lacks identity or route")
@@ -115,15 +98,43 @@ def build(readers, shareplane, *, min_readers=1, min_shareplane=1, expected_sour
             "display": display_fields(abstract or thesis, thesis if abstract and thesis != abstract else "",
                                       x.get("kind", "Work"), x.get("date"), x.get("topics", [])),
         })
+    return records
+
+
+def validate_unique(records):
     ids = [x["id"] for x in records]
     urls = [x["url"] for x in records]
     if len(ids) != len(set(ids)) or len(urls) != len(set(urls)):
         raise ValueError("Duplicate cross-site search identity")
+
+
+def build(readers, shareplane, *, min_readers=1, min_shareplane=1, expected_source_sha=None, reader_catalog=None):
+    if readers.get("schema") != "ghostmesh-public-reader-text-v1":
+        raise ValueError("Unsupported Reader search schema")
+    reader_items = readers.get("readers")
+    if not isinstance(reader_items, list) or len(reader_items) != readers.get("readerCount"):
+        raise ValueError("Reader index count mismatch")
+    if len(reader_items) < min_readers:
+        raise ValueError("Reader index is below required coverage")
+    records = []
+    editorial = reader_display(reader_catalog, reader_items) if reader_catalog is not None else {}
+    for x in reader_items:
+        if not x.get("title") or not x.get("text") or len(x["text"]) < 100:
+            raise ValueError("Reader missing searchable text")
+        records.append({
+            "id": x["id"], "source": "Readers", "title": x["title"],
+            "url": public_url(HOSTS["Readers"], x["url"]),
+            "category": x.get("category", "Reader"), "text": x["text"],
+            "indexDepth": "full-text",
+            **({"display": editorial[x["id"]]} if x["id"] in editorial else {}),
+        })
+    records.extend(work_records(shareplane, min_shareplane, expected_source_sha))
+    validate_unique(records)
     return {
         "schema": SCHEMA,
         "sources": {
             "Readers": {"count": len(reader_items), "indexDepth": "full-text"},
-            "SharePlane": {"count": len(works), "indexDepth": "public-corpus",
+            "SharePlane": {"count": len(shareplane["records"]), "indexDepth": "public-corpus",
                            "sourceCatalogSha256": shareplane.get("sourceCatalogSha256"),
                            "observedAt": shareplane.get("observedAt")},
         },
