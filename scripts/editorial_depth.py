@@ -6,6 +6,7 @@ the Codex connector. They cannot authenticate a private agent or judge prose.
 """
 from __future__ import annotations
 
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 import base64
 import hashlib
@@ -171,46 +172,52 @@ def _reasoned(value: object) -> bool:
     return isinstance(value, str) and len(value.strip()) >= 35 and not PLACEHOLDERS.search(value)
 
 
-def _mapped_prose(raw: str, anchor: str) -> bool:
-    """Catch empty/TODO mapped sections; the reviewer judges actual substance."""
-    class Paragraphs(HTMLParser):
-        VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+@dataclass
+class _MappedSection:
+    depth: int = 0
+    paragraph_depth: int = 0
+    parts: list[str] = field(default_factory=list)
 
-        def __init__(self):
-            super().__init__(convert_charrefs=True)
-            self.depth = 0
-            self.p_depth = 0
-            self.active = False
-            self.parts: list[str] = []
-            self.paragraphs: list[str] = []
 
-        def handle_starttag(self, tag, attrs):
-            if not self.active and dict(attrs).get("id") == anchor:
-                self.active = True
-                self.depth = 0
-            if self.active and tag not in self.VOID:
-                self.depth += 1
-                if tag == "p" and not self.p_depth:
-                    self.p_depth = self.depth
-                    self.parts = []
+class _MappedParagraphs(HTMLParser):
+    """Qualify mapped sections independently, sharing only the HTML token stream."""
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 
-        def handle_endtag(self, tag):
-            if not self.active:
-                return
-            if tag == "p" and self.depth == self.p_depth:
-                self.paragraphs.append(" ".join(self.parts).strip())
-                self.p_depth = 0
-            self.depth -= 1
-            if self.depth <= 0:
-                self.active = False
+    def __init__(self, anchors):
+        super().__init__(convert_charrefs=True)
+        self.sections = {anchor: _MappedSection() for anchor in anchors}
+        self.active: dict[str, _MappedSection] = {}
+        self.grounded: set[str] = set()
 
-        def handle_data(self, data):
-            if self.active and self.p_depth:
-                self.parts.append(data)
+    def handle_starttag(self, tag, attrs):
+        anchor = dict(attrs).get("id")
+        if anchor in self.sections and anchor not in self.active:
+            section = self.sections[anchor]
+            section.depth = 0
+            self.active[anchor] = section
+        if tag in self.VOID:
+            return
+        for section in self.active.values():
+            section.depth += 1
+            if tag == "p" and not section.paragraph_depth:
+                section.paragraph_depth = section.depth
+                section.parts = []
 
-    parsed = Paragraphs()
-    parsed.feed(raw)
-    return any(prose and not PLACEHOLDERS.search(prose) for prose in parsed.paragraphs)
+    def handle_endtag(self, tag):
+        for anchor, section in tuple(self.active.items()):
+            if tag == "p" and section.depth == section.paragraph_depth:
+                prose = " ".join(section.parts).strip()
+                if prose and not PLACEHOLDERS.search(prose):
+                    self.grounded.add(anchor)
+                section.paragraph_depth = 0
+            section.depth -= 1
+            if section.depth <= 0:
+                del self.active[anchor]
+
+    def handle_data(self, data):
+        for section in self.active.values():
+            if section.paragraph_depth:
+                section.parts.append(data)
 
 
 def _get_json(url: str) -> dict:
@@ -453,11 +460,19 @@ def validate_reader(root: Path, reader: dict, *, release: bool = True,
                                for key in ("cueParaphrase", "privateAidCheck") if isinstance(point.get(key), str))):
                     errors.append(f"{slug}: source-map point lacks separately checked cue and claim grounding")
         claim_ids = {claim["id"] for claim in reader["claims"]}
-        anchors = set(re.findall(r'\bid="([^"]+)"', raw.decode("utf-8", "replace")))
         article = raw.decode("utf-8", "replace")
+        anchors = set(re.findall(r'\bid="([^"]+)"', article))
+        mapped = _MappedParagraphs(entry["sectionId"] for entry in source_map
+                                   if isinstance(entry, dict) and isinstance(entry.get("sectionId"), str)
+                                   and entry["sectionId"] in anchors)
+        mapped.feed(article)
         source_video = reader["source"].get("videoId")
         seen: set[tuple[str, str]] = set()
         seen_claim_cues: set[tuple[str, tuple[str, ...]]] = set()
+        # Chapter navigation is shared by every cue in the article.
+        chapter = re.search(r'<nav\b[^>]*class="[^"]*(?:chapter-guide|source-chapters)[^\"]*"[^>]*>(.*?)</nav>', article, re.S)
+        chapter_links = ([html.unescape(link) for link in re.findall(r'<a\b[^>]*href="([^"]+)"', chapter.group(1))]
+                         if chapter else [])
         for entry in source_map:
             if not isinstance(entry, dict) or set(entry) != {"atSeconds", "sectionId", "claimIds", "rationale"}:
                 errors.append(f"{slug}: source map entry schema mismatch");continue
@@ -475,10 +490,7 @@ def validate_reader(root: Path, reader: dict, *, release: bool = True,
                     following = re.search(r'<h[23]\b|</article>', article[heading.end():])
                     section_html = article[heading.end():heading.end()+following.start()] if following else ""
             links = [html.unescape(link) for link in re.findall(r'<a\b[^>]*href="([^"]+)"', section_html)]
-            # Source-film navigation provides the same exact timestamp links for this layout.
-            chapter = re.search(r'<nav\b[^>]*class="[^"]*(?:chapter-guide|source-chapters)[^\"]*"[^>]*>(.*?)</nav>', article, re.S)
-            if chapter:
-                links.extend(html.unescape(link) for link in re.findall(r'<a\b[^>]*href="([^"]+)"', chapter.group(1)))
+            links.extend(chapter_links)
             if reader["source"].get("kind") in {"paper", "article", "repository"}:
                 if second is not None:
                     errors.append(f"{slug}: written source map must use section locators rather than video time")
@@ -501,7 +513,7 @@ def validate_reader(root: Path, reader: dict, *, release: bool = True,
                     label = f"{second // 60:02d}:{second % 60:02d}"
                     if label not in html.unescape(section_html):
                         errors.append(f"{slug}: non-YouTube source map timestamp absent from mapped section")
-            if not isinstance(entry["sectionId"], str) or entry["sectionId"] not in anchors or not (_mapped_prose(raw.decode("utf-8", "replace"), entry["sectionId"]) or (heading_based and section_html and any(len(re.sub(r'<[^>]*>', '', paragraph).strip()) >= 35 for paragraph in re.findall(r'<p\b[^>]*>(.*?)</p>', section_html, re.S)))) or not isinstance(entry["claimIds"], list) or not entry["claimIds"] or not all(isinstance(x, str) for x in entry["claimIds"]) or not set(entry["claimIds"]) <= claim_ids or not _reasoned(entry["rationale"]):
+            if not isinstance(entry["sectionId"], str) or entry["sectionId"] not in anchors or not (entry["sectionId"] in mapped.grounded or (heading_based and section_html and any(len(re.sub(r'<[^>]*>', '', paragraph).strip()) >= 35 for paragraph in re.findall(r'<p\b[^>]*>(.*?)</p>', section_html, re.S)))) or not isinstance(entry["claimIds"], list) or not entry["claimIds"] or not all(isinstance(x, str) for x in entry["claimIds"]) or not set(entry["claimIds"]) <= claim_ids or not _reasoned(entry["rationale"]):
                 errors.append(f"{slug}: ungrounded source/claim map entry")
             marker = (str(second), str(entry["sectionId"]))
             if marker in seen:errors.append(f"{slug}: duplicate source map point")
