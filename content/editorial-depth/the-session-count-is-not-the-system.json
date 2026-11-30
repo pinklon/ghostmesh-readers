@@ -134,7 +134,14 @@
     }
   },
   "independentCorroboration": "none",
-  "ownerDecision": null,
+  "ownerDecision": {
+    "kind": "conversation",
+    "owner": "Tony Malott",
+    "approval": "Tony explicitly authorized segfault to publish both reviewed candidates, including this exact revised Reader 32 manuscript and the Reader 71 receipt correction.",
+    "approvalDate": "2026-11-30",
+    "articleSha256": "c0e3c7b46ed82c7a2c2deca614df0669c24de77af2bbce330436350b871e21f6",
+    "evidenceRevision": "7b54053d732fa7bf76c604eec2cc0c49a4fff593fe63df13d5b89ac3e009cd76"
+  },
   "decision": "accept",
   "gaps": [
     {
@@ -153,6 +160,6 @@
       "rationale": "No controlled Cloudroom-versus-GhostMesh benchmark has run. The article presents that as a proposed experiment, not an observed result."
     }
   ],
-  "decisionRationale": "The independent reviewer accepted the revised manuscript and confirmed that the earlier source findings carry forward. Owner publication authority for this revision is pending.",
+  "decisionRationale": "The independent reviewer accepted the revised manuscript and confirmed that the earlier source findings carry forward. Tony approved publication of this revision on November 30, 2026.",
   "assessedAt": "2026-11-30T15:13:59Z"
 }
