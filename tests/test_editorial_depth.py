@@ -19,6 +19,14 @@ from editorial_depth import AREAS, _get_json, acceptance_marker, binding, valida
 
 
 class EditorialDepthGate(unittest.TestCase):
+    def test_mapped_paragraphs_keep_nested_and_sibling_evidence_separate(self):
+        from editorial_depth import _MappedParagraphs
+        parser = _MappedParagraphs(["outer", "inner", "empty", "todo", "missing"])
+        parser.feed('<section id="outer"><section id="inner"><p>One <em>finding</em><br> here.</p>'
+                    '</section></section><section id="empty"></section>'
+                    '<section id="todo"><p>TODO: supply evidence</p></section><p>Outside.</p>')
+        self.assertEqual(parser.grounded, {"outer", "inner"})
+
     def test_slack_peer_review_only_for_pinned_reader71_css(self):
         from editorial_depth import REVIEW_PROVENANCE_KINDS, scoped_slack_presentation_review
         catalog = json.loads((ROOT / "content/catalog.json").read_text())
