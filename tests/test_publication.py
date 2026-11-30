@@ -47,7 +47,9 @@ class PublicationGate(unittest.TestCase):
   # remove that ambient context instead of inheriting the draft flag.
   with patch.dict(os.environ, {'GITHUB_EVENT_NAME':'', 'GITHUB_EVENT_PATH':''}):
    self.assertTrue(any('editorial receipt missing or invalid' in e for e in check(self.root,local_only=True)))
- def rejected(self,term):self.assertTrue(any(term in x for x in check(self.root)),check(self.root))
+ def rejected(self,term):
+  errors=check(self.root)
+  self.assertTrue(any(term in error for error in errors),errors)
  def test_source_media_outside_publish_directory(self):
   (self.root/'content/private.vtt').write_text('WEBVTT');self.rejected('Private source media')
  def test_public_capture_formats(self):
