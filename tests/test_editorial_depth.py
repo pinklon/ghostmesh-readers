@@ -78,13 +78,14 @@ class EditorialDepthGate(unittest.TestCase):
         base = "https://api.github.com/repos/pinklon/ghostmesh-readers"
         with patch.dict(os.environ, {"GITHUB_TOKEN": "synthetic-test-token"}):
             with patch("editorial_depth.urlopen", side_effect=response):
-                for path in ("/pulls/99", "/issues/comments/77", "/contents/content/catalog.json?ref=" + "a" * 40):
+                for path in ("/pulls/99", "/issues/comments/77", "/contents/content/catalog.json?ref=" + "a" * 40,
+                             "/git/trees/" + "a" * 40 + "?recursive=1"):
                     _get_json(base + path)
                 for url in ("https://api.github.com/repos/other/project/pulls/99",
                             "https://other.example/repos/pinklon/ghostmesh-readers/pulls/99",
-                            base + "/actions/secrets", "http://api.github.com/repos/pinklon/ghostmesh-readers/pulls/99"):
+                            base + "/git/trees/main", base + "/actions/secrets", "http://api.github.com/repos/pinklon/ghostmesh-readers/pulls/99"):
                     _get_json(url)
-        self.assertEqual([True, True, True, False, False, False, False],
+        self.assertEqual([True, True, True, True, False, False, False, False, False],
                          [authorized for _, authorized in seen])
 
     def setUp(self):
@@ -298,6 +299,44 @@ class EditorialDepthGate(unittest.TestCase):
             return original(url)
         with patch("editorial_depth._get_json", side_effect=wrong_pr):
             self.assert_rejected("exact hash marker missing")
+
+    def test_only_complete_regular_tree_entries_supply_blob_identities(self):
+        from editorial_depth import _commit_blobs
+        oid = "b" * 40
+        entries = [{"path": name, "mode": mode, "type": "blob", "sha": oid}
+                   for name, mode in (("regular", "100644"), ("symlink", "120000"))]
+        for truncated in (True, False):
+            with patch("editorial_depth._get_json", return_value={"truncated": truncated, "tree": entries}):
+                self.assertEqual(_commit_blobs("a" * 40, ("regular", "symlink")),
+                                 {} if truncated else {"regular": oid})
+
+    def test_verified_checkout_bytes_skip_only_immutable_file_reads(self):
+        calls = []
+        def github(url):
+            calls.append(url)
+            if "/git/trees/" in url:
+                entries = []
+                for path in (self.article, self.review_path, self.map_path, self.receipt_path):
+                    raw = path.read_bytes()
+                    oid = hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest()
+                    entries.append({"path": path.relative_to(self.root).as_posix(),
+                                    "mode": "100644", "type": "blob", "sha": oid})
+                return {"truncated": False, "tree": entries}
+            return self.github_record(url)
+        with patch("editorial_depth._get_json", side_effect=github):
+            self.assertEqual([], validate_reader(self.root, self.reader, event_pr=99))
+        self.assertEqual(4, len(calls))
+        self.assertIn("/pulls/99", calls[0])
+        self.assertIn("/issues/comments/77", calls[1])
+        self.assertIn("/contents/content/catalog.json", calls[-1])
+
+    def test_untrusted_or_missing_local_catalog_uses_remote_bytes(self):
+        from editorial_depth import _historical_catalog
+        import subprocess
+        for result in (subprocess.CompletedProcess([], 0, b"wrong"), subprocess.CompletedProcess([], 1, b"")):
+            with patch("editorial_depth.subprocess.run", return_value=result), patch("editorial_depth._pr_file", return_value=b"authoritative") as fallback:
+                self.assertEqual(b"authoritative", _historical_catalog(self.root, "a" * 40, "b" * 40))
+                fallback.assert_called_once_with("content/catalog.json", "a" * 40)
 
     def test_referenced_pr_must_contain_exact_accepted_artifacts(self):
         original = self.github_record
