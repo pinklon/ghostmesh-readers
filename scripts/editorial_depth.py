@@ -19,6 +19,7 @@ import re
 import subprocess
 from urllib.parse import quote, urlsplit
 from urllib.request import Request, urlopen
+from verified_git_tree import verified_blobs
 from knowledge_contract import DENIED as PRIVATE_MARKERS
 
 AREAS = (
@@ -342,7 +343,10 @@ def _authenticated_owner_decision_errors(root: Path, reader: dict, receipt: dict
     paths = (f"content/readers/{slug}.html", f"content/source-maps/{slug}.json",
              f"content/editorial-reviews/{slug}.json", f"content/editorial-depth/{slug}.json")
     try:
-        blobs = _commit_blobs(ref, (*paths, "content/catalog.json"))
+        accepted_paths = (*paths, "content/catalog.json")
+        blobs = verified_blobs(root, ref, accepted_paths)
+        if blobs is None:
+            blobs = _commit_blobs(ref, accepted_paths)
         if blobs is not None and set(blobs) != {*paths, "content/catalog.json"}:
             return [f"{slug}: referenced PR lacks regular accepted artifact files"]
         for path in paths:
