@@ -53,10 +53,13 @@ class PublicationGate(unittest.TestCase):
  def test_source_media_outside_publish_directory(self):
   (self.root/'content/private.vtt').write_text('WEBVTT');self.rejected('Private source media')
  def test_public_capture_formats(self):
-  for name in ['capture.mkv','capture.MKA','capture.opus','capture.ttml','capture.unknown']:
+  names=['capture.mkv','capture.MKA','capture.opus','capture.ttml','capture.unknown']
+  for name in names:
+   (self.root/'site'/name).write_text('capture fixture')
+  errors=check(self.root)
+  for name in names:
    with self.subTest(name=name):
-    p=self.root/'site'/name;p.write_text('capture fixture')
-    self.rejected('Unapproved public file type');p.unlink()
+    self.assertIn('Unapproved public file type: '+name,errors)
  def test_reviewed_script_is_bound_to_approved_path_and_bytes(self):
   self.assertEqual([],self.structural_errors())
   approved=self.root/'site/scout/essays/the-page-left-the-context/retention-probe.py'
@@ -66,10 +69,14 @@ class PublicationGate(unittest.TestCase):
   approved.write_bytes(original+b'\n# unapproved change\n')
   self.rejected('Pinned public asset digest mismatch')
  def test_renamed_capture_is_rejected(self):
-  for payload in [b'\x1a\x45\xdf\xa3test',b'RIFFtestWAVE',b'\x00\x00\x00\x18ftypisom',b'OggStest',b'WEBVTT\n']:
-   with self.subTest(payload=payload):
-    p=self.root/'site/assets/capture.css';p.write_bytes(payload)
-    self.rejected('Private source capture signature');p.unlink()
+  captures={'ebml':b'\x1a\x45\xdf\xa3test','wave':b'RIFFtestWAVE',
+            'mp4':b'\x00\x00\x00\x18ftypisom','ogg':b'OggStest','vtt':b'WEBVTT\n'}
+  for name,payload in captures.items():
+   (self.root/'site/assets'/f'{name}.css').write_bytes(payload)
+  errors=check(self.root)
+  for name in captures:
+   with self.subTest(name=name):
+    self.assertIn(f'Private source capture signature: assets/{name}.css',errors)
  def test_public_symlinks(self):
   for name,target in [('directory-link',self.root/'content'),('dangling-link',self.root/'missing'),('file-link.html',self.root/'missing-private.html'),('file-link.css',self.root/'site/assets/knowledge.css')]:
    with self.subTest(name=name):
