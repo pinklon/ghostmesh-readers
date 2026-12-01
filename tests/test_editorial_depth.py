@@ -308,7 +308,7 @@ class EditorialDepthGate(unittest.TestCase):
         for truncated in (True, False):
             with patch("editorial_depth._get_json", return_value={"truncated": truncated, "tree": entries}):
                 self.assertEqual(_commit_blobs("a" * 40, ("regular", "symlink")),
-                                 {} if truncated else {"regular": oid})
+                                 None if truncated else {"regular": oid})
 
     def test_verified_checkout_bytes_skip_only_immutable_file_reads(self):
         calls = []
@@ -321,6 +321,9 @@ class EditorialDepthGate(unittest.TestCase):
                     oid = hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest()
                     entries.append({"path": path.relative_to(self.root).as_posix(),
                                     "mode": "100644", "type": "blob", "sha": oid})
+                catalog = json.dumps({"readers": [self.reader]}).encode()
+                entries.append({"path": "content/catalog.json", "mode": "100644", "type": "blob",
+                                "sha": hashlib.sha1(b"blob %d\0" % len(catalog) + catalog).hexdigest()})
                 return {"truncated": False, "tree": entries}
             return self.github_record(url)
         with patch("editorial_depth._get_json", side_effect=github):
@@ -335,8 +338,35 @@ class EditorialDepthGate(unittest.TestCase):
         import subprocess
         for result in (subprocess.CompletedProcess([], 0, b"wrong"), subprocess.CompletedProcess([], 1, b"")):
             with patch("editorial_depth.subprocess.run", return_value=result), patch("editorial_depth._pr_file", return_value=b"authoritative") as fallback:
-                self.assertEqual(b"authoritative", _historical_catalog(self.root, "a" * 40, "b" * 40))
+                oid = hashlib.sha1(b"blob 13\0authoritative").hexdigest()
+                self.assertEqual(b"authoritative", _historical_catalog(self.root, "a" * 40, oid))
                 fallback.assert_called_once_with("content/catalog.json", "a" * 40)
+
+    def test_complete_tree_contradiction_cannot_use_contents_fallback(self):
+        original = self.github_record
+        for defect in ("symlink", "missing", "wrong article", "wrong catalog"):
+            def github(url):
+                if "/git/trees/" not in url:
+                    return original(url)
+                entries = []
+                for path in (self.article, self.map_path, self.review_path, self.receipt_path):
+                    if path == self.article and defect == "missing":
+                        continue
+                    raw = path.read_bytes()
+                    mode = "120000" if path == self.article and defect == "symlink" else "100644"
+                    oid = hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest()
+                    if defect == "wrong article" and path == self.article:
+                        oid = "c" * 40
+                    entries.append({"path": path.relative_to(self.root).as_posix(),
+                                    "type": "blob", "mode": mode, "sha": oid})
+                catalog = json.dumps({"readers": [self.reader]}).encode()
+                catalog_oid = hashlib.sha1(b"blob %d\0" % len(catalog) + catalog).hexdigest()
+                entries.append({"path": "content/catalog.json", "type": "blob", "mode": "100644",
+                                "sha": "b" * 40 if defect == "wrong catalog" else catalog_oid})
+                return {"truncated": False, "tree": entries}
+            with self.subTest(defect=defect), patch("editorial_depth._get_json", side_effect=github):
+                errors = validate_reader(self.root, self.reader, event_pr=99)
+                self.assertTrue(any("referenced PR" in error for error in errors), errors)
 
     def test_referenced_pr_must_contain_exact_accepted_artifacts(self):
         original = self.github_record

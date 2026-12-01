@@ -258,7 +258,7 @@ def _pr_file(path: str, ref: str) -> bytes:
     return data
 
 
-def _commit_blobs(ref: str, paths: tuple[str, ...]) -> dict[str, str]:
+def _commit_blobs(ref: str, paths: tuple[str, ...]) -> dict[str, str] | None:
     """Ask GitHub for immutable regular-file identities at the live decision's revision."""
     url = f"https://api.github.com/repos/pinklon/ghostmesh-readers/git/trees/{ref}?recursive=1"
     try:
@@ -270,7 +270,7 @@ def _commit_blobs(ref: str, paths: tuple[str, ...]) -> dict[str, str]:
                     and re.fullmatch(r"[0-9a-f]{40}", entry["sha"])}
     except (OSError, ValueError, KeyError, TypeError):
         pass
-    return {}
+    return None
 
 
 def _matches_blob(raw: bytes, oid: str | None) -> bool:
@@ -290,7 +290,10 @@ def _historical_catalog(root: Path, ref: str, oid: str | None) -> bytes:
                 return result.stdout
         except (OSError, subprocess.TimeoutExpired):
             pass
-    return _pr_file("content/catalog.json", ref)
+    raw = _pr_file("content/catalog.json", ref)
+    if oid and not _matches_blob(raw, oid):
+        raise ValueError("remote catalog conflicts with commit tree")
+    return raw
 
 
 def _authenticated_owner_decision_errors(root: Path, reader: dict, receipt: dict,
@@ -340,11 +343,15 @@ def _authenticated_owner_decision_errors(root: Path, reader: dict, receipt: dict
              f"content/editorial-reviews/{slug}.json", f"content/editorial-depth/{slug}.json")
     try:
         blobs = _commit_blobs(ref, (*paths, "content/catalog.json"))
+        if blobs is not None and set(blobs) != {*paths, "content/catalog.json"}:
+            return [f"{slug}: referenced PR lacks regular accepted artifact files"]
         for path in paths:
             raw = (root / path).read_bytes()
-            if not _matches_blob(raw, blobs.get(path)) and raw != _pr_file(path, ref):
+            matched = (_matches_blob(raw, blobs[path]) if blobs is not None
+                       else raw == _pr_file(path, ref))
+            if not matched:
                 return [f"{slug}: referenced PR does not contain the accepted artifacts"]
-        catalog = json.loads(_historical_catalog(root, ref, blobs.get("content/catalog.json")))
+        catalog = json.loads(_historical_catalog(root, ref, blobs["content/catalog.json"] if blobs is not None else None))
         remote = next(item for item in catalog["readers"] if item["id"] == reader["id"])
         if binding(remote, (root / paths[0]).read_bytes()) != binding(reader, (root / paths[0]).read_bytes()):
             return [f"{slug}: referenced PR catalog does not contain the accepted Reader"]
