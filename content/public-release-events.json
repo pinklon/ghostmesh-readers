@@ -2,6 +2,15 @@
   "schema": "ghostmesh-public-release-events-v1",
   "events": [
     {
+      "id": "scout:copy-finished-mirror-still-disagreed:first-public-release",
+      "kind": "new-scout-research",
+      "subjectId": "copy-finished-mirror-still-disagreed",
+      "url": "https://youtube.shareplane.malott.ai/scout/essays/copy-finished-mirror-still-disagreed/",
+      "title": "The Copy Finished. The Mirror Still Disagreed.",
+      "summary": "A tiny rsync test shows that an error-free run can remove an obsolete file and still miss its replacement. Verify path membership separately from byte identity.",
+      "publicDate": "2026-12-02"
+    },
+    {
       "id": "scout:validate-the-association-not-just-the-extracted-value:source-boundary-update-20261116",
       "kind": "material-scout-update",
       "subjectId": "validate-the-association-not-just-the-extracted-value",
