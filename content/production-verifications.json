@@ -130,5 +130,17 @@
       "sitemap-http-200",
       "claim-register-http-200"
     ]
+  },
+  "persistence-is-not-autonomy": {
+    "mergeCommit": "36d97394980f736f29b0d6e4c4e0188b8e76fbf0",
+    "url": "https://readers.ghostmesh.ai/persistence-is-not-autonomy/",
+    "verifiedAt": "2026-12-05T21:28:43Z",
+    "checks": [
+      "article-http-200",
+      "receipt-http-200",
+      "catalog-http-200",
+      "sitemap-http-200",
+      "claim-register-http-200"
+    ]
   }
 }
