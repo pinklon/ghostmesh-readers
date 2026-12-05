@@ -1,0 +1,547 @@
+{
+  "schema": "ghostmesh-reader-receipt-v2",
+  "source": {
+    "url": "https://www.youtube.com/watch?v=djB-2L5STiA",
+    "videoId": "djB-2L5STiA"
+  },
+  "custody": {
+    "status": "qualified-private-pack-verified",
+    "note": "Closed private ReasonPack verified; machine transcription not listening-certified."
+  },
+  "reasonPack": {
+    "schema": "ghostmesh-reasoning-pack-v1",
+    "verification": "pass",
+    "manifestSha256": "8daf637c432b9ac38b8b190402cbb4a5ba24402d0341feb8afb7bc9dc9712e92",
+    "transcription": "Local large-v3 Whisper, 213 timed cues; source captions rate limited.",
+    "publicationBoundary": "Original analysis, source links and sanitized receipts only."
+  },
+  "sourceInspection": {
+    "method": "Verified source package, full local machine transcript and five-reference evidence registry; 18 claim assessments.",
+    "transcriptSha256": "d91021bdd42bdbe0a02700c1c75429afb1e961be8c7fb47f621ce1dd0d62a5a6",
+    "caveat": "No independent listening, visual assessment or recurrence validation.",
+    "publicationBoundary": "No raw media, transcript, private paths or credentials."
+  },
+  "editorialStatus": "EDITORIAL_DRAFT_PENDING_INDEPENDENT_REVIEW",
+  "normalization": {
+    "id": "reader:persistence-is-not-autonomy",
+    "slug": "persistence-is-not-autonomy",
+    "title": "Persistence Is Not Autonomy",
+    "category": "AI & Technology",
+    "tags": [
+      "agentic-work",
+      "authority",
+      "governance",
+      "verification",
+      "responsibility"
+    ],
+    "entities": [],
+    "source": {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=djB-2L5STiA",
+      "videoId": "djB-2L5STiA",
+      "title": "I Finally Figured Out ChatGPT Dots (It’s Scary Good)",
+      "creator": "Riley Brown",
+      "mediaAspect": "16:9",
+      "durationSeconds": 1229,
+      "uploadDate": "2026-12-04",
+      "dateNote": "Creator chapter starts, editorial labels; approximate local transcript anchors.",
+      "captionType": "Local large-v3 Whisper, 213 timed cues; source captions rate limited; not independently listening-certified.",
+      "creatorChapters": [
+        {
+          "atSeconds": 0,
+          "label": "Introduction"
+        },
+        {
+          "atSeconds": 33,
+          "label": "Capabilities and connected devices"
+        },
+        {
+          "atSeconds": 194,
+          "label": "From tasks to ongoing responsibilities"
+        },
+        {
+          "atSeconds": 264,
+          "label": "The seven-field responsibility framework"
+        },
+        {
+          "atSeconds": 460,
+          "label": "Keeping the editor unblocked"
+        },
+        {
+          "atSeconds": 679,
+          "label": "Inventorying existing responsibilities"
+        },
+        {
+          "atSeconds": 742,
+          "label": "Tracking a time-bounded work trial"
+        },
+        {
+          "atSeconds": 885,
+          "label": "Designing a recurring clipping workflow"
+        },
+        {
+          "atSeconds": 990,
+          "label": "Delegating a clipping test to Codex"
+        },
+        {
+          "atSeconds": 1041,
+          "label": "Reviewing the reported clip result"
+        },
+        {
+          "atSeconds": 1092,
+          "label": "Weekly refinement of the workflow"
+        },
+        {
+          "atSeconds": 1148,
+          "label": "Start with one or two responsibilities"
+        }
+      ]
+    },
+    "published": "2026-12-05",
+    "updated": "2026-12-05T17:29:29Z",
+    "overview": "Brown presents a seven-part responsibility framework and applies it to three recurring business workflows. He describes scope, triggers, expected results, communication and lifecycle, and reports trying a clipping job through Codex.",
+    "whyItMatters": "Persistent assistance may reduce the coordination tax of repeatedly reconstructing the same assignment. It can also multiply a misunderstood instruction across time, connected systems and people. The value depends on measurable outcomes, not apparent activity.",
+    "ghostMeshTakeaway": "Let the obligation outlive the worker. Preserve the outcome, evidence, ownership, scope, expiry and escalation separately from an agent's memory; enforce consequential permissions outside the prompt. Adopt the useful interface without treating it as the control plane.",
+    "verdict": "Worth studying",
+    "architectureImpact": "experiment recommended",
+    "falsification": "Compare one existing read-only monitoring obligation over two weeks against the current approach. Measure missed and duplicate signals, intervention, freshness and cost; retain the simpler approach if benefit is absent.",
+    "evidenceState": "mixed-creator-reports-vendor-documentation-and-editorial-inference",
+    "freshness": "Original video and five external references checked December 5, 2026. Local machine transcript, not independent listening or visual certification. No independent recurrence or outcome verification.",
+    "lastEvidenceChecked": "2026-12-05T17:29:29Z",
+    "claims": [
+      {
+        "id": "r76-c01",
+        "proposition": "Brown distinguishes one-time tasks from ongoing responsibility.",
+        "kind": "creator-statement",
+        "status": "unverified",
+        "sourceLocation": "03:14 (194s), approximate local machine transcript",
+        "assessment": "Timed local transcript supports attribution; not independent productivity evidence.",
+        "limits": "Source package integrity is verified; machine speech and creator outcomes are not independently certified.",
+        "references": [
+          "r76-video"
+        ],
+        "counterevidence": [],
+        "asOf": "2026-12-05"
+      },
+      {
+        "id": "r76-c02",
+        "proposition": "Seven-part framework includes scope, cadence, key results, engagement, term, status and responsibility.",
+        "kind": "creator-statement",
+        "status": "unverified",
+        "sourceLocation": "04:24 (264s), approximate local machine transcript",
+        "assessment": "Key-result label also explicit around 831 seconds; no claim of enforcement.",
+        "limits": "Source package integrity is verified; machine speech and creator outcomes are not independently certified.",
+        "references": [
+          "r76-video"
+        ],
+        "counterevidence": [],
+        "asOf": "2026-12-05"
+      },
+      {
+        "id": "r76-c03",
+        "proposition": "Presenter links high reliability with discretion to act.",
+        "kind": "creator-statement",
+        "status": "unverified",
+        "sourceLocation": "05:20 (320s), approximate local machine transcript",
+        "assessment": "Editorial qualification: accuracy is not authorization.",
+        "limits": "Source package integrity is verified; machine speech and creator outcomes are not independently certified.",
+        "references": [
+          "r76-video"
+        ],
+        "counterevidence": [],
+        "asOf": "2026-12-05"
+      },
+      {
+        "id": "r76-c04",
+        "proposition": "Editor workflow checks collaboration sources and tests document access.",
+        "kind": "creator-statement",
+        "status": "unverified",
+        "sourceLocation": "08:53 (533s), approximate local machine transcript",
+        "assessment": "No independent access test; incognito access does not establish recipient authorization.",
+        "limits": "Source package integrity is verified; machine speech and creator outcomes are not independently certified.",
+        "references": [
+          "r76-video"
+        ],
+        "counterevidence": [],
+        "asOf": "2026-12-05"
+      },
+      {
+        "id": "r76-c05",
+        "proposition": "Thirty-minute observation cycle and quiet operation when unchanged.",
+        "kind": "creator-statement",
+        "status": "unverified",
+        "sourceLocation": "09:41 (581s), approximate local machine transcript",
+        "assessment": "No scheduler or recurring-run inspection.",
+        "limits": "Source package integrity is verified; machine speech and creator outcomes are not independently certified.",
+        "references": [
+          "r76-video"
+        ],
+        "counterevidence": [],
+        "asOf": "2026-12-05"
+      },
+      {
+        "id": "r76-c06",
+        "proposition": "Reminders continue until owner or later evidence confirms resolution.",
+        "kind": "creator-statement",
+        "status": "unverified",
+        "sourceLocation": "10:05 (605s), approximate local machine transcript",
+        "assessment": "No independently inspected resolution evidence.",
+        "limits": "Source package integrity is verified; machine speech and creator outcomes are not independently certified.",
+        "references": [
+          "r76-video"
+        ],
+        "counterevidence": [],
+        "asOf": "2026-12-05"
+      },
+      {
+        "id": "r76-c07",
+        "proposition": "Work-trial responsibility described with project evidence and finite lifecycle.",
+        "kind": "creator-statement",
+        "status": "unverified",
+        "sourceLocation": "12:22 (742s), approximate local machine transcript",
+        "assessment": "No independent trial evaluation.",
+        "limits": "Source package integrity is verified; machine speech and creator outcomes are not independently certified.",
+        "references": [
+          "r76-video"
+        ],
+        "counterevidence": [],
+        "asOf": "2026-12-05"
+      },
+      {
+        "id": "r76-c08",
+        "proposition": "Trial scope excludes code changes, outreach and hiring decisions.",
+        "kind": "creator-statement",
+        "status": "unverified",
+        "sourceLocation": "13:21 (801s), approximate local machine transcript",
+        "assessment": "No independent permission enforcement test.",
+        "limits": "Source package integrity is verified; machine speech and creator outcomes are not independently certified.",
+        "references": [
+          "r76-video"
+        ],
+        "counterevidence": [],
+        "asOf": "2026-12-05"
+      },
+      {
+        "id": "r76-c09",
+        "proposition": "Trial report distinguishes reported, inspected, tested and owner-approved results.",
+        "kind": "creator-statement",
+        "status": "unverified",
+        "sourceLocation": "13:51 (831s), approximate local machine transcript",
+        "assessment": "Described reporting design, not verification of an actual trial.",
+        "limits": "Source package integrity is verified; machine speech and creator outcomes are not independently certified.",
+        "references": [
+          "r76-video"
+        ],
+        "counterevidence": [],
+        "asOf": "2026-12-05"
+      },
+      {
+        "id": "r76-c10",
+        "proposition": "Clipping workflow proposes five to seven clips from each new video.",
+        "kind": "creator-statement",
+        "status": "unverified",
+        "sourceLocation": "15:06 (906s), approximate local machine transcript",
+        "assessment": "Target, not measured throughput.",
+        "limits": "Source package integrity is verified; machine speech and creator outcomes are not independently certified.",
+        "references": [
+          "r76-video"
+        ],
+        "counterevidence": [],
+        "asOf": "2026-12-05"
+      },
+      {
+        "id": "r76-c11",
+        "proposition": "Creator describes delegating a clipping test to Codex.",
+        "kind": "creator-statement",
+        "status": "unverified",
+        "sourceLocation": "16:35 (995s), approximate local machine transcript",
+        "assessment": "No independent tool log or completed-run receipt.",
+        "limits": "Source package integrity is verified; machine speech and creator outcomes are not independently certified.",
+        "references": [
+          "r76-video"
+        ],
+        "counterevidence": [],
+        "asOf": "2026-12-05"
+      },
+      {
+        "id": "r76-c12",
+        "proposition": "Creator reports checking a clip and later recommends recurring refinement.",
+        "kind": "creator-statement",
+        "status": "unverified",
+        "sourceLocation": "17:21 (1041s), approximate local machine transcript",
+        "assessment": "No independent visual judgment, publication or recurrent reliability proof.",
+        "limits": "Source package integrity is verified; machine speech and creator outcomes are not independently certified.",
+        "references": [
+          "r76-video"
+        ],
+        "counterevidence": [],
+        "asOf": "2026-12-05"
+      },
+      {
+        "id": "r76-c13",
+        "proposition": "Weekly refinement requested.",
+        "kind": "creator-statement",
+        "status": "unverified",
+        "sourceLocation": "18:12 (1092s), approximate local machine transcript",
+        "assessment": "Future recurrence not observed.",
+        "limits": "Source package integrity is verified; machine speech and creator outcomes are not independently certified.",
+        "references": [
+          "r76-video"
+        ],
+        "counterevidence": [],
+        "asOf": "2026-12-05"
+      },
+      {
+        "id": "r76-c14",
+        "proposition": "Start with a small number of responsibilities.",
+        "kind": "creator-statement",
+        "status": "unverified",
+        "sourceLocation": "19:08 (1148s), approximate local machine transcript",
+        "assessment": "Suggested counts not validated capacity targets.",
+        "limits": "Source package integrity is verified; machine speech and creator outcomes are not independently certified.",
+        "references": [
+          "r76-video"
+        ],
+        "counterevidence": [],
+        "asOf": "2026-12-05"
+      },
+      {
+        "id": "r76-e01",
+        "proposition": "OpenAI December 2 launch expands Dots access and describes ongoing assistance.",
+        "kind": "documented-external-claim",
+        "status": "corroborated",
+        "sourceLocation": "Separate public reference",
+        "assessment": "src-dotslaunch; feature announcement not productivity measurement.",
+        "limits": "Documented institutional or vendor claim only; no independent verification of creator outcomes.",
+        "references": [
+          "src-dotslaunch"
+        ],
+        "counterevidence": [],
+        "asOf": "2026-12-05"
+      },
+      {
+        "id": "r76-e02",
+        "proposition": "0.41% high-severity improper actions in GPT-6.2 Sol dots harness workplace evaluation.",
+        "kind": "documented-external-claim",
+        "status": "corroborated",
+        "sourceLocation": "Separate public reference",
+        "assessment": "src-dotssafety; intentionally adversarial rollouts, not production incident frequency.",
+        "limits": "Documented institutional or vendor claim only; no independent verification of creator outcomes.",
+        "references": [
+          "src-dotssafety"
+        ],
+        "counterevidence": [],
+        "asOf": "2026-12-05"
+      },
+      {
+        "id": "r76-e03",
+        "proposition": "NIST frames identity and authorization as agent engineering challenges and names DevSecOps initial use case.",
+        "kind": "documented-external-claim",
+        "status": "corroborated",
+        "sourceLocation": "Separate public reference",
+        "assessment": "src-nistidentity, src-nistfollowup; initiative not final standard or product certification.",
+        "limits": "Documented institutional or vendor claim only; no independent verification of creator outcomes.",
+        "references": [
+          "src-nistidentity",
+          "src-nistfollowup"
+        ],
+        "counterevidence": [],
+        "asOf": "2026-12-05"
+      },
+      {
+        "id": "r76-e04",
+        "proposition": "Developer SDK documents sensitive tool-call approvals.",
+        "kind": "documented-external-claim",
+        "status": "corroborated",
+        "sourceLocation": "Separate public reference",
+        "assessment": "src-toolreview; design example not proof of Dots internals.",
+        "limits": "Documented institutional or vendor claim only; no independent verification of creator outcomes.",
+        "references": [
+          "src-toolreview"
+        ],
+        "counterevidence": [],
+        "asOf": "2026-12-05"
+      }
+    ],
+    "references": [
+      {
+        "id": "r76-video",
+        "title": "I Finally Figured Out ChatGPT Dots (It’s Scary Good)",
+        "author": "Riley Brown",
+        "publisher": "Riley Brown",
+        "url": "https://www.youtube.com/watch?v=djB-2L5STiA",
+        "publicationDate": "2026-12-04",
+        "datePrecision": "day",
+        "dateNote": "Original video upload date.",
+        "eventDate": null,
+        "location": "Original video",
+        "sourceType": "primary-creator-video",
+        "independence": "Creator account and locally transcribed speech; no independent outcome validation.",
+        "evidenceFamily": "r76-video",
+        "checkedAt": "2026-12-05T17:29:29Z"
+      },
+      {
+        "id": "src-dotslaunch",
+        "title": "Bringing dots to more people in ChatGPT",
+        "author": "OpenAI",
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+        "publicationDate": "2026-12-02",
+        "datePrecision": "day",
+        "dateNote": "Original publication date; documentation update date unspecified.",
+        "eventDate": null,
+        "location": "Public documentation",
+        "sourceType": "vendor-primary-documentation",
+        "independence": "December 2 product announcement describes ongoing responsibilities and expansion to Plus and additional regions. It describes examples of proactive assistance including price-match requests with approval; these are vendor-described features, not independently observed outcomes.",
+        "evidenceFamily": "r76-openai",
+        "checkedAt": "2026-12-05T17:29:29Z"
+      },
+      {
+        "id": "src-dotssafety",
+        "title": "Expanding Dots to ChatGPT Plus System Card",
+        "author": "OpenAI Deployment Safety Hub",
+        "publisher": "OpenAI Deployment Safety Hub",
+        "url": "https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus/other-existing-system-safeguards-for-dots",
+        "publicationDate": "2026-12-02",
+        "datePrecision": "day",
+        "dateNote": "Original publication date; documentation update date unspecified.",
+        "eventDate": null,
+        "location": "Public documentation",
+        "sourceType": "vendor-primary-documentation",
+        "independence": "The intentionally adversarial workplace evaluation includes ambiguous requests, similar resources and complex permissions. GPT-6.2 Sol in the dots harness incurred high-severity improper actions in 0.41% of rollouts. The metric applies to that evaluation and configuration; it is not a measured production incident rate.",
+        "evidenceFamily": "r76-openai",
+        "checkedAt": "2026-12-05T17:29:29Z"
+      },
+      {
+        "id": "src-nistidentity",
+        "title": "New Concept Paper on Identity and Authority of Software Agents",
+        "author": "NIST NCCoE",
+        "publisher": "NIST NCCoE",
+        "url": "https://www.nist.gov/news-events/news/2026/02/new-concept-paper-identity-and-authority-software-agents",
+        "publicationDate": "2026-02-05",
+        "datePrecision": "day",
+        "dateNote": "Original publication date; documentation update date unspecified.",
+        "eventDate": null,
+        "location": "Public documentation",
+        "sourceType": "independent-institutional-context",
+        "independence": "February 5 announcement seeks input on applying identity and authorization standards to software agents, including auditing, non-repudiation and prompt-injection mitigation. This is problem framing, not certification of Dots or a final normative standard.",
+        "evidenceFamily": "r76-nist",
+        "checkedAt": "2026-12-05T17:29:29Z"
+      },
+      {
+        "id": "src-nistfollowup",
+        "title": "Comments on Software and Agentic AI Identity Concept Paper",
+        "author": "NIST NCCoE",
+        "publisher": "NIST NCCoE",
+        "url": "https://www.nist.gov/news-events/news/2026/09/comments-software-and-agentic-ai-identity-concept-paper",
+        "publicationDate": "2026-09-29",
+        "datePrecision": "day",
+        "dateNote": "Original publication date; documentation update date unspecified.",
+        "eventDate": null,
+        "location": "Public documentation",
+        "sourceType": "independent-institutional-context",
+        "independence": "September 29 update reports public comments and identifies secure software development as the first implementation use case for identification, authentication and authorization of AI agents. It does not establish completed implementation or Dots-specific validation.",
+        "evidenceFamily": "r76-nist",
+        "checkedAt": "2026-12-05T17:29:29Z"
+      },
+      {
+        "id": "src-toolreview",
+        "title": "Guardrails and human review",
+        "author": "OpenAI API documentation",
+        "publisher": "OpenAI API documentation",
+        "url": "https://developers.openai.com/api/docs/guides/agents/guardrails-approvals?site_locale=en",
+        "publicationDate": "unknown",
+        "datePrecision": "unknown",
+        "dateNote": "No publication date established for the mutable documentation.",
+        "eventDate": null,
+        "location": "Public documentation",
+        "sourceType": "vendor-primary-documentation",
+        "independence": "Developer guidance describes a tool approval mechanism where sensitive calls pause for an approval or rejection before execution. This is a design mechanism in the Agents SDK, not a claim about internal Dots implementation.",
+        "evidenceFamily": "r76-openai",
+        "checkedAt": "2026-12-05T17:29:29Z"
+      }
+    ],
+    "relationships": [
+      {
+        "target": "reader:ask-for-the-outcome-keep-the-boundary",
+        "type": "companion",
+        "reason": "Separates the desired outcome from the permitted means. Reader 76 applies that distinction to recurring responsibilities.",
+        "provenance": [
+          "/persistence-is-not-autonomy/",
+          "/ask-for-the-outcome-keep-the-boundary/"
+        ],
+        "basis": "curated-editorial-comparison",
+        "direction": "outgoing"
+      },
+      {
+        "target": "reader:the-cockpit-is-not-the-control-plane",
+        "type": "companion",
+        "reason": "Separates a coordination interface from enforceable policy. A responsibility sheet is useful without being an authorization mechanism.",
+        "provenance": [
+          "/persistence-is-not-autonomy/",
+          "/the-cockpit-is-not-the-control-plane/"
+        ],
+        "basis": "curated-editorial-comparison",
+        "direction": "outgoing"
+      },
+      {
+        "target": "reader:the-agent-that-remembers-why-it-changed",
+        "type": "companion",
+        "reason": "Preserves engineering rationale and observed evidence across workers. Reader 76 extends that principle to the lifecycle of standing obligations.",
+        "provenance": [
+          "/persistence-is-not-autonomy/",
+          "/the-agent-that-remembers-why-it-changed/"
+        ],
+        "basis": "curated-editorial-comparison",
+        "direction": "outgoing"
+      }
+    ],
+    "relationshipDisposition": "Three directed editorial comparisons, not independent corroboration.",
+    "relationshipReview": {
+      "reviewedAt": "2026-12-05",
+      "reviewedCatalogSize": 75,
+      "decision": "linked",
+      "reviewedTargets": [
+        "reader:ask-for-the-outcome-keep-the-boundary",
+        "reader:the-cockpit-is-not-the-control-plane",
+        "reader:the-agent-that-remembers-why-it-changed"
+      ],
+      "rationale": "Full Reader inventory screened. The three closest comparisons distinguish outcome and authority, interface and enforcement, and durable decision rationale. Their live canonical page hashes matched the current accepted origin projection."
+    },
+    "sharePlaneRelationships": [
+      {
+        "title": "Intelligence Has No Fixed Address",
+        "url": "https://shareplane.malott.ai/artifacts/intelligence-has-no-fixed-address/",
+        "type": "companion",
+        "reason": "Separates authoritative workflow state from the location of model computation. Reader 76 applies that architectural separation to recurring responsibility and replaceable workers.",
+        "basis": "curated-editorial-comparison"
+      }
+    ],
+    "sharePlaneReview": {
+      "reviewedAt": "2026-12-05",
+      "decision": "linked",
+      "rationale": "Work 120 directly addresses the separation of owned authoritative workflow state from replaceable inference, relevant to responsibility portability. Live canonical HTML hash matched the owner-authorized corrected Production release recorded in issue 1877 comment 7425156310. The Confidence to Delegate remains unadmitted because its current live index differs from the retained approved release bytes."
+    },
+    "review": {
+      "status": "pending",
+      "summary": "Owner approved editorial manuscript and visual direction; independent review and publication decision pending."
+    },
+    "revisionHistory": [],
+    "editorialOrder": 75,
+    "variant": "editorial",
+    "accent": "violet",
+    "archiveCall": {
+      "label": "Make the responsibility durable",
+      "text": "Pilot one existing read-only obligation with explicit authority, fresh evidence, expiry and escalation. Measure missed signals, human intervention and cost."
+    },
+    "editorialDepth": {
+      "schemaVersion": 1,
+      "receiptPath": "content/editorial-depth/persistence-is-not-autonomy.json"
+    }
+  },
+  "editorial": {
+    "overview": "Brown presents a seven-part responsibility framework and applies it to three recurring business workflows. He describes scope, triggers, expected results, communication and lifecycle, and reports trying a clipping job through Codex.",
+    "whyItMatters": "Persistent assistance may reduce the coordination tax of repeatedly reconstructing the same assignment. It can also multiply a misunderstood instruction across time, connected systems and people. The value depends on measurable outcomes, not apparent activity.",
+    "ghostMeshTakeaway": "Let the obligation outlive the worker. Preserve the outcome, evidence, ownership, scope, expiry and escalation separately from an agent's memory; enforce consequential permissions outside the prompt. Adopt the useful interface without treating it as the control plane."
+  }
+}

@@ -3,11 +3,11 @@
   "scope": "Local public editorial reading routes; no independent corroboration or cross-site graph admission.",
   "authority": "catalog-curated-editorial",
   "visibility": "public",
-  "readerCount": 75,
-  "assessmentCount": 75,
-  "relationshipCount": 173,
-  "sharePlaneRelationshipCount": 53,
-  "sharePlaneReviewCount": 35,
+  "readerCount": 76,
+  "assessmentCount": 76,
+  "relationshipCount": 176,
+  "sharePlaneRelationshipCount": 54,
+  "sharePlaneReviewCount": 36,
   "sharePlaneEdges": [
     {
       "from": "reader:when-code-gets-cheap-where-does-the-work-wait",
@@ -429,6 +429,14 @@
       "url": "https://shareplane.malott.ai/artifacts/the-confidence-to-delegate/",
       "type": "companion",
       "reason": "Distinguishes model capability from operational assurance and warranted delegation. A record of historical rationale does not grant newer operational authority.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:persistence-is-not-autonomy",
+      "title": "Intelligence Has No Fixed Address",
+      "url": "https://shareplane.malott.ai/artifacts/intelligence-has-no-fixed-address/",
+      "type": "companion",
+      "reason": "Separates authoritative workflow state from the location of model computation. Reader 76 applies that architectural separation to recurring responsibility and replaceable workers.",
       "basis": "curated-editorial-comparison"
     }
   ],
@@ -1650,6 +1658,23 @@
           "reader:beyond-vibe-coding-engineering-in-the-age-of-ai-agents"
         ],
         "rationale": "Readers 73 and 74 address the two closest antecedent concepts, durable context and accepted engineering decisions; their actual served versions match approved Production bytes. Other candidates omitted for weaker direct relevance."
+      }
+    },
+    {
+      "id": "reader:persistence-is-not-autonomy",
+      "slug": "persistence-is-not-autonomy",
+      "title": "Persistence Is Not Autonomy",
+      "url": "https://youtube.shareplane.malott.ai/persistence-is-not-autonomy/",
+      "review": {
+        "reviewedAt": "2026-12-05",
+        "reviewedCatalogSize": 75,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:ask-for-the-outcome-keep-the-boundary",
+          "reader:the-cockpit-is-not-the-control-plane",
+          "reader:the-agent-that-remembers-why-it-changed"
+        ],
+        "rationale": "Full Reader inventory screened. The three closest comparisons distinguish outcome and authority, interface and enforcement, and durable decision rationale. Their live canonical page hashes matched the current accepted origin projection."
       }
     }
   ],
@@ -3726,6 +3751,42 @@
       "provenance": [
         "/the-agent-that-remembers-why-it-changed/",
         "/beyond-vibe-coding-engineering-in-the-age-of-ai-agents/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:persistence-is-not-autonomy",
+      "to": "reader:ask-for-the-outcome-keep-the-boundary",
+      "type": "companion",
+      "reason": "Separates the desired outcome from the permitted means. Reader 76 applies that distinction to recurring responsibilities.",
+      "provenance": [
+        "/persistence-is-not-autonomy/",
+        "/ask-for-the-outcome-keep-the-boundary/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:persistence-is-not-autonomy",
+      "to": "reader:the-cockpit-is-not-the-control-plane",
+      "type": "companion",
+      "reason": "Separates a coordination interface from enforceable policy. A responsibility sheet is useful without being an authorization mechanism.",
+      "provenance": [
+        "/persistence-is-not-autonomy/",
+        "/the-cockpit-is-not-the-control-plane/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:persistence-is-not-autonomy",
+      "to": "reader:the-agent-that-remembers-why-it-changed",
+      "type": "companion",
+      "reason": "Preserves engineering rationale and observed evidence across workers. Reader 76 extends that principle to the lifecycle of standing obligations.",
+      "provenance": [
+        "/persistence-is-not-autonomy/",
+        "/the-agent-that-remembers-why-it-changed/"
       ],
       "basis": "curated-editorial-comparison",
       "direction": "outgoing"

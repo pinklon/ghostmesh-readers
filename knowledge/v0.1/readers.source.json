@@ -1021,6 +1021,18 @@
         "path": "site/the-agent-that-remembers-why-it-changed/index.html",
         "sha256": "246202d004be9b3ed4f45c7bc7bfcb98fa88c657eaebeeac8e7ed102ac5f8b92"
       }
+    },
+    {
+      "id": "urn:ghostmesh-readers:reader:persistence-is-not-autonomy",
+      "type": "Reader",
+      "visibility": "public",
+      "epistemicStatus": "source-editorial",
+      "label": "Persistence Is Not Autonomy",
+      "url": "https://youtube.shareplane.malott.ai/persistence-is-not-autonomy/",
+      "source": {
+        "path": "site/persistence-is-not-autonomy/index.html",
+        "sha256": "4065420e8cc512f9892531a8edbbf16bd1c0a2de1e13e16f513184c2b8bb2f44"
+      }
     }
   ],
   "relationships": [
