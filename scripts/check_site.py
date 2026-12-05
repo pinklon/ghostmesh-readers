@@ -73,7 +73,7 @@ def forward_reader_artwork_errors(root, reader, html, host):
   vals=head.meta.get(key,[]);need(len(vals)==1 and len(vals[0].strip())>=20,f'meaningful {key}')
  image=root/'site'/route.lstrip('/'); payload=image.read_bytes() if image.is_file() else b''
  digest=hashlib.sha256(payload).hexdigest()
- need(bool(payload) and png_size(payload,allow_indexed=True)==(1200,630),'decodable 1200x630 article share image')
+ need(bool(payload) and png_size(payload)==(1200,630),'decodable 1200x630 article share image')
  need(PUBLIC_PINNED_TEXT_ASSETS.get(route.lstrip('/'))==digest,'share image exact-byte asset allowlist admission')
  manifest=root/'content/reader-artwork'/f'{prefix}-art-manifest.json'
  try:

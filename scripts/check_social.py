@@ -55,12 +55,11 @@ class Head(HTMLParser):
 
 
 @lru_cache(maxsize=128)
-def png_size(payload: bytes, *, allow_indexed: bool = False) -> tuple[int, int] | None:
+def png_size(payload: bytes) -> tuple[int, int] | None:
     """Validate the complete, decodable RGB/RGBA PNG, not just its header."""
     if not payload.startswith(b"\x89PNG\r\n\x1a\n"):
         return None
     offset, chunks, compressed = 8, [], bytearray()
-    palette = None
     while offset + 12 <= len(payload):
         size = struct.unpack(">I", payload[offset:offset + 4])[0]
         end = offset + size + 12
@@ -70,11 +69,7 @@ def png_size(payload: bytes, *, allow_indexed: bool = False) -> tuple[int, int] 
         crc = struct.unpack(">I", payload[end - 4:end])[0]
         if zlib.crc32(kind + body) & 0xffffffff != crc:
             return None
-        if kind == b"PLTE" and allow_indexed:
-            if palette is not None or b"IDAT" in chunks or not 3 <= len(body) <= 768 or len(body) % 3:
-                return None
-            palette = body
-        elif kind not in (b"IHDR", b"IDAT", b"IEND", b"tEXt"):
+        if kind not in (b"IHDR", b"IDAT", b"IEND", b"tEXt"):
             return None
         if kind == b"tEXt" and body != b"Approval\x00PREVIEW ONLY - NOT APPROVED":
             return None
@@ -89,11 +84,9 @@ def png_size(payload: bytes, *, allow_indexed: bool = False) -> tuple[int, int] 
     if struct.unpack(">I", payload[8:12])[0] != 13:
         return None
     width, height, depth, color, compression, filtering, interlace = struct.unpack(">IIBBBBB", payload[16:29])
-    if (width, height) != (WIDTH, HEIGHT) or depth != 8 or color not in ((2, 3, 6) if allow_indexed else (2, 6)) or (compression, filtering, interlace) != (0, 0, 0):
+    if (width, height) != (WIDTH, HEIGHT) or depth != 8 or color not in (2, 6) or (compression, filtering, interlace) != (0, 0, 0):
         return None
-    if color == 3 and palette is None:
-        return None
-    stride = width * (1 if color == 3 else 3 if color == 2 else 4) + 1
+    stride = width * (3 if color == 2 else 4) + 1
     try:
         decoder = zlib.decompressobj()
         raw = decoder.decompress(compressed, stride * height + 1)

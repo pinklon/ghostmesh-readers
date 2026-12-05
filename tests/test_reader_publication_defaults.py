@@ -124,7 +124,7 @@ class ReaderPublicationDefaults(unittest.TestCase):
             root = Path(td)
             self.assertIn("decodable 1200x630", " ".join(forward_reader_artwork_errors(root, reader, html, host)))
             self.assertEqual([], forward_reader_artwork_errors(root, dict(reader, editorialOrder=74), "", host))
-            image = (repo / 'site/reader71/og.png').read_bytes()
+            image = (repo / 'site/social/previews/home.png').read_bytes()
             master = (repo / 'content/reader-artwork/reader71-hero-original.png').read_bytes()
             digest = hashlib.sha256(image).hexdigest()
             (root/'site/reader76').mkdir(parents=True)
@@ -135,6 +135,8 @@ class ReaderPublicationDefaults(unittest.TestCase):
             with patch.dict(check_site.PUBLIC_PINNED_TEXT_ASSETS, {"reader76/og.png":digest}):
                 self.assertEqual([], forward_reader_artwork_errors(root, reader, html, host))
                 self.assertIn("social metadata og:image", " ".join(forward_reader_artwork_errors(root, reader, html.replace('/reader76/og.png','/reader75/og.png'), host)))
+                (root/'site/reader76/og.png').write_bytes((repo / 'site/reader71/og.png').read_bytes())
+                self.assertIn("decodable 1200x630", " ".join(forward_reader_artwork_errors(root, reader, html, host)))
                 (root/'site/reader76/og.png').write_bytes(b'invalid')
                 self.assertIn("exact-byte asset allowlist", " ".join(forward_reader_artwork_errors(root, reader, html, host)))
 
