@@ -8,6 +8,7 @@ import hashlib,json,os,re,sys,xml.etree.ElementTree as ET
 from generate_site import projections,CATEGORIES,validate_text,validate_link_only_source,validate_paper_source,validate_article_source,validate_repository_source,validate_media_source
 from editorial_depth import validate_reader as validate_editorial_depth
 from reader_canonical import errors as canonical_reader_errors
+from check_social import png_size, Head as SocialHead
 from scout_feed import validate_scout,validate_events
 from scout_pages import validate_editions,review_url,edition_url
 from scout_research import validate_research
@@ -53,6 +54,39 @@ def new_reader_canonical_errors(reader, authored):
   errors.append(f'{slug}: new Reader archiveCall must live in catalog, not a Python registry')
  if authored.count('<p class="gm-publication-status" data-gm-release-status="">')!=1:
   errors.append(f'{slug}: new Reader needs one projected publication-status marker before independent review')
+ return errors
+
+def forward_reader_artwork_errors(root, reader, html, host):
+ """Use the existing article artwork and pinned asset policy, forward only."""
+ if reader.get('editorialOrder',0)<75:return []
+ slug=reader['slug']; number=reader['editorialOrder']+1; prefix=f'reader{number}'; errors=[]
+ def need(ok,msg):
+  if not ok:errors.append(f'{slug}: {msg}')
+ head=SocialHead();head.feed(html)
+ route=f'/{prefix}/og.png'; url=host+route
+ for key,value in {'og:type':'article','og:title':reader['title'],'og:url':host+'/'+slug+'/',
+                   'og:image':url,'og:image:width':'1200','og:image:height':'630',
+                   'twitter:card':'summary_large_image','twitter:image':url}.items():
+  need(head.meta.get(key)==[value],f'article-specific social metadata {key}')
+ need(head.canonical==[host+'/'+slug+'/'],'social canonical identity')
+ for key in ('og:description','og:image:alt'):
+  vals=head.meta.get(key,[]);need(len(vals)==1 and len(vals[0].strip())>=20,f'meaningful {key}')
+ image=root/'site'/route.lstrip('/'); payload=image.read_bytes() if image.is_file() else b''
+ digest=hashlib.sha256(payload).hexdigest()
+ need(bool(payload) and png_size(payload,allow_indexed=True)==(1200,630),'decodable 1200x630 article share image')
+ need(PUBLIC_PINNED_TEXT_ASSETS.get(route.lstrip('/'))==digest,'share image exact-byte asset allowlist admission')
+ manifest=root/'content/reader-artwork'/f'{prefix}-art-manifest.json'
+ try:
+  m=json.loads(manifest.read_text()); og=m['published']['og']; masters=m['masters']
+  need(m['reader']==reader['id'] and m['schemaVersion']==1,'artwork manifest Reader identity')
+  need(og['url']==route and og['sha256']==digest and og['dimensions']==[1200,630],'artwork manifest share image binding')
+  need(isinstance(masters,dict) and bool(masters),'original artwork master required')
+  for name,entry in masters.items():
+   if not re.fullmatch(r'[a-z][a-z0-9-]*',name):raise ValueError('invalid master name')
+   master=root/'content/reader-artwork'/f'{prefix}-{name}-original.png'
+   need(master.is_file() and hashlib.sha256(master.read_bytes()).hexdigest()==entry['sha256'],'artwork master hash binding')
+ except (OSError,ValueError,KeyError,TypeError,AttributeError):
+  need(False,'valid original artwork manifest required')
  return errors
 
 def source_custody_errors(reader):
@@ -155,6 +189,7 @@ def check(root=ROOT, *, local_only=False):
   slug=r['slug'];p=site/slug/'index.html';raw=p.read_text();a=pages[p]
   annotated=(slug=='uncensored-private-or-sovereign' and 'data-layout-family="annotated-editorial"' in raw)
   errors.extend(canonical_reader_errors(r,raw))
+  errors.extend(forward_reader_artwork_errors(root,r,raw,data['host']))
   require(raw.count('src="/assets/reader-search.js"')==1,
           f'{slug}: shared Search controller missing or duplicated')
   if r['editorialOrder'] >= 67:  # Reader #68 forward; historical metadata remains unchanged.
