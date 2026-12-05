@@ -27090,8 +27090,8 @@
         "rationale": "Work 120 directly addresses the separation of owned authoritative workflow state from replaceable inference, relevant to responsibility portability. Live canonical HTML hash matched the owner-authorized corrected Production release recorded in issue 1877 comment 7425156310. The Confidence to Delegate remains unadmitted because its current live index differs from the retained approved release bytes."
       },
       "review": {
-        "status": "pending",
-        "summary": "Owner approved editorial manuscript and visual direction; independent review and publication decision pending."
+        "status": "accepted",
+        "summary": "Independent editorial/source/privacy review accepted for owner consideration. Owner publication authority remains pending."
       },
       "revisionHistory": [],
       "editorialOrder": 75,
@@ -27128,7 +27128,7 @@
           "caveat": "No independent listening, visual assessment or recurrence validation.",
           "publicationBoundary": "No raw media, transcript, private paths or credentials."
         },
-        "editorialStatus": "EDITORIAL_DRAFT_PENDING_INDEPENDENT_REVIEW"
+        "editorialStatus": "INDEPENDENT_ACCEPTED_PENDING_OWNER_PUBLICATION_DECISION"
       }
     }
   ],

@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:persistence-is-not-autonomy",
+  "sourceId": "djB-2L5STiA",
+  "sourceDigest": "962289f0bc15690b349e16a4773689137c4e3ba3b4218f52b62628df8ad23ab7",
+  "sourceAidSha256": "8daf637c432b9ac38b8b190402cbb4a5ba24402d0341feb8afb7bc9dc9712e92",
+  "articleSha256": "209f83cce70fe1a236570c6796a1b522797d4954cbbc7a46e493788196140207",
+  "evidenceRevision": "71742fa2ff6de47539cfd8a0d4f824bd63c60ade9beb9a4d3d864fc443d7792e",
+  "sourceMapEvidenceSha256": "310e5511293b835a4d27a74efde2347d0fe1db28754353fe8bd527c289fc8f26",
+  "reviewEvidenceSha256": "8a0ec32df7a10f0f03c37f8efa38e78bdab570c5b470e20253f9b695a48dd061",
+  "candidateAuthor": "segfault",
+  "complexity": {
+    "tier": "extended",
+    "factors": [
+      "Eighteen material claims across three distinct recurring agent workflows.",
+      "Separate discussion of permission, operational evidence and lifecycle requires careful qualification."
+    ],
+    "rationale": "The source is consequential because recurring agent authority and outcome claims require a full source-grounded and critical operational assessment."
+  },
+  "sourceMap": [
+    {
+      "atSeconds": 194,
+      "sectionId": "invisible-job",
+      "claimIds": [
+        "r76-c01"
+      ],
+      "rationale": "Maps the presenter-attributed source statement to its analytical discussion: Brown distinguishes one-time tasks from ongoing responsibility."
+    },
+    {
+      "atSeconds": 264,
+      "sectionId": "rockets",
+      "claimIds": [
+        "r76-c02"
+      ],
+      "rationale": "Maps the presenter-attributed source statement to its analytical discussion: Seven-part framework includes scope, cadence, key results, engagement, term, status and responsibility."
+    },
+    {
+      "atSeconds": 320,
+      "sectionId": "rockets",
+      "claimIds": [
+        "r76-c03"
+      ],
+      "rationale": "Maps the presenter-attributed source statement to its analytical discussion: Presenter links high reliability with discretion to act."
+    },
+    {
+      "atSeconds": 533,
+      "sectionId": "three-responsibilities",
+      "claimIds": [
+        "r76-c04"
+      ],
+      "rationale": "Maps the presenter-attributed source statement to its analytical discussion: Editor workflow checks collaboration sources and tests document access."
+    },
+    {
+      "atSeconds": 581,
+      "sectionId": "three-responsibilities",
+      "claimIds": [
+        "r76-c05"
+      ],
+      "rationale": "Maps the presenter-attributed source statement to its analytical discussion: Thirty-minute observation cycle and quiet operation when unchanged."
+    },
+    {
+      "atSeconds": 605,
+      "sectionId": "three-responsibilities",
+      "claimIds": [
+        "r76-c06"
+      ],
+      "rationale": "Maps the presenter-attributed source statement to its analytical discussion: Reminders continue until owner or later evidence confirms resolution."
+    },
+    {
+      "atSeconds": 742,
+      "sectionId": "three-responsibilities",
+      "claimIds": [
+        "r76-c07"
+      ],
+      "rationale": "Maps the presenter-attributed source statement to its analytical discussion: Work-trial responsibility described with project evidence and finite lifecycle."
+    },
+    {
+      "atSeconds": 801,
+      "sectionId": "three-responsibilities",
+      "claimIds": [
+        "r76-c08"
+      ],
+      "rationale": "Maps the presenter-attributed source statement to its analytical discussion: Trial scope excludes code changes, outreach and hiring decisions."
+    },
+    {
+      "atSeconds": 831,
+      "sectionId": "three-responsibilities",
+      "claimIds": [
+        "r76-c09"
+      ],
+      "rationale": "Maps the presenter-attributed source statement to its analytical discussion: Trial report distinguishes reported, inspected, tested and owner-approved results."
+    },
+    {
+      "atSeconds": 906,
+      "sectionId": "three-responsibilities",
+      "claimIds": [
+        "r76-c10"
+      ],
+      "rationale": "Maps the presenter-attributed source statement to its analytical discussion: Clipping workflow proposes five to seven clips from each new video."
+    },
+    {
+      "atSeconds": 995,
+      "sectionId": "three-responsibilities",
+      "claimIds": [
+        "r76-c11"
+      ],
+      "rationale": "Maps the presenter-attributed source statement to its analytical discussion: Creator describes delegating a clipping test to Codex."
+    },
+    {
+      "atSeconds": 1041,
+      "sectionId": "three-responsibilities",
+      "claimIds": [
+        "r76-c12"
+      ],
+      "rationale": "Maps the presenter-attributed source statement to its analytical discussion: Creator reports checking a clip and later recommends recurring refinement."
+    },
+    {
+      "atSeconds": 1092,
+      "sectionId": "three-responsibilities",
+      "claimIds": [
+        "r76-c13"
+      ],
+      "rationale": "Maps the presenter-attributed source statement to its analytical discussion: Weekly refinement requested."
+    },
+    {
+      "atSeconds": 1148,
+      "sectionId": "coordination-tax",
+      "claimIds": [
+        "r76-c14"
+      ],
+      "rationale": "Maps the presenter-attributed source statement to its analytical discussion: Start with a small number of responsibilities."
+    }
+  ],
+  "assessment": {
+    "sourceCoverage": {
+      "disposition": "covered",
+      "rationale": "Fourteen creator claims use approximate timed anchors and four separate public-document claims; twelve creator chapters and supplemental cue links are preserved."
+    },
+    "supportingArgument": {
+      "disposition": "covered",
+      "rationale": "The thesis separates responsibility, authority and evidence and applies this distinction to three reported examples and recurring operational work."
+    },
+    "evidenceRoles": {
+      "disposition": "covered",
+      "rationale": "Creator reports, institutional context, vendor evaluation and editorial analysis are separated; none is promoted to independently verified recurring outcome."
+    },
+    "counterargument": {
+      "disposition": "covered",
+      "rationale": "Permission, lifecycle, false certainty, incognito access, unsuccessful runs and the gap between artifacts and sustained service are examined."
+    },
+    "tradeoffs": {
+      "disposition": "covered",
+      "rationale": "The discussion weighs coordination cost, human oversight, scope boundaries, deterministic automation and portability of authoritative state."
+    },
+    "falsifiability": {
+      "disposition": "covered",
+      "rationale": "Proposes a bounded two-week read-only comparison tracking missed signals, duplicate signals, freshness, cost and human intervention with an explicit null-result disposition."
+    },
+    "originalSynthesis": {
+      "disposition": "covered",
+      "rationale": "Durable responsibility, external authority and observed evidence are separately modeled; the worker can be replaced without losing the obligation."
+    },
+    "performance": {
+      "disposition": "covered",
+      "rationale": "The article does not present creator timing or claimed workflow completion as independently measured throughput or sustained performance."
+    },
+    "economics": {
+      "disposition": "covered",
+      "rationale": "Measures coordination overhead and net benefit instead of activity counts, without inventing cost or productivity figures."
+    },
+    "threatGovernance": {
+      "disposition": "covered",
+      "rationale": "Access rights, sensitive actions, lifecycle, expiry, audit evidence and human accountability remain separate from model confidence."
+    }
+  },
+  "independentCorroboration": "none",
+  "ownerDecision": {
+    "pullNumber": 243,
+    "commentId": null
+  },
+  "decision": "accept",
+  "gaps": [
+    {
+      "type": "source",
+      "severity": "nonblocking",
+      "rationale": "Machine transcript and timed cue anchors are not independently listening-certified; creator demonstrations are not independently replayed."
+    },
+    {
+      "type": "evidence",
+      "severity": "nonblocking",
+      "rationale": "External sources establish documented features or evaluation context, not recurring workflow outcomes or independent replication."
+    }
+  ],
+  "decisionRationale": "Independent read-only editorial review accepted the candidate for owner review; the subsequent exact navigation-only delta was accepted. Owner publication authority and production verification remain separate and pending.",
+  "assessedAt": "2026-12-05T20:44:34Z",
+  "presentationMarkupSha256": "da04692bf72bcb7b38e9c3255de96c0e6bca06dacef4dd84ba71f5077985f59b"
+}
