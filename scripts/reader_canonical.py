@@ -26,6 +26,9 @@ class Structure(HTMLParser):
         self.unstyled_tables = 0
         self.tag_counts = {}
         self.ancestors = []
+        self.section_ids = set()
+        self.figures = 0
+        self.figure_captions = 0
 
     def handle_starttag(self, tag, attrs):
         self.tag_counts[tag] = self.tag_counts.get(tag, 0) + 1
@@ -35,6 +38,12 @@ class Structure(HTMLParser):
         if attrs.get("href"):
             self.hrefs.add(attrs["href"])
         self.classes.update(classes)
+        if tag in {"section", "article", "aside"}:
+            self.section_ids.add(attrs.get("id"))
+        if tag == "figure" and "gm-editorial-figure" in classes:
+            self.figures += 1
+        if tag == "figcaption" and any("gm-editorial-figure" in parent for parent in self.ancestors):
+            self.figure_captions += 1
         for name in classes:
             self.class_counts[name] = self.class_counts.get(name, 0) + 1
         if tag == "link" and attrs.get("rel") == "stylesheet":
@@ -113,6 +122,14 @@ def errors(reader, html):
             missing.append("exactly one shared site header")
         if parsed.class_counts.get("gm-reader-footer", 0) != 1 or parsed.tag_counts.get("footer", 0) != 1:
             missing.append("exactly one shared site footer")
+    # Reader #76 onward: the existing review must see a complete editorial
+    # experience, not just an article and its source player. Do not retrofit.
+    if reader.get("editorialOrder", 0) >= 75:
+        for section in ("reader-folio", "ghostmesh-verdict", "related-thinking", "shareplane-thinking"):
+            if section not in parsed.section_ids:
+                missing.append(f"visible editorial section {section}")
+        if not parsed.figures or parsed.figures != parsed.figure_captions:
+            missing.append("captioned thesis-specific editorial figure (not source thumbnail)")
     if reader.get("editorialOrder", 0) >= FORWARD_EDITORIAL_ORDER:
         required_classes = {"gm-brief", "brief-columns"} if annotated else {"gm-brief", "gm-brief-point", "gm-brief-index"}
         missing += [f"class={name}" for name in sorted(required_classes - parsed.classes)]
