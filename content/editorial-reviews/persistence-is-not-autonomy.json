@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:persistence-is-not-autonomy",
+  "sourceId": "djB-2L5STiA",
+  "sourceAidSha256": "8daf637c432b9ac38b8b190402cbb4a5ba24402d0341feb8afb7bc9dc9712e92",
+  "articleSha256": "209f83cce70fe1a236570c6796a1b522797d4954cbbc7a46e493788196140207",
+  "evidenceRevision": "71742fa2ff6de47539cfd8a0d4f824bd63c60ade9beb9a4d3d864fc443d7792e",
+  "reviewedAt": "2026-12-05T20:44:34Z",
+  "provenance": {
+    "kind": "codex-task-agent",
+    "reference": "Separate read-only Codex task reviews on December 5, 2026 returned ARTICLE_ACCEPT for owner review and ACCEPT for the exact navigation delta; actual reports retained by the publisher.",
+    "limits": "Offline review of retained evidence, not independent external source retrieval, listening or visual certification. No production or owner publication authority."
+  },
+  "summary": "ACCEPT FOR OWNER REVIEW. Prior transcript representation and paragraph/link findings resolved; exact navigation delta accepted. No blocking editorial finding remains in the reviewed inputs. Publication decision remains pending.",
+  "findings": [
+    "The independent closeout verified the plain transcript and the separately bound timed VTT against the same closed source manifest. The differing digests identify different representations, not stale evidence.",
+    "The independent closeout matched all 26 manuscript paragraphs and five inline links, in order, against the generated and canonical pages. It mislabeled the generated page hash as authored; the earlier source review and the subsequent navigation delta review identify the actual authored file separately.",
+    "The independent navigation delta review accepted precisely eight additional approximate timestamp links in two paragraphs, with no other original text change. All 14 timed claim navigation links matched the private claim map. Exact speech timing was not independently rechecked.",
+    "The independent recheck inspected all 18 claims and the private evidence registry. Fourteen creator claims preserve attribution and limits; four external claims preserve vendor or institutional scope. External pages were not independently fetched during that offline review.",
+    "The canonical delivered metadata, Folio title, original social image and both curated relationship planes were inspected in the independent recheck. Work 120 current release parity was verified by the publisher, not independently fetched by the reviewer. Work 118 was withheld for revision drift.",
+    "Reviewer test rerun was limited by read-only temporary-directory errors; separate publisher local and hosted checks are the technical evidence, not independent test replication. Browser and production verification remain separate."
+  ],
+  "conclusion": "accept-for-owner-review"
+}
