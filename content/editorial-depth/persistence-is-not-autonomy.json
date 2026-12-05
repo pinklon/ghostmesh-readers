@@ -175,8 +175,12 @@
   },
   "independentCorroboration": "none",
   "ownerDecision": {
-    "pullNumber": 243,
-    "commentId": null
+    "kind": "conversation",
+    "owner": "Tony Malott",
+    "approval": "On December 5, 2026 PT, after inspecting the qualified immutable preview of Reader 76 at PR #243 head a86f37ac1ba7df0bdafb237565f2b4e730465249, Tony explicitly stated: Well, go ahead and publish this one. This authorizes the normal protected merge and canonical Cloudflare Production release of the unchanged reviewed Reader.",
+    "approvalDate": "2026-12-05",
+    "articleSha256": "209f83cce70fe1a236570c6796a1b522797d4954cbbc7a46e493788196140207",
+    "evidenceRevision": "71742fa2ff6de47539cfd8a0d4f824bd63c60ade9beb9a4d3d864fc443d7792e"
   },
   "decision": "accept",
   "gaps": [
