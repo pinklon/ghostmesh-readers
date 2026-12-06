@@ -1045,6 +1045,18 @@
         "path": "site/intelligence-finds-its-voice/index.html",
         "sha256": "fd9d2019a9d2c18ba6b6fcae916d21f81177c7cfecb3ed73fd4ea19a5bd2945b"
       }
+    },
+    {
+      "id": "urn:ghostmesh-readers:reader:the-whole-machine-is-the-accelerator",
+      "type": "Reader",
+      "visibility": "public",
+      "epistemicStatus": "source-editorial",
+      "label": "The Whole Machine Is the Accelerator",
+      "url": "https://youtube.shareplane.malott.ai/the-whole-machine-is-the-accelerator/",
+      "source": {
+        "path": "site/the-whole-machine-is-the-accelerator/index.html",
+        "sha256": "c4f54eac560fc3fbeba939ccf390f31388298895547d76748c3713f1002fbbbe"
+      }
     }
   ],
   "relationships": [

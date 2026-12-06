@@ -3,11 +3,11 @@
   "scope": "Local public editorial reading routes; no independent corroboration or cross-site graph admission.",
   "authority": "catalog-curated-editorial",
   "visibility": "public",
-  "readerCount": 77,
-  "assessmentCount": 77,
-  "relationshipCount": 179,
-  "sharePlaneRelationshipCount": 55,
-  "sharePlaneReviewCount": 37,
+  "readerCount": 78,
+  "assessmentCount": 78,
+  "relationshipCount": 182,
+  "sharePlaneRelationshipCount": 56,
+  "sharePlaneReviewCount": 38,
   "sharePlaneEdges": [
     {
       "from": "reader:when-code-gets-cheap-where-does-the-work-wait",
@@ -445,6 +445,14 @@
       "url": "https://shareplane.malott.ai/artifacts/intelligence-has-no-fixed-address/",
       "type": "companion",
       "reason": "Separates owned workflow state from the location of inference; the voice layer is another replaceable interface.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:the-whole-machine-is-the-accelerator",
+      "title": "Intelligence Has No Fixed Address",
+      "url": "https://shareplane.malott.ai/artifacts/intelligence-has-no-fixed-address/",
+      "type": "companion",
+      "reason": "The location of inference can vary without relocating authoritative context or operational state; the workstation is one execution fabric.",
       "basis": "curated-editorial-comparison"
     }
   ],
@@ -1700,6 +1708,23 @@
           "reader:the-robot-is-the-easy-part"
         ],
         "rationale": "All 76 Reader titles screened. Selected three closest comparisons after current accepted source and canonical live projection byte parity verification. The cockpit comparison was screened but overlaps the interface comparison."
+      }
+    },
+    {
+      "id": "reader:the-whole-machine-is-the-accelerator",
+      "slug": "the-whole-machine-is-the-accelerator",
+      "title": "The Whole Machine Is the Accelerator",
+      "url": "https://youtube.shareplane.malott.ai/the-whole-machine-is-the-accelerator/",
+      "review": {
+        "reviewedAt": "2026-12-06",
+        "reviewedCatalogSize": 77,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:the-model-fits-does-the-intelligence-survive",
+          "reader:the-12gb-gpu-has-a-three-budget-problem",
+          "reader:the-engine-is-not-the-service"
+        ],
+        "rationale": "All 77 titles screened; three directly relevant source and live canonical byte-parity comparisons selected. A smaller-model comparison also screened but overlaps the quality discussion."
       }
     }
   ],
@@ -3848,6 +3873,42 @@
       "provenance": [
         "/intelligence-finds-its-voice/",
         "/the-robot-is-the-easy-part/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-whole-machine-is-the-accelerator",
+      "to": "reader:the-model-fits-does-the-intelligence-survive",
+      "type": "companion",
+      "reason": "Quantization and model fit require separate verification of useful intelligence.",
+      "provenance": [
+        "/the-whole-machine-is-the-accelerator/",
+        "/the-model-fits-does-the-intelligence-survive/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-whole-machine-is-the-accelerator",
+      "to": "reader:the-12gb-gpu-has-a-three-budget-problem",
+      "type": "companion",
+      "reason": "Context, bandwidth and capacity must be evaluated together rather than through VRAM alone.",
+      "provenance": [
+        "/the-whole-machine-is-the-accelerator/",
+        "/the-12gb-gpu-has-a-three-budget-problem/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-whole-machine-is-the-accelerator",
+      "to": "reader:the-engine-is-not-the-service",
+      "type": "companion",
+      "reason": "An inference engine and a measured isolated run are not a qualified service.",
+      "provenance": [
+        "/the-whole-machine-is-the-accelerator/",
+        "/the-engine-is-not-the-service/"
       ],
       "basis": "curated-editorial-comparison",
       "direction": "outgoing"

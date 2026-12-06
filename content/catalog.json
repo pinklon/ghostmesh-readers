@@ -27765,7 +27765,682 @@
         },
         "editorialStatus": "INDEPENDENT_ACCEPTED_PENDING_OWNER_PUBLICATION_DECISION"
       }
+    },
+    {
+      "id": "reader:the-whole-machine-is-the-accelerator",
+      "slug": "the-whole-machine-is-the-accelerator",
+      "title": "The Whole Machine Is the Accelerator",
+      "category": "AI & Technology",
+      "tags": [
+        "local-inference",
+        "memory-hierarchy",
+        "mixture-of-experts",
+        "blackwell",
+        "benchmarking"
+      ],
+      "entities": [],
+      "source": {
+        "platform": "YouTube",
+        "url": "https://www.youtube.com/watch?v=6B0rdCDR7E8",
+        "videoId": "6B0rdCDR7E8",
+        "title": "Ollama Isn't the Fastest Way to Run Local AI Anymore",
+        "creator": "Tech With Tim",
+        "mediaAspect": "16:9",
+        "durationSeconds": 1237,
+        "uploadDate": "2026-11-30",
+        "dateNote": "Original creator chapter starts; timed claims are approximate.",
+        "captionType": "Original YouTube timed captions, 1303 rolling cues; not independently listening-certified.",
+        "creatorChapters": [
+          {
+            "atSeconds": 0,
+            "label": "Intro"
+          },
+          {
+            "atSeconds": 46,
+            "label": "Why you normally can't run this model"
+          },
+          {
+            "atSeconds": 120,
+            "label": "How Strata works"
+          },
+          {
+            "atSeconds": 254,
+            "label": "Stagehand by Browserbase"
+          },
+          {
+            "atSeconds": 348,
+            "label": "Hardware"
+          },
+          {
+            "atSeconds": 502,
+            "label": "Setup"
+          },
+          {
+            "atSeconds": 766,
+            "label": "Using it with real tools (OpenCode)"
+          },
+          {
+            "atSeconds": 852,
+            "label": "Wispr Flow"
+          },
+          {
+            "atSeconds": 892,
+            "label": "OpenCode demo and the Strata dashboard"
+          },
+          {
+            "atSeconds": 991,
+            "label": "The race"
+          },
+          {
+            "atSeconds": 1089,
+            "label": "Long context"
+          },
+          {
+            "atSeconds": 1146,
+            "label": "What you should know"
+          },
+          {
+            "atSeconds": 1219,
+            "label": "Outro"
+          }
+        ]
+      },
+      "published": "2026-12-06",
+      "updated": "2026-12-06T13:39:22Z",
+      "overview": "Tech With Tim describes Strata running a large sparse model on a consumer GPU and compares it with Ollama. GhostMesh tests the same original NVIDIA checkpoint through two distinct local runtimes.",
+      "whyItMatters": "Memory capacity, sparse execution, bandwidth and context compete for the same hardware. A fast decoder is useful only if it improves accepted work.",
+      "ghostMeshTakeaway": "Retain Strata as an experimental inference route. The measured 128-token generation and three exact context retrievals justify a bounded coding and tool-use comparison, not replacement of vLLM.",
+      "verdict": "Worth studying",
+      "architectureImpact": "experiment recommended",
+      "falsification": "Compare frozen coding and mock-tool fixtures, repeated warm requests and matched output caps. Retain the existing engine if correctness, accepted-task time or resource cost does not improve.",
+      "evidenceState": "mixed-creator-reports-primary-documentation-and-original-measurements",
+      "freshness": "Original timed captions and six external references inspected December 6, 2026; separately retained GhostMesh measurements from a single sequential comparison. No independent creator benchmark replay.",
+      "lastEvidenceChecked": "2026-12-06T13:39:22Z",
+      "claims": [
+        {
+          "id": "r78-c01",
+          "proposition": "Weight storage exceeds the presenter’s 24 GB GPU; his configuration uses quantization and offloading.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "00:46 (46s), approximate original caption",
+          "assessment": "Creator statement mapped to inspected original captions; not independently reproduced.",
+          "limits": "Source captions support attribution, not truth or independent visual confirmation.",
+          "references": [
+            "r78-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-c02",
+          "proposition": "Presenter explains sparse MoE routing and active versus stored parameters.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "02:11 (131s), approximate original caption",
+          "assessment": "Creator statement mapped to inspected original captions; not independently reproduced.",
+          "limits": "Source captions support attribution, not truth or independent visual confirmation.",
+          "references": [
+            "r78-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-c03",
+          "proposition": "Frequently accessed experts on GPU; nonresident experts in system RAM.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "02:45 (165s), approximate original caption",
+          "assessment": "Creator statement mapped to inspected original captions; not independently reproduced.",
+          "limits": "Source captions support attribution, not truth or independent visual confirmation.",
+          "references": [
+            "r78-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-c04",
+          "proposition": "N-gram table requires sparse row access rather than full GPU residency.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "03:02 (182s), approximate original caption",
+          "assessment": "Creator statement mapped to inspected original captions; not independently reproduced.",
+          "limits": "Source captions support attribution, not truth or independent visual confirmation.",
+          "references": [
+            "r78-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-c05",
+          "proposition": "Speculative token proposal and verification described.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "03:14 (194s), approximate original caption",
+          "assessment": "Creator statement mapped to inspected original captions; not independently reproduced.",
+          "limits": "Source captions support attribution, not truth or independent visual confirmation.",
+          "references": [
+            "r78-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-c06",
+          "proposition": "Hardware and model quantization choices affect memory requirements.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "05:48 (348s), approximate original caption",
+          "assessment": "Creator statement mapped to inspected original captions; not independently reproduced.",
+          "limits": "Source captions support attribution, not truth or independent visual confirmation.",
+          "references": [
+            "r78-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-c07",
+          "proposition": "Installation walkthrough demonstrates intended setup.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "08:22 (502s), approximate original caption",
+          "assessment": "Creator statement mapped to inspected original captions; not independently reproduced.",
+          "limits": "Source captions support attribution, not truth or independent visual confirmation.",
+          "references": [
+            "r78-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-c08",
+          "proposition": "OpenCode integration shown/described; not an independent tool-correctness test.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "12:46 (766s), approximate original caption",
+          "assessment": "Creator statement mapped to inspected original captions; not independently reproduced.",
+          "limits": "Source captions support attribution, not truth or independent visual confirmation.",
+          "references": [
+            "r78-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-c09",
+          "proposition": "Reported creator comparison in his own configuration, no independent replay.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "16:31 (991s), approximate original caption",
+          "assessment": "Creator statement mapped to inspected original captions; not independently reproduced.",
+          "limits": "Source captions support attribution, not truth or independent visual confirmation.",
+          "references": [
+            "r78-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-c10",
+          "proposition": "Smaller resident 35B model provides counterexample to universal Strata advantage.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "17:36 (1056s), approximate original caption",
+          "assessment": "Creator statement mapped to inspected original captions; not independently reproduced.",
+          "limits": "Source captions support attribution, not truth or independent visual confirmation.",
+          "references": [
+            "r78-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-c11",
+          "proposition": "Reported extended-context hidden marker test; not comprehensive comprehension.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "18:09 (1089s), approximate original caption",
+          "assessment": "Creator statement mapped to inspected original captions; not independently reproduced.",
+          "limits": "Source captions support attribution, not truth or independent visual confirmation.",
+          "references": [
+            "r78-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-c12",
+          "proposition": "Creator qualifies model coverage, setup effort, and concurrency.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "19:06 (1146s), approximate original caption",
+          "assessment": "Creator statement mapped to inspected original captions; not independently reproduced.",
+          "limits": "Source captions support attribution, not truth or independent visual confirmation.",
+          "references": [
+            "r78-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-e01",
+          "proposition": "125B language / 6B active parameters; separate 51B n-gram and 4B MTP components.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Separate public reference",
+          "assessment": "Scoped mechanism or file-size claim documented by the named publisher.",
+          "limits": "Publisher documentation, not independent local performance evidence.",
+          "references": [
+            "r78-e01"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-e02",
+          "proposition": "IQ3_XXS 47.0 + 28.8 GB and IQ3_S 54.8 + 28.8 GB; file sizes not runtime memory.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Separate public reference",
+          "assessment": "Scoped mechanism or file-size claim documented by the named publisher.",
+          "limits": "Publisher documentation, not independent local performance evidence.",
+          "references": [
+            "r78-e02"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-e03",
+          "proposition": "GPU cache, CPU nonresident expert compute, sparse table access and native MTP.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Separate public reference",
+          "assessment": "Scoped mechanism or file-size claim documented by the named publisher.",
+          "limits": "Publisher documentation, not independent local performance evidence.",
+          "references": [
+            "r78-e03"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-e04",
+          "proposition": "NVIDIA FP4-Local conversion into Strata native pack.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Separate public reference",
+          "assessment": "Scoped mechanism or file-size claim documented by the named publisher.",
+          "limits": "Publisher documentation, not independent local performance evidence.",
+          "references": [
+            "r78-e04"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-e05",
+          "proposition": "Speculative decoding also supported by vLLM; benefits workload-dependent.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Separate public reference",
+          "assessment": "Scoped mechanism or file-size claim documented by the named publisher.",
+          "limits": "Publisher documentation, not independent local performance evidence.",
+          "references": [
+            "r78-e05"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-e06",
+          "proposition": "Context allocation and memory-related options affect operation; one reported crash is not a universal limit.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Separate public reference",
+          "assessment": "Scoped mechanism or file-size claim documented by the named publisher.",
+          "limits": "Publisher documentation, not independent local performance evidence.",
+          "references": [
+            "r78-e06"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-l01",
+          "proposition": "Original checkpoint integrity: 32/32 files, 102262310123 bytes",
+          "kind": "original-research-result",
+          "status": "unverified",
+          "sourceLocation": "GhostMesh bounded December 6 experiment, retained receipt SHA-256 342b8f57066cdcc0e7f19b53c5a16e06f20e1b664c4e4f0c2d2abee3304fb114",
+          "assessment": "First-party measurement verified against the retained engineering record by publisher; independent reproduction not performed.",
+          "limits": "Single bounded run; engine representation, cache, MTP and timing differ; no universal performance or deployment claim.",
+          "references": [
+            "r78-local"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-l02",
+          "proposition": "Conversion: 406.1 seconds, 106001408000 output bytes",
+          "kind": "original-research-result",
+          "status": "unverified",
+          "sourceLocation": "GhostMesh bounded December 6 experiment, retained receipt SHA-256 09ea6ce00c30bff366a61f86a31d38bb05c72d3baf78877bae98e4eebcd96f33",
+          "assessment": "First-party measurement verified against the retained engineering record by publisher; independent reproduction not performed.",
+          "limits": "Single bounded run; engine representation, cache, MTP and timing differ; no universal performance or deployment claim.",
+          "references": [
+            "r78-local"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-l03",
+          "proposition": "Sustained decode: Strata 128 tokens / 674.8ms = 189.67 t/s; vLLM 128 tokens, 1.09212404s decode interval; 127 transitions ≈116.3 t/s",
+          "kind": "original-research-result",
+          "status": "unverified",
+          "sourceLocation": "GhostMesh bounded December 6 experiment, retained receipt SHA-256 d4be127f58243f9207fafb8fbfab9b02d8d11b505fc394ae7faa63ab2e505fb2",
+          "assessment": "First-party measurement verified against the retained engineering record by publisher; independent reproduction not performed.",
+          "limits": "Single bounded run; engine representation, cache, MTP and timing differ; no universal performance or deployment claim.",
+          "references": [
+            "r78-local"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-l04",
+          "proposition": "Context retrieval: 3/3 each, same token IDs and caps at 4083/32763/65523 inputs",
+          "kind": "original-research-result",
+          "status": "unverified",
+          "sourceLocation": "GhostMesh bounded December 6 experiment, retained receipt SHA-256 d4be127f58243f9207fafb8fbfab9b02d8d11b505fc394ae7faa63ab2e505fb2",
+          "assessment": "First-party measurement verified against the retained engineering record by publisher; independent reproduction not performed.",
+          "limits": "Single bounded run; engine representation, cache, MTP and timing differ; no universal performance or deployment claim.",
+          "references": [
+            "r78-local"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-l05",
+          "proposition": "Long-context metrics: Strata 8586.29/9606.13/9423.1 prefill t/s, vLLM 0.6546715/4.1672865/7.58151019s intervals",
+          "kind": "original-research-result",
+          "status": "unverified",
+          "sourceLocation": "GhostMesh bounded December 6 experiment, retained receipt SHA-256 d4be127f58243f9207fafb8fbfab9b02d8d11b505fc394ae7faa63ab2e505fb2",
+          "assessment": "First-party measurement verified against the retained engineering record by publisher; independent reproduction not performed.",
+          "limits": "Single bounded run; engine representation, cache, MTP and timing differ; no universal performance or deployment claim.",
+          "references": [
+            "r78-local"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-l06",
+          "proposition": "Resource measurements: Strata 84562 MiB and vLLM 87512 MiB sampled peaks; differing runtime allocations",
+          "kind": "original-research-result",
+          "status": "unverified",
+          "sourceLocation": "GhostMesh bounded December 6 experiment, retained receipt SHA-256 d4be127f58243f9207fafb8fbfab9b02d8d11b505fc394ae7faa63ab2e505fb2",
+          "assessment": "First-party measurement verified against the retained engineering record by publisher; independent reproduction not performed.",
+          "limits": "Single bounded run; engine representation, cache, MTP and timing differ; no universal performance or deployment claim.",
+          "references": [
+            "r78-local"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r78-l07",
+          "proposition": "Experiment disposition: No deployment or quality equivalence claim; trial containers removed and locks released",
+          "kind": "original-research-result",
+          "status": "unverified",
+          "sourceLocation": "GhostMesh bounded December 6 experiment, retained receipt SHA-256 d4be127f58243f9207fafb8fbfab9b02d8d11b505fc394ae7faa63ab2e505fb2",
+          "assessment": "First-party measurement verified against the retained engineering record by publisher; independent reproduction not performed.",
+          "limits": "Single bounded run; engine representation, cache, MTP and timing differ; no universal performance or deployment claim.",
+          "references": [
+            "r78-local"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        }
+      ],
+      "references": [
+        {
+          "id": "r78-video",
+          "title": "Ollama Isn't the Fastest Way to Run Local AI Anymore",
+          "author": "Tech With Tim",
+          "publisher": "Tech With Tim",
+          "url": "https://www.youtube.com/watch?v=6B0rdCDR7E8",
+          "publicationDate": "2026-11-30",
+          "datePrecision": "day",
+          "dateNote": "Documented source or experiment date.",
+          "eventDate": null,
+          "location": "Original video",
+          "sourceType": "primary-creator-video",
+          "independence": "Creator report and sponsored segment; no independent benchmark replay.",
+          "evidenceFamily": "r78-video",
+          "checkedAt": "2026-12-06T13:39:22Z"
+        },
+        {
+          "id": "r78-e01",
+          "title": "Qwen3.8 Flash-Next model card",
+          "author": "Qwen",
+          "publisher": "Qwen",
+          "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+          "publicationDate": "unknown",
+          "datePrecision": "unknown",
+          "dateNote": "Mutable documentation; publication date not established.",
+          "eventDate": null,
+          "location": "Public documentation",
+          "sourceType": "vendor-primary-documentation",
+          "independence": "125B language / 6B active parameters; separate 51B n-gram and 4B MTP components. Publisher documentation, not independently reproduced.",
+          "evidenceFamily": "r78-e01",
+          "checkedAt": "2026-12-06T13:39:22Z"
+        },
+        {
+          "id": "r78-e02",
+          "title": "ISTA-DASLab quantized model repository",
+          "author": "ISTA-DASLab",
+          "publisher": "ISTA-DASLab",
+          "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+          "publicationDate": "unknown",
+          "datePrecision": "unknown",
+          "dateNote": "Mutable documentation; publication date not established.",
+          "eventDate": null,
+          "location": "Public documentation",
+          "sourceType": "vendor-primary-documentation",
+          "independence": "IQ3_XXS 47.0 + 28.8 GB and IQ3_S 54.8 + 28.8 GB; file sizes not runtime memory. Publisher documentation, not independently reproduced.",
+          "evidenceFamily": "r78-e02",
+          "checkedAt": "2026-12-06T13:39:22Z"
+        },
+        {
+          "id": "r78-e03",
+          "title": "Strata architecture",
+          "author": "Strata",
+          "publisher": "Strata",
+          "url": "https://github.com/Niko1221/Strata/blob/209be8e612f987e3f1ccb76f74e2dd16368106eb/docs/HOW_IT_WORKS.md",
+          "publicationDate": "unknown",
+          "datePrecision": "unknown",
+          "dateNote": "Mutable documentation; publication date not established.",
+          "eventDate": null,
+          "location": "Public documentation",
+          "sourceType": "vendor-primary-documentation",
+          "independence": "GPU cache, CPU nonresident expert compute, sparse table access and native MTP. Publisher documentation, not independently reproduced.",
+          "evidenceFamily": "r78-e03",
+          "checkedAt": "2026-12-06T13:39:22Z"
+        },
+        {
+          "id": "r78-e04",
+          "title": "Strata NVFP4 conversion",
+          "author": "Strata",
+          "publisher": "Strata",
+          "url": "https://github.com/Niko1221/Strata/blob/209be8e612f987e3f1ccb76f74e2dd16368106eb/docs/NVFP4.md",
+          "publicationDate": "unknown",
+          "datePrecision": "unknown",
+          "dateNote": "Mutable documentation; publication date not established.",
+          "eventDate": null,
+          "location": "Public documentation",
+          "sourceType": "vendor-primary-documentation",
+          "independence": "NVIDIA FP4-Local conversion into Strata native pack. Publisher documentation, not independently reproduced.",
+          "evidenceFamily": "r78-e04",
+          "checkedAt": "2026-12-06T13:39:22Z"
+        },
+        {
+          "id": "r78-e05",
+          "title": "vLLM speculative decoding",
+          "author": "vLLM",
+          "publisher": "vLLM",
+          "url": "https://docs.vllm.ai/en/latest/features/speculative_decoding/",
+          "publicationDate": "unknown",
+          "datePrecision": "unknown",
+          "dateNote": "Mutable documentation; publication date not established.",
+          "eventDate": null,
+          "location": "Public documentation",
+          "sourceType": "vendor-primary-documentation",
+          "independence": "Speculative decoding also supported by vLLM; benefits workload-dependent. Publisher documentation, not independently reproduced.",
+          "evidenceFamily": "r78-e05",
+          "checkedAt": "2026-12-06T13:39:22Z"
+        },
+        {
+          "id": "r78-e06",
+          "title": "Ollama FAQ",
+          "author": "Ollama",
+          "publisher": "Ollama",
+          "url": "https://docs.ollama.com/faq",
+          "publicationDate": "unknown",
+          "datePrecision": "unknown",
+          "dateNote": "Mutable documentation; publication date not established.",
+          "eventDate": null,
+          "location": "Public documentation",
+          "sourceType": "vendor-primary-documentation",
+          "independence": "Context allocation and memory-related options affect operation; one reported crash is not a universal limit. Publisher documentation, not independently reproduced.",
+          "evidenceFamily": "r78-e06",
+          "checkedAt": "2026-12-06T13:39:22Z"
+        },
+        {
+          "id": "r78-local",
+          "title": "Bounded Strata/vLLM comparison on Hyperion",
+          "author": "GhostMesh",
+          "publisher": "GhostMesh",
+          "url": "https://readers.ghostmesh.ai/the-whole-machine-is-the-accelerator/#measurements",
+          "publicationDate": "2026-12-06",
+          "datePrecision": "day",
+          "dateNote": "Documented source or experiment date.",
+          "eventDate": null,
+          "location": "Own experiment, measurements section",
+          "sourceType": "original measurements",
+          "independence": "First-party GhostMesh engineering result, one sequential repetition; sanitized aggregate measurements and receipt hash below. Not independent replication.",
+          "evidenceFamily": "r78-local",
+          "checkedAt": "2026-12-06T13:39:22Z"
+        }
+      ],
+      "relationships": [
+        {
+          "target": "reader:the-model-fits-does-the-intelligence-survive",
+          "type": "companion",
+          "reason": "Quantization and model fit require separate verification of useful intelligence.",
+          "provenance": [
+            "/the-whole-machine-is-the-accelerator/",
+            "/the-model-fits-does-the-intelligence-survive/"
+          ],
+          "basis": "curated-editorial-comparison",
+          "direction": "outgoing"
+        },
+        {
+          "target": "reader:the-12gb-gpu-has-a-three-budget-problem",
+          "type": "companion",
+          "reason": "Context, bandwidth and capacity must be evaluated together rather than through VRAM alone.",
+          "provenance": [
+            "/the-whole-machine-is-the-accelerator/",
+            "/the-12gb-gpu-has-a-three-budget-problem/"
+          ],
+          "basis": "curated-editorial-comparison",
+          "direction": "outgoing"
+        },
+        {
+          "target": "reader:the-engine-is-not-the-service",
+          "type": "companion",
+          "reason": "An inference engine and a measured isolated run are not a qualified service.",
+          "provenance": [
+            "/the-whole-machine-is-the-accelerator/",
+            "/the-engine-is-not-the-service/"
+          ],
+          "basis": "curated-editorial-comparison",
+          "direction": "outgoing"
+        }
+      ],
+      "relationshipDisposition": "Three directed Reader comparisons and one SharePlane Work comparison, not corroboration.",
+      "relationshipReview": {
+        "reviewedAt": "2026-12-06",
+        "reviewedCatalogSize": 77,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:the-model-fits-does-the-intelligence-survive",
+          "reader:the-12gb-gpu-has-a-three-budget-problem",
+          "reader:the-engine-is-not-the-service"
+        ],
+        "rationale": "All 77 titles screened; three directly relevant source and live canonical byte-parity comparisons selected. A smaller-model comparison also screened but overlaps the quality discussion."
+      },
+      "sharePlaneRelationships": [
+        {
+          "title": "Intelligence Has No Fixed Address",
+          "url": "https://shareplane.malott.ai/artifacts/intelligence-has-no-fixed-address/",
+          "type": "companion",
+          "reason": "The location of inference can vary without relocating authoritative context or operational state; the workstation is one execution fabric.",
+          "basis": "curated-editorial-comparison"
+        }
+      ],
+      "sharePlaneReview": {
+        "reviewedAt": "2026-12-06",
+        "decision": "linked",
+        "rationale": "Public Work inventory of 120 screened for relevant compute and intelligence themes. Work 120 live canonical bytes matched the owner-approved release; selected for architectural comparison only."
+      },
+      "review": {
+        "status": "accepted",
+        "summary": "Independent editorial/source/privacy review accepted for owner consideration; owner publication authority remains pending."
+      },
+      "revisionHistory": [],
+      "editorialOrder": 77,
+      "variant": "editorial",
+      "accent": "violet",
+      "archiveCall": {
+        "label": "Measure accepted work, not just tokens",
+        "text": "Compare existing coding and tool fixtures, warm latency and workload cost before admitting another runtime."
+      },
+      "editorialDepth": {
+        "schemaVersion": 1,
+        "receiptPath": "content/editorial-depth/the-whole-machine-is-the-accelerator.json"
+      },
+      "legacyReceipt": {
+        "schema": "ghostmesh-reader-receipt-v2",
+        "source": {
+          "url": "https://www.youtube.com/watch?v=6B0rdCDR7E8",
+          "videoId": "6B0rdCDR7E8"
+        },
+        "custody": {
+          "status": "qualified-private-pack-verified",
+          "note": "Closed private ReasonPack verified; original source captions retained. No listening certification."
+        },
+        "reasonPack": {
+          "schema": "ghostmesh-reasoning-pack-v1",
+          "verification": "pass",
+          "manifestSha256": "08cb6b4ef1b1f80e74b0c9cf46c649b497eb6056da81c201754010fcfc61c29c",
+          "transcription": "Original YouTube captions, 1303 rolling cues; no independent audio or visual certification.",
+          "publicationBoundary": "Original analysis, source links and sanitized receipts only."
+        },
+        "sourceInspection": {
+          "method": "Verified closed source package and caption aid; 12 timed, six technical and seven local measurement claims.",
+          "transcriptSha256": "c54d152b32cb6254ce9d9bc9bdacb3d3a3bd34e984de22fe1846997fa447a18d",
+          "caveat": "Caption cue times approximate. Local paired comparison SHA-256 d4be127f58243f9207fafb8fbfab9b02d8d11b505fc394ae7faa63ab2e505fb2; one sequential run; no independent reproduction.",
+          "publicationBoundary": "No raw media, transcript, private paths or credentials."
+        },
+        "editorialStatus": "INDEPENDENT_ACCEPTED_PENDING_OWNER_PUBLICATION_DECISION"
+      }
     }
   ],
-  "featuredId": "reader:intelligence-finds-its-voice"
+  "featuredId": "reader:the-whole-machine-is-the-accelerator"
 }
