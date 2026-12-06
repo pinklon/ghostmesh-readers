@@ -28514,7 +28514,7 @@
       "whyItMatters": "Cryptographic migration lead time and intrusion containment delay are separate risk factors; both deserve measurable engineering attention.",
       "ghostMeshTakeaway": "Strengthen existing controls, independently enforce agent authority, test recovery and plan crypto agility in parallel. Do not mistake undisclosed details for proof of general encryption failure.",
       "verdict": "Worth studying",
-      "architectureImpact": "defensive modernization recommended",
+      "architectureImpact": "change proposed",
       "falsification": "Inventory exposure and critical identities; measure remediation, containment and verified restoration; retain simpler controls where proposed automation cannot demonstrate bounded safe behavior.",
       "evidenceState": "mixed-creator-reports-public-disclosures-observed-incidents-and-editorial-proposals",
       "freshness": "Original timed machine transcript and twelve separately dated primary references inspected December 6, 2026. No independent cryptanalytic replay, global incident count, or measured local security posture.",
@@ -29154,8 +29154,8 @@
         "rationale": "Screened public corpus of 120 Works. Work 120 canonical live bytes match its owner-approved release. More directly related authority essay excluded because current served bytes did not match the retained approved entry hash."
       },
       "review": {
-        "status": "pending",
-        "summary": "Provisional complete-edition candidate pending independent review and owner publication decision."
+        "status": "accepted",
+        "summary": "Independent editorial/source/privacy review accepted for owner consideration; owner publication authority pending."
       },
       "revisionHistory": [],
       "editorialOrder": 78,
@@ -29192,7 +29192,7 @@
           "caveat": "No independent listening or visual source certification; no cryptanalytic replay, no local security inventory or baseline measurements.",
           "publicationBoundary": "No raw media, transcript, private paths, credentials or attack procedures."
         },
-        "editorialStatus": "PROVISIONAL_PENDING_INDEPENDENT_REVIEW_AND_OWNER_DECISION"
+        "editorialStatus": "INDEPENDENT_ACCEPTED_PENDING_OWNER_PUBLICATION_DECISION"
       }
     }
   ],
