@@ -142,5 +142,17 @@
       "sitemap-http-200",
       "claim-register-http-200"
     ]
+  },
+  "intelligence-finds-its-voice": {
+    "mergeCommit": "ff838619ff64f1b442f750196aba357bfcc91075",
+    "url": "https://readers.ghostmesh.ai/intelligence-finds-its-voice/",
+    "verifiedAt": "2026-12-06T02:25:20Z",
+    "checks": [
+      "article-http-200",
+      "receipt-http-200",
+      "catalog-http-200",
+      "sitemap-http-200",
+      "claim-register-http-200"
+    ]
   }
 }
