@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:the-locks-still-hold-the-clock-has-changed",
+  "sourceId": "csuqL67z0iE",
+  "sourceDigest": "8cf72867e38cb0ea10f8803927cd0e2e669e6180bdc6ed83729b83c2533a9255",
+  "sourceAidSha256": "6e62e9253271608c1e624e352f619ea15a59e33570b937181ebbc4abf6ba2703",
+  "articleSha256": "e9f0004c693414c5d8e8766a018d6531aac9e8aa84f89ba9839a72b7ffeb8133",
+  "evidenceRevision": "32ef5f05321e9d20f5e076e582536e2596710775dc2ee477a9a2294e6a6b6eff",
+  "sourceMapEvidenceSha256": "30edb77f0cab447eee88dcc73de3813fbbb6a0cc2b46b16d20ea6e8aae7bb439",
+  "reviewEvidenceSha256": "e139fd09c8db7e140ec29d80664454f9c80c0d779a3e851b0a47ce74d8996ad0",
+  "candidateAuthor": "segfault",
+  "complexity": {
+    "tier": "extended",
+    "factors": [
+      "25 claim records across two distinct threat tracks and proposed defensive operating measures.",
+      "Six evidence-led graphics with scoped figures and dated milestones."
+    ],
+    "rationale": "Extended treatment is necessary to avoid conflating crypto disclosures, observed intrusion evidence and proposed controls."
+  },
+  "sourceMap": [
+    {
+      "atSeconds": 16,
+      "sectionId": "what-nate-gets-right",
+      "claimIds": [
+        "r79-c01"
+      ],
+      "rationale": "Approximate creator-attributed cue with retained transcript and limits: Creator discusses industry support for migration; primary statement lists nine signatories."
+    },
+    {
+      "atSeconds": 101,
+      "sectionId": "what-nate-gets-right",
+      "claimIds": [
+        "r79-c02"
+      ],
+      "rationale": "Approximate creator-attributed cue with retained transcript and limits: Creator emphasizes absence of immediate widespread threat in government assessment."
+    },
+    {
+      "atSeconds": 186,
+      "sectionId": "what-nate-gets-right",
+      "claimIds": [
+        "r79-c03"
+      ],
+      "rationale": "Approximate creator-attributed cue with retained transcript and limits: Creator associates disclosed weakness with RSA."
+    },
+    {
+      "atSeconds": 228,
+      "sectionId": "what-this-means-at-home",
+      "claimIds": [
+        "r79-c06"
+      ],
+      "rationale": "Approximate creator-attributed cue with retained transcript and limits: Creator cautions against panic changes and advocates updates."
+    },
+    {
+      "atSeconds": 250,
+      "sectionId": "what-this-means-at-home",
+      "claimIds": [
+        "r79-c07"
+      ],
+      "rationale": "Approximate creator-attributed cue with retained transcript and limits: Creator warns of fraudulent upgrade notices."
+    },
+    {
+      "atSeconds": 282,
+      "sectionId": "what-this-means-at-home",
+      "claimIds": [
+        "r79-c08"
+      ],
+      "rationale": "Approximate creator-attributed cue with retained transcript and limits: Creator recommends unique passwords and multifactor authentication."
+    },
+    {
+      "atSeconds": 301,
+      "sectionId": "what-this-means-for-ghostmesh-and-regulated-enterprises",
+      "claimIds": [
+        "r79-c09"
+      ],
+      "rationale": "Approximate creator-attributed cue with retained transcript and limits: Creator recommends asking vendors about plans."
+    },
+    {
+      "atSeconds": 381,
+      "sectionId": "a-cryptographic-migration-is-a-trust-chain-migration",
+      "claimIds": [
+        "r79-c04"
+      ],
+      "rationale": "Approximate creator-attributed cue with retained transcript and limits: Creator cites 73 percent of Cloudflare traffic protected."
+    },
+    {
+      "atSeconds": 386,
+      "sectionId": "a-cryptographic-migration-is-a-trust-chain-migration",
+      "claimIds": [
+        "r79-c05"
+      ],
+      "rationale": "Approximate creator-attributed cue with retained transcript and limits: Creator discusses acceleration of Cloudflare target to 2027."
+    }
+  ],
+  "assessment": {
+    "sourceCoverage": {
+      "disposition": "covered",
+      "rationale": "Nine approximate creator anchors, ten original chapters, twelve public references and four separate editorial claims."
+    },
+    "supportingArgument": {
+      "disposition": "covered",
+      "rationale": "Distinguishes crypto migration lead time and operational containment delay; builds practical defense from observed evidence."
+    },
+    "evidenceRoles": {
+      "disposition": "covered",
+      "rationale": "Creator interpretation, official statements, provider observations, standards and editorial proposals are not conflated."
+    },
+    "counterargument": {
+      "disposition": "covered",
+      "rationale": "No immediate widespread cryptographic threat asserted by government; specific affected algorithms undisclosed; agentic automation may be noisy and fallible."
+    },
+    "tradeoffs": {
+      "disposition": "covered",
+      "rationale": "Faster bounded containment versus false positives, compatibility, availability and validated change requirements."
+    },
+    "falsifiability": {
+      "disposition": "covered",
+      "rationale": "Reconcile inventories and measure remediation age, detection, containment and tested restoration; reject unsafe automation and unknown baselines."
+    },
+    "originalSynthesis": {
+      "disposition": "covered",
+      "rationale": "Two clocks of security readiness, cryptographic modernization and operational response, with independent authority and recovery."
+    },
+    "performance": {
+      "disposition": "covered",
+      "rationale": "Single reported sub-six-hour campaign not treated as a typical duration; 73 percent scoped to Cloudflare connections and future targets distinguished."
+    },
+    "economics": {
+      "disposition": "covered",
+      "rationale": "Risk-based prioritization and reuse existing controls; no invented financial impact or risk percentages."
+    },
+    "threatGovernance": {
+      "disposition": "covered",
+      "rationale": "Limit exposed services and machine identity scope; distinguish untrusted agent inputs from authority; protect evidence and recovery."
+    }
+  },
+  "independentCorroboration": "none",
+  "ownerDecision": {
+    "kind": "conversation",
+    "owner": "Tony Malott",
+    "approval": "December 6, 2026 PT: after reviewing the revised immutable Reader 79 preview at PR #249 head db9dd3a22c61d95af1c2368f1247d41718ac0bd1, Tony accepted the revised presentation and directed publication before Reader 80: Once you get this published, I will have reader number 80 ready to go. Reader 79 is the new quality baseline.",
+    "approvalDate": "2026-12-06",
+    "articleSha256": "e9f0004c693414c5d8e8766a018d6531aac9e8aa84f89ba9839a72b7ffeb8133",
+    "evidenceRevision": "32ef5f05321e9d20f5e076e582536e2596710775dc2ee477a9a2294e6a6b6eff"
+  },
+  "decision": "accept",
+  "gaps": [
+    {
+      "type": "source",
+      "severity": "nonblocking",
+      "rationale": "Local machine transcript, original captions unavailable and normalization warning; no independent listening or visual certification."
+    },
+    {
+      "type": "evidence",
+      "severity": "nonblocking",
+      "rationale": "No independent cryptanalysis, complete AI incident population, or measured GhostMesh security posture; provider timelines are announced targets."
+    }
+  ],
+  "decisionRationale": "Independent source/editorial/privacy review and focused milestone correction acceptance retained. Owner publication decision pending. Focused independent revision review accepted the visual and relationship refinement. No publication approval.",
+  "assessedAt": "2026-12-06T16:10:21Z",
+  "presentationMarkupSha256": "d3c9b9ce3724783c2f8de80f34db99036f9bde2719f6c81fe4d2a1e3313e0646"
+}
