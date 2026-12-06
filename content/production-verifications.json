@@ -154,5 +154,17 @@
       "sitemap-http-200",
       "claim-register-http-200"
     ]
+  },
+  "the-whole-machine-is-the-accelerator": {
+    "mergeCommit": "9a8a57ad82c8497a81bbd3da601a671318641d77",
+    "url": "https://readers.ghostmesh.ai/the-whole-machine-is-the-accelerator/",
+    "verifiedAt": "2026-12-06T14:43:54Z",
+    "checks": [
+      "article-http-200",
+      "receipt-http-200",
+      "catalog-http-200",
+      "sitemap-http-200",
+      "claim-register-http-200"
+    ]
   }
 }
