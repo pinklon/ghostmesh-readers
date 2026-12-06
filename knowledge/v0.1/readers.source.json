@@ -1033,6 +1033,18 @@
         "path": "site/persistence-is-not-autonomy/index.html",
         "sha256": "f95f90dc351f8e66cdc11d0342909786bf8781c89d44f84a3973f925a728711b"
       }
+    },
+    {
+      "id": "urn:ghostmesh-readers:reader:intelligence-finds-its-voice",
+      "type": "Reader",
+      "visibility": "public",
+      "epistemicStatus": "source-editorial",
+      "label": "Intelligence Finds Its Voice",
+      "url": "https://youtube.shareplane.malott.ai/intelligence-finds-its-voice/",
+      "source": {
+        "path": "site/intelligence-finds-its-voice/index.html",
+        "sha256": "8a7f4c6295a944c0cca4dedd4703e868e188d6e8c03e23fd739e90cc9ba4672d"
+      }
     }
   ],
   "relationships": [

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "reader": "reader:intelligence-finds-its-voice",
+  "status": "provisional-editorial-candidate",
+  "purpose": "Original editorial social card, distinct from source-video imagery.",
+  "masters": {
+    "hero": {
+      "sha256": "bea375d6cc01fb0530c15090ed022d187a49013451199c302a07ad8011b59d11",
+      "dimensions": [
+        2400,
+        1260
+      ]
+    }
+  },
+  "published": {
+    "og": {
+      "url": "/reader77/og.png",
+      "sha256": "28586646e34aeebe32e6e80e74562a3ff4f7e4b743af210ce8396a3a20b35ea0",
+      "dimensions": [
+        1200,
+        630
+      ]
+    }
+  },
+  "limits": "Conceptual illustration of the editorial thesis, not a source screenshot or measured result."
+}
