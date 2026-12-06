@@ -1057,6 +1057,18 @@
         "path": "site/the-whole-machine-is-the-accelerator/index.html",
         "sha256": "d9237a09b45a406e22bb445fcb76b68f6a5299b135065fd07e770d314ff6c3f3"
       }
+    },
+    {
+      "id": "urn:ghostmesh-readers:reader:the-locks-still-hold-the-clock-has-changed",
+      "type": "Reader",
+      "visibility": "public",
+      "epistemicStatus": "source-editorial",
+      "label": "The Locks Still Hold. The Clock Has Changed.",
+      "url": "https://youtube.shareplane.malott.ai/the-locks-still-hold-the-clock-has-changed/",
+      "source": {
+        "path": "site/the-locks-still-hold-the-clock-has-changed/index.html",
+        "sha256": "e4f433f357adfd077b5d03d1c29c2fbc28b7357e0c8082b2c7cc860cb3d2c387"
+      }
     }
   ],
   "relationships": [
