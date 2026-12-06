@@ -159,8 +159,12 @@
   },
   "independentCorroboration": "none",
   "ownerDecision": {
-    "pullNumber": 247,
-    "commentId": null
+    "kind": "conversation",
+    "owner": "Tony Malott",
+    "approval": "December 6, 2026 PT: after reviewing the immutable qualified Reader 78 preview at PR #247 head 15714170c4f036da845d2746094dd666edf59f67, Tony explicitly approved publication: Go ahead and publish it. Approved to publish. Visual-density feedback applies to future Readers, not a revision of this reviewed edition.",
+    "approvalDate": "2026-12-06",
+    "articleSha256": "c073bab9115fca1b046c17fb3b288521a846d818beae9d19b0d02066541e01a8",
+    "evidenceRevision": "f29cec485892bcde39d0daee8c922d818b70e0aca7a18120228c93fc75320c5b"
   },
   "decision": "accept",
   "gaps": [
