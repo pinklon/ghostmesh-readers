@@ -3,11 +3,11 @@
   "scope": "Local public editorial reading routes; no independent corroboration or cross-site graph admission.",
   "authority": "catalog-curated-editorial",
   "visibility": "public",
-  "readerCount": 78,
-  "assessmentCount": 78,
-  "relationshipCount": 182,
-  "sharePlaneRelationshipCount": 56,
-  "sharePlaneReviewCount": 38,
+  "readerCount": 79,
+  "assessmentCount": 79,
+  "relationshipCount": 185,
+  "sharePlaneRelationshipCount": 57,
+  "sharePlaneReviewCount": 39,
   "sharePlaneEdges": [
     {
       "from": "reader:when-code-gets-cheap-where-does-the-work-wait",
@@ -453,6 +453,14 @@
       "url": "https://shareplane.malott.ai/artifacts/intelligence-has-no-fixed-address/",
       "type": "companion",
       "reason": "The location of inference can vary without relocating authoritative context or operational state; the workstation is one execution fabric.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:the-locks-still-hold-the-clock-has-changed",
+      "title": "Intelligence Has No Fixed Address",
+      "url": "https://shareplane.malott.ai/artifacts/intelligence-has-no-fixed-address/",
+      "type": "companion",
+      "reason": "Separates authoritative state from execution location; security policy must remain enforceable regardless of which model or device performs analysis.",
       "basis": "curated-editorial-comparison"
     }
   ],
@@ -1725,6 +1733,23 @@
           "reader:the-engine-is-not-the-service"
         ],
         "rationale": "All 77 titles screened; three directly relevant source and live canonical byte-parity comparisons selected. A smaller-model comparison also screened but overlaps the quality discussion."
+      }
+    },
+    {
+      "id": "reader:the-locks-still-hold-the-clock-has-changed",
+      "slug": "the-locks-still-hold-the-clock-has-changed",
+      "title": "The Locks Still Hold. The Clock Has Changed.",
+      "url": "https://youtube.shareplane.malott.ai/the-locks-still-hold-the-clock-has-changed/",
+      "review": {
+        "reviewedAt": "2026-12-06",
+        "reviewedCatalogSize": 78,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:the-key-was-the-boundary",
+          "reader:the-scan-never-reached-the-login",
+          "reader:the-stop-button-is-outside-the-chat"
+        ],
+        "rationale": "All 78 Reader titles screened. Four security-related articles verified against accepted source and canonical live projection; selected three covering credential scope, assessment evidence and enforceable containment. Inbox boundary overlaps the authority comparison."
       }
     }
   ],
@@ -3909,6 +3934,42 @@
       "provenance": [
         "/the-whole-machine-is-the-accelerator/",
         "/the-engine-is-not-the-service/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-locks-still-hold-the-clock-has-changed",
+      "to": "reader:the-key-was-the-boundary",
+      "type": "companion",
+      "reason": "Credential authority and credential exposure are distinct from model capability.",
+      "provenance": [
+        "/the-locks-still-hold-the-clock-has-changed/",
+        "/the-key-was-the-boundary/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-locks-still-hold-the-clock-has-changed",
+      "to": "reader:the-scan-never-reached-the-login",
+      "type": "companion",
+      "reason": "A security tool run is not proof of coverage or a verified defensive outcome.",
+      "provenance": [
+        "/the-locks-still-hold-the-clock-has-changed/",
+        "/the-scan-never-reached-the-login/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-locks-still-hold-the-clock-has-changed",
+      "to": "reader:the-stop-button-is-outside-the-chat",
+      "type": "companion",
+      "reason": "Containment needs independent enforceable authority outside the model.",
+      "provenance": [
+        "/the-locks-still-hold-the-clock-has-changed/",
+        "/the-stop-button-is-outside-the-chat/"
       ],
       "basis": "curated-editorial-comparison",
       "direction": "outgoing"

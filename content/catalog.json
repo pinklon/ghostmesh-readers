@@ -28440,7 +28440,761 @@
         },
         "editorialStatus": "INDEPENDENT_ACCEPTED_PENDING_OWNER_PUBLICATION_DECISION"
       }
+    },
+    {
+      "id": "reader:the-locks-still-hold-the-clock-has-changed",
+      "slug": "the-locks-still-hold-the-clock-has-changed",
+      "title": "The Locks Still Hold. The Clock Has Changed.",
+      "category": "AI & Technology",
+      "tags": [
+        "cyber-defense",
+        "post-quantum",
+        "identity",
+        "agent-security",
+        "resilience"
+      ],
+      "entities": [],
+      "source": {
+        "platform": "YouTube",
+        "url": "https://www.youtube.com/watch?v=csuqL67z0iE",
+        "videoId": "csuqL67z0iE",
+        "title": "AI Just Changed the Rules of the Internet.",
+        "creator": "Nate Herk | AI Automation",
+        "mediaAspect": "16:9",
+        "durationSeconds": 466,
+        "uploadDate": "2026-12-03",
+        "dateNote": "Original creator chapter starts; timed speech anchors approximate.",
+        "captionType": "Local large-v3 CUDA transcription, 181 cues. Source captions unavailable; audio-normalization warning; no independent listening certification.",
+        "creatorChapters": [
+          {
+            "atSeconds": 0,
+            "label": "The Joint Statement"
+          },
+          {
+            "atSeconds": 61,
+            "label": "Is the Internet Breaking?"
+          },
+          {
+            "atSeconds": 86,
+            "label": "What the Government Said"
+          },
+          {
+            "atSeconds": 154,
+            "label": "Old Locks vs New Locks"
+          },
+          {
+            "atSeconds": 226,
+            "label": "What This Means for You"
+          },
+          {
+            "atSeconds": 251,
+            "label": "Watch Out for Scams"
+          },
+          {
+            "atSeconds": 294,
+            "label": "Business Owners"
+          },
+          {
+            "atSeconds": 333,
+            "label": "Crypto Holders"
+          },
+          {
+            "atSeconds": 376,
+            "label": "Timelines"
+          },
+          {
+            "atSeconds": 425,
+            "label": "Final Thoughts"
+          }
+        ]
+      },
+      "published": "2026-12-06",
+      "updated": "2026-12-06T15:11:14Z",
+      "overview": "Nate Herk interprets the accelerated post-quantum transition. GhostMesh distinguishes disclosed cryptographic findings from observed operational AI misuse and proposes a faster but bounded defensive operating model.",
+      "whyItMatters": "Cryptographic migration lead time and intrusion containment delay are separate risk factors; both deserve measurable engineering attention.",
+      "ghostMeshTakeaway": "Strengthen existing controls, independently enforce agent authority, test recovery and plan crypto agility in parallel. Do not mistake undisclosed details for proof of general encryption failure.",
+      "verdict": "Worth studying",
+      "architectureImpact": "defensive modernization recommended",
+      "falsification": "Inventory exposure and critical identities; measure remediation, containment and verified restoration; retain simpler controls where proposed automation cannot demonstrate bounded safe behavior.",
+      "evidenceState": "mixed-creator-reports-public-disclosures-observed-incidents-and-editorial-proposals",
+      "freshness": "Original timed machine transcript and twelve separately dated primary references inspected December 6, 2026. No independent cryptanalytic replay, global incident count, or measured local security posture.",
+      "lastEvidenceChecked": "2026-12-06T15:11:14Z",
+      "claims": [
+        {
+          "id": "r79-c01",
+          "proposition": "Creator discusses industry support for migration; primary statement lists nine signatories.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "00:16 (16s), approximate machine transcript",
+          "assessment": "Creator-attributed interpretation or recommendation; compare with separately dated documents.",
+          "limits": "Attributed report; signatory count independently checked.",
+          "references": [
+            "r79-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-c02",
+          "proposition": "Creator emphasizes absence of immediate widespread threat in government assessment.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "01:41 (101s), approximate machine transcript",
+          "assessment": "Creator-attributed interpretation or recommendation; compare with separately dated documents.",
+          "limits": "Scoped assessment, not proof of safety.",
+          "references": [
+            "r79-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-c03",
+          "proposition": "Creator associates disclosed weakness with RSA.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "03:06 (186s), approximate machine transcript",
+          "assessment": "Official disclosures do not identify the affected algorithms; RSA-specific conclusion remains unverified.",
+          "limits": "Specific affected algorithms not disclosed; inference not established.",
+          "references": [
+            "r79-video"
+          ],
+          "counterevidence": [
+            "r79-e02",
+            "r79-e04"
+          ],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-c04",
+          "proposition": "Creator cites 73 percent of Cloudflare traffic protected.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "06:21 (381s), approximate machine transcript",
+          "assessment": "Cloudflare defines a narrower denominator and encryption coverage, not complete authentication.",
+          "limits": "Provider denominator is human/browser connections, encryption not full authentication or global Internet.",
+          "references": [
+            "r79-video"
+          ],
+          "counterevidence": [
+            "r79-e06"
+          ],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-c05",
+          "proposition": "Creator discusses acceleration of Cloudflare target to 2027.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "06:26 (386s), approximate machine transcript",
+          "assessment": "Creator-attributed interpretation or recommendation; compare with separately dated documents.",
+          "limits": "Provider announced target, not completed migration.",
+          "references": [
+            "r79-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-c06",
+          "proposition": "Creator cautions against panic changes and advocates updates.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "03:48 (228s), approximate machine transcript",
+          "assessment": "Creator-attributed interpretation or recommendation; compare with separately dated documents.",
+          "limits": "Source recommendation, not a blanket instruction against credential rotation after confirmed compromise.",
+          "references": [
+            "r79-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-c07",
+          "proposition": "Creator warns of fraudulent upgrade notices.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "04:10 (250s), approximate machine transcript",
+          "assessment": "Creator-attributed interpretation or recommendation; compare with separately dated documents.",
+          "limits": "Prospective scam risk, not evidence of prevalence.",
+          "references": [
+            "r79-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-c08",
+          "proposition": "Creator recommends unique passwords and multifactor authentication.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "04:42 (282s), approximate machine transcript",
+          "assessment": "Creator-attributed interpretation or recommendation; compare with separately dated documents.",
+          "limits": "Editorial recommendation prefers phishing-resistant authentication where supported.",
+          "references": [
+            "r79-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-c09",
+          "proposition": "Creator recommends asking vendors about plans.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "05:01 (301s), approximate machine transcript",
+          "assessment": "Creator-attributed interpretation or recommendation; compare with separately dated documents.",
+          "limits": "Practical recommendation, not current vendor qualification.",
+          "references": [
+            "r79-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-e01",
+          "proposition": "Nine companies endorse expedited NIST PQC migration; no algorithm-specific finding.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Dated public document; see source register",
+          "assessment": "The named source documents this scoped statement or report; no independent reproduction implied.",
+          "limits": "Joint industry endorsement; not independent cryptanalysis.",
+          "references": [
+            "r79-e01"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-e02",
+          "proposition": "Disclosed discoveries affect some cryptography; official assessment is no immediate widespread threat.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Dated public document; see source register",
+          "assessment": "The named source documents this scoped statement or report; no independent reproduction implied.",
+          "limits": "Government assessment; technical details not disclosed.",
+          "references": [
+            "r79-e02"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-e03",
+          "proposition": "National Security Systems owners and vendors urged to accelerate PQC.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Dated public document; see source register",
+          "assessment": "The named source documents this scoped statement or report; no independent reproduction implied.",
+          "limits": "Scoped audience; not universal legal deadline.",
+          "references": [
+            "r79-e03"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-e04",
+          "proposition": "Researchers using unreleased models separately discovered pre-existing mathematical weaknesses; providers report NIST PQ standards unaffected and no immediate public threat; own migration targeted first half 2027.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Dated public document; see source register",
+          "assessment": "The named source documents this scoped statement or report; no independent reproduction implied.",
+          "limits": "Single joint evidence family; methods and exact timing withheld, no independent replication or completion.",
+          "references": [
+            "r79-e04"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-e05",
+          "proposition": "Initial standardized ML-KEM key establishment, ML-DSA and SLH-DSA signatures.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Dated public document; see source register",
+          "assessment": "The named source documents this scoped statement or report; no independent reproduction implied.",
+          "limits": "Standards define mechanisms, not blanket implementation immunity.",
+          "references": [
+            "r79-e05"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-e06",
+          "proposition": "73% human browser connections use PQ encryption; classical certificates remain; full migration target moved 2029 to 2027.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Dated public document; see source register",
+          "assessment": "The named source documents this scoped statement or report; no independent reproduction implied.",
+          "limits": "Provider-specific denominator, announced goals, not all Internet or completed authentication migration.",
+          "references": [
+            "r79-e06"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-e07",
+          "proposition": "Final transition roadmap for public-key algorithms.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Dated public document; see source register",
+          "assessment": "The named source documents this scoped statement or report; no independent reproduction implied.",
+          "limits": "Technical guidance; organizational scope and dependencies vary.",
+          "references": [
+            "r79-e07"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-e08",
+          "proposition": "Inventory includes algorithms, protocols, key metadata, certificates and dependencies, not secret key material.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Dated public document; see source register",
+          "assessment": "The named source documents this scoped statement or report; no independent reproduction implied.",
+          "limits": "Guidance last updated Nov 5; not a claim of GhostMesh implementation.",
+          "references": [
+            "r79-e08"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-e09",
+          "proposition": "Observed Q2 case of agent-assisted credential campaign organized and executed in under six hours.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Dated public document; see source register",
+          "assessment": "The named source documents this scoped statement or report; no independent reproduction implied.",
+          "limits": "One observed case, not a typical duration, not global incident count.",
+          "references": [
+            "r79-e09"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-e10",
+          "proposition": "Observed agentic frameworks in intrusions; operational speed may trade against stealth.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Dated public document; see source register",
+          "assessment": "The named source documents this scoped statement or report; no independent reproduction implied.",
+          "limits": "Vendor telemetry and response engagements, not population-wide estimate; related GTIG family.",
+          "references": [
+            "r79-e10"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-e11",
+          "proposition": "AI magnifies offense and assists defense; evaluation challenges, policy options for authorization and fallback.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Dated public document; see source register",
+          "assessment": "The named source documents this scoped statement or report; no independent reproduction implied.",
+          "limits": "Review and expert evidence, not independent count of all AI incidents.",
+          "references": [
+            "r79-e11"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-e12",
+          "proposition": "Advisory describes campaigns since at least October and recommends less exposure, scoped credentials, rapid containment and independent authorization.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Dated public document; see source register",
+          "assessment": "The named source documents this scoped statement or report; no independent reproduction implied.",
+          "limits": "Official reporting, no full incident denominator or attribution to unreleased models.",
+          "references": [
+            "r79-e12"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-a01",
+          "proposition": "Two independent defensive clocks: cryptographic migration lead time and operational containment delay.",
+          "kind": "editorial-proposal",
+          "status": "unverified",
+          "sourceLocation": "GhostMesh original editorial synthesis",
+          "assessment": "Proposed control or evaluation criterion, not an observed estate result.",
+          "limits": "Conceptual architecture, no predictive risk probability.",
+          "references": [
+            "r79-e02",
+            "r79-e09",
+            "r79-e12"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-a02",
+          "proposition": "Separate observation, reasoning, authorization and execution, with protected evidence and recoverable containment.",
+          "kind": "editorial-proposal",
+          "status": "unverified",
+          "sourceLocation": "GhostMesh original editorial synthesis",
+          "assessment": "Proposed control or evaluation criterion, not an observed estate result.",
+          "limits": "No deployment or verified control claim.",
+          "references": [
+            "r79-e11",
+            "r79-e12"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-a03",
+          "proposition": "Measure exposure inventory coverage, authentication, remediation age, containment, restoration and crypto migration coverage.",
+          "kind": "editorial-proposal",
+          "status": "unverified",
+          "sourceLocation": "GhostMesh original editorial synthesis",
+          "assessment": "Proposed control or evaluation criterion, not an observed estate result.",
+          "limits": "All actual GhostMesh baseline values remain unknown in this Reader.",
+          "references": [
+            "r79-e07",
+            "r79-e08",
+            "r79-e12"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        },
+        {
+          "id": "r79-a04",
+          "proposition": "Use risk-based validated changes and time-limited compensating controls for regulated systems.",
+          "kind": "editorial-proposal",
+          "status": "unverified",
+          "sourceLocation": "GhostMesh original editorial synthesis",
+          "assessment": "Proposed control or evaluation criterion, not an observed estate result.",
+          "limits": "Not a claim of compliance or a universal regulatory deadline.",
+          "references": [
+            "r79-e07",
+            "r79-e11"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-06"
+        }
+      ],
+      "references": [
+        {
+          "id": "r79-video",
+          "title": "AI Just Changed the Rules of the Internet.",
+          "author": "Nate Herk",
+          "publisher": "Nate Herk",
+          "url": "https://www.youtube.com/watch?v=csuqL67z0iE",
+          "publicationDate": "2026-12-03",
+          "datePrecision": "day",
+          "dateNote": "Publication or documented update date.",
+          "eventDate": null,
+          "location": "Original video",
+          "sourceType": "primary-creator-video",
+          "independence": "Creator interpretation; machine transcript is attribution aid, not independent confirmation.",
+          "evidenceFamily": "r79-video",
+          "checkedAt": "2026-12-06T15:11:14Z"
+        },
+        {
+          "id": "r79-e01",
+          "title": "Joint statement on transition to post-quantum cryptography",
+          "author": "Nine participating technology companies",
+          "publisher": "Nine participating technology companies",
+          "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+          "publicationDate": "2026-12-02",
+          "datePrecision": "day",
+          "dateNote": "Publication or documented update date.",
+          "eventDate": null,
+          "location": "Dated public statement, standard or report",
+          "sourceType": "primary-documentation",
+          "independence": "Joint industry endorsement; not independent cryptanalysis.",
+          "evidenceFamily": "r79-industry",
+          "checkedAt": "2026-12-06T15:11:14Z"
+        },
+        {
+          "id": "r79-e02",
+          "title": "Joint statement on recent cryptographic and cybersecurity advances",
+          "author": "ONCD, NSA, CISA",
+          "publisher": "ONCD, NSA, CISA",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/",
+          "publicationDate": "2026-12-02",
+          "datePrecision": "day",
+          "dateNote": "Publication or documented update date.",
+          "eventDate": null,
+          "location": "Dated public statement, standard or report",
+          "sourceType": "primary-documentation",
+          "independence": "Government assessment; technical details not disclosed.",
+          "evidenceFamily": "r79-government",
+          "checkedAt": "2026-12-06T15:11:14Z"
+        },
+        {
+          "id": "r79-e03",
+          "title": "NSA advises immediate transition to PQC",
+          "author": "NSA",
+          "publisher": "NSA",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+          "publicationDate": "2026-12-02",
+          "datePrecision": "day",
+          "dateNote": "Publication or documented update date.",
+          "eventDate": null,
+          "location": "Dated public statement, standard or report",
+          "sourceType": "primary-documentation",
+          "independence": "Scoped audience; not universal legal deadline.",
+          "evidenceFamily": "r79-nss",
+          "checkedAt": "2026-12-06T15:11:14Z"
+        },
+        {
+          "id": "r79-e04",
+          "title": "Joint statement on recent advances in cryptography",
+          "author": "OpenAI and Anthropic",
+          "publisher": "OpenAI and Anthropic",
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+          "publicationDate": "2026-12-05",
+          "datePrecision": "day",
+          "dateNote": "Publication or documented update date.",
+          "eventDate": null,
+          "location": "Dated public statement, standard or report",
+          "sourceType": "primary-documentation",
+          "independence": "Single joint evidence family; methods and exact timing withheld, no independent replication or completion.",
+          "evidenceFamily": "r79-labs",
+          "checkedAt": "2026-12-06T15:11:14Z"
+        },
+        {
+          "id": "r79-e05",
+          "title": "Post-quantum cryptography FIPS approved",
+          "author": "NIST",
+          "publisher": "NIST",
+          "url": "https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved/",
+          "publicationDate": "2024-08-13",
+          "datePrecision": "day",
+          "dateNote": "Publication or documented update date.",
+          "eventDate": null,
+          "location": "Dated public statement, standard or report",
+          "sourceType": "primary-documentation",
+          "independence": "Standards define mechanisms, not blanket implementation immunity.",
+          "evidenceFamily": "r79-fips",
+          "checkedAt": "2026-12-06T15:11:14Z"
+        },
+        {
+          "id": "r79-e06",
+          "title": "Cloudflare will be fully post-quantum in 2027",
+          "author": "Cloudflare",
+          "publisher": "Cloudflare",
+          "url": "https://blog.cloudflare.com/project-quantum-leap/",
+          "publicationDate": "2026-12-03",
+          "datePrecision": "day",
+          "dateNote": "Publication or documented update date.",
+          "eventDate": null,
+          "location": "Dated public statement, standard or report",
+          "sourceType": "primary-documentation",
+          "independence": "Provider-specific denominator, announced goals, not all Internet or completed authentication migration.",
+          "evidenceFamily": "r79-cf",
+          "checkedAt": "2026-12-06T15:11:14Z"
+        },
+        {
+          "id": "r79-e07",
+          "title": "Transition to post-quantum cryptography standards",
+          "author": "NIST",
+          "publisher": "NIST",
+          "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+          "publicationDate": "2026-10-27",
+          "datePrecision": "day",
+          "dateNote": "Publication or documented update date.",
+          "eventDate": null,
+          "location": "Dated public statement, standard or report",
+          "sourceType": "primary-documentation",
+          "independence": "Technical guidance; organizational scope and dependencies vary.",
+          "evidenceFamily": "r79-ir8547",
+          "checkedAt": "2026-12-06T15:11:14Z"
+        },
+        {
+          "id": "r79-e08",
+          "title": "Migration to post-quantum cryptography FAQ",
+          "author": "NIST NCCoE",
+          "publisher": "NIST NCCoE",
+          "url": "https://pages.nist.gov/nccoe-migration-post-quantum-cryptography/",
+          "publicationDate": "2026-11-05",
+          "datePrecision": "day",
+          "dateNote": "Publication or documented update date.",
+          "eventDate": null,
+          "location": "Dated public statement, standard or report",
+          "sourceType": "primary-documentation",
+          "independence": "Guidance last updated Nov 5; not a claim of GhostMesh implementation.",
+          "evidenceFamily": "r79-inventory",
+          "checkedAt": "2026-12-06T15:11:14Z"
+        },
+        {
+          "id": "r79-e09",
+          "title": "From Prompting to Autonomy",
+          "author": "Google Threat Intelligence Group",
+          "publisher": "Google Threat Intelligence Group",
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai",
+          "publicationDate": "2026-09-08",
+          "datePrecision": "day",
+          "dateNote": "Publication or documented update date.",
+          "eventDate": null,
+          "location": "Dated public statement, standard or report",
+          "sourceType": "primary-documentation",
+          "independence": "One observed case, not a typical duration, not global incident count.",
+          "evidenceFamily": "r79-gtig",
+          "checkedAt": "2026-12-06T15:11:14Z"
+        },
+        {
+          "id": "r79-e10",
+          "title": "Agentic Threat Activity Crosses a Significant Threshold",
+          "author": "Google Threat Intelligence Group and Mandiant",
+          "publisher": "Google Threat Intelligence Group and Mandiant",
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold",
+          "publicationDate": "2026-11-16",
+          "datePrecision": "day",
+          "dateNote": "Publication or documented update date.",
+          "eventDate": null,
+          "location": "Dated public statement, standard or report",
+          "sourceType": "primary-documentation",
+          "independence": "Vendor telemetry and response engagements, not population-wide estimate; related GTIG family.",
+          "evidenceFamily": "r79-gtig",
+          "checkedAt": "2026-12-06T15:11:14Z"
+        },
+        {
+          "id": "r79-e11",
+          "title": "AI and Cybersecurity: Technologies Can Magnify Cyberattacks and Enhance Cyber Defense",
+          "author": "GAO",
+          "publisher": "GAO",
+          "url": "https://www.gao.gov/products/gao-27-108458",
+          "publicationDate": "2026-11-20",
+          "datePrecision": "day",
+          "dateNote": "Publication or documented update date.",
+          "eventDate": null,
+          "location": "Dated public statement, standard or report",
+          "sourceType": "primary-documentation",
+          "independence": "Review and expert evidence, not independent count of all AI incidents.",
+          "evidenceFamily": "r79-gao",
+          "checkedAt": "2026-12-06T15:11:14Z"
+        },
+        {
+          "id": "r79-e12",
+          "title": "Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector",
+          "author": "FBI IC3",
+          "publisher": "FBI IC3",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205",
+          "publicationDate": "2026-12-05",
+          "datePrecision": "day",
+          "dateNote": "Publication or documented update date.",
+          "eventDate": null,
+          "location": "Dated public statement, standard or report",
+          "sourceType": "primary-documentation",
+          "independence": "Official reporting, no full incident denominator or attribution to unreleased models.",
+          "evidenceFamily": "r79-fbi",
+          "checkedAt": "2026-12-06T15:11:14Z"
+        }
+      ],
+      "relationships": [
+        {
+          "target": "reader:the-key-was-the-boundary",
+          "type": "companion",
+          "reason": "Credential authority and credential exposure are distinct from model capability.",
+          "provenance": [
+            "/the-locks-still-hold-the-clock-has-changed/",
+            "/the-key-was-the-boundary/"
+          ],
+          "basis": "curated-editorial-comparison",
+          "direction": "outgoing"
+        },
+        {
+          "target": "reader:the-scan-never-reached-the-login",
+          "type": "companion",
+          "reason": "A security tool run is not proof of coverage or a verified defensive outcome.",
+          "provenance": [
+            "/the-locks-still-hold-the-clock-has-changed/",
+            "/the-scan-never-reached-the-login/"
+          ],
+          "basis": "curated-editorial-comparison",
+          "direction": "outgoing"
+        },
+        {
+          "target": "reader:the-stop-button-is-outside-the-chat",
+          "type": "companion",
+          "reason": "Containment needs independent enforceable authority outside the model.",
+          "provenance": [
+            "/the-locks-still-hold-the-clock-has-changed/",
+            "/the-stop-button-is-outside-the-chat/"
+          ],
+          "basis": "curated-editorial-comparison",
+          "direction": "outgoing"
+        }
+      ],
+      "relationshipDisposition": "Three directed Reader comparisons and one SharePlane Work; editorial context, not corroboration.",
+      "relationshipReview": {
+        "reviewedAt": "2026-12-06",
+        "reviewedCatalogSize": 78,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:the-key-was-the-boundary",
+          "reader:the-scan-never-reached-the-login",
+          "reader:the-stop-button-is-outside-the-chat"
+        ],
+        "rationale": "All 78 Reader titles screened. Four security-related articles verified against accepted source and canonical live projection; selected three covering credential scope, assessment evidence and enforceable containment. Inbox boundary overlaps the authority comparison."
+      },
+      "sharePlaneRelationships": [
+        {
+          "title": "Intelligence Has No Fixed Address",
+          "url": "https://shareplane.malott.ai/artifacts/intelligence-has-no-fixed-address/",
+          "type": "companion",
+          "reason": "Separates authoritative state from execution location; security policy must remain enforceable regardless of which model or device performs analysis.",
+          "basis": "curated-editorial-comparison"
+        }
+      ],
+      "sharePlaneReview": {
+        "reviewedAt": "2026-12-06",
+        "decision": "linked",
+        "rationale": "Screened public corpus of 120 Works. Work 120 canonical live bytes match its owner-approved release. More directly related authority essay excluded because current served bytes did not match the retained approved entry hash."
+      },
+      "review": {
+        "status": "pending",
+        "summary": "Provisional complete-edition candidate pending independent review and owner publication decision."
+      },
+      "revisionHistory": [],
+      "editorialOrder": 78,
+      "variant": "editorial",
+      "accent": "violet",
+      "archiveCall": {
+        "label": "Measure the clocks",
+        "text": "Reconcile existing exposure, identity, containment, recovery and cryptographic dependencies; prioritize verified improvement rather than a new platform."
+      },
+      "editorialDepth": {
+        "schemaVersion": 1,
+        "receiptPath": "content/editorial-depth/the-locks-still-hold-the-clock-has-changed.json"
+      },
+      "legacyReceipt": {
+        "schema": "ghostmesh-reader-receipt-v2",
+        "source": {
+          "url": "https://www.youtube.com/watch?v=csuqL67z0iE",
+          "videoId": "csuqL67z0iE"
+        },
+        "custody": {
+          "status": "qualified-private-pack-verified",
+          "note": "Closed private ReasonPack verified; source caption acquisition unavailable, existing CUDA transcription fallback. No listening certification."
+        },
+        "reasonPack": {
+          "schema": "ghostmesh-reasoning-pack-v1",
+          "verification": "pass",
+          "manifestSha256": "6e62e9253271608c1e624e352f619ea15a59e33570b937181ebbc4abf6ba2703",
+          "transcription": "Local large-v3 Whisper CUDA, 181 timed cues; source caption HTTP429 and audio normalization warning retained as limitations.",
+          "publicationBoundary": "Original analysis, public source links and sanitized receipts only."
+        },
+        "sourceInspection": {
+          "method": "Verified retained pack, inspected approximate timed transcript, nine timed claims, twelve external and four editorial claims.",
+          "transcriptSha256": "e9938944f50846baa01e3f9a70fca8d907dbfab045c376f5aa5b1e4147a70ed0",
+          "caveat": "No independent listening or visual source certification; no cryptanalytic replay, no local security inventory or baseline measurements.",
+          "publicationBoundary": "No raw media, transcript, private paths, credentials or attack procedures."
+        },
+        "editorialStatus": "PROVISIONAL_PENDING_INDEPENDENT_REVIEW_AND_OWNER_DECISION"
+      }
     }
   ],
-  "featuredId": "reader:the-whole-machine-is-the-accelerator"
+  "featuredId": "reader:the-locks-still-hold-the-clock-has-changed"
 }
