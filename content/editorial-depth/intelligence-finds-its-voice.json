@@ -183,8 +183,12 @@
   },
   "independentCorroboration": "none",
   "ownerDecision": {
-    "pullNumber": 245,
-    "commentId": null
+    "kind": "conversation",
+    "owner": "Tony Malott",
+    "approval": "December 5, 2026 PT: after reviewing the immutable qualified Reader 77 preview at PR #245 head 7512936000b1fb7b19c1952dc8f65e242f511134, Tony explicitly approved publication: I approve it. Then we will feed you 78 right after. This authorizes the normal protected merge and canonical Cloudflare production release of the unchanged reviewed article.",
+    "approvalDate": "2026-12-05",
+    "articleSha256": "84b19766b9aedc18f48c3a444e0006e7e057d3705c203842936c7c6895240fbf",
+    "evidenceRevision": "d63536e830df8d975a2b1ce2fc748b0bcaea5c6888d53ed8fe49fff0de48247f"
   },
   "decision": "accept",
   "gaps": [
