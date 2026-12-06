@@ -1348,7 +1348,7 @@
           "direction": "outgoing"
         }
       ],
-      "relationshipDisposition": "Three directed Reader comparisons and one SharePlane Work; editorial context, not corroboration.",
+      "relationshipDisposition": "Three directed Reader comparisons and two complementary SharePlane Works; editorial context, not corroboration.",
       "relationshipReview": {
         "reviewedAt": "2026-12-06",
         "reviewedCatalogSize": 78,
@@ -1358,21 +1358,28 @@
           "reader:the-scan-never-reached-the-login",
           "reader:the-stop-button-is-outside-the-chat"
         ],
-        "rationale": "All 78 Reader titles screened. Four security-related articles verified against accepted source and canonical live projection; selected three covering credential scope, assessment evidence and enforceable containment. Inbox boundary overlaps the authority comparison."
+        "rationale": "All 78 Reader titles screened. Four security-related articles verified against accepted source and canonical live projection; selected three covering credential scope, assessment evidence and enforceable containment. Inbox boundary overlaps the authority comparison. Recent-use screen across all 78 preceding Readers confirmed that these three are not repeated among the preceding six. Retained for distinct credential, assessment coverage and containment implications rather than rank alone."
       },
       "sharePlaneRelationships": [
         {
-          "title": "Intelligence Has No Fixed Address",
-          "url": "https://shareplane.malott.ai/artifacts/intelligence-has-no-fixed-address/",
-          "type": "companion",
-          "reason": "Separates authoritative state from execution location; security policy must remain enforceable regardless of which model or device performs analysis.",
+          "title": "The Distance Between Knowing and Doing Is Collapsing",
+          "url": "https://shareplane.malott.ai/artifacts/the-distance-between-knowing-and-doing-is-collapsing/",
+          "type": "foundation",
+          "reason": "AI reduces the cognitive and coordination friction between information and action; this Work explains why a faster adversary changes the operational response clock even without novel exploit knowledge.",
+          "basis": "curated-editorial-comparison"
+        },
+        {
+          "title": "Let Intelligence Be Messy. Make Authority Boring.",
+          "url": "https://shareplane.malott.ai/artifacts/let-intelligence-be-messy-make-authority-boring/",
+          "type": "informs architecture",
+          "reason": "Independent authority enforcement, bounded capabilities, revocation and deterministic admission provide the defensive counterpart to faster AI reasoning without assuming reliable model behavior.",
           "basis": "curated-editorial-comparison"
         }
       ],
       "sharePlaneReview": {
         "reviewedAt": "2026-12-06",
         "decision": "linked",
-        "rationale": "Screened public corpus of 120 Works. Work 120 canonical live bytes match its owner-approved release. More directly related authority essay excluded because current served bytes did not match the retained approved entry hash."
+        "rationale": "Full 120-Work corpus screened with relevance and recent-use shortlist plus editorial review of security-specific candidates. Two complementary Works replace the repeated Work 120. Current served editions reconcile byte-for-byte to their owner-approved immutable releases except one canonical Open Graph URL tag each; original approval and verified historical deployment receipts were checked. The connections are editorial comparisons, not incident corroboration."
       },
       "review": {
         "status": "accepted",

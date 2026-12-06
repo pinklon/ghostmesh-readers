@@ -4,10 +4,10 @@
   "sourceId": "csuqL67z0iE",
   "sourceDigest": "8cf72867e38cb0ea10f8803927cd0e2e669e6180bdc6ed83729b83c2533a9255",
   "sourceAidSha256": "6e62e9253271608c1e624e352f619ea15a59e33570b937181ebbc4abf6ba2703",
-  "articleSha256": "1fbcc5dcdb3a7cbc4db6501cf64a0fb65c3f361ac30a5441268030f3be887041",
+  "articleSha256": "e9f0004c693414c5d8e8766a018d6531aac9e8aa84f89ba9839a72b7ffeb8133",
   "evidenceRevision": "32ef5f05321e9d20f5e076e582536e2596710775dc2ee477a9a2294e6a6b6eff",
   "sourceMapEvidenceSha256": "30edb77f0cab447eee88dcc73de3813fbbb6a0cc2b46b16d20ea6e8aae7bb439",
-  "reviewEvidenceSha256": "5cab81d879da06a0363e0a1eb3aa898cbcc62dcee2a219647c7fcd1754191893",
+  "reviewEvidenceSha256": "e139fd09c8db7e140ec29d80664454f9c80c0d779a3e851b0a47ce74d8996ad0",
   "candidateAuthor": "segfault",
   "complexity": {
     "tier": "extended",
@@ -151,7 +151,7 @@
       "rationale": "No independent cryptanalysis, complete AI incident population, or measured GhostMesh security posture; provider timelines are announced targets."
     }
   ],
-  "decisionRationale": "Independent source/editorial/privacy review and focused milestone correction acceptance retained. Owner publication decision pending.",
-  "assessedAt": "2026-12-06T15:15:37Z",
-  "presentationMarkupSha256": "20210dc72ad87a944e0089daf17c2a593cd6515c89df3a2eed4741b574a8d246"
+  "decisionRationale": "Independent source/editorial/privacy review and focused milestone correction acceptance retained. Owner publication decision pending. Focused independent revision review accepted the visual and relationship refinement. No publication approval.",
+  "assessedAt": "2026-12-06T16:10:21Z",
+  "presentationMarkupSha256": "d3c9b9ce3724783c2f8de80f34db99036f9bde2719f6c81fe4d2a1e3313e0646"
 }
