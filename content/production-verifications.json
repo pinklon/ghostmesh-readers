@@ -166,5 +166,17 @@
       "sitemap-http-200",
       "claim-register-http-200"
     ]
+  },
+  "the-locks-still-hold-the-clock-has-changed": {
+    "mergeCommit": "93ebc8c50978c9c519a876d3c72d5e57c1a0f6da",
+    "url": "https://readers.ghostmesh.ai/the-locks-still-hold-the-clock-has-changed/",
+    "verifiedAt": "2026-12-06T16:49:52Z",
+    "checks": [
+      "article-http-200",
+      "receipt-http-200",
+      "catalog-http-200",
+      "sitemap-http-200",
+      "claim-register-http-200"
+    ]
   }
 }
