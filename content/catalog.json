@@ -27130,7 +27130,642 @@
         },
         "editorialStatus": "INDEPENDENT_ACCEPTED_PENDING_OWNER_PUBLICATION_DECISION"
       }
+    },
+    {
+      "id": "reader:intelligence-finds-its-voice",
+      "slug": "intelligence-finds-its-voice",
+      "title": "Intelligence Finds Its Voice",
+      "category": "AI & Technology",
+      "tags": [
+        "voice-ai",
+        "multimodal",
+        "agentic-work",
+        "interfaces",
+        "evaluation"
+      ],
+      "entities": [],
+      "source": {
+        "platform": "YouTube",
+        "url": "https://www.youtube.com/watch?v=fEq_UxAnMVg",
+        "videoId": "fEq_UxAnMVg",
+        "title": "Voice AI is getting too good",
+        "creator": "Greg Isenberg",
+        "mediaAspect": "16:9",
+        "durationSeconds": 2793,
+        "uploadDate": "2026-12-03",
+        "dateNote": "Original creator chapter starts; timed claim anchors are approximate.",
+        "captionType": "Local large-v3 Whisper CUDA, 559 initial timed cues; six corrected intervals; residual unreliable passages excluded. Not listening-certified.",
+        "creatorChapters": [
+          {
+            "atSeconds": 0,
+            "label": "Intro"
+          },
+          {
+            "atSeconds": 138,
+            "label": "Why Voice AI Is at a Tipping Point"
+          },
+          {
+            "atSeconds": 355,
+            "label": "What Changed in the Last Four Months"
+          },
+          {
+            "atSeconds": 579,
+            "label": "The Voice AI Stack"
+          },
+          {
+            "atSeconds": 812,
+            "label": "Google’s AI Voice Models"
+          },
+          {
+            "atSeconds": 997,
+            "label": "Build 1: Google AI Studio"
+          },
+          {
+            "atSeconds": 1070,
+            "label": "Build 2: Live API With a Coding Agent"
+          },
+          {
+            "atSeconds": 1154,
+            "label": "Build 3: A Real Phone Number"
+          },
+          {
+            "atSeconds": 1205,
+            "label": "GitHub Repos and Skills"
+          },
+          {
+            "atSeconds": 1281,
+            "label": "MCPs for Voice AI"
+          },
+          {
+            "atSeconds": 1349,
+            "label": "4 Steps to Start Building"
+          },
+          {
+            "atSeconds": 1376,
+            "label": "Open Voice Models on Your Own Computer"
+          },
+          {
+            "atSeconds": 1435,
+            "label": "Decision Models"
+          },
+          {
+            "atSeconds": 1694,
+            "label": "6 Lessons from Real Voice Agents"
+          },
+          {
+            "atSeconds": 1957,
+            "label": "Finding Customers"
+          },
+          {
+            "atSeconds": 2138,
+            "label": "My Four-Question Framework"
+          },
+          {
+            "atSeconds": 2232,
+            "label": "Startup Idea 1: AI Secret Shopper"
+          },
+          {
+            "atSeconds": 2378,
+            "label": "Growing the Secret Shopper"
+          },
+          {
+            "atSeconds": 2478,
+            "label": "Startup Idea 2: Camera-Based Repair Triage"
+          },
+          {
+            "atSeconds": 2573,
+            "label": "Selling Through Receptionist Companies"
+          },
+          {
+            "atSeconds": 2703,
+            "label": "Closing Thoughts"
+          }
+        ]
+      },
+      "published": "2026-12-05",
+      "updated": "2026-12-06T01:35:47Z",
+      "overview": "Isenberg surveys realtime voice models, layered voice stacks, tool-enabled prototypes, realistic voice-agent evaluation and two narrow business ideas.",
+      "whyItMatters": "Spoken interaction can reduce the effort of reaching intelligence when a screen or keyboard is inconvenient. The useful measure is completed work, not a convincing voice.",
+      "ghostMeshTakeaway": "Add conversational access to existing capabilities; begin with one read-only briefing and compare voice against text. Reuse persistent context, evidence and authority rather than building another assistant estate.",
+      "verdict": "Worth studying",
+      "architectureImpact": "experiment recommended",
+      "falsification": "Compare a bounded read-only voice briefing against text using task accuracy, audible acknowledgement latency, completion latency, interruption recovery, evidence links and total cost. Retain the simpler interface if value is absent.",
+      "evidenceState": "mixed-creator-reports-vendor-documentation-and-editorial-inference",
+      "freshness": "Original source metadata, retained machine transcript and six external references checked December 5, 2026. Residual transcript defects excluded; no independent listening or outcome reproduction.",
+      "lastEvidenceChecked": "2026-12-06T01:35:47Z",
+      "claims": [
+        {
+          "id": "r77-c01",
+          "proposition": "Presenter describes opportunity cost of unanswered calls; revenue loss is not guaranteed.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "03:02 (182s), approximate machine transcript",
+          "assessment": "Creator statement or recommendation, mapped to inspected approximate source cue.",
+          "limits": "Approximate machine transcript or creator chapter anchor; reported proposal or recommendation, not independently reproduced.",
+          "references": [
+            "r77-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-05"
+        },
+        {
+          "id": "r77-c02",
+          "proposition": "Voice stack separates recognition, reasoning, synthesis, realtime transport and managed interfaces.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "09:43 (583s), approximate machine transcript",
+          "assessment": "Creator statement or recommendation, mapped to inspected approximate source cue.",
+          "limits": "Approximate machine transcript or creator chapter anchor; reported proposal or recommendation, not independently reproduced.",
+          "references": [
+            "r77-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-05"
+        },
+        {
+          "id": "r77-c03",
+          "proposition": "Presenter identifies realistic simulated calls as a distinct evaluation discipline.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "12:14 (734s), approximate machine transcript",
+          "assessment": "Creator statement or recommendation, mapped to inspected approximate source cue.",
+          "limits": "Approximate machine transcript or creator chapter anchor; reported proposal or recommendation, not independently reproduced.",
+          "references": [
+            "r77-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-05"
+        },
+        {
+          "id": "r77-c04",
+          "proposition": "AI Studio is the first suggested prototype route.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "16:37 (997s), approximate machine transcript",
+          "assessment": "Creator statement or recommendation, mapped to inspected approximate source cue.",
+          "limits": "Approximate machine transcript or creator chapter anchor; reported proposal or recommendation, not independently reproduced.",
+          "references": [
+            "r77-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-05"
+        },
+        {
+          "id": "r77-c05",
+          "proposition": "The second route connects voice to application tools.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "17:52 (1072s), approximate machine transcript",
+          "assessment": "Creator statement or recommendation, mapped to inspected approximate source cue.",
+          "limits": "Approximate machine transcript or creator chapter anchor; reported proposal or recommendation, not independently reproduced.",
+          "references": [
+            "r77-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-05"
+        },
+        {
+          "id": "r77-c06",
+          "proposition": "The third route adds a telephone endpoint.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "19:14 (1154s), approximate machine transcript",
+          "assessment": "Creator statement or recommendation, mapped to inspected approximate source cue.",
+          "limits": "Approximate machine transcript or creator chapter anchor; reported proposal or recommendation, not independently reproduced.",
+          "references": [
+            "r77-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-05"
+        },
+        {
+          "id": "r77-c07",
+          "proposition": "Reuse existing working starter examples rather than blank-canvas development.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "22:30 (1350s), approximate machine transcript",
+          "assessment": "Creator statement or recommendation, mapped to inspected approximate source cue.",
+          "limits": "Approximate machine transcript or creator chapter anchor; reported proposal or recommendation, not independently reproduced.",
+          "references": [
+            "r77-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-05"
+        },
+        {
+          "id": "r77-c08",
+          "proposition": "Use short speech and one question at a time.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "28:51 (1731s), approximate machine transcript",
+          "assessment": "Creator statement or recommendation, mapped to inspected approximate source cue.",
+          "limits": "Approximate machine transcript or creator chapter anchor; reported proposal or recommendation, not independently reproduced.",
+          "references": [
+            "r77-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-05"
+        },
+        {
+          "id": "r77-c09",
+          "proposition": "Explain real delays rather than leaving unexplained silence.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "29:19 (1759s), approximate machine transcript",
+          "assessment": "Creator statement or recommendation, mapped to inspected approximate source cue.",
+          "limits": "Approximate machine transcript or creator chapter anchor; reported proposal or recommendation, not independently reproduced.",
+          "references": [
+            "r77-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-05"
+        },
+        {
+          "id": "r77-c10",
+          "proposition": "Read back key details and use domain vocabulary.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "30:16 (1816s), approximate machine transcript",
+          "assessment": "Creator statement or recommendation, mapped to inspected approximate source cue.",
+          "limits": "Approximate machine transcript or creator chapter anchor; reported proposal or recommendation, not independently reproduced.",
+          "references": [
+            "r77-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-05"
+        },
+        {
+          "id": "r77-c11",
+          "proposition": "Test realistic audio conditions and simulated interactions.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "31:05 (1865s), approximate machine transcript",
+          "assessment": "Creator statement or recommendation, mapped to inspected approximate source cue.",
+          "limits": "Approximate machine transcript or creator chapter anchor; reported proposal or recommendation, not independently reproduced.",
+          "references": [
+            "r77-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-05"
+        },
+        {
+          "id": "r77-c12",
+          "proposition": "Presenter recounts a team removing fake typing noise after trust concerns.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "32:00 (1920s), approximate machine transcript",
+          "assessment": "Creator statement or recommendation, mapped to inspected approximate source cue.",
+          "limits": "Approximate machine transcript or creator chapter anchor; reported proposal or recommendation, not independently reproduced.",
+          "references": [
+            "r77-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-05"
+        },
+        {
+          "id": "r77-c13",
+          "proposition": "Filter opportunities by existing speech use, cost of failure, narrow goal and durable result destination.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "35:39 (2139s), approximate machine transcript",
+          "assessment": "Creator statement or recommendation, mapped to inspected approximate source cue.",
+          "limits": "Approximate machine transcript or creator chapter anchor; reported proposal or recommendation, not independently reproduced.",
+          "references": [
+            "r77-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-05"
+        },
+        {
+          "id": "r77-c14",
+          "proposition": "Proposes a service-quality evaluation business, not proven adoption.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "37:13 (2233s), approximate machine transcript",
+          "assessment": "Creator statement or recommendation, mapped to inspected approximate source cue.",
+          "limits": "Approximate machine transcript or creator chapter anchor; reported proposal or recommendation, not independently reproduced.",
+          "references": [
+            "r77-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-05"
+        },
+        {
+          "id": "r77-c15",
+          "proposition": "Proposes camera-assisted repair triage, not proven outcomes.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "sourceLocation": "41:19 (2479s), approximate machine transcript",
+          "assessment": "Creator statement or recommendation, mapped to inspected approximate source cue.",
+          "limits": "Approximate machine transcript or creator chapter anchor; reported proposal or recommendation, not independently reproduced.",
+          "references": [
+            "r77-video"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-05"
+        },
+        {
+          "id": "r77-e01",
+          "proposition": "70M+ customer calls; 56% all, 65% over 15s, 71% over 30s reached a person. Sample-specific commercial benchmark.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Separate public reference",
+          "assessment": "The mapped public source documents this scoped claim; not independent GhostMesh performance evidence.",
+          "limits": "Primary documentation or commercial benchmark, not GhostMesh performance evidence.",
+          "references": [
+            "r77-invoca"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-05"
+        },
+        {
+          "id": "r77-e02",
+          "proposition": "Full-duplex voice with separately selected client-delegated backend. Application owns permissions and state.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Separate public reference",
+          "assessment": "The mapped public source documents this scoped claim; not independent GhostMesh performance evidence.",
+          "limits": "Primary documentation or commercial benchmark, not GhostMesh performance evidence.",
+          "references": [
+            "r77-live"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-05"
+        },
+        {
+          "id": "r77-e03",
+          "proposition": "Distinguishes full-duplex delegation, unified realtime and chained architecture.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Separate public reference",
+          "assessment": "The mapped public source documents this scoped claim; not independent GhostMesh performance evidence.",
+          "limits": "Primary documentation or commercial benchmark, not GhostMesh performance evidence.",
+          "references": [
+            "r77-architectures"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-05"
+        },
+        {
+          "id": "r77-e04",
+          "proposition": "Vendor describes live dialogue, visual grounding and background reasoning.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Separate public reference",
+          "assessment": "The mapped public source documents this scoped claim; not independent GhostMesh performance evidence.",
+          "limits": "Primary documentation or commercial benchmark, not GhostMesh performance evidence.",
+          "references": [
+            "r77-gemini38"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-05"
+        },
+        {
+          "id": "r77-e05",
+          "proposition": "Newer live audio family announced; target access and performance unmeasured.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Separate public reference",
+          "assessment": "The mapped public source documents this scoped claim; not independent GhostMesh performance evidence.",
+          "limits": "Primary documentation or commercial benchmark, not GhostMesh performance evidence.",
+          "references": [
+            "r77-gemini4"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-05"
+        },
+        {
+          "id": "r77-e06",
+          "proposition": "Documents endpointing, interruption, preemptive generation, and audio preprocessing.",
+          "kind": "documented-external-claim",
+          "status": "corroborated",
+          "sourceLocation": "Separate public reference",
+          "assessment": "The mapped public source documents this scoped claim; not independent GhostMesh performance evidence.",
+          "limits": "Primary documentation or commercial benchmark, not GhostMesh performance evidence.",
+          "references": [
+            "r77-turns"
+          ],
+          "counterevidence": [],
+          "asOf": "2026-12-05"
+        }
+      ],
+      "references": [
+        {
+          "id": "r77-video",
+          "title": "Voice AI is getting too good",
+          "author": "Greg Isenberg",
+          "publisher": "Greg Isenberg",
+          "url": "https://www.youtube.com/watch?v=fEq_UxAnMVg",
+          "publicationDate": "2026-12-03",
+          "datePrecision": "day",
+          "dateNote": "Original upload date.",
+          "eventDate": null,
+          "location": "Original video",
+          "sourceType": "primary-creator-video",
+          "independence": "Google-sponsored creator presentation; proposals and reported demonstrations are not independently reproduced.",
+          "evidenceFamily": "r77-video",
+          "checkedAt": "2026-12-06T01:35:47Z"
+        },
+        {
+          "id": "r77-invoca",
+          "title": "The Invoca Lead Conversion Benchmarks Report 2026",
+          "author": "Invoca",
+          "publisher": "Invoca",
+          "url": "https://www.invoca.com/reports/the-invoca-lead-conversion-benchmarks-report-2026",
+          "publicationDate": "2026-07",
+          "datePrecision": "month",
+          "dateNote": "Published date as stated by source.",
+          "eventDate": null,
+          "location": "Public source",
+          "sourceType": "commercial-benchmark",
+          "independence": "70M+ customer calls; 56% all, 65% over 15s, 71% over 30s reached a person. Sample-specific commercial benchmark.",
+          "evidenceFamily": "r77-invoca",
+          "checkedAt": "2026-12-06T01:35:47Z"
+        },
+        {
+          "id": "r77-live",
+          "title": "Getting started with GPT-Live",
+          "author": "OpenAI",
+          "publisher": "OpenAI",
+          "url": "https://developers.openai.com/api/docs/guides/live",
+          "publicationDate": "unknown",
+          "datePrecision": "unknown",
+          "dateNote": "Mutable documentation; publication date not established.",
+          "eventDate": null,
+          "location": "Public source",
+          "sourceType": "vendor-primary-documentation",
+          "independence": "Full-duplex voice with separately selected client-delegated backend. Application owns permissions and state.",
+          "evidenceFamily": "r77-openai",
+          "checkedAt": "2026-12-06T01:35:47Z"
+        },
+        {
+          "id": "r77-architectures",
+          "title": "Voice agents",
+          "author": "OpenAI",
+          "publisher": "OpenAI",
+          "url": "https://developers.openai.com/api/docs/guides/voice-agents",
+          "publicationDate": "unknown",
+          "datePrecision": "unknown",
+          "dateNote": "Mutable documentation; publication date not established.",
+          "eventDate": null,
+          "location": "Public source",
+          "sourceType": "vendor-primary-documentation",
+          "independence": "Distinguishes full-duplex delegation, unified realtime and chained architecture.",
+          "evidenceFamily": "r77-openai",
+          "checkedAt": "2026-12-06T01:35:47Z"
+        },
+        {
+          "id": "r77-gemini38",
+          "title": "Introducing Gemini 3.8 Live and 3.8 Live Extended Thinking",
+          "author": "Google",
+          "publisher": "Google",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-live-gemini-3-8-live-extended-thinking/",
+          "publicationDate": "2026-09-15",
+          "datePrecision": "day",
+          "dateNote": "Published date as stated by source.",
+          "eventDate": null,
+          "location": "Public source",
+          "sourceType": "vendor-primary-documentation",
+          "independence": "Vendor describes live dialogue, visual grounding and background reasoning.",
+          "evidenceFamily": "r77-google",
+          "checkedAt": "2026-12-06T01:35:47Z"
+        },
+        {
+          "id": "r77-gemini4",
+          "title": "Introducing Gemini 4 Live and Gemini 4 Live Translate",
+          "author": "Google",
+          "publisher": "Google",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+          "publicationDate": "2026-12-02",
+          "datePrecision": "day",
+          "dateNote": "Published date as stated by source.",
+          "eventDate": null,
+          "location": "Public source",
+          "sourceType": "vendor-primary-documentation",
+          "independence": "Newer live audio family announced; target access and performance unmeasured.",
+          "evidenceFamily": "r77-google",
+          "checkedAt": "2026-12-06T01:35:47Z"
+        },
+        {
+          "id": "r77-turns",
+          "title": "Turn-taking tuning",
+          "author": "LiveKit",
+          "publisher": "LiveKit",
+          "url": "https://docs.livekit.io/agents/logic/turns/tuning/",
+          "publicationDate": "unknown",
+          "datePrecision": "unknown",
+          "dateNote": "Mutable documentation; publication date not established.",
+          "eventDate": null,
+          "location": "Public source",
+          "sourceType": "vendor-primary-documentation",
+          "independence": "Documents endpointing, interruption, preemptive generation, and audio preprocessing.",
+          "evidenceFamily": "r77-livekit",
+          "checkedAt": "2026-12-06T01:35:47Z"
+        }
+      ],
+      "relationships": [
+        {
+          "target": "reader:persistence-is-not-autonomy",
+          "type": "companion",
+          "reason": "Persistent obligations and evidence outlive the conversational session.",
+          "provenance": [
+            "/intelligence-finds-its-voice/",
+            "/persistence-is-not-autonomy/"
+          ],
+          "basis": "curated-editorial-comparison",
+          "direction": "outgoing"
+        },
+        {
+          "target": "reader:autonomy-needs-an-interface",
+          "type": "companion",
+          "reason": "A shared entry point exposes specialist intelligence without duplicating its underlying work.",
+          "provenance": [
+            "/intelligence-finds-its-voice/",
+            "/autonomy-needs-an-interface/"
+          ],
+          "basis": "curated-editorial-comparison",
+          "direction": "outgoing"
+        },
+        {
+          "target": "reader:the-robot-is-the-easy-part",
+          "type": "companion",
+          "reason": "Physical and voice interaction extend the interface while preserving the system boundary.",
+          "provenance": [
+            "/intelligence-finds-its-voice/",
+            "/the-robot-is-the-easy-part/"
+          ],
+          "basis": "curated-editorial-comparison",
+          "direction": "outgoing"
+        }
+      ],
+      "relationshipDisposition": "Three directed editorial comparisons, not independent corroboration.",
+      "relationshipReview": {
+        "reviewedAt": "2026-12-05",
+        "reviewedCatalogSize": 76,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:persistence-is-not-autonomy",
+          "reader:autonomy-needs-an-interface",
+          "reader:the-robot-is-the-easy-part"
+        ],
+        "rationale": "All 76 Reader titles screened. Selected three closest comparisons after current accepted source and canonical live projection byte parity verification. The cockpit comparison was screened but overlaps the interface comparison."
+      },
+      "sharePlaneRelationships": [
+        {
+          "title": "Intelligence Has No Fixed Address",
+          "url": "https://shareplane.malott.ai/artifacts/intelligence-has-no-fixed-address/",
+          "type": "companion",
+          "reason": "Separates owned workflow state from the location of inference; the voice layer is another replaceable interface.",
+          "basis": "curated-editorial-comparison"
+        }
+      ],
+      "sharePlaneReview": {
+        "reviewedAt": "2026-12-05",
+        "decision": "linked",
+        "rationale": "Work 120 offers the closest architectural comparison; live canonical HTML matched the owner-authorized corrected release recorded in issue 1877 comment 7425156310. Editorial comparison, not outcome corroboration."
+      },
+      "review": {
+        "status": "accepted",
+        "summary": "Independent editorial/source/privacy review accepted for owner consideration; owner publication authority remains pending."
+      },
+      "revisionHistory": [],
+      "editorialOrder": 76,
+      "variant": "editorial",
+      "accent": "violet",
+      "archiveCall": {
+        "label": "Give the intelligence a voice",
+        "text": "Pilot a spoken, read-only briefing over the existing backend; compare latency, correctness, interruption recovery and cost against text."
+      },
+      "editorialDepth": {
+        "schemaVersion": 1,
+        "receiptPath": "content/editorial-depth/intelligence-finds-its-voice.json"
+      },
+      "legacyReceipt": {
+        "schema": "ghostmesh-reader-receipt-v2",
+        "source": {
+          "url": "https://www.youtube.com/watch?v=fEq_UxAnMVg",
+          "videoId": "fEq_UxAnMVg"
+        },
+        "custody": {
+          "status": "qualified-private-pack-verified",
+          "note": "Closed private ReasonPack verified; six targeted retranscriptions separately hash-bound. Residual opening defects excluded; no listening certification."
+        },
+        "reasonPack": {
+          "schema": "ghostmesh-reasoning-pack-v1",
+          "verification": "pass",
+          "manifestSha256": "cc46465561ea108749f5769e6d7f5b229351d38f168fa55d53f2a5f608ee9e75",
+          "transcription": "Local large-v3 Whisper CUDA, 559 initial timed cues, six targeted CUDA retranscriptions.",
+          "publicationBoundary": "Original analysis, source links and sanitized receipts only."
+        },
+        "sourceInspection": {
+          "method": "Verified source package, inspected approximate local cues, bounded repair aids and six external references; 21 claim assessments.",
+          "transcriptSha256": "f58481601614d5630352e2e9986b55ae6aee4512d873d2f2d313636b5835701d",
+          "caveat": "Machine ASR has residual defects. No independent listening, visual certification or creator outcome reproduction.",
+          "publicationBoundary": "No raw media, transcript, private paths or credentials."
+        },
+        "editorialStatus": "INDEPENDENT_ACCEPTED_PENDING_OWNER_PUBLICATION_DECISION"
+      }
     }
   ],
-  "featuredId": "reader:persistence-is-not-autonomy"
+  "featuredId": "reader:intelligence-finds-its-voice"
 }

@@ -3,11 +3,11 @@
   "scope": "Local public editorial reading routes; no independent corroboration or cross-site graph admission.",
   "authority": "catalog-curated-editorial",
   "visibility": "public",
-  "readerCount": 76,
-  "assessmentCount": 76,
-  "relationshipCount": 176,
-  "sharePlaneRelationshipCount": 54,
-  "sharePlaneReviewCount": 36,
+  "readerCount": 77,
+  "assessmentCount": 77,
+  "relationshipCount": 179,
+  "sharePlaneRelationshipCount": 55,
+  "sharePlaneReviewCount": 37,
   "sharePlaneEdges": [
     {
       "from": "reader:when-code-gets-cheap-where-does-the-work-wait",
@@ -437,6 +437,14 @@
       "url": "https://shareplane.malott.ai/artifacts/intelligence-has-no-fixed-address/",
       "type": "companion",
       "reason": "Separates authoritative workflow state from the location of model computation. Reader 76 applies that architectural separation to recurring responsibility and replaceable workers.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:intelligence-finds-its-voice",
+      "title": "Intelligence Has No Fixed Address",
+      "url": "https://shareplane.malott.ai/artifacts/intelligence-has-no-fixed-address/",
+      "type": "companion",
+      "reason": "Separates owned workflow state from the location of inference; the voice layer is another replaceable interface.",
       "basis": "curated-editorial-comparison"
     }
   ],
@@ -1675,6 +1683,23 @@
           "reader:the-agent-that-remembers-why-it-changed"
         ],
         "rationale": "Full Reader inventory screened. The three closest comparisons distinguish outcome and authority, interface and enforcement, and durable decision rationale. Their live canonical page hashes matched the current accepted origin projection."
+      }
+    },
+    {
+      "id": "reader:intelligence-finds-its-voice",
+      "slug": "intelligence-finds-its-voice",
+      "title": "Intelligence Finds Its Voice",
+      "url": "https://youtube.shareplane.malott.ai/intelligence-finds-its-voice/",
+      "review": {
+        "reviewedAt": "2026-12-05",
+        "reviewedCatalogSize": 76,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:persistence-is-not-autonomy",
+          "reader:autonomy-needs-an-interface",
+          "reader:the-robot-is-the-easy-part"
+        ],
+        "rationale": "All 76 Reader titles screened. Selected three closest comparisons after current accepted source and canonical live projection byte parity verification. The cockpit comparison was screened but overlaps the interface comparison."
       }
     }
   ],
@@ -3787,6 +3812,42 @@
       "provenance": [
         "/persistence-is-not-autonomy/",
         "/the-agent-that-remembers-why-it-changed/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:intelligence-finds-its-voice",
+      "to": "reader:persistence-is-not-autonomy",
+      "type": "companion",
+      "reason": "Persistent obligations and evidence outlive the conversational session.",
+      "provenance": [
+        "/intelligence-finds-its-voice/",
+        "/persistence-is-not-autonomy/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:intelligence-finds-its-voice",
+      "to": "reader:autonomy-needs-an-interface",
+      "type": "companion",
+      "reason": "A shared entry point exposes specialist intelligence without duplicating its underlying work.",
+      "provenance": [
+        "/intelligence-finds-its-voice/",
+        "/autonomy-needs-an-interface/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:intelligence-finds-its-voice",
+      "to": "reader:the-robot-is-the-easy-part",
+      "type": "companion",
+      "reason": "Physical and voice interaction extend the interface while preserving the system boundary.",
+      "provenance": [
+        "/intelligence-finds-its-voice/",
+        "/the-robot-is-the-easy-part/"
       ],
       "basis": "curated-editorial-comparison",
       "direction": "outgoing"
