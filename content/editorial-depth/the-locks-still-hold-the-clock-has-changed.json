@@ -135,8 +135,12 @@
   },
   "independentCorroboration": "none",
   "ownerDecision": {
-    "pullNumber": 249,
-    "commentId": null
+    "kind": "conversation",
+    "owner": "Tony Malott",
+    "approval": "December 6, 2026 PT: after reviewing the revised immutable Reader 79 preview at PR #249 head db9dd3a22c61d95af1c2368f1247d41718ac0bd1, Tony accepted the revised presentation and directed publication before Reader 80: Once you get this published, I will have reader number 80 ready to go. Reader 79 is the new quality baseline.",
+    "approvalDate": "2026-12-06",
+    "articleSha256": "e9f0004c693414c5d8e8766a018d6531aac9e8aa84f89ba9839a72b7ffeb8133",
+    "evidenceRevision": "32ef5f05321e9d20f5e076e582536e2596710775dc2ee477a9a2294e6a6b6eff"
   },
   "decision": "accept",
   "gaps": [
