@@ -944,12 +944,12 @@
         },
         {
           "id": "r79-e06",
-          "proposition": "73% human browser connections use PQ encryption; classical certificates remain; full migration target moved 2029 to 2027.",
+          "proposition": "73% human browser connections use PQ encryption; classical certificates remain; full migration target moved 2029 to 2027. Announced end-Q1 2027 readiness to issue post-quantum Merkle Tree Certificates and end-Q2 2027 internal/customer-facing interface support for post-quantum JWT and encrypted/authenticated TLS and SSH.",
           "kind": "documented-external-claim",
           "status": "corroborated",
           "sourceLocation": "Dated public document; see source register",
           "assessment": "The named source documents this scoped statement or report; no independent reproduction implied.",
-          "limits": "Provider-specific denominator, announced goals, not all Internet or completed authentication migration.",
+          "limits": "Provider-specific denominator, announced goals, not all Internet or completed authentication migration. All intermediate milestones are announced goals, not verified achievement.",
           "references": [
             "r79-e06"
           ],
@@ -1212,7 +1212,7 @@
           "eventDate": null,
           "location": "Dated public statement, standard or report",
           "sourceType": "primary-documentation",
-          "independence": "Provider-specific denominator, announced goals, not all Internet or completed authentication migration.",
+          "independence": "Provider-specific denominator, announced goals, not all Internet or completed authentication migration. All intermediate milestones are announced goals, not verified achievement.",
           "evidenceFamily": "r79-cf",
           "checkedAt": "2026-12-06T15:11:14Z"
         },
