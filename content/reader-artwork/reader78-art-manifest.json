@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "reader": "reader:the-whole-machine-is-the-accelerator",
+  "status": "editorial-candidate-pending-preview",
+  "purpose": "Original typographic editorial illustration of the memory hierarchy, separate from source imagery.",
+  "masters": {
+    "hero": {
+      "sha256": "19ffd4b6abd1863dd9288714b3b64a4de9c6fdc3087b0b2c0a01e4e25627e474",
+      "dimensions": [
+        2400,
+        1260
+      ]
+    }
+  },
+  "published": {
+    "og": {
+      "url": "/reader78/og.png",
+      "sha256": "1d2706b66db5127b2ab2580ff013d3a18859b3cd9b28600808bf0e0f06709b64",
+      "dimensions": [
+        1200,
+        630
+      ]
+    }
+  },
+  "limits": "Conceptual illustration, not a measured hardware topology."
+}

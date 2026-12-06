@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:the-whole-machine-is-the-accelerator",
+  "sourceId": "6B0rdCDR7E8",
+  "sourceAidSha256": "08cb6b4ef1b1f80e74b0c9cf46c649b497eb6056da81c201754010fcfc61c29c",
+  "points": [
+    {
+      "atSeconds": 46,
+      "sectionId": "capacity-and-useful-computation-are-different-quantities",
+      "claimIds": [
+        "r78-c01"
+      ],
+      "cueParaphrase": "Presenter-attributed: Weight storage exceeds the presenter’s 24 GB GPU; his configuration uses quantization and offloading.",
+      "privateAidCheck": "Approximate source caption anchor, not independently listening-certified. Navigation target: https://www.youtube.com/watch?v=6B0rdCDR7E8&t=46s"
+    },
+    {
+      "atSeconds": 131,
+      "sectionId": "capacity-and-useful-computation-are-different-quantities",
+      "claimIds": [
+        "r78-c02"
+      ],
+      "cueParaphrase": "Presenter-attributed: Presenter explains sparse MoE routing and active versus stored parameters.",
+      "privateAidCheck": "Approximate source caption anchor, not independently listening-certified. Navigation target: https://www.youtube.com/watch?v=6B0rdCDR7E8&t=131s"
+    },
+    {
+      "atSeconds": 165,
+      "sectionId": "strata-s-architectural-opportunity",
+      "claimIds": [
+        "r78-c03"
+      ],
+      "cueParaphrase": "Presenter-attributed: Frequently accessed experts on GPU; nonresident experts in system RAM.",
+      "privateAidCheck": "Approximate source caption anchor, not independently listening-certified. Navigation target: https://www.youtube.com/watch?v=6B0rdCDR7E8&t=165s"
+    },
+    {
+      "atSeconds": 182,
+      "sectionId": "strata-s-architectural-opportunity",
+      "claimIds": [
+        "r78-c04"
+      ],
+      "cueParaphrase": "Presenter-attributed: N-gram table requires sparse row access rather than full GPU residency.",
+      "privateAidCheck": "Approximate source caption anchor, not independently listening-certified. Navigation target: https://www.youtube.com/watch?v=6B0rdCDR7E8&t=182s"
+    },
+    {
+      "atSeconds": 194,
+      "sectionId": "strata-s-architectural-opportunity",
+      "claimIds": [
+        "r78-c05"
+      ],
+      "cueParaphrase": "Presenter-attributed: Speculative token proposal and verification described.",
+      "privateAidCheck": "Approximate source caption anchor, not independently listening-certified. Navigation target: https://www.youtube.com/watch?v=6B0rdCDR7E8&t=194s"
+    },
+    {
+      "atSeconds": 348,
+      "sectionId": "what-the-video-establishes-and-what-it-does-not",
+      "claimIds": [
+        "r78-c06"
+      ],
+      "cueParaphrase": "Presenter-attributed: Hardware and model quantization choices affect memory requirements.",
+      "privateAidCheck": "Approximate source caption anchor, not independently listening-certified. Navigation target: https://www.youtube.com/watch?v=6B0rdCDR7E8&t=348s"
+    },
+    {
+      "atSeconds": 502,
+      "sectionId": "what-the-video-establishes-and-what-it-does-not",
+      "claimIds": [
+        "r78-c07"
+      ],
+      "cueParaphrase": "Presenter-attributed: Installation walkthrough demonstrates intended setup.",
+      "privateAidCheck": "Approximate source caption anchor, not independently listening-certified. Navigation target: https://www.youtube.com/watch?v=6B0rdCDR7E8&t=502s"
+    },
+    {
+      "atSeconds": 766,
+      "sectionId": "what-the-video-establishes-and-what-it-does-not",
+      "claimIds": [
+        "r78-c08"
+      ],
+      "cueParaphrase": "Presenter-attributed: OpenCode integration shown/described; not an independent tool-correctness test.",
+      "privateAidCheck": "Approximate source caption anchor, not independently listening-certified. Navigation target: https://www.youtube.com/watch?v=6B0rdCDR7E8&t=766s"
+    },
+    {
+      "atSeconds": 991,
+      "sectionId": "what-the-video-establishes-and-what-it-does-not",
+      "claimIds": [
+        "r78-c09"
+      ],
+      "cueParaphrase": "Presenter-attributed: Reported creator comparison in his own configuration, no independent replay.",
+      "privateAidCheck": "Approximate source caption anchor, not independently listening-certified. Navigation target: https://www.youtube.com/watch?v=6B0rdCDR7E8&t=991s"
+    },
+    {
+      "atSeconds": 1056,
+      "sectionId": "what-the-video-establishes-and-what-it-does-not",
+      "claimIds": [
+        "r78-c10"
+      ],
+      "cueParaphrase": "Presenter-attributed: Smaller resident 35B model provides counterexample to universal Strata advantage.",
+      "privateAidCheck": "Approximate source caption anchor, not independently listening-certified. Navigation target: https://www.youtube.com/watch?v=6B0rdCDR7E8&t=1056s"
+    },
+    {
+      "atSeconds": 1089,
+      "sectionId": "what-the-video-establishes-and-what-it-does-not",
+      "claimIds": [
+        "r78-c11"
+      ],
+      "cueParaphrase": "Presenter-attributed: Reported extended-context hidden marker test; not comprehensive comprehension.",
+      "privateAidCheck": "Approximate source caption anchor, not independently listening-certified. Navigation target: https://www.youtube.com/watch?v=6B0rdCDR7E8&t=1089s"
+    },
+    {
+      "atSeconds": 1146,
+      "sectionId": "what-the-video-establishes-and-what-it-does-not",
+      "claimIds": [
+        "r78-c12"
+      ],
+      "cueParaphrase": "Presenter-attributed: Creator qualifies model coverage, setup effort, and concurrency.",
+      "privateAidCheck": "Approximate source caption anchor, not independently listening-certified. Navigation target: https://www.youtube.com/watch?v=6B0rdCDR7E8&t=1146s"
+    }
+  ]
+}
