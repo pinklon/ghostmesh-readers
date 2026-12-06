@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:intelligence-finds-its-voice",
+  "sourceId": "fEq_UxAnMVg",
+  "sourceDigest": "6f3ecb99e67c2d0ad585007528b8ea15c5ce8807bf32905f81be3fe063ebd533",
+  "sourceAidSha256": "cc46465561ea108749f5769e6d7f5b229351d38f168fa55d53f2a5f608ee9e75",
+  "articleSha256": "84b19766b9aedc18f48c3a444e0006e7e057d3705c203842936c7c6895240fbf",
+  "evidenceRevision": "d63536e830df8d975a2b1ce2fc748b0bcaea5c6888d53ed8fe49fff0de48247f",
+  "sourceMapEvidenceSha256": "48d58c1d9cf93e895cf350585b8cb19488f33c3b484ed2a0c4c6acf3fd4da750",
+  "reviewEvidenceSha256": "7e4766118cbd44c01f5bd22f64a80cc5b667a171dfd97554b457dae7de9ce44e",
+  "candidateAuthor": "segfault",
+  "complexity": {
+    "tier": "extended",
+    "factors": [
+      "46-minute source contains 15 timed creator claims and six separate external claims.",
+      "Voice interaction and independent backend delegation require qualified architecture, economics and evaluation comparisons."
+    ],
+    "rationale": "Extended analysis is required to distinguish actual source evidence, provider capabilities, proposed voice experiments and durable operational outcomes."
+  },
+  "sourceMap": [
+    {
+      "atSeconds": 182,
+      "sectionId": "what-the-source-reveals",
+      "claimIds": [
+        "r77-c01"
+      ],
+      "rationale": "Mapped creator recommendation or report, with approximate cue navigation and evidence limits: Presenter-attributed: Presenter describes opportunity cost of unanswered calls; revenue loss is not guaranteed."
+    },
+    {
+      "atSeconds": 583,
+      "sectionId": "what-the-source-reveals",
+      "claimIds": [
+        "r77-c02"
+      ],
+      "rationale": "Mapped creator recommendation or report, with approximate cue navigation and evidence limits: Presenter-attributed: Voice stack separates recognition, reasoning, synthesis, realtime transport and managed interfaces."
+    },
+    {
+      "atSeconds": 734,
+      "sectionId": "what-the-source-reveals",
+      "claimIds": [
+        "r77-c03"
+      ],
+      "rationale": "Mapped creator recommendation or report, with approximate cue navigation and evidence limits: Presenter-attributed: Presenter identifies realistic simulated calls as a distinct evaluation discipline."
+    },
+    {
+      "atSeconds": 997,
+      "sectionId": "what-the-source-reveals",
+      "claimIds": [
+        "r77-c04"
+      ],
+      "rationale": "Mapped creator recommendation or report, with approximate cue navigation and evidence limits: Presenter-attributed: AI Studio is the first suggested prototype route."
+    },
+    {
+      "atSeconds": 1072,
+      "sectionId": "what-the-source-reveals",
+      "claimIds": [
+        "r77-c05"
+      ],
+      "rationale": "Mapped creator recommendation or report, with approximate cue navigation and evidence limits: Presenter-attributed: The second route connects voice to application tools."
+    },
+    {
+      "atSeconds": 1154,
+      "sectionId": "what-the-source-reveals",
+      "claimIds": [
+        "r77-c06"
+      ],
+      "rationale": "Mapped creator recommendation or report, with approximate cue navigation and evidence limits: Presenter-attributed: The third route adds a telephone endpoint."
+    },
+    {
+      "atSeconds": 1350,
+      "sectionId": "what-the-source-reveals",
+      "claimIds": [
+        "r77-c07"
+      ],
+      "rationale": "Mapped creator recommendation or report, with approximate cue navigation and evidence limits: Presenter-attributed: Reuse existing working starter examples rather than blank-canvas development."
+    },
+    {
+      "atSeconds": 1731,
+      "sectionId": "a-voice-experience-must-be-designed-for-listening",
+      "claimIds": [
+        "r77-c08"
+      ],
+      "rationale": "Mapped creator recommendation or report, with approximate cue navigation and evidence limits: Presenter-attributed: Use short speech and one question at a time."
+    },
+    {
+      "atSeconds": 1759,
+      "sectionId": "a-voice-experience-must-be-designed-for-listening",
+      "claimIds": [
+        "r77-c09"
+      ],
+      "rationale": "Mapped creator recommendation or report, with approximate cue navigation and evidence limits: Presenter-attributed: Explain real delays rather than leaving unexplained silence."
+    },
+    {
+      "atSeconds": 1816,
+      "sectionId": "a-voice-experience-must-be-designed-for-listening",
+      "claimIds": [
+        "r77-c10"
+      ],
+      "rationale": "Mapped creator recommendation or report, with approximate cue navigation and evidence limits: Presenter-attributed: Read back key details and use domain vocabulary."
+    },
+    {
+      "atSeconds": 1865,
+      "sectionId": "a-voice-experience-must-be-designed-for-listening",
+      "claimIds": [
+        "r77-c11"
+      ],
+      "rationale": "Mapped creator recommendation or report, with approximate cue navigation and evidence limits: Presenter-attributed: Test realistic audio conditions and simulated interactions."
+    },
+    {
+      "atSeconds": 1920,
+      "sectionId": "a-voice-experience-must-be-designed-for-listening",
+      "claimIds": [
+        "r77-c12"
+      ],
+      "rationale": "Mapped creator recommendation or report, with approximate cue navigation and evidence limits: Presenter-attributed: Presenter recounts a team removing fake typing noise after trust concerns."
+    },
+    {
+      "atSeconds": 2139,
+      "sectionId": "the-useful-experiments-already-exist-in-our-domain",
+      "claimIds": [
+        "r77-c13"
+      ],
+      "rationale": "Mapped creator recommendation or report, with approximate cue navigation and evidence limits: Presenter-attributed: Filter opportunities by existing speech use, cost of failure, narrow goal and durable result destination."
+    },
+    {
+      "atSeconds": 2233,
+      "sectionId": "the-useful-experiments-already-exist-in-our-domain",
+      "claimIds": [
+        "r77-c14"
+      ],
+      "rationale": "Mapped creator recommendation or report, with approximate cue navigation and evidence limits: Presenter-attributed: Proposes a service-quality evaluation business, not proven adoption."
+    },
+    {
+      "atSeconds": 2479,
+      "sectionId": "the-useful-experiments-already-exist-in-our-domain",
+      "claimIds": [
+        "r77-c15"
+      ],
+      "rationale": "Mapped creator recommendation or report, with approximate cue navigation and evidence limits: Presenter-attributed: Proposes camera-assisted repair triage, not proven outcomes."
+    }
+  ],
+  "assessment": {
+    "sourceCoverage": {
+      "disposition": "covered",
+      "rationale": "Fifteen creator claims are tied to approximate inspected cues; 21 original chapters and six separately identified public source claims are retained."
+    },
+    "supportingArgument": {
+      "disposition": "covered",
+      "rationale": "Separates natural spoken interaction, independent backend execution and durable outcome evidence; maps this to an existing system rather than a replacement."
+    },
+    "evidenceRoles": {
+      "disposition": "covered",
+      "rationale": "Creator proposals, vendor documentation, commercial benchmark and editorial inference remain distinct; no deployed voice runtime or measured GhostMesh outcome is claimed."
+    },
+    "counterargument": {
+      "disposition": "covered",
+      "rationale": "Acknowledges typing advantages, recognition errors, unreliable demonstrations, unsuitable tasks and unnecessary media framework complexity."
+    },
+    "tradeoffs": {
+      "disposition": "covered",
+      "rationale": "Compares direct voice delegation with realtime and chained pipelines, intermediate inspection, acoustic conditions, latency and operating cost."
+    },
+    "falsifiability": {
+      "disposition": "covered",
+      "rationale": "A bounded read-only briefing comparison tests correct routing, time to audible acknowledgement and verified result, interruption recovery, evidence link and total outcome cost against text."
+    },
+    "originalSynthesis": {
+      "disposition": "covered",
+      "rationale": "Voice is an interaction layer across existing durable intelligence, with parallel spoken and written projections, not another assistant estate."
+    },
+    "performance": {
+      "disposition": "covered",
+      "rationale": "Vendor capabilities and sample-specific commercial benchmark are qualified; the one-second acknowledgement target is a design hypothesis, not observed performance."
+    },
+    "economics": {
+      "disposition": "covered",
+      "rationale": "Outcome cost includes speech transport and backend work; unanswered calls are not automatically lost revenue."
+    },
+    "threatGovernance": {
+      "disposition": "covered",
+      "rationale": "Preserve authorization, accurate important detail, explicit disclosure, recipient access, and separation of speech interruption from task cancellation."
+    }
+  },
+  "independentCorroboration": "none",
+  "ownerDecision": {
+    "pullNumber": 245,
+    "commentId": null
+  },
+  "decision": "accept",
+  "gaps": [
+    {
+      "type": "source",
+      "severity": "nonblocking",
+      "rationale": "Initial machine transcript had repeated phrases; six intervals were retranscribed on CUDA and residual unreliable passages were excluded. No independent listening certification."
+    },
+    {
+      "type": "evidence",
+      "severity": "nonblocking",
+      "rationale": "Provider documentation and a sample-specific commercial benchmark establish bounded claims, not production GhostMesh outcomes or independent reproduction."
+    }
+  ],
+  "decisionRationale": "Independent editorial/source/privacy review and exact bounded presentation-delta review accepted the candidate for owner review. Publication authorization remains pending.",
+  "assessedAt": "2026-12-06T01:41:09Z",
+  "presentationMarkupSha256": "02d36701d08da17184171f87d3fb2a00fccef490982b113f913464fd38956483"
+}

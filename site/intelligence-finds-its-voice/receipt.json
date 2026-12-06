@@ -21,7 +21,7 @@
     "caveat": "Machine ASR has residual defects. No independent listening, visual certification or creator outcome reproduction.",
     "publicationBoundary": "No raw media, transcript, private paths or credentials."
   },
-  "editorialStatus": "PROVISIONAL_PENDING_INDEPENDENT_REVIEW_AND_OWNER_DECISION",
+  "editorialStatus": "INDEPENDENT_ACCEPTED_PENDING_OWNER_PUBLICATION_DECISION",
   "normalization": {
     "id": "reader:intelligence-finds-its-voice",
     "slug": "intelligence-finds-its-voice",
@@ -616,8 +616,8 @@
       "rationale": "Work 120 offers the closest architectural comparison; live canonical HTML matched the owner-authorized corrected release recorded in issue 1877 comment 7425156310. Editorial comparison, not outcome corroboration."
     },
     "review": {
-      "status": "pending",
-      "summary": "Provisional presentation candidate. Independent editorial/source/privacy review and owner Creative Lock and publication decision remain pending."
+      "status": "accepted",
+      "summary": "Independent editorial/source/privacy review accepted for owner consideration; owner publication authority remains pending."
     },
     "revisionHistory": [],
     "editorialOrder": 76,
