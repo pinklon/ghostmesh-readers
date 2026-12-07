@@ -3,11 +3,11 @@
   "scope": "Local public editorial reading routes; no independent corroboration or cross-site graph admission.",
   "authority": "catalog-curated-editorial",
   "visibility": "public",
-  "readerCount": 80,
-  "assessmentCount": 80,
-  "relationshipCount": 188,
-  "sharePlaneRelationshipCount": 60,
-  "sharePlaneReviewCount": 40,
+  "readerCount": 81,
+  "assessmentCount": 81,
+  "relationshipCount": 190,
+  "sharePlaneRelationshipCount": 61,
+  "sharePlaneReviewCount": 41,
   "sharePlaneEdges": [
     {
       "from": "reader:when-code-gets-cheap-where-does-the-work-wait",
@@ -485,6 +485,14 @@
       "url": "https://shareplane.malott.ai/artifacts/context-is-the-product/",
       "type": "companion",
       "reason": "Provides the architectural counterpart to preserving editable creative state rather than mistaking a generated projection for the durable work.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:intelligence-is-accelerating-authority-must-not-drift",
+      "title": "Let Intelligence Be Messy. Make Authority Boring.",
+      "url": "https://shareplane.malott.ai/artifacts/let-intelligence-be-messy-make-authority-boring/",
+      "type": "companion",
+      "reason": "The published architecture thesis separates probabilistic intelligence from deterministic authority. This Reader tests how that principle applies as research and execution rates change.",
       "basis": "curated-editorial-comparison"
     }
   ],
@@ -1791,6 +1799,22 @@
           "reader:beyond-vibe-coding-engineering-in-the-age-of-ai-agents"
         ],
         "rationale": "All 79 preceding records screened. Selected three with recorded accepted production revisions and current live receipts matching local source and normalization records. Distinct roles: hardware execution, total cost, and maintainable accepted work. Two have no recent reuse; Beyond Vibe Coding has one but adds distinct revision and acceptance criteria. The earlier taste and boundary candidates lack equally clear production acceptance records."
+      }
+    },
+    {
+      "id": "reader:intelligence-is-accelerating-authority-must-not-drift",
+      "slug": "intelligence-is-accelerating-authority-must-not-drift",
+      "title": "Intelligence Is Accelerating. Authority Must Not Drift.",
+      "url": "https://youtube.shareplane.malott.ai/intelligence-is-accelerating-authority-must-not-drift/",
+      "review": {
+        "reviewedAt": "2026-12-07",
+        "reviewedCatalogSize": 80,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:the-machine-is-learning-to-improve-the-machine",
+          "reader:persistence-is-not-autonomy"
+        ],
+        "rationale": "Screened all 80 prior Readers against the new argument; two distinct candidates selected for research feedback and bounded persistence. Their live receipts equal repository projections and their release PRs are merged. Final exact served revision and independent acceptance remain review items."
       }
     }
   ],
@@ -4047,6 +4071,28 @@
       "provenance": [
         "/the-director-is-replaceable-the-scene-is-not/",
         "/beyond-vibe-coding-engineering-in-the-age-of-ai-agents/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:intelligence-is-accelerating-authority-must-not-drift",
+      "to": "reader:the-machine-is-learning-to-improve-the-machine",
+      "type": "companion",
+      "reason": "Distinguishes automated AI research from fixed-model engineering iteration; this Reader adds the uncertainty of recent acceleration evidence and verification throughput.",
+      "provenance": [
+        "/the-machine-is-learning-to-improve-the-machine/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:intelligence-is-accelerating-authority-must-not-drift",
+      "to": "reader:persistence-is-not-autonomy",
+      "type": "companion",
+      "reason": "Separates persistent responsibility from permission to act; this Reader extends that principle to a potentially accelerating research environment.",
+      "provenance": [
+        "/persistence-is-not-autonomy/"
       ],
       "basis": "curated-editorial-comparison",
       "direction": "outgoing"
