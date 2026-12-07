@@ -178,5 +178,17 @@
       "sitemap-http-200",
       "claim-register-http-200"
     ]
+  },
+  "the-director-is-replaceable-the-scene-is-not": {
+    "mergeCommit": "d0dd3dd92c447fbb8853061beafac2c2a42f23a3",
+    "url": "https://readers.ghostmesh.ai/the-director-is-replaceable-the-scene-is-not/",
+    "verifiedAt": "2026-12-07T06:40:19Z",
+    "checks": [
+      "article-http-200",
+      "receipt-http-200",
+      "catalog-http-200",
+      "sitemap-http-200",
+      "claim-register-http-200"
+    ]
   }
 }
