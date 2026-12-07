@@ -384,8 +384,8 @@
         "rationale": "Screened all 120 public Works with catalog digest c7918503907dfdf2e5e834f4cae71da699565c6e5859484f201008ee3661675d. Work #1249 has owner-approved production receipt comment 5914181529 and immutable witness. Current canonical HTML differs from that immutable HTML by exactly one added canonical og:url metadata line; removing it yields byte-identical approved HTML, including all visible content. The authority thesis is a complementary editorial comparison, not corroboration. Candidate acceptance remains pending."
       },
       "review": {
-        "status": "draft",
-        "summary": "Candidate authored; independent editorial, source and privacy review pending."
+        "status": "accepted-for-owner-review",
+        "summary": "Independent exact-content source, editorial and privacy review accepted; owner publication decision recorded, subject to protected release and production verification."
       },
       "revisionHistory": [],
       "editorialOrder": 80,
