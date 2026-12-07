@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:the-director-is-replaceable-the-scene-is-not",
+  "sourceId": "96dhYm4z89Y",
+  "sourceDigest": "28fca931d34a1830c351569dff8922521e5802474831aac96919ebfe449adb89",
+  "sourceAidSha256": "ec74c113edfe3cb0fe36f4ea8124e7479c5eea9002a5f1ceb9cd3010301058d4",
+  "articleSha256": "117ea13976b9f952cdb5d68337623fcc4ae1c47ecb9a5f5f4739d6c5edd45712",
+  "evidenceRevision": "218dfbd92ea290a7ebfe3d8d4cdd95da57509a32041f21e749db514140ca0586",
+  "sourceMapEvidenceSha256": "dbf5da07209a34874758d04c8545e23a0102cb32525ed5dc21e48aa4fb762c5d",
+  "reviewEvidenceSha256": "a5601bc992765cb2a8709982afb3569a976137bd83d83d791923647ed40b93b4",
+  "candidateAuthor": "segfault",
+  "complexity": {
+    "tier": "extended",
+    "factors": [
+      "Seven creator chapters and thirteen source or first-party experimental claims.",
+      "Separate measured performance, rental cost, creative evaluation and durable-state argument."
+    ],
+    "rationale": "Extended treatment distinguishes creative direction, render execution, full rental economics, technical integrity and owner judgment."
+  },
+  "sourceMap": [
+    {
+      "atSeconds": 17,
+      "sectionId": "source",
+      "claimIds": [
+        "r80-c01"
+      ],
+      "rationale": "Creator chapter and retained automatic cue: Brown describes agent-assisted Blender filmmaking.; no independent listening certification."
+    },
+    {
+      "atSeconds": 122,
+      "sectionId": "3-the-experiment-four-gpus-did-not-behave-like-four-times-one-gpu",
+      "claimIds": [
+        "r80-c02"
+      ],
+      "rationale": "Creator chapter and retained automatic cue: Creator compares reported cloud render time with estimated local time.; no independent listening certification."
+    },
+    {
+      "atSeconds": 148,
+      "sectionId": "source",
+      "claimIds": [
+        "r80-c03"
+      ],
+      "rationale": "Creator chapter and retained automatic cue: Creator describes connecting a GPU rental execution surface.; no independent listening certification."
+    },
+    {
+      "atSeconds": 235,
+      "sectionId": "1-directing-is-a-different-job-from-rendering",
+      "claimIds": [
+        "r80-c04"
+      ],
+      "rationale": "Creator chapter and retained automatic cue: Creator describes editable Blender scenes and Cycles rendering.; no independent listening certification."
+    },
+    {
+      "atSeconds": 351,
+      "sectionId": "source",
+      "claimIds": [
+        "r80-c05"
+      ],
+      "rationale": "Creator chapter and retained automatic cue: Creator reports repeated creative iteration.; no independent listening certification."
+    },
+    {
+      "atSeconds": 439,
+      "sectionId": "source",
+      "claimIds": [
+        "r80-c06"
+      ],
+      "rationale": "Creator chapter and retained automatic cue: Creator describes remote direction from a phone.; no independent listening certification."
+    },
+    {
+      "atSeconds": 538,
+      "sectionId": "source",
+      "claimIds": [
+        "r80-c07"
+      ],
+      "rationale": "Creator chapter and retained automatic cue: Creator presents commercial Higgsfield offer.; no independent listening certification."
+    }
+  ],
+  "assessment": {
+    "sourceCoverage": {
+      "disposition": "covered",
+      "rationale": "Extended treatment fits the seven mapped creator chapters and the separate GhostMesh experiment. The 0:17 film and 5:51 iteration cues now point to the creator discussion. All seven anchors resolve. The timed and plain transcripts match the manifest by digest and byte count."
+    },
+    "supportingArgument": {
+      "disposition": "covered",
+      "rationale": "Editable scenes, assets and recipes preserve decisions a later director can revise. The two completed films and their separate creative rejections show why technical completion is insufficient for creative acceptance."
+    },
+    "evidenceRoles": {
+      "disposition": "covered",
+      "rationale": "Brown\u2019s render figures, local estimate, seven versions and phone direction are attributed to his commercial demonstration. The article and catalog distinguish those claims from first-party measurements, publisher-reported provider observations and owner critique. Both relationship planes provide editorial context."
+    },
+    "counterargument": {
+      "disposition": "covered",
+      "rationale": "The article recognizes that editable projects can hide dependencies and that larger independent queues may favor cloud rendering. Both points limit the local-default recommendation to the tested workload."
+    },
+    "tradeoffs": {
+      "disposition": "covered",
+      "rationale": "Local previews avoid rental setup and transfer. Distributed cloud execution can reduce render time, while portability adds work to capture assets, configuration and unresolved creative decisions."
+    },
+    "falsifiability": {
+      "disposition": "covered",
+      "rationale": "Revise representative Identity V1 shots against the earlier creative reference before scaling resolution. Retest placement at comparable quality and total cost. The earlier source master and audience evaluation remain gaps."
+    },
+    "originalSynthesis": {
+      "disposition": "covered",
+      "rationale": "The production loop connects durable creative state, replaceable execution and accountable judgment. The article identifies where the Blender analogy stops supporting ownership and provenance claims."
+    },
+    "performance": {
+      "disposition": "covered",
+      "rationale": "The 30-frame comparison states the timing-boundary and Blender-version differences and the absence of pixel parity. The supplement reports full decodes, 2,250 and 720 source-frame hash checks, 2,249 and 719 interval checks, and 648.573 s guarded elapsed for Identity V1. The earlier Identity receipt corroborates the video digest, decode and interval count."
+    },
+    "economics": {
+      "disposition": "covered",
+      "rationale": "The reported rental duration and rate reconcile to 161.12 credits. The 3.36-credit render interval is a separate estimate. The supplement records idle termination and a later zero-byte persistent-storage reading. Output survival and whole-system local cost remain unknown."
+    },
+    "threatGovernance": {
+      "disposition": "covered",
+      "rationale": "The article ties execution to scoped authorization, admission checks, custody and stop behavior. The reviewed public-facing files contain no raw transcript or private paths. Both films\u2019 creative rejections are explicit and carry no Reader publication authority."
+    }
+  },
+  "independentCorroboration": "none",
+  "ownerDecision": null,
+  "decision": "accept",
+  "gaps": [
+    {
+      "type": "source",
+      "severity": "nonblocking",
+      "rationale": "Retained automatic transcript and creator chapter navigation; no independent listening certification or creator benchmark reproduction."
+    },
+    {
+      "type": "evidence",
+      "severity": "nonblocking",
+      "rationale": "Cloud output survival, pixel parity, whole-system local cost and 1080p or 4K qualification remain unknown. Both creative rejections are distinct from technical integrity."
+    }
+  ],
+  "decisionRationale": "Independent source/editorial/privacy review accepted the exact corrected authored article and source map after evidence supplementation and two final binding checks. Corrected revision owner publication decision remains pending.",
+  "assessedAt": "2026-12-07T06:23:56Z",
+  "presentationMarkupSha256": "1efdd61824497eff6beb2879409e5d7d9798b89b8ecafdfbea0c8a8fc7feec98"
+}

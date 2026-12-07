@@ -29261,16 +29261,16 @@
         ]
       },
       "published": "2026-12-06",
-      "updated": "2026-12-07T03:48:13Z",
+      "updated": "2026-12-07T06:17:51Z",
       "overview": "Riley Brown describes an agent-directed filmmaking workflow using Claude Code, Blender and rented GPUs.",
       "whyItMatters": "Editable production state makes revision possible across models and machines. Compare the actual cost of iteration, not only render speed.",
       "ghostMeshTakeaway": "Own the scene and recipe, measure execution, and separate creative judgment from technical completion.",
       "verdict": "Worth studying",
       "architectureImpact": "change proposed",
-      "falsification": "Compare representative 1080p shots at comparable quality and total cost; revise the execution choice if the evidence warrants it.",
-      "evidenceState": "Creator reports and first-party experiment receipts; independent review pending.",
-      "freshness": "Retained source pack rehashed December 6 Pacific; creator results not independently reproduced.",
-      "lastEvidenceChecked": "2026-12-07T03:48:13Z",
+      "falsification": "Revise the rejected identity prototype and evaluate representative shots against the earlier creative benchmark before increasing resolution; compare local and remote execution at comparable quality and total cost.",
+      "evidenceState": "Creator accounts and first-party measured experiments, final rental provider readback, and explicit owner creative rejection; independent review pending.",
+      "freshness": "Private source pack and all retained film frame hashes rechecked December 6 Pacific. Final rental provider record recovered; creator results not independently reproduced.",
+      "lastEvidenceChecked": "2026-12-07T06:17:51Z",
       "claims": [
         {
           "id": "r80-c01",
@@ -29288,12 +29288,12 @@
         },
         {
           "id": "r80-c02",
-          "proposition": "Creator compares reported cloud render time with estimated local time.",
+          "proposition": "Brown reports 3,242 4K frames in 54 minutes versus an estimated 30-plus hours locally.",
           "kind": "creator-statement",
           "status": "unverified",
           "asOf": "2026-12-06",
           "assessment": "Creator-attributed account, mapped to a chapter in the retained source.",
-          "limits": "Automatic transcript; no independent listening certification or reproduced creator results.",
+          "limits": "Creator report and estimated local duration; GPU count, sample settings and invoice not independently established.",
           "sourceLocation": "02:02 (122s), creator chapter",
           "references": [
             "r80-video"
@@ -29330,7 +29330,7 @@
         },
         {
           "id": "r80-c05",
-          "proposition": "Creator reports repeated creative iteration.",
+          "proposition": "Brown reports iterating through seven creative versions.",
           "kind": "creator-statement",
           "status": "unverified",
           "asOf": "2026-12-06",
@@ -29400,13 +29400,55 @@
         },
         {
           "id": "r80-e03",
-          "proposition": "First film encoded 2,250 frames at 30 fps; owner rejected creative direction.",
+          "proposition": "The Last Light: 2,250 source-image hashes, 2,249 timing intervals and complete 75-second native decode passed; owner rejected the creative direction.",
           "kind": "experiment-observation",
           "status": "unverified",
           "asOf": "2026-12-06",
           "assessment": "First-party experiment reported in the linked receipt; independent editorial review pending.",
           "limits": "Technical validation and subjective acceptance are separate.",
           "sourceLocation": "GhostMesh experimental receipt",
+          "references": [
+            "r80-film"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r80-e04",
+          "proposition": "Final rental provider record: 161.12 credits at 392 credits/hour, ended due to idle timeout; storage later reported zero bytes.",
+          "kind": "experiment-observation",
+          "status": "unverified",
+          "asOf": "2026-12-06",
+          "assessment": "First-party observed evidence in the public-safe supplement; independent editorial review pending.",
+          "limits": "Entire session spend, not an interval-only rendering cost; cloud output retention unknown.",
+          "sourceLocation": "GhostMesh experimental evidence supplement",
+          "references": [
+            "r80-benchmark"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r80-e05",
+          "proposition": "Identity V1: guarded elapsed 648.573 seconds; 720 frame hashes and 719 intervals verified, 24-second decode passed at 30 fps.",
+          "kind": "experiment-observation",
+          "status": "unverified",
+          "asOf": "2026-12-06",
+          "assessment": "First-party observed evidence in the public-safe supplement; independent editorial review pending.",
+          "limits": "Technical integrity only; no approved master or 1080p/4K qualification.",
+          "sourceLocation": "GhostMesh experimental evidence supplement",
+          "references": [
+            "r80-film"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r80-e06",
+          "proposition": "Owner rejected Identity V1 as washed out and uninspiring compared with the earlier GigaPlex pre-roll.",
+          "kind": "experiment-observation",
+          "status": "unverified",
+          "asOf": "2026-12-06",
+          "assessment": "First-party observed evidence in the public-safe supplement; independent editorial review pending.",
+          "limits": "Owner aesthetic judgment, not population-level audience evaluation.",
+          "sourceLocation": "GhostMesh experimental evidence supplement",
           "references": [
             "r80-film"
           ],
@@ -29435,32 +29477,32 @@
           "title": "Matched local and cloud rendering benchmark",
           "author": "GhostMesh",
           "publisher": "GhostMesh",
-          "url": "https://github.com/pinklon/ghostmesh-readers/issues/250#issuecomment-7465775574",
-          "publicationDate": "2026-12-06",
+          "url": "https://github.com/pinklon/ghostmesh-readers/issues/250#issuecomment-7473626110",
+          "publicationDate": "2026-12-07",
           "datePrecision": "day",
-          "dateNote": "Dated original source or experiment.",
-          "eventDate": null,
+          "dateNote": "Experiment December 6 Pacific; public-safe supplement posted December 7 UTC.",
+          "eventDate": "2026-12-06",
           "location": "Original source or receipt",
           "sourceType": "primary-experiment-receipt",
           "independence": "First-party experiment; different Blender patch versions and timing boundaries.",
-          "evidenceFamily": "r80-benchmark",
-          "checkedAt": "2026-12-07T03:48:13Z"
+          "evidenceFamily": "r80-first-party-experiment",
+          "checkedAt": "2026-12-07T06:17:51Z"
         },
         {
           "id": "r80-film",
           "title": "Native film and owner direction",
           "author": "GhostMesh",
           "publisher": "GhostMesh",
-          "url": "https://github.com/pinklon/ghostmesh-readers/issues/250#issuecomment-7467033745",
-          "publicationDate": "2026-12-06",
+          "url": "https://github.com/pinklon/ghostmesh-readers/issues/250#issuecomment-7473626110",
+          "publicationDate": "2026-12-07",
           "datePrecision": "day",
-          "dateNote": "Dated original source or experiment.",
-          "eventDate": null,
+          "dateNote": "Experiment December 6 Pacific; public-safe supplement posted December 7 UTC.",
+          "eventDate": "2026-12-06",
           "location": "Original source or receipt",
           "sourceType": "primary-experiment-receipt",
           "independence": "First-party technical validation and subjective critique.",
-          "evidenceFamily": "r80-film",
-          "checkedAt": "2026-12-07T03:48:13Z"
+          "evidenceFamily": "r80-first-party-experiment",
+          "checkedAt": "2026-12-07T06:17:51Z"
         }
       ],
       "relationships": [
@@ -29532,8 +29574,8 @@
         "rationale": "Screened the 120-Work public corpus bound to the live catalog digest c7918503907dfdf2e5e834f4cae71da699565c6e5859484f201008ee3661675d. Selected two distinct comparisons, cost per accepted outcome and durable context, with zero use in the preceding six Readers. Exact live article bytes match owner-approved production witnesses #1797 comment 7293660025 and #1864 comment 7336284492. Work 120 excluded for recent repetition. Editorial comparisons, not corroboration."
       },
       "review": {
-        "status": "pending",
-        "summary": "Independent editorial/source/privacy review and owner publication authorization pending."
+        "status": "accepted-for-owner-review",
+        "summary": "Independent exact-content editorial and evidence review accepted; corrected revision awaits explicit owner publication decision."
       },
       "revisionHistory": [],
       "editorialOrder": 79,
@@ -29570,7 +29612,7 @@
           "caveat": "No independent listening certification or creator benchmark reproduction.",
           "publicationBoundary": "No raw source media or full transcript."
         },
-        "editorialStatus": "DRAFT_PENDING_INDEPENDENT_REVIEW"
+        "editorialStatus": "INDEPENDENT_ACCEPTED_PENDING_OWNER_PUBLICATION_DECISION"
       }
     }
   ],
