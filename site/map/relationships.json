@@ -3,11 +3,11 @@
   "scope": "Local public editorial reading routes; no independent corroboration or cross-site graph admission.",
   "authority": "catalog-curated-editorial",
   "visibility": "public",
-  "readerCount": 79,
-  "assessmentCount": 79,
-  "relationshipCount": 185,
-  "sharePlaneRelationshipCount": 58,
-  "sharePlaneReviewCount": 39,
+  "readerCount": 80,
+  "assessmentCount": 80,
+  "relationshipCount": 188,
+  "sharePlaneRelationshipCount": 60,
+  "sharePlaneReviewCount": 40,
   "sharePlaneEdges": [
     {
       "from": "reader:when-code-gets-cheap-where-does-the-work-wait",
@@ -469,6 +469,22 @@
       "url": "https://shareplane.malott.ai/artifacts/let-intelligence-be-messy-make-authority-boring/",
       "type": "informs architecture",
       "reason": "Independent authority enforcement, bounded capabilities, revocation and deterministic admission provide the defensive counterpart to faster AI reasoning without assuming reliable model behavior.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:the-director-is-replaceable-the-scene-is-not",
+      "title": "The Meter Is Not the Measure",
+      "url": "https://shareplane.malott.ai/artifacts/the-meter-is-not-the-measure/",
+      "type": "companion",
+      "reason": "Extends the rental experiment from nominal compute rates to accepted outcomes, including retries, governance and total workflow cost.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:the-director-is-replaceable-the-scene-is-not",
+      "title": "Context Is the Product",
+      "url": "https://shareplane.malott.ai/artifacts/context-is-the-product/",
+      "type": "companion",
+      "reason": "Provides the architectural counterpart to preserving editable creative state rather than mistaking a generated projection for the durable work.",
       "basis": "curated-editorial-comparison"
     }
   ],
@@ -1758,6 +1774,23 @@
           "reader:the-stop-button-is-outside-the-chat"
         ],
         "rationale": "All 78 Reader titles screened. Four security-related articles verified against accepted source and canonical live projection; selected three covering credential scope, assessment evidence and enforceable containment. Inbox boundary overlaps the authority comparison. Recent-use screen across all 78 preceding Readers confirmed that these three are not repeated among the preceding six. Retained for distinct credential, assessment coverage and containment implications rather than rank alone."
+      }
+    },
+    {
+      "id": "reader:the-director-is-replaceable-the-scene-is-not",
+      "slug": "the-director-is-replaceable-the-scene-is-not",
+      "title": "The Director Is Replaceable. The Scene Is Not.",
+      "url": "https://youtube.shareplane.malott.ai/the-director-is-replaceable-the-scene-is-not/",
+      "review": {
+        "reviewedAt": "2026-12-06",
+        "reviewedCatalogSize": 79,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:the-whole-machine-is-the-accelerator",
+          "reader:the-cheap-answer-can-be-an-expensive-job",
+          "reader:beyond-vibe-coding-engineering-in-the-age-of-ai-agents"
+        ],
+        "rationale": "All 79 preceding records screened. Selected three with recorded accepted production revisions and current live receipts matching local source and normalization records. Distinct roles: hardware execution, total cost, and maintainable accepted work. Two have no recent reuse; Beyond Vibe Coding has one but adds distinct revision and acceptance criteria. The earlier taste and boundary candidates lack equally clear production acceptance records."
       }
     }
   ],
@@ -3978,6 +4011,42 @@
       "provenance": [
         "/the-locks-still-hold-the-clock-has-changed/",
         "/the-stop-button-is-outside-the-chat/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-director-is-replaceable-the-scene-is-not",
+      "to": "reader:the-whole-machine-is-the-accelerator",
+      "type": "companion",
+      "reason": "Measured hardware and runtime placement rather than device prestige; a complementary first-party execution experiment.",
+      "provenance": [
+        "/the-director-is-replaceable-the-scene-is-not/",
+        "/the-whole-machine-is-the-accelerator/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-director-is-replaceable-the-scene-is-not",
+      "to": "reader:the-cheap-answer-can-be-an-expensive-job",
+      "type": "companion",
+      "reason": "Cost per accepted result and total workflow cost, rather than nominal unit pricing.",
+      "provenance": [
+        "/the-director-is-replaceable-the-scene-is-not/",
+        "/the-cheap-answer-can-be-an-expensive-job/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-director-is-replaceable-the-scene-is-not",
+      "to": "reader:beyond-vibe-coding-engineering-in-the-age-of-ai-agents",
+      "type": "companion",
+      "reason": "Preserving intent, bounded revision and independent acceptance across agent-driven engineering work.",
+      "provenance": [
+        "/the-director-is-replaceable-the-scene-is-not/",
+        "/beyond-vibe-coding-engineering-in-the-age-of-ai-agents/"
       ],
       "basis": "curated-editorial-comparison",
       "direction": "outgoing"
