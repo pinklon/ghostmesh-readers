@@ -12,6 +12,396 @@
   ],
   "readers": [
     {
+      "id": "reader:intelligence-is-accelerating-authority-must-not-drift",
+      "slug": "intelligence-is-accelerating-authority-must-not-drift",
+      "title": "Intelligence Is Accelerating. Authority Must Not Drift.",
+      "category": "AI & Technology",
+      "tags": [
+        "AI research",
+        "forecasting",
+        "agentic systems",
+        "verification",
+        "authority",
+        "governance"
+      ],
+      "entities": [],
+      "source": {
+        "kind": "article",
+        "identity": "ai-2027-scenario-2025",
+        "url": "https://ai-2027.com/",
+        "title": "AI 2027",
+        "authors": "Daniel Kokotajlo, Scott Alexander, Thomas Larsen, Eli Lifland and Romeo Dean",
+        "publisher": "AI Futures Project",
+        "publicationDate": "2025-04-03",
+        "updatedDate": "2025-04-03",
+        "dateNote": "Original publication date; later forecasts are separately dated references. Last revision of original scenario not independently established."
+      },
+      "published": "2026-12-07",
+      "updated": "2026-12-07T19:28:00Z",
+      "overview": "AI 2027 explores AI-assisted research becoming a feedback loop. Recent assessments and forecasts suggest acceleration, but measure different quantities and leave important uncertainty.",
+      "whyItMatters": "The pace of proposed changes may grow faster than verification capacity, regardless of when a particular AGI definition is met.",
+      "ghostMeshTakeaway": "Separate model capability from authority, measure accepted outcomes and test verification bottlenecks before expanding autonomy.",
+      "verdict": "Worth studying",
+      "architectureImpact": "experiment recommended",
+      "falsification": "Compare matched workloads under fixed verifier capacity. If net accepted throughput increases without queue saturation, worsening recovery costs or policy failures, the hypothesis is weakened for that workload.",
+      "evidenceState": "unverified",
+      "freshness": "Eight public HTML sources captured December 7, 2026; no independent replication of private lab data or forecast model.",
+      "lastEvidenceChecked": "2026-12-07T19:28:00Z",
+      "claims": [
+        {
+          "id": "r81-scenario",
+          "proposition": "AI 2027 presents alternative fictional scenarios involving AI-assisted research feedback.",
+          "kind": "author-scenario",
+          "asOf": "2026-12-07",
+          "status": "unverified",
+          "assessment": "The original scenario illustrates a mechanism and contrasting institutional choices.",
+          "limits": "Not an observed sequence, calibrated probability or promised date.",
+          "sourceLocation": "a-scenario-is-not-an-observation",
+          "references": [
+            "scenario"
+          ],
+          "counterevidence": [
+            "critic"
+          ]
+        },
+        {
+          "id": "r81-rate",
+          "proposition": "METR estimates a 1.9-fold increase in Anthropic AECI trend slope, 95% CI 1.5–2.8.",
+          "kind": "technical-report",
+          "asOf": "2026-12-07",
+          "status": "unverified",
+          "assessment": "Reported private-access benchmark trend estimate; robustness estimates range 1.1–2.9.",
+          "limits": "One lab and benchmark; no independent replication or worldwide estimate.",
+          "sourceLocation": "what-the-private-lab-assessment-actually-says",
+          "references": [
+            "metr-rd"
+          ],
+          "counterevidence": [
+            "metr-horizon"
+          ]
+        },
+        {
+          "id": "r81-causality",
+          "proposition": "METR judges AI assistance an important cause of research acceleration.",
+          "kind": "causal-assessment",
+          "asOf": "2026-12-07",
+          "status": "unverified",
+          "assessment": "Reported assessment with qualitative and internal evidence.",
+          "limits": "Most informative evidence redacted; precise attribution and autonomous research not established.",
+          "sourceLocation": "what-the-private-lab-assessment-actually-says",
+          "references": [
+            "metr-rd"
+          ],
+          "counterevidence": [
+            "metr-horizon"
+          ]
+        },
+        {
+          "id": "r81-forecast",
+          "proposition": "November AI Futures update forecasts likely superhuman AI researcher in 2027 under no major deliberate slowdown and 35–65% for broader top-expert dominance before 2028.",
+          "kind": "conditional-forecast",
+          "asOf": "2026-12-07",
+          "status": "unverified",
+          "assessment": "Author forecast updated using METR evidence.",
+          "limits": "Conditional judgment, dependent evidence; not a realized milestone.",
+          "sourceLocation": "forecasts-built-on-the-observation",
+          "references": [
+            "forecast-update"
+          ],
+          "counterevidence": [
+            "critic",
+            "author-response"
+          ]
+        },
+        {
+          "id": "r81-policy",
+          "proposition": "AI 2040 recommends a policy scenario rather than forecasting its occurrence.",
+          "kind": "policy-proposal",
+          "asOf": "2026-12-07",
+          "status": "unverified",
+          "assessment": "Authors distinguish their recommended path from predictions.",
+          "limits": "Policy preferences are not empirical evidence.",
+          "sourceLocation": "forecasts-built-on-the-observation",
+          "references": [
+            "policy"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r81-horizon",
+          "proposition": "METR reports 3.61-month fitted doubling period, 95% CI 2.08–4.94 months, for combined TH1.1 and TH2 horizons.",
+          "kind": "technical-report",
+          "asOf": "2026-12-07",
+          "status": "unverified",
+          "assessment": "Modeled 50% human-equivalent task-duration threshold trend.",
+          "limits": "Not uninterrupted agent runtime or guaranteed reliability.",
+          "sourceLocation": "a-different-measure-a-different-limitation",
+          "references": [
+            "metr-horizon"
+          ],
+          "counterevidence": [
+            "metr-limits"
+          ]
+        },
+        {
+          "id": "r81-public",
+          "proposition": "METR public-model update finds weaker judgment without empirical feedback and no strong overall public composite acceleration.",
+          "kind": "technical-report",
+          "asOf": "2026-12-07",
+          "status": "unverified",
+          "assessment": "Results refer to tested models and tasks; developer-level changes uncertain.",
+          "limits": "Different population and construct from private Anthropic AECI.",
+          "sourceLocation": "a-different-measure-a-different-limitation",
+          "references": [
+            "metr-horizon"
+          ],
+          "counterevidence": [
+            "metr-rd"
+          ]
+        },
+        {
+          "id": "r81-limits",
+          "proposition": "Task-horizon extrapolation and high-reliability estimates have important limitations.",
+          "kind": "researcher-assessment",
+          "asOf": "2026-12-07",
+          "status": "unverified",
+          "assessment": "Researcher note discusses benchmark selection, modeling and domain transfer.",
+          "limits": "Individual analysis, not universal validity assessment.",
+          "sourceLocation": "a-different-measure-a-different-limitation",
+          "references": [
+            "metr-limits"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r81-critique",
+          "proposition": "Critic challenges empirical grounding, backfits and thresholds of earlier forecast model.",
+          "kind": "independent-critique",
+          "asOf": "2026-12-07",
+          "status": "unverified",
+          "assessment": "Original objections are material to historical forecast interpretation.",
+          "limits": "Does not directly refute subsequent model or establish slower timeline.",
+          "sourceLocation": "the-critique-and-the-correction",
+          "references": [
+            "critic"
+          ],
+          "counterevidence": [
+            "author-response"
+          ]
+        },
+        {
+          "id": "r81-correction",
+          "proposition": "Authors acknowledge historical modeling errors and substantial changes in some median estimates.",
+          "kind": "author-report",
+          "asOf": "2026-12-07",
+          "status": "unverified",
+          "assessment": "Historical parameterization changed from August 2027 to November 2029; isolated bug changed superhuman coder median by nine months.",
+          "limits": "Neither number validates the current model nor predicts the realized date.",
+          "sourceLocation": "the-critique-and-the-correction",
+          "references": [
+            "author-response"
+          ],
+          "counterevidence": [
+            "critic"
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "scenario",
+          "title": "AI 2027",
+          "author": "Daniel Kokotajlo, Scott Alexander, Thomas Larsen, Eli Lifland, Romeo Dean",
+          "publisher": "AI Futures Project",
+          "url": "https://ai-2027.com/",
+          "publicationDate": "2025-04-03",
+          "datePrecision": "day",
+          "dateNote": "Source date recorded in retained research evidence.",
+          "eventDate": null,
+          "location": "Original scenario and alternate endings",
+          "sourceType": "primary-scenario",
+          "independence": "Author scenario, not historical observation.",
+          "evidenceFamily": "aifutures",
+          "checkedAt": "2026-12-07T17:58:10Z"
+        },
+        {
+          "id": "metr-rd",
+          "title": "Anthropic AI R&D acceleration assessment",
+          "author": "METR",
+          "publisher": "METR",
+          "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
+          "publicationDate": "2026-11-05",
+          "datePrecision": "day",
+          "dateNote": "Source date recorded in retained research evidence.",
+          "eventDate": null,
+          "location": "Executive summary, trend analysis and redactions",
+          "sourceType": "independent-technical-report",
+          "independence": "Independent assessment with internal access; material underlying data redacted.",
+          "evidenceFamily": "metr-rd",
+          "checkedAt": "2026-12-07T17:58:10Z"
+        },
+        {
+          "id": "forecast-update",
+          "title": "November 2026 timelines update",
+          "author": "AI Futures Project",
+          "publisher": "AI Futures Project",
+          "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the",
+          "publicationDate": "2026-11-10",
+          "datePrecision": "day",
+          "dateNote": "Source date recorded in retained research evidence.",
+          "eventDate": null,
+          "location": "Forecast update and model comparisons",
+          "sourceType": "author-forecast",
+          "independence": "Uses METR assessment; dependent evidence and conditional forecasts.",
+          "evidenceFamily": "aifutures",
+          "checkedAt": "2026-12-07T17:58:10Z"
+        },
+        {
+          "id": "critic",
+          "title": "A deep critique of AI 2027 timeline models",
+          "author": "Titotal",
+          "publisher": "Titotal",
+          "url": "https://titotal.substack.com/p/a-deep-critique-of-ai-2027s-bad-timeline",
+          "publicationDate": "2025-06-19",
+          "datePrecision": "day",
+          "dateNote": "Source date recorded in retained research evidence.",
+          "eventDate": null,
+          "location": "Historical model critique",
+          "sourceType": "independent-critique",
+          "independence": "Independent critique of the earlier model; not proof of an alternative date.",
+          "evidenceFamily": "titotal",
+          "checkedAt": "2026-12-07T17:58:10Z"
+        },
+        {
+          "id": "author-response",
+          "title": "Response to critique of AI 2027 timelines",
+          "author": "AI Futures Project authors",
+          "publisher": "Alignment Forum",
+          "url": "https://www.alignmentforum.org/posts/G7MmNkYADKkmCiumj/response-to-titotal-s-critique-of-our-ai-2027-timelines",
+          "publicationDate": "2025-12-16",
+          "datePrecision": "day",
+          "dateNote": "Source date recorded in retained research evidence.",
+          "eventDate": null,
+          "location": "Corrections and response",
+          "sourceType": "author-response",
+          "independence": "Authors acknowledge corrections and dispute broader objections.",
+          "evidenceFamily": "aifutures",
+          "checkedAt": "2026-12-07T17:58:10Z"
+        },
+        {
+          "id": "metr-horizon",
+          "title": "Q4 2026 capability update",
+          "author": "METR",
+          "publisher": "METR",
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+          "publicationDate": "2026-11-20",
+          "datePrecision": "day",
+          "dateNote": "Source date recorded in retained research evidence.",
+          "eventDate": null,
+          "location": "Executive summary; sections 3.B.2, 3.C.1 and 3.C.2",
+          "sourceType": "independent-technical-report",
+          "independence": "Public frontier evaluations; not replication of internal Anthropic AECI.",
+          "evidenceFamily": "metr-horizon",
+          "checkedAt": "2026-12-07T17:58:10Z"
+        },
+        {
+          "id": "metr-limits",
+          "title": "Time horizon limitations",
+          "author": "Thomas Kwa",
+          "publisher": "METR",
+          "url": "https://metr.org/notes/2026-01-22-time-horizon-limitations/",
+          "publicationDate": "2026-01-22",
+          "datePrecision": "day",
+          "dateNote": "Source date recorded in retained research evidence.",
+          "eventDate": null,
+          "location": "Researcher note on interpretation",
+          "sourceType": "researcher-commentary",
+          "independence": "Individual researcher note, not institutional consensus.",
+          "evidenceFamily": "metr-limits",
+          "checkedAt": "2026-12-07T17:58:10Z"
+        },
+        {
+          "id": "policy",
+          "title": "AI 2040",
+          "author": "AI Futures Project",
+          "publisher": "AI Futures Project",
+          "url": "https://ai-2040.com/",
+          "publicationDate": "unknown",
+          "datePrecision": null,
+          "dateNote": "Original publication date not independently established.",
+          "eventDate": null,
+          "location": "Recommended policy scenario",
+          "sourceType": "author-policy",
+          "independence": "Normative proposal; not a forecast or observation.",
+          "evidenceFamily": "aifutures",
+          "checkedAt": "2026-12-07T17:58:10Z"
+        }
+      ],
+      "relationships": [
+        {
+          "target": "reader:the-machine-is-learning-to-improve-the-machine",
+          "type": "companion",
+          "reason": "Distinguishes automated AI research from fixed-model engineering iteration; this Reader adds the uncertainty of recent acceleration evidence and verification throughput.",
+          "provenance": [
+            "/the-machine-is-learning-to-improve-the-machine/"
+          ],
+          "basis": "curated-editorial-comparison",
+          "direction": "outgoing"
+        },
+        {
+          "target": "reader:persistence-is-not-autonomy",
+          "type": "companion",
+          "reason": "Separates persistent responsibility from permission to act; this Reader extends that principle to a potentially accelerating research environment.",
+          "provenance": [
+            "/persistence-is-not-autonomy/"
+          ],
+          "basis": "curated-editorial-comparison",
+          "direction": "outgoing"
+        }
+      ],
+      "relationshipDisposition": "Two editorial comparisons: research feedback and continuing responsibility without automatic authority. These routes contextualize the argument; neither corroborates the forecasts.",
+      "relationshipReview": {
+        "reviewedAt": "2026-12-07",
+        "reviewedCatalogSize": 80,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:the-machine-is-learning-to-improve-the-machine",
+          "reader:persistence-is-not-autonomy"
+        ],
+        "rationale": "Screened all 80 prior Readers. Selected #68 and #76 for distinct research-feedback and authority arguments. Current live HTML equals the canonical-origin output byte-for-byte; live receipts equal repository receipt projections. Merged release PRs #197 and #243. Reader #48 was considered and similarly matched the live projection but omitted because its evidence-versus-output argument overlaps the existing measurement discussion; two more directly complementary comparisons suffice. Independent candidate review remains pending."
+      },
+      "sharePlaneRelationships": [
+        {
+          "title": "Let Intelligence Be Messy. Make Authority Boring.",
+          "url": "https://shareplane.malott.ai/artifacts/let-intelligence-be-messy-make-authority-boring/",
+          "type": "companion",
+          "reason": "The published architecture thesis separates probabilistic intelligence from deterministic authority. This Reader tests how that principle applies as research and execution rates change.",
+          "basis": "curated-editorial-comparison"
+        }
+      ],
+      "sharePlaneReview": {
+        "reviewedAt": "2026-12-07",
+        "decision": "linked",
+        "rationale": "Screened all 120 public Works with catalog digest c7918503907dfdf2e5e834f4cae71da699565c6e5859484f201008ee3661675d. Work #1249 has owner-approved production receipt comment 5914181529 and immutable witness. Current canonical HTML differs from that immutable HTML by exactly one added canonical og:url metadata line; removing it yields byte-identical approved HTML, including all visible content. The authority thesis is a complementary editorial comparison, not corroboration. Candidate acceptance remains pending."
+      },
+      "review": {
+        "status": "accepted-for-owner-review",
+        "summary": "Independent exact-content source, editorial and privacy review accepted; owner publication decision recorded, subject to protected release and production verification."
+      },
+      "revisionHistory": [],
+      "editorialOrder": 80,
+      "variant": "editorial",
+      "accent": "violet",
+      "archiveCall": {
+        "label": "Test the verification gap",
+        "text": "Measure accepted outcomes, queue age, failures and rollback rather than generated proposals."
+      },
+      "editorialDepth": {
+        "schemaVersion": 1,
+        "receiptPath": "content/editorial-depth/intelligence-is-accelerating-authority-must-not-drift.json"
+      },
+      "rank": 80
+    },
+    {
       "id": "reader:the-whole-machine-is-the-accelerator",
       "slug": "the-whole-machine-is-the-accelerator",
       "title": "The Whole Machine Is the Accelerator",

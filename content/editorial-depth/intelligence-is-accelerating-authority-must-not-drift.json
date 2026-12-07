@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:intelligence-is-accelerating-authority-must-not-drift",
+  "sourceId": "ai-2027-scenario-2025",
+  "sourceDigest": "3b0acf00e0ae9b1c98ea6fa372620dbf9407c42405ef74dbfff53b766c4e63ae",
+  "sourceAidSha256": "383bfc3e6a7c9090765909f3976fde2f2805c5d28c66d3ea7dab75e98ea71cc2",
+  "articleSha256": "4e5bfa351275afe02b48edc2dbc3b8ca847f387da17289d23e0ccfd62f650889",
+  "evidenceRevision": "c28f32b35384ca954a6fb5f02768cf42212d156497c028b1e5bcde6b6cf94e4e",
+  "sourceMapEvidenceSha256": "0ad0f25ebe6e5808d6a56315ef30bd84486da9eff3b0a2a4b35e0f2b1738f4cd",
+  "reviewEvidenceSha256": "138c785602b4dd08e4ae4bdbf3f0cbf15759eaead323fa86c5ec32e9bf7eee78",
+  "candidateAuthor": "segfault",
+  "complexity": {
+    "tier": "extended",
+    "factors": [
+      "Ten mapped claims and eight primary source snapshots",
+      "Conditional forecast, empirical assessment, criticism, advocacy and architectural synthesis"
+    ],
+    "rationale": "Extended treatment is warranted because the sources measure different quantities and the architectural conclusions require explicit counterarguments and falsification."
+  },
+  "sourceMap": [
+    {
+      "atSeconds": null,
+      "sectionId": "a-scenario-is-not-an-observation",
+      "claimIds": [
+        "r81-scenario"
+      ],
+      "rationale": "Fictional scenario branches are distinguished from observed history and the feedback mechanism is analyzed conditionally."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "what-the-private-lab-assessment-actually-says",
+      "claimIds": [
+        "r81-rate",
+        "r81-causality"
+      ],
+      "rationale": "The 1.9-fold AECI trend ratio and confidence interval describe one lab, not universal capability growth. Causal attribution is uncertain and informative internal evidence was withheld from the public report."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "forecasts-built-on-the-observation",
+      "claimIds": [
+        "r81-forecast",
+        "r81-policy"
+      ],
+      "rationale": "The updated conditional forecast uses METR findings and is not independent empirical corroboration. A recommended policy scenario is a normative argument, distinct from a forecast or empirical result."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "a-different-measure-a-different-limitation",
+      "claimIds": [
+        "r81-horizon",
+        "r81-public",
+        "r81-limits"
+      ],
+      "rationale": "The fitted benchmark horizon doubling period does not establish continuous autonomous operating duration. Public-model composite trends and judgment findings cannot be collapsed into private lab acceleration. The researcher note addresses benchmark interpretation, extrapolation and high reliability limitations."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "the-critique-and-the-correction",
+      "claimIds": [
+        "r81-critique",
+        "r81-correction"
+      ],
+      "rationale": "Historical model criticisms concern empirical grounding and assumptions; they do not establish a later date. The response reports model corrections and changed historical estimates, not validation of the new model."
+    }
+  ],
+  "assessment": {
+    "sourceCoverage": {
+      "disposition": "covered",
+      "rationale": "The eight retained source snapshots matched the acquisition manifest; the reviewer checked relevant source passages and distinguished Anthropic AECI trend acceleration, public-model task horizons, conditional forecasts, historical model corrections and normative advocacy. No independent replication of private laboratory results or forecasts is claimed."
+    },
+    "supportingArgument": {
+      "disposition": "covered",
+      "rationale": "The article examines the feedback mechanism through scenario, private assessment, forecast updates, public evaluation, historical critique and the proposed verification test."
+    },
+    "evidenceRoles": {
+      "disposition": "covered",
+      "rationale": "The first review held on relationship provenance, preliminary copy dispositions and the inherited video label. The subsequent independent delta review accepted the precise one-line canonical metadata projection for Work 1249, byte-identical live Reader projections and receipts for Readers 68 and 76, exclusion of Reader 48 for overlap, and corrected written-source labeling."
+    },
+    "counterargument": {
+      "disposition": "covered",
+      "rationale": "The manuscript retains serious counterarguments about model calibration, research judgment, physical constraints, empirical feedback and limited transfer between measured constructs. The matched workload test supplies a falsifiable decision rule rather than a prediction of universal review saturation."
+    },
+    "tradeoffs": {
+      "disposition": "covered",
+      "rationale": "The article distinguishes bounded low-risk execution from high-impact decisions and explains that neither local compute nor independent review alone establishes reliable or sovereign operation."
+    },
+    "falsifiability": {
+      "disposition": "covered",
+      "rationale": "Matched representative tasks under fixed verifier capacity; compare accepted throughput, queue age, recovery and policy failures. Improvement without control degradation weakens the bottleneck hypothesis for that workload."
+    },
+    "originalSynthesis": {
+      "disposition": "covered",
+      "rationale": "The proposed operational architecture separates capability and permission, durable provenance, rollback and risk-appropriate verification. It treats accepted outcomes and recovery cost as proposed measures rather than observed GhostMesh performance."
+    },
+    "performance": {
+      "disposition": "covered",
+      "rationale": "The technical estimate and interval are represented as a rate ratio, not general model intelligence or labor productivity; the queue illustration is conceptual and the proposed experiment has not been executed."
+    },
+    "economics": {
+      "disposition": "covered",
+      "rationale": "The proposed measurement is cost per independently accepted outcome including failures, review and remediation; no unobserved financial or throughput result is asserted."
+    },
+    "threatGovernance": {
+      "disposition": "covered",
+      "rationale": "Model-independent authority, independently enforced scope, provenance, reversible actions and protected release remain separate from capability. The proposal does not assert implementation maturity."
+    }
+  },
+  "independentCorroboration": "none",
+  "ownerDecision": {
+    "kind": "conversation",
+    "owner": "Tony Malott",
+    "approval": "December 7, 2026: Tony replied “approv ed” to the verified corrected Reader 081 preview and explicit outstanding publication approval, PR 253 head e3f37eeb3e8b2003b9b1fd5429fedf9f84873d84. Approval is conditional on remaining normal release checks.",
+    "approvalDate": "2026-12-07",
+    "articleSha256": "4e5bfa351275afe02b48edc2dbc3b8ca847f387da17289d23e0ccfd62f650889",
+    "evidenceRevision": "c28f32b35384ca954a6fb5f02768cf42212d156497c028b1e5bcde6b6cf94e4e"
+  },
+  "decision": "accept",
+  "gaps": [
+    {
+      "type": "evidence",
+      "severity": "nonblocking",
+      "rationale": "Private laboratory causal attribution cannot be fully independently reproduced; the forecast and proposed operational experiment remain unvalidated as outcomes."
+    }
+  ],
+  "decisionRationale": "Actual independent focused acceptance binds the final authored content and source map; explicit owner publication approval applies to the exact previewed candidate subject to the existing release checks.",
+  "assessedAt": "2026-12-07T20:23:08Z",
+  "presentationMarkupSha256": "a0292040b0cffb7431838d081c493123bc8a634b1d023a8c4e8d696d964b9e12"
+}
