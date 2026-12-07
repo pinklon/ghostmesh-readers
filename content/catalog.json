@@ -29962,7 +29962,7 @@
           "direction": "outgoing"
         }
       ],
-      "relationshipDisposition": "Two Reader and one Work conceptual comparisons proposed for independent acceptance; not evidence of the source forecasts.",
+      "relationshipDisposition": "Two editorial comparisons: research feedback and continuing responsibility without automatic authority. These routes contextualize the argument; neither corroborates the forecasts.",
       "relationshipReview": {
         "reviewedAt": "2026-12-07",
         "reviewedCatalogSize": 80,
@@ -29971,7 +29971,7 @@
           "reader:the-machine-is-learning-to-improve-the-machine",
           "reader:persistence-is-not-autonomy"
         ],
-        "rationale": "Screened all 80 prior Readers against the new argument; two distinct candidates selected for research feedback and bounded persistence. Their live receipts equal repository projections and their release PRs are merged. Final exact served revision and independent acceptance remain review items."
+        "rationale": "Screened all 80 prior Readers. Selected #68 and #76 for distinct research-feedback and authority arguments. Current live HTML equals the canonical-origin output byte-for-byte; live receipts equal repository receipt projections. Merged release PRs #197 and #243. Reader #48 was considered and similarly matched the live projection but omitted because its evidence-versus-output argument overlaps the existing measurement discussion; two more directly complementary comparisons suffice. Independent candidate review remains pending."
       },
       "sharePlaneRelationships": [
         {
@@ -29985,7 +29985,7 @@
       "sharePlaneReview": {
         "reviewedAt": "2026-12-07",
         "decision": "linked",
-        "rationale": "Screened 120 public Works with live catalog digest c7918503907dfdf2e5e834f4cae71da699565c6e5859484f201008ee3661675d. The #1249 approved production receipt and immutable page were inspected; current canonical and immutable pages have identical normalized visible text but differing HTML bytes. Candidate connection pending independent review of projection differences. No corroboration implied."
+        "rationale": "Screened all 120 public Works with catalog digest c7918503907dfdf2e5e834f4cae71da699565c6e5859484f201008ee3661675d. Work #1249 has owner-approved production receipt comment 5914181529 and immutable witness. Current canonical HTML differs from that immutable HTML by exactly one added canonical og:url metadata line; removing it yields byte-identical approved HTML, including all visible content. The authority thesis is a complementary editorial comparison, not corroboration. Candidate acceptance remains pending."
       },
       "review": {
         "status": "draft",

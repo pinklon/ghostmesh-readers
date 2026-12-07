@@ -177,7 +177,7 @@ def governed_reader_connections(raw, r, byid):
                    '<a href="'+esc(x['url'])+'">'+esc(x['title'])+'</a>'
                    '<span>'+esc(x['reason'])+'</span></li>' for x in works)
  work_html=('<section id="shareplane-thinking" class="gm-work-routes"><h2>SharePlane Work comparison</h2>'
-            '<p class="gm-backmatter-note">Separately reviewed editorial connections, not independent validation of the video.</p>'
+            + ('<p class="gm-backmatter-note">Separately reviewed editorial connections, not independent validation of the original source.</p>' if r.get("editorialOrder",-1)>=80 and r["source"].get("kind") in {"article","paper","repository"} else '<p class="gm-backmatter-note">Separately reviewed editorial connections, not independent validation of the video.</p>')
             +('<ul class="gm-work-grid">'+work_rows+'</ul>' if works else
               '<p class="gm-route-empty">No SharePlane Work connection admitted after separate review. '
               +esc(r['sharePlaneReview']['rationale'])+'</p>')+'</section>')
