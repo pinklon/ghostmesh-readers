@@ -1400,6 +1400,395 @@
       "rank": 78
     },
     {
+      "id": "reader:the-director-is-replaceable-the-scene-is-not",
+      "slug": "the-director-is-replaceable-the-scene-is-not",
+      "title": "The Director Is Replaceable. The Scene Is Not.",
+      "category": "AI & Technology",
+      "tags": [
+        "creative-work",
+        "blender",
+        "gpu-rendering",
+        "agent-workflows",
+        "continuity"
+      ],
+      "entities": [],
+      "source": {
+        "platform": "YouTube",
+        "url": "https://www.youtube.com/watch?v=96dhYm4z89Y",
+        "videoId": "96dhYm4z89Y",
+        "title": "How To Use Claude + Blender To Make 4K Movies (Without GPU)",
+        "creator": "Riley Brown",
+        "mediaAspect": "16:9",
+        "durationSeconds": 592,
+        "uploadDate": "2026-11-28",
+        "captionType": "Retained local automatic transcription; no independent listening certification.",
+        "creatorChapters": [
+          {
+            "atSeconds": 0,
+            "label": "Intro"
+          },
+          {
+            "atSeconds": 17,
+            "label": "The film"
+          },
+          {
+            "atSeconds": 122,
+            "label": "Rendering comparison"
+          },
+          {
+            "atSeconds": 148,
+            "label": "GPU rental setup"
+          },
+          {
+            "atSeconds": 235,
+            "label": "4K Blender renders"
+          },
+          {
+            "atSeconds": 351,
+            "label": "Creative iteration"
+          },
+          {
+            "atSeconds": 439,
+            "label": "Remote direction"
+          },
+          {
+            "atSeconds": 538,
+            "label": "Commercial offer"
+          }
+        ]
+      },
+      "published": "2026-12-06",
+      "updated": "2026-12-07T06:17:51Z",
+      "overview": "Riley Brown describes an agent-directed filmmaking workflow using Claude Code, Blender and rented GPUs.",
+      "whyItMatters": "Editable production state makes revision possible across models and machines. Compare the actual cost of iteration, not only render speed.",
+      "ghostMeshTakeaway": "Own the scene and recipe, measure execution, and separate creative judgment from technical completion.",
+      "verdict": "Worth studying",
+      "architectureImpact": "change proposed",
+      "falsification": "Revise the rejected identity prototype and evaluate representative shots against the earlier creative benchmark before increasing resolution; compare local and remote execution at comparable quality and total cost.",
+      "evidenceState": "Creator accounts and first-party measured experiments, final rental provider readback, and explicit owner creative rejection; independent review pending.",
+      "freshness": "Private source pack and all retained film frame hashes rechecked December 6 Pacific. Final rental provider record recovered; creator results not independently reproduced.",
+      "lastEvidenceChecked": "2026-12-07T06:17:51Z",
+      "claims": [
+        {
+          "id": "r80-c01",
+          "proposition": "Brown describes agent-assisted Blender filmmaking.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "asOf": "2026-12-06",
+          "assessment": "Creator-attributed account, mapped to a chapter in the retained source.",
+          "limits": "Automatic transcript; no independent listening certification or reproduced creator results.",
+          "sourceLocation": "00:17 (17s), creator chapter",
+          "references": [
+            "r80-video"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r80-c02",
+          "proposition": "Brown reports 3,242 4K frames in 54 minutes versus an estimated 30-plus hours locally.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "asOf": "2026-12-06",
+          "assessment": "Creator-attributed account, mapped to a chapter in the retained source.",
+          "limits": "Creator report and estimated local duration; GPU count, sample settings and invoice not independently established.",
+          "sourceLocation": "02:02 (122s), creator chapter",
+          "references": [
+            "r80-video"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r80-c03",
+          "proposition": "Creator describes connecting a GPU rental execution surface.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "asOf": "2026-12-06",
+          "assessment": "Creator-attributed account, mapped to a chapter in the retained source.",
+          "limits": "Automatic transcript; no independent listening certification or reproduced creator results.",
+          "sourceLocation": "02:28 (148s), creator chapter",
+          "references": [
+            "r80-video"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r80-c04",
+          "proposition": "Creator describes editable Blender scenes and Cycles rendering.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "asOf": "2026-12-06",
+          "assessment": "Creator-attributed account, mapped to a chapter in the retained source.",
+          "limits": "Automatic transcript; no independent listening certification or reproduced creator results.",
+          "sourceLocation": "03:55 (235s), creator chapter",
+          "references": [
+            "r80-video"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r80-c05",
+          "proposition": "Brown reports iterating through seven creative versions.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "asOf": "2026-12-06",
+          "assessment": "Creator-attributed account, mapped to a chapter in the retained source.",
+          "limits": "Automatic transcript; no independent listening certification or reproduced creator results.",
+          "sourceLocation": "05:51 (351s), creator chapter",
+          "references": [
+            "r80-video"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r80-c06",
+          "proposition": "Creator describes remote direction from a phone.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "asOf": "2026-12-06",
+          "assessment": "Creator-attributed account, mapped to a chapter in the retained source.",
+          "limits": "Automatic transcript; no independent listening certification or reproduced creator results.",
+          "sourceLocation": "07:19 (439s), creator chapter",
+          "references": [
+            "r80-video"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r80-c07",
+          "proposition": "Creator presents commercial Higgsfield offer.",
+          "kind": "creator-statement",
+          "status": "unverified",
+          "asOf": "2026-12-06",
+          "assessment": "Creator-attributed account, mapped to a chapter in the retained source.",
+          "limits": "Automatic transcript; no independent listening certification or reproduced creator results.",
+          "sourceLocation": "08:58 (538s), creator chapter",
+          "references": [
+            "r80-video"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r80-e01",
+          "proposition": "Matched 30-frame preview: local 37.499 s, cooperative cloud engine 148.205 s, distributed cloud wall 30.812 s.",
+          "kind": "experiment-observation",
+          "status": "unverified",
+          "asOf": "2026-12-06",
+          "assessment": "First-party experiment reported in the linked receipt; independent editorial review pending.",
+          "limits": "Differing timing boundaries and Blender patch versions; no pixel parity.",
+          "sourceLocation": "GhostMesh experimental receipt",
+          "references": [
+            "r80-benchmark"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r80-e02",
+          "proposition": "Local GPU board energy estimate was 0.000974776 kWh for the matched run.",
+          "kind": "experiment-observation",
+          "status": "unverified",
+          "asOf": "2026-12-06",
+          "assessment": "First-party experiment reported in the linked receipt; independent editorial review pending.",
+          "limits": "Board-only sampling excludes host and tariff.",
+          "sourceLocation": "GhostMesh experimental receipt",
+          "references": [
+            "r80-benchmark"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r80-e03",
+          "proposition": "The Last Light: 2,250 source-image hashes, 2,249 timing intervals and complete 75-second native decode passed; owner rejected the creative direction.",
+          "kind": "experiment-observation",
+          "status": "unverified",
+          "asOf": "2026-12-06",
+          "assessment": "First-party experiment reported in the linked receipt; independent editorial review pending.",
+          "limits": "Technical validation and subjective acceptance are separate.",
+          "sourceLocation": "GhostMesh experimental receipt",
+          "references": [
+            "r80-film"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r80-e04",
+          "proposition": "Final rental provider record: 161.12 credits at 392 credits/hour, ended due to idle timeout; storage later reported zero bytes.",
+          "kind": "experiment-observation",
+          "status": "unverified",
+          "asOf": "2026-12-06",
+          "assessment": "First-party observed evidence in the public-safe supplement; independent editorial review pending.",
+          "limits": "Entire session spend, not an interval-only rendering cost; cloud output retention unknown.",
+          "sourceLocation": "GhostMesh experimental evidence supplement",
+          "references": [
+            "r80-benchmark"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r80-e05",
+          "proposition": "Identity V1: guarded elapsed 648.573 seconds; 720 frame hashes and 719 intervals verified, 24-second decode passed at 30 fps.",
+          "kind": "experiment-observation",
+          "status": "unverified",
+          "asOf": "2026-12-06",
+          "assessment": "First-party observed evidence in the public-safe supplement; independent editorial review pending.",
+          "limits": "Technical integrity only; no approved master or 1080p/4K qualification.",
+          "sourceLocation": "GhostMesh experimental evidence supplement",
+          "references": [
+            "r80-film"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r80-e06",
+          "proposition": "Owner rejected Identity V1 as washed out and uninspiring compared with the earlier GigaPlex pre-roll.",
+          "kind": "experiment-observation",
+          "status": "unverified",
+          "asOf": "2026-12-06",
+          "assessment": "First-party observed evidence in the public-safe supplement; independent editorial review pending.",
+          "limits": "Owner aesthetic judgment, not population-level audience evaluation.",
+          "sourceLocation": "GhostMesh experimental evidence supplement",
+          "references": [
+            "r80-film"
+          ],
+          "counterevidence": []
+        }
+      ],
+      "references": [
+        {
+          "id": "r80-video",
+          "title": "How To Use Claude + Blender To Make 4K Movies (Without GPU)",
+          "author": "Riley Brown",
+          "publisher": "Riley Brown",
+          "url": "https://www.youtube.com/watch?v=96dhYm4z89Y",
+          "publicationDate": "2026-11-28",
+          "datePrecision": "day",
+          "dateNote": "Dated original source or experiment.",
+          "eventDate": null,
+          "location": "Original source or receipt",
+          "sourceType": "primary-creator-video",
+          "independence": "Creator account, commercial promotion; not independent reproduction.",
+          "evidenceFamily": "r80-video",
+          "checkedAt": "2026-12-07T03:48:13Z"
+        },
+        {
+          "id": "r80-benchmark",
+          "title": "Matched local and cloud rendering benchmark",
+          "author": "GhostMesh",
+          "publisher": "GhostMesh",
+          "url": "https://github.com/pinklon/ghostmesh-readers/issues/250#issuecomment-7473626110",
+          "publicationDate": "2026-12-07",
+          "datePrecision": "day",
+          "dateNote": "Experiment December 6 Pacific; public-safe supplement posted December 7 UTC.",
+          "eventDate": "2026-12-06",
+          "location": "Original source or receipt",
+          "sourceType": "primary-experiment-receipt",
+          "independence": "First-party experiment; different Blender patch versions and timing boundaries.",
+          "evidenceFamily": "r80-first-party-experiment",
+          "checkedAt": "2026-12-07T06:17:51Z"
+        },
+        {
+          "id": "r80-film",
+          "title": "Native film and owner direction",
+          "author": "GhostMesh",
+          "publisher": "GhostMesh",
+          "url": "https://github.com/pinklon/ghostmesh-readers/issues/250#issuecomment-7473626110",
+          "publicationDate": "2026-12-07",
+          "datePrecision": "day",
+          "dateNote": "Experiment December 6 Pacific; public-safe supplement posted December 7 UTC.",
+          "eventDate": "2026-12-06",
+          "location": "Original source or receipt",
+          "sourceType": "primary-experiment-receipt",
+          "independence": "First-party technical validation and subjective critique.",
+          "evidenceFamily": "r80-first-party-experiment",
+          "checkedAt": "2026-12-07T06:17:51Z"
+        }
+      ],
+      "relationships": [
+        {
+          "target": "reader:the-whole-machine-is-the-accelerator",
+          "type": "companion",
+          "reason": "Measured hardware and runtime placement rather than device prestige; a complementary first-party execution experiment.",
+          "provenance": [
+            "/the-director-is-replaceable-the-scene-is-not/",
+            "/the-whole-machine-is-the-accelerator/"
+          ],
+          "basis": "curated-editorial-comparison",
+          "direction": "outgoing"
+        },
+        {
+          "target": "reader:the-cheap-answer-can-be-an-expensive-job",
+          "type": "companion",
+          "reason": "Cost per accepted result and total workflow cost, rather than nominal unit pricing.",
+          "provenance": [
+            "/the-director-is-replaceable-the-scene-is-not/",
+            "/the-cheap-answer-can-be-an-expensive-job/"
+          ],
+          "basis": "curated-editorial-comparison",
+          "direction": "outgoing"
+        },
+        {
+          "target": "reader:beyond-vibe-coding-engineering-in-the-age-of-ai-agents",
+          "type": "companion",
+          "reason": "Preserving intent, bounded revision and independent acceptance across agent-driven engineering work.",
+          "provenance": [
+            "/the-director-is-replaceable-the-scene-is-not/",
+            "/beyond-vibe-coding-engineering-in-the-age-of-ai-agents/"
+          ],
+          "basis": "curated-editorial-comparison",
+          "direction": "outgoing"
+        }
+      ],
+      "relationshipDisposition": "Three directed Reader and two separately verified SharePlane Work comparisons proposed for independent review; editorial context, not corroboration.",
+      "relationshipReview": {
+        "reviewedAt": "2026-12-06",
+        "reviewedCatalogSize": 79,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:the-whole-machine-is-the-accelerator",
+          "reader:the-cheap-answer-can-be-an-expensive-job",
+          "reader:beyond-vibe-coding-engineering-in-the-age-of-ai-agents"
+        ],
+        "rationale": "All 79 preceding records screened. Selected three with recorded accepted production revisions and current live receipts matching local source and normalization records. Distinct roles: hardware execution, total cost, and maintainable accepted work. Two have no recent reuse; Beyond Vibe Coding has one but adds distinct revision and acceptance criteria. The earlier taste and boundary candidates lack equally clear production acceptance records."
+      },
+      "sharePlaneRelationships": [
+        {
+          "title": "The Meter Is Not the Measure",
+          "url": "https://shareplane.malott.ai/artifacts/the-meter-is-not-the-measure/",
+          "type": "companion",
+          "reason": "Extends the rental experiment from nominal compute rates to accepted outcomes, including retries, governance and total workflow cost.",
+          "basis": "curated-editorial-comparison"
+        },
+        {
+          "title": "Context Is the Product",
+          "url": "https://shareplane.malott.ai/artifacts/context-is-the-product/",
+          "type": "companion",
+          "reason": "Provides the architectural counterpart to preserving editable creative state rather than mistaking a generated projection for the durable work.",
+          "basis": "curated-editorial-comparison"
+        }
+      ],
+      "sharePlaneReview": {
+        "reviewedAt": "2026-12-06",
+        "decision": "linked",
+        "rationale": "Screened the 120-Work public corpus bound to the live catalog digest c7918503907dfdf2e5e834f4cae71da699565c6e5859484f201008ee3661675d. Selected two distinct comparisons, cost per accepted outcome and durable context, with zero use in the preceding six Readers. Exact live article bytes match owner-approved production witnesses #1797 comment 7293660025 and #1864 comment 7336284492. Work 120 excluded for recent repetition. Editorial comparisons, not corroboration."
+      },
+      "review": {
+        "status": "accepted-for-owner-review",
+        "summary": "Independent exact-content editorial and evidence review accepted; corrected revision awaits explicit owner publication decision."
+      },
+      "revisionHistory": [],
+      "editorialOrder": 79,
+      "variant": "editorial",
+      "accent": "violet",
+      "archiveCall": {
+        "label": "Own the scene",
+        "text": "Preserve editable assets and measure creative revision cost before scaling resolution."
+      },
+      "editorialDepth": {
+        "schemaVersion": 1,
+        "receiptPath": "content/editorial-depth/the-director-is-replaceable-the-scene-is-not.json"
+      },
+      "rank": 79
+    },
+    {
       "id": "reader:persistence-is-not-autonomy",
       "slug": "persistence-is-not-autonomy",
       "title": "Persistence Is Not Autonomy",

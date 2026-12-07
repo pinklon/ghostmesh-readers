@@ -1069,6 +1069,18 @@
         "path": "site/the-locks-still-hold-the-clock-has-changed/index.html",
         "sha256": "1b955b6306af131c95c969e3f369b348fa07cf72a1d4b79a59e0cb027a8d9af3"
       }
+    },
+    {
+      "id": "urn:ghostmesh-readers:reader:the-director-is-replaceable-the-scene-is-not",
+      "type": "Reader",
+      "visibility": "public",
+      "epistemicStatus": "source-editorial",
+      "label": "The Director Is Replaceable. The Scene Is Not.",
+      "url": "https://youtube.shareplane.malott.ai/the-director-is-replaceable-the-scene-is-not/",
+      "source": {
+        "path": "site/the-director-is-replaceable-the-scene-is-not/index.html",
+        "sha256": "165db222d17dc092d7f9bdbd07c33c76ba5bfa6cf8b97236bfde5af5c24d42e4"
+      }
     }
   ],
   "relationships": [
