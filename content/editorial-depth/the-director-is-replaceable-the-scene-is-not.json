@@ -118,7 +118,14 @@
     }
   },
   "independentCorroboration": "none",
-  "ownerDecision": null,
+  "ownerDecision": {
+    "kind": "conversation",
+    "owner": "Tony Malott",
+    "approval": "December 6, 2026 PT: I approve publication of the independently accepted Reader 080 at PR #251 head 1070724eaa606d596252f8e41b426973000bac13, subject to passing release checks. Then proceed with the improved Blender cinematic. Recorded by segfault in PR comment 7474014340.",
+    "approvalDate": "2026-12-06",
+    "articleSha256": "117ea13976b9f952cdb5d68337623fcc4ae1c47ecb9a5f5f4739d6c5edd45712",
+    "evidenceRevision": "218dfbd92ea290a7ebfe3d8d4cdd95da57509a32041f21e749db514140ca0586"
+  },
   "decision": "accept",
   "gaps": [
     {
