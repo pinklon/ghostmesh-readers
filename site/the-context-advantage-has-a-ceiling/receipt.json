@@ -1,0 +1,492 @@
+{
+  "schema": "ghostmesh-reader-receipt-v2",
+  "source": {
+    "url": "https://github.com/baliseai/paper-trail/tree/ec564c72259b087fe22ada072ee33030c0c0a459"
+  },
+  "custody": {
+    "status": "private-snapshot-inspected",
+    "note": "Pinned public-source acquisitions and original run records retained; no private corpus or raw evidence distributed."
+  },
+  "sourceInspection": {
+    "method": "Matched open-question calibration and separate blinded judge.",
+    "caveat": "Not official benchmark grading or independent held-out validation.",
+    "publicationBoundary": "Original analysis, public links and sanitized aggregate evidence.",
+    "sourceNoteSha256": "61909090d9ae4ff46cdd0aca2b0a9e190b15539c9ead5b9e58bf382cb067cd2e",
+    "experiment": {
+      "summarySha256": "52497ffe6bb97a7c07394c9fcc203505b998e4b1f593b7ada856913320a5f044",
+      "manifestSha256": "61909090d9ae4ff46cdd0aca2b0a9e190b15539c9ead5b9e58bf382cb067cd2e",
+      "summary": {
+        "answer_metrics": {
+          "frontier_conventional": {
+            "abstain": 13,
+            "answers_citing_any_reference_file": 13,
+            "citation_labels": 63,
+            "correct": 3,
+            "input_tokens": 67487,
+            "n": 25,
+            "no_penalty_score": 14.0,
+            "output_tokens": 3010,
+            "partial": 1,
+            "reasoning_output_tokens": 0,
+            "seconds_batch": 64.52,
+            "source_support": {
+              "supported": 25
+            },
+            "strict_score": -18.0,
+            "valid_labels": 63,
+            "wrong": 8
+          },
+          "frontier_enhanced": {
+            "abstain": 13,
+            "answers_citing_any_reference_file": 14,
+            "citation_labels": 68,
+            "correct": 4,
+            "input_tokens": 67307,
+            "n": 25,
+            "no_penalty_score": 18.0,
+            "output_tokens": 3064,
+            "partial": 1,
+            "reasoning_output_tokens": 0,
+            "seconds_batch": 65.84,
+            "source_support": {
+              "supported": 25
+            },
+            "strict_score": -10.0,
+            "valid_labels": 68,
+            "wrong": 7
+          },
+          "frontier_paired": {
+            "improved": 2,
+            "n": 25,
+            "unchanged": 23,
+            "worsened": 0
+          },
+          "local_conventional": {
+            "abstain": 2,
+            "answers_citing_any_reference_file": 1,
+            "citation_labels": 5,
+            "correct": 1,
+            "input_tokens": 6932,
+            "length_capped": 1,
+            "n": 3,
+            "no_penalty_score": 33.333333333333336,
+            "output_tokens": 682,
+            "partial": 0,
+            "seconds_median": 78.181,
+            "seconds_total": 234.16899999999998,
+            "source_support": {
+              "supported": 3
+            },
+            "strict_score": 33.333333333333336,
+            "valid_labels": 5,
+            "wrong": 0
+          },
+          "local_enhanced": {
+            "abstain": 2,
+            "answers_citing_any_reference_file": 1,
+            "citation_labels": 7,
+            "correct": 1,
+            "input_tokens": 6817,
+            "length_capped": 0,
+            "n": 3,
+            "no_penalty_score": 33.333333333333336,
+            "output_tokens": 684,
+            "partial": 0,
+            "seconds_median": 75.089,
+            "seconds_total": 228.608,
+            "source_support": {
+              "supported": 3
+            },
+            "strict_score": 33.333333333333336,
+            "valid_labels": 7,
+            "wrong": 0
+          },
+          "local_paired": {
+            "improved": 0,
+            "n": 3,
+            "unchanged": 3,
+            "worsened": 0
+          }
+        },
+        "benchmark": {
+          "code_license": "MIT",
+          "dataset_license": "CC BY 4.0",
+          "held_out_count": 125,
+          "manifest_count": 9832,
+          "open_count": 25,
+          "question_count": 150,
+          "reference_date": "2026-11-23",
+          "source": "https://github.com/baliseai/paper-trail",
+          "source_commit": "ec564c72259b087fe22ada072ee33030c0c0a459",
+          "version": "2.1.0"
+        },
+        "generation": {
+          "frontier_harness": "Codex CLI 0.162.1 ChatGPT auth, ephemeral read-only, 25-question batch per arm, low reasoning setting, exact answer IDs, zero tool calls observed",
+          "frontier_model_requested": "gpt-6.1-sol",
+          "local_harness": "existing authenticated llama.cpp CPU router, single question per request, temperature 0, max 256 tokens",
+          "local_model": "Arete-27B-Q4",
+          "model_attestation_limit": "frontier runtime event does not independently expose resolved weight revision; local exact weight revision UNKNOWN"
+        },
+        "grading": {
+          "cost": "no paid API calls; incremental API charges not incurred by this execution route; total subscription/electricity/billed cost UNKNOWN",
+          "independent_validation": false,
+          "judge_requested": "gpt-6.1-terra",
+          "method": "one blinded separate model judge, public free-text references, shuffled candidate IDs; both arms in two grading batches; published strict scoring weights, not official private rubrics"
+        },
+        "limitations": [
+          "open calibration only; public answers may have been in pretraining",
+          "bounded candidate acquisition excludes most corpus",
+          "12 image-only or empty extraction files; no OCR",
+          "one run each; no statistical generalization",
+          "local 3-question smoke only; no full local 25",
+          "batch vs sequential harness prevents model-speed or model-size causal comparison",
+          "citation label validity and judge support are not completeness or official rubric verification"
+        ],
+        "retrieval": {
+          "conventional_questions_any_reference": 13,
+          "conventional_ref_incidence": 22,
+          "enhanced_questions_any_reference": 14,
+          "enhanced_ref_incidence": 31,
+          "paired_losses": 0,
+          "paired_ties": 20,
+          "paired_wins": 5,
+          "questions_with_candidate_reference": 14,
+          "reference_incidence_total": 178
+        },
+        "schema": "ghostmesh-paper-trail-calibration-v1",
+        "scope": {
+          "acquired": 134,
+          "bytes_verified": 156356986,
+          "context_ceiling_chars": 9500,
+          "empty_text": 12,
+          "note": "not full corpus; no held-out evaluation",
+          "question_only_candidate_selection": "top six paths by BM25 per question, deduplicated across 25",
+          "text_usable": 122
+        }
+      },
+      "limits": "Aggregate public-safe summary only; raw inputs, answer records and judge notes retained privately. No claim of official score or independent replication.",
+      "supplement": {
+        "retrievalRecordSha256": "dde7b37486dc480688ce2a365d142000c4ba1bbd7a4c9a9a3e542ffc32a0cf6b",
+        "questionGradesSha256": "f45ec40dc8a78b88c7f5d5f08d2805b48d3c268a7e4ce42b14d3868f19df9af0",
+        "allListedReferencesSelected": {
+          "conventional": 4,
+          "enhanced": 5
+        },
+        "pairedQuestionTransitions": [
+          {
+            "id": "M49",
+            "arm": "conventional",
+            "grade": "wrong"
+          },
+          {
+            "id": "M49",
+            "arm": "enhanced",
+            "grade": "abstain"
+          },
+          {
+            "id": "N4",
+            "arm": "conventional",
+            "grade": "abstain"
+          },
+          {
+            "id": "N4",
+            "arm": "enhanced",
+            "grade": "correct"
+          }
+        ],
+        "matchedSmokeFrontierSubset": [
+          {
+            "id": "M1",
+            "arm": "conventional",
+            "grade": "abstain"
+          },
+          {
+            "id": "M1",
+            "arm": "enhanced",
+            "grade": "abstain"
+          },
+          {
+            "id": "M5",
+            "arm": "conventional",
+            "grade": "correct"
+          },
+          {
+            "id": "M5",
+            "arm": "enhanced",
+            "grade": "correct"
+          },
+          {
+            "id": "M9",
+            "arm": "conventional",
+            "grade": "abstain"
+          },
+          {
+            "id": "M9",
+            "arm": "enhanced",
+            "grade": "abstain"
+          }
+        ],
+        "scope": "Derived from digest-verified retained retrieval and public-safe question-grade records; no raw answers or judge notes."
+      }
+    }
+  },
+  "normalization": {
+    "id": "reader:the-context-advantage-has-a-ceiling",
+    "slug": "the-context-advantage-has-a-ceiling",
+    "title": "The Context Advantage Has a Ceiling",
+    "category": "AI & Technology",
+    "tags": [
+      "context",
+      "retrieval",
+      "evaluation",
+      "evidence",
+      "AI models"
+    ],
+    "entities": [],
+    "source": {
+      "kind": "article",
+      "identity": "balise-paper-trail-v21",
+      "url": "https://github.com/baliseai/paper-trail/tree/ec564c72259b087fe22ada072ee33030c0c0a459",
+      "title": "Paper Trail v2.1.0",
+      "authors": "Balise",
+      "publisher": "Balise",
+      "publicationDate": "unknown",
+      "updatedDate": "2026-12-10",
+      "dateNote": "Original publication date unknown; exact pinned repository commit dated December 10, 2026, technical report v2.1 revision 2."
+    },
+    "published": "2026-12-10",
+    "updated": "2026-12-10T22:13:10Z",
+    "overview": "A matched open-question calibration finds modest retrieval gains but negative strict answer scores.",
+    "whyItMatters": "Source coverage constrains answer quality before model-size decisions.",
+    "ghostMeshTakeaway": "Measure coverage, answer acceptance and failure modes separately.",
+    "verdict": "Worth studying",
+    "architectureImpact": "experiment recommended",
+    "falsification": "Repeat matched arms with fuller evidence and independent held-out grading; reject the advantage if accepted outcomes do not improve or errors rise.",
+    "evidenceState": "unverified",
+    "freshness": "Pinned benchmark and local calibration inspected December 10, 2026; no independent replication or held-out validation.",
+    "lastEvidenceChecked": "2026-12-10T22:13:10Z",
+    "claims": [
+      {
+        "id": "r82-pool",
+        "proposition": "The bounded candidate pool contains any listed reference for only 14 of 25 open questions.",
+        "kind": "calibration-observation",
+        "asOf": "2026-12-10",
+        "status": "unverified",
+        "assessment": "Verified against retained manifest and public source lists.",
+        "limits": "Not a full-corpus run or exhaustive relevance annotation.",
+        "sourceLocation": "coverage",
+        "references": [
+          "experiment"
+        ],
+        "counterevidence": []
+      },
+      {
+        "id": "r82-retrieval",
+        "proposition": "Enhanced selection increased listed reference incidences from 22 to 31 out of 178.",
+        "kind": "calibration-observation",
+        "asOf": "2026-12-10",
+        "status": "unverified",
+        "assessment": "Five paired questions improved; twenty tied; none worsened on this measure.",
+        "limits": "One run, no inference of population effects.",
+        "sourceLocation": "coverage",
+        "references": [
+          "experiment"
+        ],
+        "counterevidence": []
+      },
+      {
+        "id": "r82-frontier",
+        "proposition": "Frontier strict score rose from −18 to −10.",
+        "kind": "calibration-observation",
+        "asOf": "2026-12-10",
+        "status": "unverified",
+        "assessment": "Three versus four correct; eight versus seven wrong.",
+        "limits": "Single blinded judge, public questions, not official leaderboard grading.",
+        "sourceLocation": "outcomes",
+        "references": [
+          "experiment",
+          "grading"
+        ],
+        "counterevidence": []
+      },
+      {
+        "id": "r82-local",
+        "proposition": "The three-question local smoke did not improve answer correctness.",
+        "kind": "calibration-observation",
+        "asOf": "2026-12-10",
+        "status": "unverified",
+        "assessment": "Both arms one correct and two abstentions.",
+        "limits": "No full local run; no general model-size conclusion.",
+        "sourceLocation": "outcomes",
+        "references": [
+          "experiment"
+        ],
+        "counterevidence": []
+      },
+      {
+        "id": "r82-cost",
+        "proposition": "Frontier batches and local sequential smoke are not comparable throughput benchmarks.",
+        "kind": "calibration-observation",
+        "asOf": "2026-12-10",
+        "status": "unverified",
+        "assessment": "Measured actual elapsed time and token counts.",
+        "limits": "Attributable subscription and electricity costs unknown.",
+        "sourceLocation": "cost",
+        "references": [
+          "experiment"
+        ],
+        "counterevidence": []
+      },
+      {
+        "id": "r82-method",
+        "proposition": "Open-set calibration is not held-out validation.",
+        "kind": "calibration-observation",
+        "asOf": "2026-12-10",
+        "status": "unverified",
+        "assessment": "Public answers withheld from generation prompts and supplied after answer sealing.",
+        "limits": "Pretraining exposure cannot be excluded.",
+        "sourceLocation": "experiment",
+        "references": [
+          "experiment",
+          "benchmark",
+          "grading"
+        ],
+        "counterevidence": []
+      }
+    ],
+    "references": [
+      {
+        "id": "benchmark",
+        "title": "Paper Trail v2.1.0",
+        "author": "Balise",
+        "publisher": "Balise",
+        "url": "https://github.com/baliseai/paper-trail/tree/ec564c72259b087fe22ada072ee33030c0c0a459",
+        "publicationDate": "2026-12-10",
+        "datePrecision": "day",
+        "dateNote": "Date of pinned repository revision, not independently established original publication date.",
+        "eventDate": null,
+        "location": "Pinned manifest and questions",
+        "sourceType": "primary-method",
+        "independence": "Benchmark author; not independent validation of GhostMesh results.",
+        "evidenceFamily": "paper-trail-v21",
+        "checkedAt": "2026-12-10T21:36:36Z"
+      },
+      {
+        "id": "grading",
+        "title": "Paper Trail grading",
+        "author": "Balise",
+        "publisher": "Balise",
+        "url": "https://github.com/baliseai/paper-trail/blob/ec564c72259b087fe22ada072ee33030c0c0a459/GRADING.md",
+        "publicationDate": "2026-12-10",
+        "datePrecision": "day",
+        "dateNote": "Date of pinned repository revision, not independently established original publication date.",
+        "eventDate": null,
+        "location": "Published scoring weights and grading procedure",
+        "sourceType": "primary-method",
+        "independence": "Benchmark author; not independent validation of GhostMesh results.",
+        "evidenceFamily": "paper-trail-v21",
+        "checkedAt": "2026-12-10T21:36:36Z"
+      },
+      {
+        "id": "dataset",
+        "title": "Paper Trail dataset",
+        "author": "Balise",
+        "publisher": "Balise",
+        "url": "https://huggingface.co/datasets/baliseai/paper-trail",
+        "publicationDate": "unknown",
+        "datePrecision": "unknown",
+        "dateNote": "Original distribution date unknown; repository revision is separately pinned.",
+        "eventDate": null,
+        "location": "Public calibration distribution",
+        "sourceType": "primary-method",
+        "independence": "Benchmark author; not independent validation of GhostMesh results.",
+        "evidenceFamily": "paper-trail-v21",
+        "checkedAt": "2026-12-10T21:36:36Z"
+      },
+      {
+        "id": "experiment",
+        "title": "GhostMesh Paper Trail calibration: sanitized experimental record",
+        "author": "GhostMesh",
+        "publisher": "GhostMesh Readers",
+        "url": "https://readers.ghostmesh.ai/the-context-advantage-has-a-ceiling/receipt.json",
+        "publicationDate": "2026-12-10",
+        "datePrecision": "day",
+        "dateNote": "Original matched calibration performed December 10, 2026.",
+        "eventDate": "2026-12-10",
+        "location": "sourceInspection.experiment in public receipt; retained manifest 61909090d9ae4ff46cdd0aca2b0a9e190b15539c9ead5b9e58bf382cb067cd2e",
+        "sourceType": "original-calibration-record",
+        "independence": "Original GhostMesh experiment; not independent held-out validation or Balise official grading.",
+        "evidenceFamily": "ghostmesh-paper-trail-calibration",
+        "checkedAt": "2026-12-10T22:13:10Z"
+      }
+    ],
+    "relationships": [
+      {
+        "target": "reader:a-smaller-model-can-win-the-job-not-the-benchmark-war",
+        "type": "companion",
+        "reason": "Separates success on a narrowly specified classification job from universal model ranking. This calibration tests a different task and cannot transfer that earlier model-size result.",
+        "provenance": [
+          "/a-smaller-model-can-win-the-job-not-the-benchmark-war/"
+        ],
+        "basis": "curated-editorial-comparison",
+        "direction": "outgoing"
+      },
+      {
+        "target": "reader:the-agent-that-remembers-why-it-changed",
+        "type": "companion",
+        "reason": "Examines continuity and fixed-weight harness evidence without conflating benchmark gains with operational authority. The present calibration isolates selection of context, not model training.",
+        "provenance": [
+          "/the-agent-that-remembers-why-it-changed/"
+        ],
+        "basis": "curated-editorial-comparison",
+        "direction": "outgoing"
+      }
+    ],
+    "relationshipDisposition": "Two complementary editorial comparisons selected; neither corroborates the Paper Trail results.",
+    "relationshipReview": {
+      "reviewedAt": "2026-12-10",
+      "reviewedCatalogSize": 81,
+      "decision": "linked",
+      "reviewedTargets": [
+        "reader:a-smaller-model-can-win-the-job-not-the-benchmark-war",
+        "reader:the-agent-that-remembers-why-it-changed"
+      ],
+      "rationale": "Screened 81 prior Readers using incumbent lexical shortlist and reviewed relevant summaries. Reader 70 addresses task-specific model selection, Reader 75 fixed-weight context continuity and evidentiary boundaries. Both live pages normalize byte-exactly to current canonical site output (only hostname and content-addressed shell URLs), receipts match current source, and authored articles/source maps match approved merges 93e76d86 and 0a119439. Reader 70 editorial-depth change is review-evidence hash only; article and evidence revision unchanged. Excluded Reader 43 because political bias is a different construct; Reader 48 because scientific execution integrity is less directly complementary; Reader 47 is useful simple retrieval background but historical approval revision not established in this pass."
+    },
+    "sharePlaneRelationships": [
+      {
+        "title": "The Proof Arrived Before the Understanding",
+        "url": "https://shareplane.malott.ai/artifacts/the-proof-arrived-before-the-understanding/",
+        "type": "companion",
+        "reason": "Separates formal or surface validity from semantic correspondence and justified reliance. This experiment illustrates that distinction: valid citation labels and supported fragments did not establish complete answers.",
+        "basis": "curated-editorial-comparison"
+      }
+    ],
+    "sharePlaneReview": {
+      "reviewedAt": "2026-12-10",
+      "decision": "linked",
+      "rationale": "Screened all 121 public Works (canonical catalog SHA256 34b81f44fcebffdb2e313ba910f694897dedf661c04839d2b0cb0414b2f4b8ed). Selected eligible Work #1379 because its semantic correspondence and independent evidence distinction complements citation fidelity versus answer correctness. Immutable approved HTML SHA256 102d08b60679e9462c74b836634bd5855f55b834bff525eaba8c931e243d0a71 matches terminal receipt; current canonical HTML differs only by one added og:url metadata line, ordered visible text identical. Model-selection and compiled-context artifacts are marked historical redirect or alias; the broader Bottleneck Moved thesis is less directly specific. Editorial comparison only, not corroboration."
+    },
+    "review": {
+      "status": "accepted-for-owner-review",
+      "summary": "Independent editorial and focused evidence/date/disclosure delta review accepted for owner consideration. No owner publication approval or independent replication."
+    },
+    "revisionHistory": [],
+    "editorialOrder": 81,
+    "variant": "editorial",
+    "accent": "violet",
+    "archiveCall": {
+      "label": "Test the source ceiling",
+      "text": "Measure source coverage and accepted answers before changing model size."
+    },
+    "editorialDepth": {
+      "schemaVersion": 1,
+      "receiptPath": "content/editorial-depth/the-context-advantage-has-a-ceiling.json"
+    }
+  },
+  "editorial": {
+    "overview": "A matched open-question calibration finds modest retrieval gains but negative strict answer scores.",
+    "whyItMatters": "Source coverage constrains answer quality before model-size decisions.",
+    "ghostMeshTakeaway": "Measure coverage, answer acceptance and failure modes separately."
+  }
+}

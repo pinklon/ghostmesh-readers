@@ -1,0 +1,33 @@
+{
+  "readerId": "reader:the-context-advantage-has-a-ceiling",
+  "sourceId": "balise-paper-trail-v21",
+  "sourceAidSha256": "61909090d9ae4ff46cdd0aca2b0a9e190b15539c9ead5b9e58bf382cb067cd2e",
+  "articleSha256": "a14428caf35d73c69b11923cc02d9371ce82237a2fc161ee5b8aff86678ac240",
+  "evidenceRevision": "cc630cc485e1cef9f7197ff25716e9f3687ac2a40023fcd75d1435443a350950",
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-10T22:18:25Z",
+  "provenance": {
+    "kind": "codex-task-agent",
+    "reference": "Separate read-only Codex task review; accepted evidence delta SHA256 fd954b0beb4661a87592b37ec3d15eb2e0bc3969627fec4748acf4a5a47e3996; final narrow date and disclosure delta SHA256 0e9b94522feabe46674a71e0c5e75c81ac719c56516f2d569163bdb72371db7e. Prior two PR findings and three additional witness findings retained in publisher custody.",
+    "limits": "Tool-free reviewer assessed supplied public-safe manuscript, aggregate and supplemental records and relationship witnesses; publisher independently checked hashes and public route bytes. No independent replication, private record inspection or browser witness claimed by reviewer."
+  },
+  "summary": "The supplied narrow changes are acceptable for owner review. The prior assessment remains in force except where the date clarification and removal of GPU-custody detail resolve the two identified concerns. This tool-free review does not verify artifact hashes, retained records, live sources, or the supplied date witness, and does not approve publication. Task: independent final narrow delta review; turn identifier: unknown. Next actor: owner, to review the candidate and decide whether to authorize publication.",
+  "findings": [
+    "The supplement supplies the missing four-versus-five counts for questions with all listed references selected. They are consistent with the broader coverage counts, although the underlying retrieval record and its digest were not independently checked.",
+    "The supplement supplies the two named transitions: N4 moved from abstention to correct, and M49 from wrong to abstention. These explain the reported two improvements and the aggregate changes in correct, wrong and abstention counts.",
+    "The supplement supplies the claimed frontier subset for M1, M5 and M9: one correct answer and two abstentions in each arm. The assertion that these are the local smoke questions rests on the supplement's designation; separate local question-level records were not supplied.",
+    "The strict scores calculate to −18% and −10%, and the no-penalty scores to 14% and 18%. Both frontier outcome distributions total 25; the local distributions total three per arm.",
+    "The evidence supports a bounded, single-run observation, conditional on the retained records being accurate. It does not establish a population effect, official benchmark result, independent replication, or model-size equivalence.",
+    "The supplied article distinguishes benchmark methods from the GhostMesh experiment and describes the supplement as sanitized. The claimed digests, receipt availability, source licensing, related-page status and underlying records were not independently verified in this tool-free review.",
+    "The supplied text contains no raw answers or judge notes, but public-safety clearance cannot be established from this excerpt alone. The owner should decide whether the operational detail about occupied GPU custody is appropriate for publication.",
+    "The catalog calls the original publication date unknown, while the benchmark and dataset references list December 5 as a publication date with a release-date note. Clarify that date's meaning to avoid presenting the pinned release date as an independently established original publication date.",
+    "The article and source map are stated to be unchanged, and the supplement is stated to be digest-bound. Neither the byte identity nor any supplied hash can be verified from the materials without calculating against the actual artifacts.",
+    "The supplied commit-date witness supports describing December 10 as the date of the pinned repository revision, while the original publication date remains unknown. The dataset date is appropriately marked unknown; the witness was not independently checked.",
+    "The GPU-custody detail has been removed, resolving the prior specific disclosure concern. The replacement states that no GPU acceleration was used; its factual accuracy rests on the supplied record. The capitalized 'No' after the semicolon is a minor copyediting issue.",
+    "The freshness wording now identifies the absence of independent replication or held-out validation. It does not establish that editorial review is complete or confer publication approval.",
+    "The source map distinguishes the publisher's claimed check of retained records from an editorial review of supplied public-safe evidence. Those publisher-check and digest-binding claims were not independently verified.",
+    "The prior findings on coverage counts, paired transitions, local subset, score arithmetic, bounded interpretation, source roles, and unverified underlying records remain unchanged.",
+    "The before and after bindings identify changed source and article digests and an unchanged source-aid hash; the supplied map hash is also an artifact identifier. None of these hashes or the actual artifact bytes was independently verified."
+  ],
+  "conclusion": "accept-for-owner-review"
+}

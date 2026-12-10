@@ -1093,6 +1093,18 @@
         "path": "site/intelligence-is-accelerating-authority-must-not-drift/index.html",
         "sha256": "d9253a6bbe485cf0788c2131d02a851537394f29bdd9bd3db6f215b9ee9d2f39"
       }
+    },
+    {
+      "id": "urn:ghostmesh-readers:reader:the-context-advantage-has-a-ceiling",
+      "type": "Reader",
+      "visibility": "public",
+      "epistemicStatus": "source-editorial",
+      "label": "The Context Advantage Has a Ceiling",
+      "url": "https://youtube.shareplane.malott.ai/the-context-advantage-has-a-ceiling/",
+      "source": {
+        "path": "site/the-context-advantage-has-a-ceiling/index.html",
+        "sha256": "342cfa01edb03b2700516ef7a31f282eee7ab4c070cc07146e9ad87a21ca2396"
+      }
     }
   ],
   "relationships": [
