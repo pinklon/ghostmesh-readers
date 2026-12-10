@@ -5,8 +5,8 @@
   "visibility": "public",
   "readerCount": 82,
   "assessmentCount": 82,
-  "relationshipCount": 190,
-  "sharePlaneRelationshipCount": 61,
+  "relationshipCount": 192,
+  "sharePlaneRelationshipCount": 62,
   "sharePlaneReviewCount": 42,
   "sharePlaneEdges": [
     {
@@ -493,6 +493,14 @@
       "url": "https://shareplane.malott.ai/artifacts/let-intelligence-be-messy-make-authority-boring/",
       "type": "companion",
       "reason": "The published architecture thesis separates probabilistic intelligence from deterministic authority. This Reader tests how that principle applies as research and execution rates change.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:the-context-advantage-has-a-ceiling",
+      "title": "The Proof Arrived Before the Understanding",
+      "url": "https://shareplane.malott.ai/artifacts/the-proof-arrived-before-the-understanding/",
+      "type": "companion",
+      "reason": "Separates formal or surface validity from semantic correspondence and justified reliance. This experiment illustrates that distinction: valid citation labels and supported fragments did not establish complete answers.",
       "basis": "curated-editorial-comparison"
     }
   ],
@@ -1825,9 +1833,12 @@
       "review": {
         "reviewedAt": "2026-12-10",
         "reviewedCatalogSize": 81,
-        "decision": "none",
-        "reviewedTargets": [],
-        "rationale": "No directed links admitted at draft stage. Source-specific editorial comparison and independent review remain outstanding; do not infer corroboration from topical similarity."
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:a-smaller-model-can-win-the-job-not-the-benchmark-war",
+          "reader:the-agent-that-remembers-why-it-changed"
+        ],
+        "rationale": "Screened 81 prior Readers using incumbent lexical shortlist and reviewed relevant summaries. Reader 70 addresses task-specific model selection, Reader 75 fixed-weight context continuity and evidentiary boundaries. Both live pages normalize byte-exactly to current canonical site output (only hostname and content-addressed shell URLs), receipts match current source, and authored articles/source maps match approved merges 93e76d86 and 0a119439. Reader 70 editorial-depth change is review-evidence hash only; article and evidence revision unchanged. Excluded Reader 43 because political bias is a different construct; Reader 48 because scientific execution integrity is less directly complementary; Reader 47 is useful simple retrieval background but historical approval revision not established in this pass."
       }
     }
   ],
@@ -4106,6 +4117,28 @@
       "reason": "Separates persistent responsibility from permission to act; this Reader extends that principle to a potentially accelerating research environment.",
       "provenance": [
         "/persistence-is-not-autonomy/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-context-advantage-has-a-ceiling",
+      "to": "reader:a-smaller-model-can-win-the-job-not-the-benchmark-war",
+      "type": "companion",
+      "reason": "Separates success on a narrowly specified classification job from universal model ranking. This calibration tests a different task and cannot transfer that earlier model-size result.",
+      "provenance": [
+        "/a-smaller-model-can-win-the-job-not-the-benchmark-war/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-context-advantage-has-a-ceiling",
+      "to": "reader:the-agent-that-remembers-why-it-changed",
+      "type": "companion",
+      "reason": "Examines continuity and fixed-weight harness evidence without conflating benchmark gains with operational authority. The present calibration isolates selection of context, not model training.",
+      "provenance": [
+        "/the-agent-that-remembers-why-it-changed/"
       ],
       "basis": "curated-editorial-comparison",
       "direction": "outgoing"

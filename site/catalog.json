@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "host": "https://youtube.shareplane.malott.ai",
-  "revision": "2026-11-01T04:35:00Z",
+  "revision": "2026-12-10T22:13:10Z",
   "categories": [
     "AI & Technology",
     "Society & Politics",
@@ -32,11 +32,11 @@
         "authors": "Balise",
         "publisher": "Balise",
         "publicationDate": "unknown",
-        "updatedDate": "2026-12-05",
-        "dateNote": "Original publication date unknown; pinned v2.1.0 release December 5, 2026."
+        "updatedDate": "2026-12-10",
+        "dateNote": "Original publication date unknown; exact pinned repository commit dated December 10, 2026, technical report v2.1 revision 2."
       },
       "published": "2026-12-10",
-      "updated": "2026-12-10T21:36:36Z",
+      "updated": "2026-12-10T22:13:10Z",
       "overview": "A matched open-question calibration finds modest retrieval gains but negative strict answer scores.",
       "whyItMatters": "Source coverage constrains answer quality before model-size decisions.",
       "ghostMeshTakeaway": "Measure coverage, answer acceptance and failure modes separately.",
@@ -44,8 +44,8 @@
       "architectureImpact": "experiment recommended",
       "falsification": "Repeat matched arms with fuller evidence and independent held-out grading; reject the advantage if accepted outcomes do not improve or errors rise.",
       "evidenceState": "unverified",
-      "freshness": "Pinned benchmark and local calibration inspected December 10, 2026; independent editorial review pending.",
-      "lastEvidenceChecked": "2026-12-10T21:36:36Z",
+      "freshness": "Pinned benchmark and local calibration inspected December 10, 2026; no independent replication or held-out validation.",
+      "lastEvidenceChecked": "2026-12-10T22:13:10Z",
       "claims": [
         {
           "id": "r82-pool",
@@ -57,8 +57,7 @@
           "limits": "Not a full-corpus run or exhaustive relevance annotation.",
           "sourceLocation": "coverage",
           "references": [
-            "benchmark",
-            "grading"
+            "experiment"
           ],
           "counterevidence": []
         },
@@ -72,8 +71,7 @@
           "limits": "One run, no inference of population effects.",
           "sourceLocation": "coverage",
           "references": [
-            "benchmark",
-            "grading"
+            "experiment"
           ],
           "counterevidence": []
         },
@@ -87,7 +85,7 @@
           "limits": "Single blinded judge, public questions, not official leaderboard grading.",
           "sourceLocation": "outcomes",
           "references": [
-            "benchmark",
+            "experiment",
             "grading"
           ],
           "counterevidence": []
@@ -102,8 +100,7 @@
           "limits": "No full local run; no general model-size conclusion.",
           "sourceLocation": "outcomes",
           "references": [
-            "benchmark",
-            "grading"
+            "experiment"
           ],
           "counterevidence": []
         },
@@ -117,8 +114,7 @@
           "limits": "Attributable subscription and electricity costs unknown.",
           "sourceLocation": "cost",
           "references": [
-            "benchmark",
-            "grading"
+            "experiment"
           ],
           "counterevidence": []
         },
@@ -132,6 +128,7 @@
           "limits": "Pretraining exposure cannot be excluded.",
           "sourceLocation": "experiment",
           "references": [
+            "experiment",
             "benchmark",
             "grading"
           ],
@@ -145,9 +142,9 @@
           "author": "Balise",
           "publisher": "Balise",
           "url": "https://github.com/baliseai/paper-trail/tree/ec564c72259b087fe22ada072ee33030c0c0a459",
-          "publicationDate": "2026-12-05",
+          "publicationDate": "2026-12-10",
           "datePrecision": "day",
-          "dateNote": "Pinned v2.1 release; dataset distribution may change.",
+          "dateNote": "Date of pinned repository revision, not independently established original publication date.",
           "eventDate": null,
           "location": "Pinned manifest and questions",
           "sourceType": "primary-method",
@@ -161,9 +158,9 @@
           "author": "Balise",
           "publisher": "Balise",
           "url": "https://github.com/baliseai/paper-trail/blob/ec564c72259b087fe22ada072ee33030c0c0a459/GRADING.md",
-          "publicationDate": "2026-12-05",
+          "publicationDate": "2026-12-10",
           "datePrecision": "day",
-          "dateNote": "Pinned v2.1 release; dataset distribution may change.",
+          "dateNote": "Date of pinned repository revision, not independently established original publication date.",
           "eventDate": null,
           "location": "Published scoring weights and grading procedure",
           "sourceType": "primary-method",
@@ -177,35 +174,83 @@
           "author": "Balise",
           "publisher": "Balise",
           "url": "https://huggingface.co/datasets/baliseai/paper-trail",
-          "publicationDate": "2026-12-05",
-          "datePrecision": "day",
-          "dateNote": "Pinned v2.1 release; dataset distribution may change.",
+          "publicationDate": "unknown",
+          "datePrecision": "unknown",
+          "dateNote": "Original distribution date unknown; repository revision is separately pinned.",
           "eventDate": null,
           "location": "Public calibration distribution",
           "sourceType": "primary-method",
           "independence": "Benchmark author; not independent validation of GhostMesh results.",
           "evidenceFamily": "paper-trail-v21",
           "checkedAt": "2026-12-10T21:36:36Z"
+        },
+        {
+          "id": "experiment",
+          "title": "GhostMesh Paper Trail calibration: sanitized experimental record",
+          "author": "GhostMesh",
+          "publisher": "GhostMesh Readers",
+          "url": "https://readers.ghostmesh.ai/the-context-advantage-has-a-ceiling/receipt.json",
+          "publicationDate": "2026-12-10",
+          "datePrecision": "day",
+          "dateNote": "Original matched calibration performed December 10, 2026.",
+          "eventDate": "2026-12-10",
+          "location": "sourceInspection.experiment in public receipt; retained manifest 61909090d9ae4ff46cdd0aca2b0a9e190b15539c9ead5b9e58bf382cb067cd2e",
+          "sourceType": "original-calibration-record",
+          "independence": "Original GhostMesh experiment; not independent held-out validation or Balise official grading.",
+          "evidenceFamily": "ghostmesh-paper-trail-calibration",
+          "checkedAt": "2026-12-10T22:13:10Z"
         }
       ],
-      "relationships": [],
-      "relationshipDisposition": "No links admitted in this draft pending source-specific relationship review.",
+      "relationships": [
+        {
+          "target": "reader:a-smaller-model-can-win-the-job-not-the-benchmark-war",
+          "type": "companion",
+          "reason": "Separates success on a narrowly specified classification job from universal model ranking. This calibration tests a different task and cannot transfer that earlier model-size result.",
+          "provenance": [
+            "/a-smaller-model-can-win-the-job-not-the-benchmark-war/"
+          ],
+          "basis": "curated-editorial-comparison",
+          "direction": "outgoing"
+        },
+        {
+          "target": "reader:the-agent-that-remembers-why-it-changed",
+          "type": "companion",
+          "reason": "Examines continuity and fixed-weight harness evidence without conflating benchmark gains with operational authority. The present calibration isolates selection of context, not model training.",
+          "provenance": [
+            "/the-agent-that-remembers-why-it-changed/"
+          ],
+          "basis": "curated-editorial-comparison",
+          "direction": "outgoing"
+        }
+      ],
+      "relationshipDisposition": "Two complementary editorial comparisons selected; neither corroborates the Paper Trail results.",
       "relationshipReview": {
         "reviewedAt": "2026-12-10",
         "reviewedCatalogSize": 81,
-        "decision": "none",
-        "reviewedTargets": [],
-        "rationale": "No directed links admitted at draft stage. Source-specific editorial comparison and independent review remain outstanding; do not infer corroboration from topical similarity."
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:a-smaller-model-can-win-the-job-not-the-benchmark-war",
+          "reader:the-agent-that-remembers-why-it-changed"
+        ],
+        "rationale": "Screened 81 prior Readers using incumbent lexical shortlist and reviewed relevant summaries. Reader 70 addresses task-specific model selection, Reader 75 fixed-weight context continuity and evidentiary boundaries. Both live pages normalize byte-exactly to current canonical site output (only hostname and content-addressed shell URLs), receipts match current source, and authored articles/source maps match approved merges 93e76d86 and 0a119439. Reader 70 editorial-depth change is review-evidence hash only; article and evidence revision unchanged. Excluded Reader 43 because political bias is a different construct; Reader 48 because scientific execution integrity is less directly complementary; Reader 47 is useful simple retrieval background but historical approval revision not established in this pass."
       },
-      "sharePlaneRelationships": [],
+      "sharePlaneRelationships": [
+        {
+          "title": "The Proof Arrived Before the Understanding",
+          "url": "https://shareplane.malott.ai/artifacts/the-proof-arrived-before-the-understanding/",
+          "type": "companion",
+          "reason": "Separates formal or surface validity from semantic correspondence and justified reliance. This experiment illustrates that distinction: valid citation labels and supported fragments did not establish complete answers.",
+          "basis": "curated-editorial-comparison"
+        }
+      ],
       "sharePlaneReview": {
         "reviewedAt": "2026-12-10",
-        "decision": "none",
-        "rationale": "No SharePlane relationship admitted at this stage; review of complementary work and exact public revision remains outstanding."
+        "decision": "linked",
+        "rationale": "Screened all 121 public Works (canonical catalog SHA256 34b81f44fcebffdb2e313ba910f694897dedf661c04839d2b0cb0414b2f4b8ed). Selected eligible Work #1379 because its semantic correspondence and independent evidence distinction complements citation fidelity versus answer correctness. Immutable approved HTML SHA256 102d08b60679e9462c74b836634bd5855f55b834bff525eaba8c931e243d0a71 matches terminal receipt; current canonical HTML differs only by one added og:url metadata line, ordered visible text identical. Model-selection and compiled-context artifacts are marked historical redirect or alias; the broader Bottleneck Moved thesis is less directly specific. Editorial comparison only, not corroboration."
       },
       "review": {
-        "status": "draft",
-        "summary": "Native research candidate; independent editorial and owner publication approval pending."
+        "status": "accepted-for-owner-review",
+        "summary": "Independent editorial and focused evidence/date/disclosure delta review accepted for owner consideration. No owner publication approval or independent replication."
       },
       "revisionHistory": [],
       "editorialOrder": 81,

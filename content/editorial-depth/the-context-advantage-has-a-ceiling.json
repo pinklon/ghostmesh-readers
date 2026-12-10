@@ -1,0 +1,114 @@
+{
+  "readerId": "reader:the-context-advantage-has-a-ceiling",
+  "sourceId": "balise-paper-trail-v21",
+  "sourceDigest": "5e39e635ab116b8285495af7bb4d4ab61510774b1e8f4e12c427d2edeb87971b",
+  "sourceAidSha256": "61909090d9ae4ff46cdd0aca2b0a9e190b15539c9ead5b9e58bf382cb067cd2e",
+  "articleSha256": "a14428caf35d73c69b11923cc02d9371ce82237a2fc161ee5b8aff86678ac240",
+  "evidenceRevision": "cc630cc485e1cef9f7197ff25716e9f3687ac2a40023fcd75d1435443a350950",
+  "schemaVersion": 1,
+  "sourceMapEvidenceSha256": "cbf0598de32bee5e9fc929c7cdafed30fc9efbe59d865db52c676ede20c6202f",
+  "reviewEvidenceSha256": "1f086fe812f7cbf681faa565d5d0ee3df32c3f4bbc0db8a3decfc76deb60c71c",
+  "candidateAuthor": "segfault",
+  "complexity": {
+    "tier": "extended",
+    "factors": [
+      "Six mapped calibration claims and matched frontier/local evidence",
+      "Public benchmark methodology, single-judge scoring and consequential enterprise interpretation"
+    ],
+    "rationale": "Extended analysis distinguishes source acquisition, retrieval coverage, answer quality, grading limits, cost and operational authority."
+  },
+  "sourceMap": [
+    {
+      "atSeconds": null,
+      "sectionId": "coverage",
+      "claimIds": [
+        "r82-pool",
+        "r82-retrieval"
+      ],
+      "rationale": "The bounded candidate pool contains any listed reference for only 14 of 25 open questions. Enhanced selection increased listed reference incidences from 22 to 31 out of 178."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "outcomes",
+      "claimIds": [
+        "r82-frontier",
+        "r82-local"
+      ],
+      "rationale": "Frontier strict score rose from −18 to −10. The three-question local smoke did not improve answer correctness."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "cost",
+      "claimIds": [
+        "r82-cost"
+      ],
+      "rationale": "Frontier batches and local sequential smoke are not comparable throughput benchmarks."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "experiment",
+      "claimIds": [
+        "r82-method"
+      ],
+      "rationale": "Open-set calibration is not held-out validation."
+    }
+  ],
+  "assessment": {
+    "sourceCoverage": {
+      "disposition": "covered",
+      "rationale": "The prior source coverage assessment remains applicable; the revised dates distinguish the pinned repository revision from unknown original publication dates."
+    },
+    "supportingArgument": {
+      "disposition": "covered",
+      "rationale": "The supplied counts support improved listed-reference incidence and two judged frontier transitions within this bounded run; the broader source-ceiling argument remains an interpretation rather than proof of a sole cause."
+    },
+    "evidenceRoles": {
+      "disposition": "covered",
+      "rationale": "The revised map distinguishes the publisher's claimed retained-record check from editorial review of public-safe evidence; neither check was independently verified here."
+    },
+    "counterargument": {
+      "disposition": "covered",
+      "rationale": "The article recognizes potentially relevant unlisted documents, empty extractions, possible pretraining exposure and the inability to attribute failure solely to missing evidence."
+    },
+    "tradeoffs": {
+      "disposition": "covered",
+      "rationale": "Improved coverage and two judged transitions are weighed against negative strict scores, abstentions, limited acquisition and unequal frontier and local execution arrangements."
+    },
+    "falsifiability": {
+      "disposition": "covered",
+      "rationale": "The proposed follow-up specifies matched comparisons and independent held-out grading, with failure defined as no improvement in accepted outcomes or an increased error rate."
+    },
+    "originalSynthesis": {
+      "disposition": "covered",
+      "rationale": "The article combines acquisition, selection, citation fidelity and answer acceptance into an architectural recommendation, clearly described as a proposal rather than a deployed control."
+    },
+    "performance": {
+      "disposition": "covered",
+      "rationale": "The reported arithmetic, paired transitions and frontier subset are internally consistent with the supplied summary and supplement; the underlying answer and judge records remain unverified."
+    },
+    "economics": {
+      "disposition": "covered",
+      "rationale": "Elapsed times and token counts are presented with the batch-versus-sequential limitation, and attributable subscription and electricity costs are explicitly unknown."
+    },
+    "threatGovernance": {
+      "disposition": "covered",
+      "rationale": "The prior governance assessment remains unchanged, and removal of the occupied GPU-custody detail resolves the specific disclosure concern raised in that review."
+    }
+  },
+  "independentCorroboration": "none",
+  "ownerDecision": {
+    "pullNumber": 256,
+    "commentId": null
+  },
+  "decision": "accept",
+  "gaps": [
+    {
+      "type": "evidence",
+      "severity": "nonblocking",
+      "rationale": "The artifact hashes, retained records, live receipt, publisher-check claim and supplied commit-date witness remain unverified in this tool-free review."
+    }
+  ],
+  "decisionRationale": "Actual independent editorial and focused delta acceptance for owner review only; exact source, article, evidence revision, source map and retained review records bound. Publication remains unauthorized until owner approves the reviewed candidate.",
+  "assessedAt": "2026-12-10T22:18:25Z",
+  "presentationMarkupSha256": "7ff8e78028af7510c5c1853476869a465aeea41a052bc6004c07f1a5ea10c21d"
+}

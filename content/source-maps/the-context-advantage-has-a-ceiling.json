@@ -8,37 +8,21 @@
       "atSeconds": null,
       "sectionId": "coverage",
       "claimIds": [
-        "r82-pool"
-      ],
-      "cueParaphrase": "The bounded candidate pool contains any listed reference for only 14 of 25 open questions.",
-      "privateAidCheck": "Retained calibration evidence manifest; independent review pending."
-    },
-    {
-      "atSeconds": null,
-      "sectionId": "coverage",
-      "claimIds": [
+        "r82-pool",
         "r82-retrieval"
       ],
-      "cueParaphrase": "Enhanced selection increased listed reference incidences from 22 to 31 out of 178.",
-      "privateAidCheck": "Retained calibration evidence manifest; independent review pending."
+      "cueParaphrase": "The bounded candidate pool contains any listed reference for only 14 of 25 open questions. Enhanced selection increased listed reference incidences from 22 to 31 out of 178.",
+      "privateAidCheck": "Publisher checked retained calibration manifest and digest-bound sanitized experimental record; independent editorial review considers the supplied public-safe evidence, not raw records."
     },
     {
       "atSeconds": null,
       "sectionId": "outcomes",
       "claimIds": [
-        "r82-frontier"
-      ],
-      "cueParaphrase": "Frontier strict score rose from −18 to −10.",
-      "privateAidCheck": "Retained calibration evidence manifest; independent review pending."
-    },
-    {
-      "atSeconds": null,
-      "sectionId": "outcomes",
-      "claimIds": [
+        "r82-frontier",
         "r82-local"
       ],
-      "cueParaphrase": "The three-question local smoke did not improve answer correctness.",
-      "privateAidCheck": "Retained calibration evidence manifest; independent review pending."
+      "cueParaphrase": "Frontier strict score rose from −18 to −10. The three-question local smoke did not improve answer correctness.",
+      "privateAidCheck": "Publisher checked retained calibration manifest and digest-bound sanitized experimental record; independent editorial review considers the supplied public-safe evidence, not raw records."
     },
     {
       "atSeconds": null,
@@ -47,7 +31,7 @@
         "r82-cost"
       ],
       "cueParaphrase": "Frontier batches and local sequential smoke are not comparable throughput benchmarks.",
-      "privateAidCheck": "Retained calibration evidence manifest; independent review pending."
+      "privateAidCheck": "Publisher checked retained calibration manifest and digest-bound sanitized experimental record; independent editorial review considers the supplied public-safe evidence, not raw records."
     },
     {
       "atSeconds": null,
@@ -56,7 +40,7 @@
         "r82-method"
       ],
       "cueParaphrase": "Open-set calibration is not held-out validation.",
-      "privateAidCheck": "Retained calibration evidence manifest; independent review pending."
+      "privateAidCheck": "Publisher checked retained calibration manifest and digest-bound sanitized experimental record; independent editorial review considers the supplied public-safe evidence, not raw records."
     }
   ]
 }
