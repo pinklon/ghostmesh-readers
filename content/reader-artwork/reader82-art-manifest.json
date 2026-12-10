@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "reader": "reader:the-context-advantage-has-a-ceiling",
+  "status": "editorial-candidate",
+  "purpose": "Original data-led share graphic using the observed calibration metrics.",
+  "masters": {
+    "hero": {
+      "sha256": "5d7a3649d6f077d2c283ea548b2813570ed1bba1bb4d33059494e0d733fc7bfc",
+      "dimensions": [
+        1200,
+        630
+      ]
+    }
+  },
+  "published": {
+    "og": {
+      "url": "/reader82/og.png",
+      "sha256": "5d7a3649d6f077d2c283ea548b2813570ed1bba1bb4d33059494e0d733fc7bfc",
+      "dimensions": [
+        1200,
+        630
+      ]
+    }
+  },
+  "limits": "Observed calibration only; not official benchmark or model-size comparison."
+}

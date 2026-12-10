@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en" data-reader="ghostmesh-editorial-v1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131619">
+  <title>The Context Advantage Has a Ceiling | GhostMesh Reader #82</title>
+  <meta name="description" content="A measured Paper Trail calibration: context improved evidence coverage, but both full-run answer scores remained negative. What enterprise retrieval must prove before model size becomes the decision.">
+  <link rel="canonical" href="https://youtube.shareplane.malott.ai/the-context-advantage-has-a-ceiling/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Context Advantage Has a Ceiling">
+  <meta property="og:description" content="A measured Paper Trail calibration: context improved evidence coverage, but both full-run answer scores remained negative. What enterprise retrieval must prove before model size becomes the decision.">
+  <meta property="og:url" content="https://youtube.shareplane.malott.ai/the-context-advantage-has-a-ceiling/">
+
+
+
+
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Context Advantage Has a Ceiling">
+  <meta name="twitter:description" content="A measured Paper Trail calibration: context improved evidence coverage, but both full-run answer scores remained negative. What enterprise retrieval must prove before model size becomes the decision.">
+
+
+  <link rel="alternate" type="application/rss+xml" title="GhostMesh Readers and Scout" href="/feed.xml"><script src="/assets/theme.js"></script><script src="/assets/reader-search.js" defer></script><link rel="stylesheet" href="/assets/reader-chrome.css"><link rel="stylesheet" href="/assets/knowledge.css"><link rel="stylesheet" href="/assets/reader-refresh.css">
+  <style>
+:root {
+  color-scheme: dark;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --gm-bg: #131619;
+  --gm-paper: #1b2024;
+  --gm-soft: #252c32;
+  --gm-ink: #f3eee4;
+  --gm-muted: #bdc4c7;
+  --gm-border: #525a60;
+  --gm-accent: #ffc18e;
+  --r69-cool: #a8d3d3;
+  --r69-measure: 720px;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --gm-bg: #f7f4ed;
+  --gm-paper: #eee8dd;
+  --gm-soft: #e9e3d9;
+  --gm-ink: #211f1b;
+  --gm-muted: #4f5759;
+  --gm-border: #99928a;
+  --gm-accent: #871f2e;
+  --r69-cool: #215b61;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--gm-bg); color: var(--gm-ink); font-family: var(--sans); }
+a { color: var(--gm-accent); text-underline-offset: .19em; }
+:focus-visible { outline: 2px solid var(--gm-accent); outline-offset: 4px; }
+.skip { position: absolute; z-index: 30; left: 12px; top: 12px; padding: .6rem; background: var(--gm-bg); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.gm-site-header { background: var(--gm-bg); color: var(--gm-ink); border-bottom: 1px solid var(--gm-border); }
+.gm-site-header-inner { display: flex; min-height: 70px; margin-inline: auto; align-items: center; }
+.gm-site-brand { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; color: var(--gm-ink); text-decoration: none; font-weight: 750; }
+.gm-site-brand img, .gm-site-footer img { padding: 3px; border-radius: 4px; background: #171b22; }
+.gm-site-brand em { color: var(--gm-accent); font-style: normal; }
+.gm-site-brand span { padding-left: 10px; border-left: 1px solid var(--gm-border); color: var(--gm-muted); font: 650 10px var(--mono); }
+.gm-site-nav { display: flex; flex-wrap: wrap; margin-left: auto; }
+.gm-site-nav a { border-bottom: 2px solid transparent; color: var(--gm-muted); text-decoration: none; font-weight: 650; }
+.gm-site-nav a:is(:focus-visible, :hover) { color: var(--gm-ink); border-color: var(--gm-accent); }
+.gm-reader-footer { margin-top: 0; }
+.gm-theme-control svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+:root[data-theme="light"] .gm-theme-sun, :root:not([data-theme="light"]) .gm-theme-moon { display: none; }
+.gm-theme-control[hidden] { display: none; }
+
+.r69-layout {
+  width: min(1220px, calc(100% - 64px));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--r69-measure)) minmax(0, 1fr);
+  gap: 32px;
+}
+.r69-main { grid-column: 2; grid-row: 1; min-width: 0; overflow-wrap: anywhere; padding-top: clamp(40px, 7vw, 108px); }
+.r69-rail { grid-column: 1; grid-row: 1; align-self: start; position: sticky; top: 24px; padding-top: clamp(40px, 7vw, 108px); }
+.r69-rail nav { border-top: 1px solid var(--gm-border); padding: 14px 0; max-width: 172px; }
+.r69-rail a { display: block; color: var(--gm-muted); text-decoration: none; font-size: .81rem; line-height: 1.35; padding-block: 6px; }
+.r69-rail a:is(:focus-visible, :hover) { color: var(--gm-accent); text-decoration: underline; }
+.r69-rail strong { display: block; margin-bottom: 9px; color: var(--r69-cool); font-size: .83rem; }
+.r69-mobile-toc { display: none; }
+.r69-kicker { display: flex; align-items: center; gap: 12px; color: var(--r69-cool); font: 650 .81rem/1.4 var(--mono); }
+.r69-kicker::before { content: ""; width: 30px; border-top: 1px solid; }
+.r69-hero h1 { margin: 22px 0 20px; font: 500 clamp(2.55rem, 6.2vw, 5.9rem)/.98 var(--serif); letter-spacing: -.065em; text-wrap: balance; }
+.r69-dek { max-width: 33ch; margin: 0 0 26px; font: italic clamp(1.29rem, 2.3vw, 1.85rem)/1.3 var(--serif); color: var(--gm-muted); }
+.r69-meta { margin-block: 0 12px; color: var(--gm-muted); font-size: .88rem; line-height: 1.65; }
+.r69-verdict { margin: 24px 0 0; padding: 16px 19px; border-inline-start: 2px solid var(--gm-accent); background: var(--gm-paper); line-height: 1.65; }
+.r69-main h2 { margin: 0 0 16px; font: 500 clamp(1.88rem, 3.6vw, 2.65rem)/1.1 var(--serif); letter-spacing: -.045em; text-wrap: balance; }
+.r69-main section[id] { scroll-margin-top: 24px; }
+.r69-prose { font: clamp(1.06rem, 1.75vw, 1.23rem)/1.7 var(--serif); }
+.r69-prose section { padding-top: clamp(30px, 5vw, 54px); margin-top: clamp(28px, 5vw, 52px); border-top: 1px solid var(--gm-border); }
+.r69-prose section > p { margin: 0 0 1.15em; }
+.r69-prose section:first-child > p:first-of-type { font-size: 1.26em; color: var(--r69-cool); }
+.r69-main .gm-publication-status { color: var(--gm-muted); font-size: .75rem; line-height: 1.5; margin: 20px 0 0; }
+
+.r69-ledger { margin: 0; padding: clamp(17px, 4vw, 29px); background: var(--gm-paper); border: 1px solid var(--gm-border); border-top: 2px solid var(--r69-cool); font-family: var(--sans); }
+.r69-ledger figcaption { font: 500 clamp(1.45rem, 2.5vw, 2.05rem)/1.16 var(--serif); margin-bottom: 18px; }
+.r69-ledger-stages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block: 1px solid var(--gm-border); }
+.r69-ledger-stages p { display: flex; flex-direction: column; justify-content: center; margin: 0; padding: 17px 16px 17px 0; min-width: 0; color: var(--gm-ink); font-size: 1.06rem; }
+.r69-ledger-stages p:nth-child(2) { border-left: 1px solid var(--gm-accent); padding: 17px; color: var(--r69-cool); }
+.r69-ledger-stages small { color: var(--gm-muted); font-size: .8rem; }
+.r69-ledger ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0; margin: 0; list-style: none; }
+.r69-ledger li { padding: 14px 8px 0 0; color: var(--gm-muted); font-size: .79rem; line-height: 1.4; }
+.r69-ledger li + li { border-left: 1px solid var(--gm-border); padding-left: 10px; }
+
+.r69-source { margin-top: 44px; }
+.r69-source > p { color: var(--gm-muted); line-height: 1.55; font-size: .88rem; }
+.r69-source .player { display: grid; position: relative; width: 100%; background: #171d22; overflow: hidden; }
+.r69-source .player img, .r69-source .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.r69-source .player img { object-fit: cover; }
+.r69-source .player button { align-self: end; justify-self: start; z-index: 1; margin: 0 0 14px 14px; padding: .55em .85em; color: #fff; background: #171d22e8; border: 1px solid #bfccd1; border-radius: 4px; font: 650 .82rem var(--sans); cursor: pointer; }
+.r69-source .player button:hover { background: #303a40; }
+.r69-source .player button:focus-visible { outline-color: #fff; }
+.r69-chapter-note { color: var(--gm-muted); font-size: .83rem; line-height: 1.55; }
+.r69-source .source-chapters a { display: grid; grid-template-columns: 4.1rem minmax(0, 1fr); align-items: start; gap: 12px; padding: 10px 0; border-block-end: 1px solid var(--gm-border); text-decoration: none; color: var(--gm-ink); font-size: .88rem; }
+.r69-source .source-chapters a:is(:focus-visible, :hover) { color: var(--gm-accent); text-decoration: underline; }
+.r69-source .source-chapters time { color: var(--r69-cool); font: 650 .8rem/1.5 var(--mono); }
+
+.r69-main :is(.gm-brief, .gm-evidence, .gm-related, .gm-work-routes, .gm-source-scope) { width: 100%; max-width: none; margin-inline: 0; }
+.r69-main .gm-brief { margin: 18px 0 32px; padding: 0; border: 0; }
+.r69-main .gm-brief-point { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--gm-border); border-top: 0; }
+.r69-main .gm-brief .gm-brief-point p { font: .87rem/1.55 var(--sans); }
+.r69-main .gm-brief-index { color: var(--r69-cool); padding-top: 2px; }
+.r69-main .gm-evidence { display: block; margin-top: 50px; }
+.r69-main .gm-evidence-intro { position: static; top: auto; align-self: stretch; padding-bottom: 24px; }
+.r69-main .gm-evidence-body { border-left: 0; padding-left: 0; }
+.r69-main .gm-claim-list details { color: var(--gm-ink); }
+.r69-main .gm-claim-list { border-top: 1px solid var(--gm-border); margin-top: 20px; }
+.r69-main .gm-claim-list details { display: block; border-bottom: 1px solid var(--gm-border); }
+.r69-main .gm-claim-list summary { display: block; position: relative; list-style: none; cursor: pointer; padding: 18px 34px 18px 0; min-height: 76px; }
+.r69-main .gm-claim-list summary::-webkit-details-marker { display: none; }
+.r69-main .gm-claim-list summary::after { content: "+"; position: absolute; top: 18px; right: 7px; color: var(--gm-accent); font-size: 1.35rem; line-height: 1; }
+.r69-main .gm-claim-list details[open] summary::after { content: "−"; }
+.r69-main .gm-claim-label { display: block; font: 750 .66rem/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gm-muted); }
+.r69-main .gm-claim-status { display: inline-block; margin-left: 10px; color: var(--gm-accent); }
+.r69-main .gm-claim-proposition { display: block; margin-top: 7px; font: 650 1rem/1.45 var(--sans); overflow-wrap: anywhere; }
+.r69-main .gm-claim-detail { display: block; padding: 0 30px 18px 0; font: .88rem/1.6 var(--sans); color: var(--gm-muted); }
+.r69-main .gm-claim-detail p { margin: 0 0 12px; }
+.r69-main .gm-evidence-intro p { font: .91rem/1.65 var(--sans); color: var(--gm-muted); margin: 0 0 12px; }
+.r69-main .gm-evidence-body h3 { margin: 24px 0 7px; font: 650 1.12rem/1.3 var(--sans); }
+.r69-main .gm-evidence-hint { color: var(--gm-muted); font-size: .84rem; }
+
+.r69-main .gm-cards { display: block; }
+.r69-main .gm-cards > article { margin-bottom: 8px; }
+.r69-main .gm-work-routes, .r69-main .gm-source-scope { border-top: 1px solid var(--gm-border); margin-top: 36px; padding-top: 27px; }
+.r69-main .gm-work-routes .gm-backmatter-note { color: var(--gm-muted); font-size: .91rem; line-height: 1.6; }
+.r69-main .gm-work-grid { list-style: none; margin: 26px 0 0; padding: 0; }
+.r69-main .gm-work-grid > li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) 1.5rem; column-gap: 14px; row-gap: 8px; align-items: baseline; padding: 23px 0 26px; border-top: 1px solid var(--gm-border); }
+.r69-main .gm-work-grid > li::before { content: '03'; grid-column: 1; grid-row: 1 / span 3; color: var(--gm-accent); font: 700 .72rem/1.7 var(--mono); }
+.r69-main .gm-work-kind { display: block; grid-column: 2; color: var(--gm-accent); font: 700 .76rem/1.5 var(--mono); letter-spacing: .11em; text-transform: uppercase; }
+.r69-main .gm-work-grid a { display: block; grid-column: 2; color: var(--gm-ink); font: 750 1.16rem/1.32 var(--sans); text-decoration: none; }
+.r69-main .gm-work-grid a:hover, .r69-main .gm-work-grid a:focus-visible { color: var(--gm-accent); text-decoration: underline; }
+.r69-main .gm-work-grid a::after { content: '↗'; float: right; color: var(--gm-accent); font: 500 1.12rem/1.2 var(--sans); }
+.r69-main .gm-work-grid > li > span:last-child { display: block; grid-column: 2 / -1; color: var(--gm-muted); font-size: .88rem; line-height: 1.55; }
+@media (max-width: 560px) { .r69-main .gm-work-grid > li { grid-template-columns: 1.8rem minmax(0, 1fr); column-gap: 10px; } }
+.r69-source-scope p, .r69-source-scope li { color: var(--gm-muted); font-size: .91rem; line-height: 1.65; }
+.r69-source-scope ol { list-style: none; padding: 0; }
+.r69-source-scope li { border-top: 1px solid var(--gm-border); padding: 9px 0; }
+.r69-source-scope li span { display: block; }
+.r69-main .gm-sharebar { width: 100%; margin-inline: 0; }
+@media (max-width: 1080px) {
+  .r69-layout { grid-template-columns: minmax(0, var(--r69-measure)); justify-content: center; }
+  .r69-main { grid-column: 1; }
+  .r69-rail { display: none; }
+  .r69-mobile-toc { display: block; margin: 25px 0; border-block: 1px solid var(--gm-border); padding: 9px 0; }
+  .r69-mobile-toc summary { cursor: pointer; min-height: 30px; padding: 4px 0; font-weight: 650; }
+  .r69-mobile-toc a { display: block; padding: 5px 0; font-size: .89rem; }
+}
+@media (max-width: 520px) {
+  .r69-layout { width: calc(100% - 38px); }
+  .r69-ledger-stages { grid-template-columns: 1fr; }
+  .r69-ledger-stages p:nth-child(2) { border-left: 0; border-top: 1px solid var(--gm-accent); padding-inline: 0; }
+  .r69-ledger ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .r69-ledger li { padding-bottom: 9px; }
+  .r69-ledger li:nth-child(3) { border-left: 0; padding-left: 0; }
+  .r69-ledger li:nth-child(n+3) { border-top: 1px solid var(--gm-border); }
+}
+
+  /* Accepted Reader shell and search control styles from Reader #68. */
+.gm-site-header{position:relative;z-index:20;--gm-bg:#0f1115;--gm-ink:#f4f5f7;--gm-border:#4c525d;--gm-paper:#151920;--gm-muted:#b8bec9;--gm-accent:#ff879a}.gm-site-header-inner{width:min(1280px,calc(100% - 48px))}.gm-site-tagline{font:500 .68rem/1.3 var(--sans);color:var(--gm-muted);white-space:nowrap;margin:0}.gm-header-actions{display:flex;gap:.6rem;align-items:center}.gm-search-control{width:42px;height:42px;border:1px solid var(--gm-border);border-radius:50%;display:grid;place-items:center;color:var(--gm-ink)}.gm-search-control svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.8;fill:none}.gm-theme-control input{accent-color:var(--gm-accent);width:15px;height:15px}.gm-reader-footer{--gm-bg:#0f1115;--gm-ink:#f4f5f7;--gm-border:#4c525d;--gm-muted:#b8bec9;--gm-accent:#ff879a;background:#0f1115;color:#f4f5f7;padding:0}.gm-reader-footer-inner{max-width:1180px;padding:36px 26px;grid-template-columns:minmax(260px,1fr) minmax(280px,1.25fr);gap:2rem}.gm-footer-brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}.gm-footer-brand strong{font:740 15px/1.2 var(--sans);letter-spacing:.18em}.gm-footer-brand strong em{font-style:normal;color:#e4314d}.gm-reader-footer-note,.gm-reader-footer-note a{color:#abb0bb;font:12px/1.65 var(--sans)}.gm-footer-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.6rem 1rem;align-items:center}.gm-footer-links a{color:#e4e7ee;text-decoration:none;font:650 .77rem var(--sans)}
+@media(max-width:1080px){.gm-site-tagline{display:none}.gm-site-header-inner{flex-wrap:wrap;gap:.5rem;padding:10px 0}.gm-site-nav{order:3;width:100%;justify-content:space-between;gap:.2rem}.gm-site-nav a{padding:.55rem .3rem!important}.gm-header-actions{margin-left:auto}}@media(max-width:700px){.gm-site-header-inner{width:calc(100% - 30px)}.gm-site-brand span{display:none}.gm-site-nav{overflow-x:auto;flex-wrap:nowrap}.gm-site-nav a{flex:none!important}.gm-reader-footer-inner{grid-template-columns:1fr}.gm-footer-links{justify-content:flex-start}}
+.gm-site-header-inner{min-height:64px;gap:15px}
+.gm-site-brand{font-size:13px;letter-spacing:.1em}
+.gm-site-tagline{max-width:245px;margin:0;color:var(--gm-muted);font:600 12px/1.3 system-ui;letter-spacing:0}
+.gm-site-nav{gap:2px}
+.gm-site-nav a{padding:8px 7px;font-size:12px}
+.gm-header-actions{display:flex;align-items:center;gap:8px}
+.gm-search-control,.gm-theme-control{display:grid;place-items:center;flex:none;width:37px;height:37px;min-width:37px;min-height:37px;margin:0;padding:0;border:1px solid var(--gm-border);border-radius:50%;background:transparent;color:var(--gm-ink)!important;text-decoration:none!important}
+.gm-search-control:hover,.gm-theme-control:hover{border-color:var(--gm-accent);background:var(--gm-soft)}
+.gm-search-control:focus-visible,.gm-theme-control:focus-visible{outline:3px solid var(--gm-accent);outline-offset:3px}
+.gm-search-control svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.gm-theme-control svg{width:17px;height:17px}
+.gm-reader-search{width:min(680px,calc(100vw - 32px));max-height:min(760px,85dvh);padding:26px;border:1px solid var(--gm-border);background:var(--gm-bg);color:var(--gm-ink);box-shadow:0 24px 80px #0008}
+.gm-reader-search::backdrop{background:#030507b8}
+.gm-reader-search-head{display:flex;align-items:start;justify-content:space-between;gap:20px;border-bottom:1px solid var(--gm-border);padding-bottom:16px;margin-bottom:18px}
+.gm-reader-search-head p{font:700 10px/1.5 ui-monospace,monospace;letter-spacing:.12em;color:var(--gm-accent);margin:0 0 8px}
+.gm-reader-search-head h2{font:650 clamp(25px,4vw,36px)/1.12 system-ui;letter-spacing:-.045em;margin:0}
+.gm-reader-search-head button{flex:none;width:34px;height:34px;background:transparent;color:var(--gm-ink);border:1px solid var(--gm-border);border-radius:50%;font:25px/1 system-ui;cursor:pointer}
+.gm-reader-search label{display:block;font:650 13px/1.4 system-ui;margin-bottom:8px}
+.gm-reader-search input{display:block;width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--gm-border);border-radius:3px;background:var(--gm-paper);color:var(--gm-ink);font:16px/1.4 system-ui}
+.gm-reader-search input:focus-visible,.gm-reader-search-head button:focus-visible{outline:3px solid var(--gm-accent);outline-offset:2px}
+.gm-reader-search-scope,.gm-reader-search [data-reader-search-status]{font:12px/1.55 system-ui;color:var(--gm-muted);margin:12px 0}
+.gm-reader-search a{color:var(--gm-accent)}
+.gm-reader-search [data-reader-search-results]{overflow:auto;max-height:48dvh}
+.gm-reader-search [data-reader-search-results]>a{display:block;padding:14px 2px;border-top:1px solid var(--gm-border);text-decoration:none;color:var(--gm-ink)}
+.gm-reader-search [data-reader-search-results]>a:hover,.gm-reader-search [data-reader-search-results]>a:focus-visible{background:var(--gm-soft);outline:2px solid var(--gm-accent);outline-offset:-2px}
+.gm-reader-search [data-reader-search-results] small,.gm-reader-search [data-reader-search-results] strong,.gm-reader-search [data-reader-search-results] span{display:block}
+.gm-reader-search [data-reader-search-results] small{font:650 10px/1.5 ui-monospace,monospace;letter-spacing:.08em;color:var(--gm-accent)}
+.gm-reader-search [data-reader-search-results] strong{font:650 17px/1.3 system-ui;margin:3px 0}
+.gm-reader-search [data-reader-search-results] span{font:13px/1.5 system-ui;color:var(--gm-muted)}
+.gm-library-match-snippet{padding:11px 14px;background:var(--gm-soft);border-left:2px solid var(--gm-accent);color:var(--gm-ink)!important;font:13px/1.55 system-ui}
+@media(max-width:700px){
+ .gm-site-header-inner{width:calc(100% - 40px);min-height:112px;padding-block:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:46px 30px 36px;gap:0 8px}
+ .gm-site-brand{grid-column:1;grid-row:1;font-size:12px}
+ .gm-site-brand span{display:none}
+ .gm-site-tagline{grid-column:1/-1;grid-row:2;align-self:center;max-width:none;font-size:12px}
+ .gm-header-actions{grid-column:2;grid-row:1}
+ .gm-site-nav{grid-column:1/-1;grid-row:3;width:100%;margin:0;justify-content:space-between;gap:0;flex-wrap:nowrap}
+ .gm-site-nav a{font-size:11px;padding:8px 3px;white-space:nowrap}
+ .gm-reader-search{padding:18px}
+}
+
+.gm-theme-control .gm-theme-label.gm-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}.gm-header-actions .gm-search-control,.gm-header-actions .gm-theme-control{width:37px;min-width:37px;height:37px;min-height:37px}.gm-site-header-inner{flex-wrap:nowrap}@media(min-width:701px) and (max-width:1080px){.gm-site-header-inner{display:flex;flex-wrap:nowrap;gap:12px;padding:0}.gm-site-nav{order:0;width:auto;flex:1;justify-content:flex-end;gap:0;margin-left:auto;overflow:visible}.gm-site-nav a{padding:8px 5px!important;white-space:nowrap}.gm-header-actions{flex:none;margin-left:0}}@media(max-width:700px){.gm-site-header-inner{display:grid;flex-wrap:initial;min-height:112px;padding-block:0}.gm-site-tagline{display:block;grid-column:1/-1;grid-row:2}.gm-site-nav{display:flex;order:initial;grid-column:1/-1;grid-row:3;width:100%;overflow-x:auto;justify-content:space-between}.gm-header-actions{grid-column:2;grid-row:1}.gm-theme-control{margin:0}}
+.gm-reader-footer{font-family:var(--sans)!important}
+.gm-reader-footer .gm-reader-footer-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2rem;align-items:start;max-width:1180px;margin:auto;padding:2rem 1.5rem}
+.gm-reader-footer .gm-footer-links{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:flex-end;gap:.65rem 1.1rem}
+.gm-reader-footer .gm-footer-links a{display:inline;color:var(--gm-ink,#f4f5f7);font:650 .78rem/1.5 var(--sans)}
+.gm-reader-footer .gm-footer-more{display:flex;flex-wrap:wrap;gap:.55rem 1.4rem;grid-column:1/-1}
+
+@media(max-width:700px){.gm-reader-footer .gm-reader-footer-inner{grid-template-columns:1fr;padding:2rem 1.25rem}.gm-reader-footer .gm-footer-links{justify-content:flex-start}}
+
+/* Keep the accepted mobile navigation spacing above the older route-level !important rules. */
+@media(max-width:700px){.gm-site-header .gm-site-nav{gap:0!important}.gm-site-header .gm-site-nav a{padding:8px 3px!important;font-size:11px!important}}
+
+
+
+/* Reader 75: scientific editorial / evidence margin */
+:root { --r75-accent:#c9b6ff; --r75-soft:#9e8ac9; --r75-negative:#ffab91; --r75-line:#626879; }
+:root[data-theme="light"] { --r75-accent:#573b95; --r75-soft:#69558a; --r75-negative:#9f382d; --r75-line:#8d889d; }
+.r75-main { min-width:0; overflow-wrap:anywhere; }
+.r75-hero h1 { letter-spacing:-.048em; font-size:clamp(2.65rem,6vw,5.1rem); line-height:1.04; }
+.r75-hero .r69-kicker,.r75-index,.r75-exhibit { color:var(--r75-accent); }
+.r75-hero .r69-dek { max-width:28em; }
+.r75-opening { border-top:1px solid var(--r75-line); padding-top:1.4rem; }
+.r75-opening >p:first-child { font-family:var(--serif);font-size:clamp(1.32rem,2.2vw,1.72rem);line-height:1.52;font-weight:600; }
+.r75-main p { line-height:1.76; }
+.r75-assessment { border-inline-start:3px solid var(--r75-accent);padding:0 0 0 1.2rem;margin:2.25rem 0; }
+.r75-main .gm-brief { margin-block:2rem 3rem; }
+.r75-prose section { margin:clamp(2.6rem,5vw,4.4rem) 0; scroll-margin-top:5rem; }
+.r75-prose h2 { margin:.45rem 0 1.05rem;font-size:clamp(1.85rem,3.9vw,2.65rem);line-height:1.17;letter-spacing:-.025em; }
+.r75-index,.r75-exhibit { font:700 .73rem/1.45 var(--mono);letter-spacing:.075em;text-transform:uppercase; }
+.r75-prose figure { margin:2rem 0 2.5rem;border-top:2px solid var(--r75-accent);border-bottom:1px solid var(--r75-line);padding:1.1rem 0; }
+.r75-prose figcaption,.r75-note { color:var(--gm-muted);font:400 .83rem/1.55 var(--sans);margin:1.1rem 0 0; }
+.r75-boundary-grid { display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.4rem; }
+.r75-boundary-grid>div:first-child {border-right:1px solid var(--r75-line);padding-right:1rem;}
+.r75-boundary-grid span,.r75-big span {display:block;color:var(--gm-muted);font-size:.8rem;line-height:1.4;}
+.r75-boundary-grid strong { display:block;font-size:1.26rem;margin-top:.4rem;line-height:1.3; }
+.r75-boundary-grid p,.r75-governance p { font-size:.93rem;margin:.5rem 0; }
+.r75-pull { font-family:var(--serif);font-size:clamp(1.36rem,3vw,1.9rem);line-height:1.45;border:0;border-left:3px solid var(--r75-accent);padding-left:1.2rem;margin:2.2rem 0;color:var(--gm-ink); }
+.r75-comparison dl { margin:1.1rem 0; }
+.r75-comparison dl>div {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--r75-line);}
+.r75-comparison dt {font-weight:750;color:var(--r75-accent);}
+.r75-comparison dd {margin:0;font-size:.9rem;line-height:1.5;}
+.r75-big {display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1.3rem 0 1.6rem;}
+.r75-big strong {font-size:clamp(2rem,5vw,3.7rem);letter-spacing:-.05em;line-height:1.12;color:var(--r75-accent);font-variant-numeric:tabular-nums;}
+.r75-ci {position:relative;height:3.6rem; margin:.7rem 8px 0;}
+.r75-ci-axis {height:1px;position:absolute;top:1rem;inset-inline:0;background:var(--r75-line);}
+.r75-ci-band {height:7px;position:absolute;top:.79rem;left:26.25%;width:65.75%;background:var(--r75-soft);}
+.r75-ci-dot {position:absolute;top:.6rem;left:59%;width:13px;height:13px;border-radius:50%;transform:translateX(-50%);background:var(--r75-accent);border:2px solid var(--gm-bg);}
+.r75-ci-ticks {position:absolute;inset-inline:0;top:1.7rem;display:flex;justify-content:space-between;font:500 .8rem var(--mono);}
+.r75-div-legend {display:flex;justify-content:space-between;color:var(--gm-muted);font-size:.72rem;margin:1.2rem 0 .65rem;}
+.r75-div-row {display:grid;grid-template-columns:5.6rem minmax(0,1fr) 3rem;gap:.6rem;align-items:center;margin:.8rem 0;font-size:.86rem;}
+.r75-div-row b {text-align:right;font:700 .92rem var(--mono);}
+.r75-div-track {position:relative;height:20px;background:var(--gm-paper);border-block:1px solid var(--r75-line);}
+.r75-div-track::after {content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--gm-muted);}
+.r75-div-track i {position:absolute;height:12px;top:3px;}
+.r75-div-track .positive {left:50%;background:var(--r75-accent);}
+.r75-div-track .negative {right:50%;background:var(--r75-negative);}
+.p35 {width:43.75%;} .p16 {width:20%;} .n08 {width:10%;}
+.r75-governance>div:not(.r75-exhibit) {border-bottom:1px solid var(--r75-line);padding:.9rem 0;}
+.r75-governance strong {color:var(--r75-accent);}
+.r75-verdict {font-family:var(--serif);font-size:1.5rem;color:var(--r75-accent);font-weight:bold; }
+.r75-cues {display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .6rem;font:600 .78rem var(--mono);margin:1.1rem 0;padding:.55rem 0;border-top:1px solid var(--r75-line);}
+.r75-cues span {color:var(--gm-muted)}
+.r75-cues a {white-space:nowrap}
+.r75-claim-ledger,.r75-source-ledger {list-style:none;padding:0;margin:1rem 0;}
+.r75-claim-ledger li {display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:.85rem;border-top:1px solid var(--r75-line);padding:.9rem 0;}
+.r75-claim-ledger li p {margin:0 0 .45rem;line-height:1.5;font-size:.92rem;}
+.r75-claimtime a {font:700 .83rem var(--mono);white-space:nowrap}
+.r75-claimtime small,.r75-source-ledger small {display:block;color:var(--gm-muted);font-size:.77rem;line-height:1.45;}
+.r75-source-ledger li {border-top:1px solid var(--r75-line);padding:.85rem 0;}
+.r75-provenance {margin:3rem 0;}
+@media(max-width:470px){.r75-boundary-grid{grid-template-columns:1fr;gap:1rem}.r75-boundary-grid>div:first-child{border-right:0;border-bottom:1px solid var(--r75-line);padding-bottom:.65rem}.r75-comparison dl>div{grid-template-columns:1fr;gap:.25rem}.r75-div-row{grid-template-columns:4.4rem minmax(0,1fr) 2.7rem;gap:.4rem;font-size:.75rem}.r75-big{gap:.8rem}.r75-claim-ledger li{grid-template-columns:3.7rem minmax(0,1fr);gap:.55rem}}
+
+
+.r76-folio{margin:24px 0;padding:18px 0;border-block:1px solid var(--gm-border);font-family:var(--sans)}.r76-folio h2{margin:0 0 8px}.r76-folio p{margin:8px 0}.r76-model{margin:28px 0;padding:18px;border:1px solid var(--gm-border)}.r76-model-stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.r76-model-stack>div{border-top:3px solid #ca454d;padding:12px 8px}.r76-model-stack span{display:block;font-size:.8rem;color:var(--gm-muted)}.r76-model-stack strong{font:700 1.05rem var(--sans)}.r76-model-stack p{font:.9rem/1.5 var(--sans);margin:8px 0}.r76-model figcaption{font:.83rem/1.55 var(--sans);color:var(--gm-muted);margin-top:12px}@media(max-width:600px){.r76-model-stack{grid-template-columns:1fr}}
+
+/* Reader 79: deliberately outrank inherited prose figure resets. */
+#article{--r79-panel:#1a202a;--r79-inset:#202936;--r79-stroke:#424d5d;--r79-aqua:#78c8ed;--r79-gold:#edbe79;--r79-faint:#aebdcd;--r79-chart:#56adce;--r79-rest:#727e8d}
+html[data-theme="light"] #article{--r79-panel:#f2eee6;--r79-inset:#faf7f0;--r79-stroke:#c6bfb4;--r79-aqua:#176784;--r79-gold:#80511c;--r79-faint:#505e6a;--r79-chart:#2c789d;--r79-rest:#aaa9a5}
+#article figure.r79-figure{display:block;box-sizing:border-box;min-width:0;margin:2.7rem 0;padding:clamp(22px,4.4vw,34px);border:1px solid var(--r79-stroke);border-radius:16px;background:var(--r79-panel);color:var(--gm-ink);font-family:var(--sans);overflow-wrap:break-word;text-align:left;box-shadow:0 10px 32px rgba(0,0,0,.07)}
+#article figure.r79-figure h3{font:700 clamp(1.15rem,3.4vw,1.46rem)/1.3 var(--sans);letter-spacing:-.025em;text-align:center;max-width:28ch;margin:0 auto 24px;color:var(--gm-ink)}
+#article figure.r79-figure p{font:400 .9rem/1.55 var(--sans);margin:10px 0;color:var(--gm-ink);max-width:none}
+#article figure.r79-figure figcaption{font:400 .79rem/1.55 var(--sans);color:var(--r79-faint);border-top:1px solid var(--r79-stroke);padding:15px 0 0;margin:23px 0 0;text-align:left;overflow-wrap:anywhere}
+#article figure.r79-figure .r79-k{font:700 .69rem/1.4 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--r79-faint)}
+#article figure.r79-figure .r79-big{font:750 clamp(1.45rem,4.4vw,2.2rem)/1.14 var(--sans);letter-spacing:-.055em;margin:9px 0;font-variant-numeric:tabular-nums;color:var(--gm-ink)}
+.r79-clocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.r79-clocks>div{position:relative;min-width:0;text-align:center;background:var(--r79-inset);padding:22px 16px 18px;border-radius:12px;border-top:3px solid var(--r79-gold)}
+.r79-clocks>div+div{border-color:var(--r79-aqua)}
+.r79-clocks .r79-big{color:var(--r79-gold)!important}.r79-clocks>div+div .r79-big{color:var(--r79-aqua)!important}
+.r79-clock-icon{display:block;margin:0 auto 15px;width:46px;height:46px;color:var(--r79-gold)}.r79-clocks>div+div .r79-clock-icon{color:var(--r79-aqua)}
+#article #cloudflare-coverage>p{text-align:center;max-width:46ch;margin:14px auto}
+.r79-ring{width:clamp(148px,40vw,206px);aspect-ratio:1;margin:0 auto 18px;padding:13px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--r79-chart) 0% 73%,var(--r79-rest) 73% 100%);box-shadow:0 0 0 5px color-mix(in srgb,var(--r79-chart) 13%,transparent)}
+.r79-ring-center{width:100%;height:100%;border-radius:50%;background:var(--r79-panel);display:flex;align-items:center;justify-content:center;flex-direction:column}
+#article .r79-ring .r79-big{font-size:clamp(2.9rem,10vw,4.35rem);margin:0;color:var(--r79-aqua)}
+.r79-ring-label{font:600 .73rem/1.3 var(--sans);color:var(--r79-faint);text-align:center}
+.r79-legend{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px;margin:18px auto 22px;font:600 .76rem/1.4 var(--sans)}
+.r79-legend span{display:flex;align-items:baseline;justify-content:center;gap:6px;text-align:center}.r79-legend span:before{content:'';display:inline-block;width:9px;height:9px;flex:none;border-radius:3px;background:var(--r79-chart)}.r79-legend span+span:before{background:var(--r79-rest)}
+#article #cloudflare-coverage .r79-caveat{background:var(--r79-inset);border-radius:10px;padding:14px;max-width:none;text-align:left;margin:0}
+.r79-schedule{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);align-items:center;gap:9px}
+.r79-schedule>div{padding:15px 8px;background:var(--r79-inset);border-radius:12px;min-width:0;text-align:center;border-top:3px solid var(--r79-rest)}
+.r79-schedule>div:last-child{border-color:var(--r79-aqua)}
+#article .r79-schedule .r79-big{font-size:clamp(1.8rem,7.5vw,3.05rem);margin:8px 0}#article .r79-schedule>div:last-child .r79-big{color:var(--r79-aqua)}
+.r79-arrow{font:700 1.3rem var(--sans);color:var(--r79-aqua);text-align:center}
+.r79-milestones{margin:16px 0 0;padding:16px;background:var(--r79-inset);border-left:3px solid var(--r79-aqua);border-radius:0 10px 10px 0}
+#article .r79-milestones p{margin:0}.r79-milestones strong{color:var(--r79-aqua)}
+.r79-timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.r79-track{min-width:0;background:var(--r79-inset);padding:17px 15px;border-radius:12px;--track:var(--r79-gold);border-top:3px solid var(--track)}.r79-track+div{--track:var(--r79-aqua)}
+#article .r79-track h4{font:700 .96rem/1.4 var(--sans);color:var(--track);margin:0 0 18px;text-align:center}
+.r79-event{position:relative;margin:0 0 0 6px;padding:0 0 20px 19px;border-left:1px solid var(--r79-stroke)}.r79-event:last-child{padding-bottom:0;border-left-color:transparent}.r79-event:before{content:'';position:absolute;left:-5px;top:4px;width:9px;height:9px;background:var(--track);border-radius:50%;box-shadow:0 0 0 4px var(--r79-inset)}
+.r79-event time{display:block;font:650 .72rem/1.5 var(--mono);color:var(--r79-faint);font-variant-numeric:tabular-nums}
+#article .r79-event p{font:500 .86rem/1.45 var(--sans);margin:4px 0 0}#article .r79-event a{text-decoration-thickness:1px;text-underline-offset:3px}
+.r79-flow{display:grid;grid-template-columns:minmax(0,1fr);max-width:470px;margin:auto;gap:25px}
+.r79-node{position:relative;padding:16px 18px;text-align:center;background:var(--r79-inset);border:1px solid var(--r79-stroke);border-radius:11px;min-width:0}
+.r79-node:not(:last-child):after{content:'↓';position:absolute;left:50%;bottom:-25px;transform:translateX(-50%);font:700 1.1rem/24px var(--sans);color:var(--r79-aqua)}
+#article .r79-node strong{display:block;font:700 .96rem/1.35 var(--sans);color:var(--r79-aqua)}#article .r79-node p{margin:7px 0 0;font-size:.85rem}
+.r79-node:nth-child(3){border:2px solid var(--r79-gold)}#article .r79-node:nth-child(3) strong{color:var(--r79-gold)}
+#article #operational-readiness>.r79-k{margin:0 0 18px;text-align:center;padding:10px 12px;border-radius:8px;background:var(--r79-inset);line-height:1.5;color:var(--r79-gold)}
+.r79-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.r79-metric{display:block;min-width:0;padding:14px 15px 16px;border-radius:10px;background:var(--r79-inset);border-top:2px solid var(--r79-stroke);font:.86rem/1.5 var(--sans)}
+#article .r79-metric strong{display:block;font:700 .91rem/1.35 var(--sans);margin:0 0 7px;color:var(--r79-aqua)}.r79-metric span{display:block;color:var(--gm-ink)}
+@media(max-width:600px){#article figure.r79-figure{padding:20px 17px;margin:2.3rem 0;border-radius:13px}#article figure.r79-figure h3{margin-bottom:20px}.r79-clocks,.r79-timeline,.r79-metrics{grid-template-columns:minmax(0,1fr);gap:13px}.r79-clocks>div{padding:18px 13px}.r79-track{padding:16px 12px}.r79-node{padding:13px 12px}.r79-schedule>div{padding:13px 6px}.r79-legend{gap:8px}.r79-legend span{font-size:.72rem}#article .r79-schedule p{font-size:.78rem}.r79-metric{padding:13px 14px}}
+.r81-figure{margin:2rem 0;padding:1.25rem;box-sizing:border-box;max-width:100%;overflow:hidden}.r81-figure svg{display:block;max-width:100%;margin:auto}.r81-figure figcaption{font-size:.85rem}.r69-main .table-wrap{overflow-x:auto}.r69-main section{scroll-margin-top:6rem}
+/* Reader 082 owner-directed editorial polish. Scoped to this authored page. */
+.r69-main #reader-folio{margin:2.75rem 0;padding:clamp(1rem,3vw,1.8rem);background:var(--paper,var(--gm-surface));border:1px solid var(--line,var(--gm-line));border-radius:14px}
+.r81-folio-layout{display:grid;grid-template-columns:minmax(110px,.7fr) minmax(0,2fr);gap:1.5rem;align-items:start}
+.r69-main .r81-folio-heading h2{margin:0;padding:0;border:0;line-height:1.1}
+.r81-folio-heading:after{content:'';display:block;width:3rem;height:3px;background:#a94959;margin-top:.85rem}
+.r81-folio-copy{padding-left:1.5rem;border-left:1px solid var(--line,var(--gm-line));min-width:0}
+.r69-main .r81-folio-copy p{margin:0 0 .65rem;line-height:1.6}
+.r69-main .r81-folio-copy p:last-child{margin-bottom:0}
+.r81-folio-meta{font-size:.89rem}
+.r69-main .r81-worlds{margin:1.75rem 0;padding:clamp(.85rem,2vw,1.35rem)}
+.r81-worlds svg{width:100%;max-width:600px;height:auto;display:block;margin:auto;overflow:visible}
+.r81-scenario-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin:1.5rem 0 2rem}
+.r81-scenario{min-width:0;display:flex;flex-direction:column;border:1px solid var(--line,var(--gm-line));border-radius:12px;overflow:hidden;background:var(--paper,var(--gm-surface))}
+.r81-scenario-head{padding:1rem;background:#873444;color:#fff;min-height:6rem}
+.r81-scenario-head span,.r81-source-role{font:700 .72rem/1.35 system-ui;letter-spacing:.075em;text-transform:uppercase;display:block}
+.r69-main .r81-scenario-head h3{color:#fff;font-size:clamp(1.1rem,1.7vw,1.35rem);line-height:1.18;margin:.5rem 0 0;overflow-wrap:normal;word-break:normal}
+.r81-scenario-content{padding:1rem;display:flex;flex:1;flex-direction:column;gap:.95rem}
+.r81-scenario-content>div+div{border-top:1px solid var(--line,var(--gm-line));padding-top:.95rem}
+.r69-main .r81-scenario-content h4{font:750 .76rem/1.35 system-ui;letter-spacing:.05em;text-transform:uppercase;margin:0 0 .45rem}
+.r69-main .r81-scenario-content p{font-size:.94rem;line-height:1.55;margin:0;overflow-wrap:normal;word-break:normal}
+.r69-main #sources-and-evidence{margin-top:3.5rem}
+.r69-main .r81-source-ledger{list-style:none;padding:0;margin:1.4rem 0;counter-reset:source}
+.r69-main .r81-source-ledger li{counter-increment:source;display:grid;grid-template-columns:2.25rem minmax(0,1fr);gap:.9rem;align-items:start;padding:1rem .15rem;border-bottom:1px solid var(--line,var(--gm-line));margin:0}
+.r81-source-ledger li:before{content:counter(source,decimal-leading-zero);font:750 .84rem/1.8 system-ui;text-align:center;color:var(--ink,var(--gm-ink));border:1px solid var(--line,var(--gm-line));border-radius:6px}
+.r81-source-role{color:var(--muted,var(--gm-muted));margin-bottom:.35rem}
+.r69-main .r81-source-ledger li a{font-weight:700;display:inline;line-height:1.4}
+.r69-main .r81-source-ledger li p{font-size:.94rem;line-height:1.55;margin:.4rem 0 0}
+.r69-main #sources-and-evidence>p:last-child{border-top:3px solid #a94959;padding-top:1rem;font-size:.93rem;line-height:1.65}
+@media(max-width:1000px){.r81-scenario-grid{grid-template-columns:1fr}.r81-scenario-head{min-height:0}.r81-scenario-content{display:grid;grid-template-columns:1fr 1fr}.r81-scenario-content>div+div{border-top:0;border-left:1px solid var(--line,var(--gm-line));padding-top:0;padding-left:1rem}}
+@media(max-width:520px){.r81-folio-layout{grid-template-columns:1fr;gap:1rem}.r81-folio-copy{border-left:0;padding-left:0}.r81-scenario-content{display:flex}.r81-scenario-content>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line,var(--gm-line));padding-top:.95rem}.r69-main .r81-source-ledger li{gap:.6rem;grid-template-columns:1.9rem minmax(0,1fr)}.r81-worlds svg{min-height:150px}}
+ .r82-measure{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:1.25rem 0}.r82-measure>div{border:1px solid var(--gm-border);padding:14px;border-radius:8px;background:var(--gm-paper)}.r82-measure strong{display:block;font:600 1.7rem var(--sans);color:var(--gm-accent)}.r82-measure span{font:400 .85rem/1.45 var(--sans)}.r82-chart{display:block;max-width:100%;height:auto;color:var(--gm-ink)}.r82-chart text{fill:currentColor;font:14px system-ui,sans-serif}.r82-figure{margin:1.4rem 0;padding:1rem;border:1px solid var(--gm-border);border-radius:10px}.r82-figure figcaption{font:400 .85rem/1.55 var(--sans);color:var(--gm-muted);margin-top:.8rem}.r82-table{width:100%;border-collapse:collapse;font:400 .85rem/1.5 var(--sans)}.r82-table td,.r82-table th{padding:.55rem;text-align:left;border-bottom:1px solid var(--gm-border)} </style>
+
+<meta property="og:image" content="https://youtube.shareplane.malott.ai/reader82/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Two evidence paths converge on a limited context window; measured calibration scores remain negative."><meta name="twitter:image" content="https://youtube.shareplane.malott.ai/reader82/og.png"></head><body data-reader="ghostmesh-editorial-v1" data-variant="editorial"><a class="skip" href="#article">Skip to article</a><header class="gm-site-header"><div class="gm-site-header-inner"><a class="gm-site-brand" href="/" aria-label="GhostMesh Readers home"><img src="/brand/ghostmesh-mark.svg" width="45" height="34" alt=""><strong>GHOST<em>MESH</em></strong><span>READERS</span></a><p class="gm-site-tagline">Context endures. Possibility evolves.</p><nav class="gm-site-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/readers/">Readers</a><a href="/map/">Map</a><a href="/knowledge/">Knowledge</a><a href="/scout/">Scout</a><a href="/#about">About</a></nav><div class="gm-header-actions"><a class="gm-search-control" href="/readers/#search" aria-label="Search Reader articles; without JavaScript, browse the Reader archive" data-reader-search-open title="Search Reader articles"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></a><button class="gm-theme-control" id="theme-toggle" data-theme-toggle type="button" aria-label="Light appearance" aria-pressed="false" hidden><svg class="gm-theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><svg class="gm-theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.9A8.7 8.7 0 0 1 8.1 3.8 8.7 8.7 0 1 0 20.2 15.9Z"/></svg><span class="gm-theme-label gm-visually-hidden">Appearance</span></button></div></div><dialog class="gm-reader-search" data-reader-search aria-labelledby="gm-search-title"><div class="gm-reader-search-head"><div><p>GHOSTMESH / READER SEARCH</p><h2 id="gm-search-title">Search the published readings.</h2></div><button type="button" data-reader-search-close aria-label="Close Reader search">×</button></div><label for="gm-search-input">Search article text from all public Readers</label><input id="gm-search-input" type="search" autocomplete="off" placeholder="A claim, source or phrase"><p class="gm-reader-search-scope">Results are limited to the public Reader articles on this site. <a href="/readers/">Browse all Readers</a>.</p><p data-reader-search-status role="status" aria-live="polite">Type to search the public Reader articles.</p><div data-reader-search-results></div></dialog></header><div class="r69-layout"><main id="article" class="r69-main r75-main" tabindex="-1"><div class="r69-hero r75-hero"><p class="r69-kicker">GhostMesh Reader #82 / Context and evidence</p><h1>The Context Advantage Has a Ceiling</h1><p class="r69-dek">Better context helped. Missing evidence still won.</p><p class="r69-meta">GhostMesh Reader 082 · Research draft · December 10, 2026</p><p class="gm-publication-status" data-gm-release-status="">Unpublished editorial candidate; independent review pending.</p></div><details class="r69-mobile-toc"><summary>Explore this Reader</summary><nav aria-label="Article contents"><a href="#opening">What the result actually says</a><a href="#reader-folio">Folio</a><a href="#experiment">The experiment</a><a href="#coverage">The source ceiling</a><a href="#outcomes">Answer outcomes</a><a href="#cost">Latency and cost</a><a href="#decision">What to test next</a><a href="#ghostmesh-verdict">GhostMesh thinking</a><a href="#related-thinking"><span>Related thinking</span></a><a href="#sources-and-evidence">Sources and evidence</a></nav></details>
+<section id="opening"><h2>What the result actually says</h2><p>The usual model comparison starts at the wrong boundary. If the evidence never reaches the model, increasing model size is not a substitute for retrieval. We tested a more modest proposition on Balise's Paper Trail v2.1: can a better selection of context from the same source pool improve answers without buying a larger model or a larger context budget?</p><p>Yes, on this bounded calibration. But the improvement did not make the system adequate. The frontier strict score rose from negative eighteen to negative ten; the local model's three-question smoke did not improve. That is a useful negative result, not a victory lap for small models.</p><div class="r82-measure"><div><strong>−18 → −10</strong><span>Frontier strict score, 25 questions per arm</span></div><div><strong>22 → 31</strong><span>Retrieved reference-file incidences out of 178</span></div><div><strong>14 / 25</strong><span>Questions with any listed reference in candidate pool</span></div></div><!--GM_BRIEF--></section>
+<section id="reader-folio" class="r76-folio"><div class="r81-folio-layout"><div class="r81-folio-heading"><h2>Folio</h2></div><div class="r81-folio-copy"><p class="r81-folio-meta"><strong>Reader 082 · Research edition · Draft December 10, 2026.</strong></p><p>Source: <a href="https://github.com/baliseai/paper-trail/tree/ec564c72259b087fe22ada072ee33030c0c0a459">Balise Paper Trail v2.1.0, pinned repository revision</a>. Dataset and documentation CC BY 4.0; scripts MIT. Underlying NASA documents are public records; no NASA endorsement implied. Original GhostMesh calibration, not a Balise leaderboard submission. See <a href="#sources-and-evidence">sources and evidence</a>.</p></div></div></section>
+<div class="r69-prose"><section id="experiment"><h2>The experiment</h2><p>Paper Trail asks questions across a large public-document collection. The pinned release contains a manifest of 9,832 documents and 150 questions, of which 25 calibration questions have public reference answers. Another 125 answers are withheld. We used the 25 open questions and did not touch the held-out answers.</p><p>Before seeing the answers, we ranked manifest paths from the question text and selected the top six per question, deduplicating across questions. This yielded 134 PDFs. An initial URL-encoding defect was corrected consistently for both arms. All 134 acquisitions then matched their manifest hashes, totaling 156,356,986 bytes; 122 yielded text and 12 did not. Both arms used the identical acquired candidate pool, a 9,500-character evidence ceiling per question, and the same generation configuration within each model.</p><p>Conventional selection ranked chunks lexically. Enhanced selection added metadata-rank and document-diversity terms; it did not acquire new documents. Answer generation was sealed before the public reference answers were introduced for grading. No tool calls were observed in the frontier generation logs. Public calibration answers could nevertheless have appeared in pretraining; this is not independent validation.</p><p>The full comparison requested GPT-6.1 Sol through Codex CLI 0.162.1, at low reasoning, with a single 25-question batch per arm and a 100-word-per-answer instruction. Exact resolved backend weight revision was not independently attested. The local smoke used Arete-27B-Q4 through the existing CPU router, one question at a time, temperature zero and a 256-token output limit. These are matched arms within a model, not a controlled cross-model comparison.</p></section>
+<section id="coverage"><h2>The source ceiling</h2><figure class="gm-editorial-figure r82-figure"><svg class="r82-chart" viewBox="0 0 580 196" role="img" aria-label="Reference incidences selected: conventional 22; enhanced 31; 178 total listed in the open questions."><text x="12" y="20">Reference incidences selected (out of 178)</text><text x="12" y="52">Conventional · 22</text><rect x="12" y="62" width="550" height="23" fill="#78899d" opacity=".22"/><rect x="12" y="62" width="68" height="23" fill="#7b9ab7"/><text x="12" y="113">Enhanced · 31</text><rect x="12" y="123" width="550" height="23" fill="#78899d" opacity=".22"/><rect x="12" y="123" width="96" height="23" fill="#33845b"/><text x="12" y="175">5 questions improved · 20 tied · 0 worsened</text></svg><figcaption>The denominator counts question-to-reference-file incidences, not unique documents and not all potentially relevant evidence. Coverage improved, but only 14 questions had any listed reference in the candidate pool.</figcaption></figure><p>Conventional selection reached a listed reference on 13 questions; enhanced reached one on 14. All listed references were selected on four and five questions respectively. Eleven questions had no listed reference in the acquired pool at all. That is a retrieval boundary, not an inference failure proven in isolation. Some unlisted documents may also contain relevant facts.</p><p>Ranking quality cannot retrieve documents excluded by acquisition. Text extraction is another boundary: a successfully downloaded PDF is not automatically searchable evidence. The twelve empty extractions were not supplied as useful text. This experiment is deliberately smaller than a full-corpus Paper Trail run, so a score comparison against Balise's published leaderboard would be misleading.</p></section>
+<section id="outcomes"><h2>Answer outcomes</h2><figure class="gm-editorial-figure r82-figure"><svg class="r82-chart" viewBox="0 0 580 156" role="img" aria-label="Conventional: 3 correct, 1 partial, 8 wrong, 13 abstained. Enhanced: 4 correct, 1 partial, 7 wrong, 13 abstained."><text x="12" y="27">Conventional</text><rect x="12" y="35" width="66" height="35" fill="#33845b"/><text x="45" y="58" text-anchor="middle" style="fill:#fff;font-weight:700">3</text><rect x="78" y="35" width="22" height="35" fill="#ca9c3d"/><text x="89" y="58" text-anchor="middle" style="fill:#fff;font-weight:700">1</text><rect x="100" y="35" width="176" height="35" fill="#c45d60"/><text x="188" y="58" text-anchor="middle" style="fill:#fff;font-weight:700">8</text><rect x="276" y="35" width="286" height="35" fill="#78899d"/><text x="419" y="58" text-anchor="middle" style="fill:#fff;font-weight:700">13</text><text x="12" y="97">Enhanced</text><rect x="12" y="105" width="88" height="35" fill="#33845b"/><text x="56" y="128" text-anchor="middle" style="fill:#fff;font-weight:700">4</text><rect x="100" y="105" width="22" height="35" fill="#ca9c3d"/><text x="111" y="128" text-anchor="middle" style="fill:#fff;font-weight:700">1</text><rect x="122" y="105" width="154" height="35" fill="#c45d60"/><text x="199" y="128" text-anchor="middle" style="fill:#fff;font-weight:700">7</text><rect x="276" y="105" width="286" height="35" fill="#78899d"/><text x="419" y="128" text-anchor="middle" style="fill:#fff;font-weight:700">13</text></svg><figcaption>Segment order: correct (green), partial (ochre), wrong (red), abstained (gray). Each bar is 25 answers. Under published strict weights, plus one for correct, plus half for partial, minus one for wrong and zero for abstention, the scores are −18 and −10 on a percentage scale.</figcaption></figure><p>Two paired questions improved: N4 moved from abstention to correct; M49 from wrong to abstention. Twenty-three were unchanged, and none worsened under the calibration judge. The no-penalty scores were 14 and 18. Both strict scores remain negative: fewer mistakes did not create an adequate enterprise question-answering system.</p><p>All supplied citation labels used by the answers were valid in their corresponding packets: 63/63 conventional and 68/68 enhanced. That checks the citation's identity, not completeness. A single separate blinded judge, requested GPT-6.1 Terra, classified source support for all answers as supported under its rubric, including answers that were incomplete or abstained. An answer may use genuine evidence and still fail the question. We did not reproduce Balise's private rubric or multi-judge grading procedure.</p><p>The local smoke produced one correct answer and two abstentions in each arm, zero wrong and zero partial. Citation labels were valid on 5/5 and 7/7 respectively. The same three questions in the frontier run produced one correct answer and two abstentions per arm. Three questions are not evidence of model-size equivalence; no full local run was conducted.</p></section>
+<section id="cost"><h2>Latency and cost</h2><div class="table-wrap"><table class="r82-table"><thead><tr><th>Measurement</th><th>Conventional</th><th>Enhanced</th></tr></thead><tbody><tr><td>Frontier batch, 25 answers</td><td>64.52 s</td><td>65.84 s</td></tr><tr><td>Frontier input / output tokens</td><td>67,487 / 3,010</td><td>67,307 / 3,064</td></tr><tr><td>Local sequential smoke, 3 answers</td><td>234.17 s</td><td>228.61 s</td></tr><tr><td>Local input / output tokens</td><td>6,932 / 682</td><td>6,817 / 684</td></tr></tbody></table></div><p>The frontier batches and sequential CPU smoke cannot establish relative throughput or model economics. Local CPU latency made a complete paired run impractical in this session; GPU custody was already occupied and was not bypassed. No incremental paid API calls were made. Attributable subscription and electricity costs are unknown, not zero.</p><p>For enterprise procurement, measure cost per accepted answer, not just price per token. Acquisition, extraction, verification and exception handling are part of the job. In a regulated workflow, a real citation attached to an incomplete answer can still cause a defective decision.</p></section>
+<section id="decision"><h2>What to test next</h2><p>Expand the accessible evidence pool and compare matched retrieval variants on predeclared questions. Measure document and passage coverage separately from exact-answer correctness, wrong answers, partial answers, abstentions and citation fidelity. Use independent grading on a held-out set, and keep the model, harness, budget and batching constant within comparisons. The hypothesis fails if the enhanced selection does not improve accepted outcomes or raises the error rate on that workload.</p><p>Do not treat a better score as permission to automate consequential decisions. The practical architectural response is to verify acquisition, extraction and provenance before generation, surface insufficient evidence, and make the acceptance threshold explicit. This is an original recommendation, not a deployed control or an estimate of compliance maturity.</p></section>
+<section id="ghostmesh-verdict"><h2>GhostMesh thinking</h2><p><strong>Thesis:</strong> Context selection has measurable value, but source availability constrains the value of any model. In this experiment enhanced selection improved reference coverage and two frontier outcomes; it did not produce acceptable overall performance or a local-model quality gain.</p><p><strong>Decision:</strong> treat retrieval coverage as a first-class failure mode. Evaluate the complete work product before changing model size, context length or operational authority.</p><p><strong>Limits:</strong> 25 public calibration questions, one paired frontier run, three local questions per arm, one separate judge, restricted candidate acquisition and no held-out validation. Results do not generalize to model rankings, the official benchmark, or regulated deployment.</p></section></div>
+<section id="related-thinking" class="gm-related"><h2>Related thinking</h2></section>
+<section id="sources-and-evidence" class="gm-source-list"><h2>Sources and evidence</h2><ol class="r81-source-ledger"><li><div><span class="r81-source-role">Primary benchmark</span><a href="https://github.com/baliseai/paper-trail/tree/ec564c72259b087fe22ada072ee33030c0c0a459">Balise Paper Trail v2.1.0</a><p>Pinned dataset, manifest, method and licensing.</p></div></li><li><div><span class="r81-source-role">Scoring contract</span><a href="https://github.com/baliseai/paper-trail/blob/ec564c72259b087fe22ada072ee33030c0c0a459/GRADING.md">Balise grading specification</a><p>Published score weights and official procedure; our calibration uses a different single judge.</p></div></li><li><div><span class="r81-source-role">Dataset distribution</span><a href="https://huggingface.co/datasets/baliseai/paper-trail">Paper Trail dataset</a><p>Public calibration material, not evidence of held-out evaluation.</p></div></li></ol><p>GhostMesh local experiment: December 10, 2026. Sanitized results are reported above. Private evidence manifest SHA-256 <code style="overflow-wrap:anywhere">61909090d9ae4ff46cdd0aca2b0a9e190b15539c9ead5b9e58bf382cb067cd2e</code>. The retained source files, prompts, answers and grading records are not embedded here. Independent editorial review and production acceptance are pending.</p></section><!--GM_EVIDENCE--><section id="reasonpack-provenance" class="gm-source-scope"><h2>Source custody and limitations</h2><p>Public source acquisitions were hash-matched. The source aid is a retained 47-file experiment evidence manifest. The open questions are calibration only; no private reference answers, official judge output or held-out result was acquired or claimed. No provider leaderboard submission was made.</p></section></main><aside class="r69-rail rail"><nav aria-label="Reader chapter navigation"><strong>In this Reader</strong><a href="#opening">What the result actually says</a><a href="#reader-folio">Folio</a><a href="#experiment">The experiment</a><a href="#coverage">The source ceiling</a><a href="#outcomes">Answer outcomes</a><a href="#cost">Latency and cost</a><a href="#decision">What to test next</a><a href="#ghostmesh-verdict">GhostMesh thinking</a><a href="#related-thinking">Related thinking</a><a href="#sources-and-evidence">Sources and evidence</a></nav></aside></div><footer aria-label="GhostMesh destinations" class="gm-reader-footer gm-site-footer"><div class="gm-reader-footer-inner"><div><a class="gm-footer-brand" href="/"><img alt="" class="gm-logo-mark" height="34" src="/brand/ghostmesh-mark.svg" width="45"><strong>GHOST<em>MESH</em></strong></a><p class="gm-reader-footer-note">Read the source. Examine the evidence. Challenge the interpretation.<br>GhostMesh editorial · © 2026 GhostMesh / Tony Malott.</p></div><nav aria-label="Reader footer navigation" class="gm-footer-links"><a href="/">Readers home</a><a href="/readers/">All Readers</a><a href="/map/">Relationship map</a><a href="/knowledge/">Public knowledge</a><a href="/scout/">Scout</a><a href="/feed.xml">Subscribe via RSS</a><a href="https://ghostmesh.ai/">GhostMesh.ai ↗</a><a href="https://shareplane.malott.ai/">SharePlane ↗</a><a href="https://malott.ai/">Tony Malott ↗</a><a href="mailto:ghostmesh@malott.ai?subject=GhostMesh%20Reader%20feedback">Contact GhostMesh ✉</a></nav></div></footer><script defer src="/assets/reader-share.js"></script></body></html>

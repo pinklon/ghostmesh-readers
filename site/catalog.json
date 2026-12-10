@@ -12,6 +12,216 @@
   ],
   "readers": [
     {
+      "id": "reader:the-context-advantage-has-a-ceiling",
+      "slug": "the-context-advantage-has-a-ceiling",
+      "title": "The Context Advantage Has a Ceiling",
+      "category": "AI & Technology",
+      "tags": [
+        "context",
+        "retrieval",
+        "evaluation",
+        "evidence",
+        "AI models"
+      ],
+      "entities": [],
+      "source": {
+        "kind": "article",
+        "identity": "balise-paper-trail-v21",
+        "url": "https://github.com/baliseai/paper-trail/tree/ec564c72259b087fe22ada072ee33030c0c0a459",
+        "title": "Paper Trail v2.1.0",
+        "authors": "Balise",
+        "publisher": "Balise",
+        "publicationDate": "unknown",
+        "updatedDate": "2026-12-05",
+        "dateNote": "Original publication date unknown; pinned v2.1.0 release December 5, 2026."
+      },
+      "published": "2026-12-10",
+      "updated": "2026-12-10T21:36:36Z",
+      "overview": "A matched open-question calibration finds modest retrieval gains but negative strict answer scores.",
+      "whyItMatters": "Source coverage constrains answer quality before model-size decisions.",
+      "ghostMeshTakeaway": "Measure coverage, answer acceptance and failure modes separately.",
+      "verdict": "Worth studying",
+      "architectureImpact": "experiment recommended",
+      "falsification": "Repeat matched arms with fuller evidence and independent held-out grading; reject the advantage if accepted outcomes do not improve or errors rise.",
+      "evidenceState": "unverified",
+      "freshness": "Pinned benchmark and local calibration inspected December 10, 2026; independent editorial review pending.",
+      "lastEvidenceChecked": "2026-12-10T21:36:36Z",
+      "claims": [
+        {
+          "id": "r82-pool",
+          "proposition": "The bounded candidate pool contains any listed reference for only 14 of 25 open questions.",
+          "kind": "calibration-observation",
+          "asOf": "2026-12-10",
+          "status": "unverified",
+          "assessment": "Verified against retained manifest and public source lists.",
+          "limits": "Not a full-corpus run or exhaustive relevance annotation.",
+          "sourceLocation": "coverage",
+          "references": [
+            "benchmark",
+            "grading"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r82-retrieval",
+          "proposition": "Enhanced selection increased listed reference incidences from 22 to 31 out of 178.",
+          "kind": "calibration-observation",
+          "asOf": "2026-12-10",
+          "status": "unverified",
+          "assessment": "Five paired questions improved; twenty tied; none worsened on this measure.",
+          "limits": "One run, no inference of population effects.",
+          "sourceLocation": "coverage",
+          "references": [
+            "benchmark",
+            "grading"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r82-frontier",
+          "proposition": "Frontier strict score rose from −18 to −10.",
+          "kind": "calibration-observation",
+          "asOf": "2026-12-10",
+          "status": "unverified",
+          "assessment": "Three versus four correct; eight versus seven wrong.",
+          "limits": "Single blinded judge, public questions, not official leaderboard grading.",
+          "sourceLocation": "outcomes",
+          "references": [
+            "benchmark",
+            "grading"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r82-local",
+          "proposition": "The three-question local smoke did not improve answer correctness.",
+          "kind": "calibration-observation",
+          "asOf": "2026-12-10",
+          "status": "unverified",
+          "assessment": "Both arms one correct and two abstentions.",
+          "limits": "No full local run; no general model-size conclusion.",
+          "sourceLocation": "outcomes",
+          "references": [
+            "benchmark",
+            "grading"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r82-cost",
+          "proposition": "Frontier batches and local sequential smoke are not comparable throughput benchmarks.",
+          "kind": "calibration-observation",
+          "asOf": "2026-12-10",
+          "status": "unverified",
+          "assessment": "Measured actual elapsed time and token counts.",
+          "limits": "Attributable subscription and electricity costs unknown.",
+          "sourceLocation": "cost",
+          "references": [
+            "benchmark",
+            "grading"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r82-method",
+          "proposition": "Open-set calibration is not held-out validation.",
+          "kind": "calibration-observation",
+          "asOf": "2026-12-10",
+          "status": "unverified",
+          "assessment": "Public answers withheld from generation prompts and supplied after answer sealing.",
+          "limits": "Pretraining exposure cannot be excluded.",
+          "sourceLocation": "experiment",
+          "references": [
+            "benchmark",
+            "grading"
+          ],
+          "counterevidence": []
+        }
+      ],
+      "references": [
+        {
+          "id": "benchmark",
+          "title": "Paper Trail v2.1.0",
+          "author": "Balise",
+          "publisher": "Balise",
+          "url": "https://github.com/baliseai/paper-trail/tree/ec564c72259b087fe22ada072ee33030c0c0a459",
+          "publicationDate": "2026-12-05",
+          "datePrecision": "day",
+          "dateNote": "Pinned v2.1 release; dataset distribution may change.",
+          "eventDate": null,
+          "location": "Pinned manifest and questions",
+          "sourceType": "primary-method",
+          "independence": "Benchmark author; not independent validation of GhostMesh results.",
+          "evidenceFamily": "paper-trail-v21",
+          "checkedAt": "2026-12-10T21:36:36Z"
+        },
+        {
+          "id": "grading",
+          "title": "Paper Trail grading",
+          "author": "Balise",
+          "publisher": "Balise",
+          "url": "https://github.com/baliseai/paper-trail/blob/ec564c72259b087fe22ada072ee33030c0c0a459/GRADING.md",
+          "publicationDate": "2026-12-05",
+          "datePrecision": "day",
+          "dateNote": "Pinned v2.1 release; dataset distribution may change.",
+          "eventDate": null,
+          "location": "Published scoring weights and grading procedure",
+          "sourceType": "primary-method",
+          "independence": "Benchmark author; not independent validation of GhostMesh results.",
+          "evidenceFamily": "paper-trail-v21",
+          "checkedAt": "2026-12-10T21:36:36Z"
+        },
+        {
+          "id": "dataset",
+          "title": "Paper Trail dataset",
+          "author": "Balise",
+          "publisher": "Balise",
+          "url": "https://huggingface.co/datasets/baliseai/paper-trail",
+          "publicationDate": "2026-12-05",
+          "datePrecision": "day",
+          "dateNote": "Pinned v2.1 release; dataset distribution may change.",
+          "eventDate": null,
+          "location": "Public calibration distribution",
+          "sourceType": "primary-method",
+          "independence": "Benchmark author; not independent validation of GhostMesh results.",
+          "evidenceFamily": "paper-trail-v21",
+          "checkedAt": "2026-12-10T21:36:36Z"
+        }
+      ],
+      "relationships": [],
+      "relationshipDisposition": "No links admitted in this draft pending source-specific relationship review.",
+      "relationshipReview": {
+        "reviewedAt": "2026-12-10",
+        "reviewedCatalogSize": 81,
+        "decision": "none",
+        "reviewedTargets": [],
+        "rationale": "No directed links admitted at draft stage. Source-specific editorial comparison and independent review remain outstanding; do not infer corroboration from topical similarity."
+      },
+      "sharePlaneRelationships": [],
+      "sharePlaneReview": {
+        "reviewedAt": "2026-12-10",
+        "decision": "none",
+        "rationale": "No SharePlane relationship admitted at this stage; review of complementary work and exact public revision remains outstanding."
+      },
+      "review": {
+        "status": "draft",
+        "summary": "Native research candidate; independent editorial and owner publication approval pending."
+      },
+      "revisionHistory": [],
+      "editorialOrder": 81,
+      "variant": "editorial",
+      "accent": "violet",
+      "archiveCall": {
+        "label": "Test the source ceiling",
+        "text": "Measure source coverage and accepted answers before changing model size."
+      },
+      "editorialDepth": {
+        "schemaVersion": 1,
+        "receiptPath": "content/editorial-depth/the-context-advantage-has-a-ceiling.json"
+      },
+      "rank": 81
+    },
+    {
       "id": "reader:intelligence-is-accelerating-authority-must-not-drift",
       "slug": "intelligence-is-accelerating-authority-must-not-drift",
       "title": "Intelligence Is Accelerating. Authority Must Not Drift.",

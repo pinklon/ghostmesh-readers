@@ -3,11 +3,11 @@
   "scope": "Local public editorial reading routes; no independent corroboration or cross-site graph admission.",
   "authority": "catalog-curated-editorial",
   "visibility": "public",
-  "readerCount": 81,
-  "assessmentCount": 81,
+  "readerCount": 82,
+  "assessmentCount": 82,
   "relationshipCount": 190,
   "sharePlaneRelationshipCount": 61,
-  "sharePlaneReviewCount": 41,
+  "sharePlaneReviewCount": 42,
   "sharePlaneEdges": [
     {
       "from": "reader:when-code-gets-cheap-where-does-the-work-wait",
@@ -1815,6 +1815,19 @@
           "reader:persistence-is-not-autonomy"
         ],
         "rationale": "Screened all 80 prior Readers. Selected #68 and #76 for distinct research-feedback and authority arguments. Current live HTML equals the canonical-origin output byte-for-byte; live receipts equal repository receipt projections. Merged release PRs #197 and #243. Reader #48 was considered and similarly matched the live projection but omitted because its evidence-versus-output argument overlaps the existing measurement discussion; two more directly complementary comparisons suffice. Independent candidate review remains pending."
+      }
+    },
+    {
+      "id": "reader:the-context-advantage-has-a-ceiling",
+      "slug": "the-context-advantage-has-a-ceiling",
+      "title": "The Context Advantage Has a Ceiling",
+      "url": "https://youtube.shareplane.malott.ai/the-context-advantage-has-a-ceiling/",
+      "review": {
+        "reviewedAt": "2026-12-10",
+        "reviewedCatalogSize": 81,
+        "decision": "none",
+        "reviewedTargets": [],
+        "rationale": "No directed links admitted at draft stage. Source-specific editorial comparison and independent review remain outstanding; do not infer corroboration from topical similarity."
       }
     }
   ],
