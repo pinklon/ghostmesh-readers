@@ -202,5 +202,17 @@
       "sitemap-http-200",
       "claim-register-http-200"
     ]
+  },
+  "the-context-advantage-has-a-ceiling": {
+    "mergeCommit": "d857f235fa89aa428d4841bba1957943fa1f0216",
+    "url": "https://readers.ghostmesh.ai/the-context-advantage-has-a-ceiling/",
+    "verifiedAt": "2026-12-10T22:47:33Z",
+    "checks": [
+      "article-http-200",
+      "receipt-http-200",
+      "catalog-http-200",
+      "sitemap-http-200",
+      "claim-register-http-200"
+    ]
   }
 }
