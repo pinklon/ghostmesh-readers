@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "host": "https://youtube.shareplane.malott.ai",
-  "revision": "2026-12-10T22:13:10Z",
+  "revision": "2026-12-11T00:10:27Z",
   "categories": [
     "AI & Technology",
     "Society & Politics",
@@ -265,6 +265,508 @@
         "receiptPath": "content/editorial-depth/the-context-advantage-has-a-ceiling.json"
       },
       "rank": 81
+    },
+    {
+      "id": "reader:intelligence-changes-the-economics-of-coordination",
+      "slug": "intelligence-changes-the-economics-of-coordination",
+      "title": "Intelligence Changes the Economics of Coordination",
+      "category": "AI & Technology",
+      "tags": [
+        "coordination",
+        "shared context",
+        "agent workflows",
+        "software engineering",
+        "verification"
+      ],
+      "entities": [],
+      "source": {
+        "platform": "YouTube",
+        "url": "https://www.youtube.com/watch?v=VwKJVavqmqA",
+        "videoId": "VwKJVavqmqA",
+        "title": "Gemini 4 Neon Changed His Company in a Week",
+        "creator": "Riley Brown",
+        "mediaAspect": "16:9",
+        "durationSeconds": 2569,
+        "uploadDate": "2026-12-09",
+        "dateNote": "The creator’s public watch metadata records the upload on December 9, 2026 at 11:51:27 a.m. Pacific. Its video ID, channel, title and 2,569-second duration match the intake. The YouTube embed record independently returned the same title and channel.",
+        "captionTrack": "en",
+        "captionType": "Original YouTube English automatic captions. Reader-selected seeks use approximate speech cues.",
+        "creatorChapters": [
+          {
+            "atSeconds": 0,
+            "label": "Opening montage"
+          },
+          {
+            "atSeconds": 61,
+            "label": "Doshi’s change of mind"
+          },
+          {
+            "atSeconds": 204,
+            "label": "Kernel engineering"
+          },
+          {
+            "atSeconds": 273,
+            "label": "Software improving software"
+          },
+          {
+            "atSeconds": 347,
+            "label": "Kilpatrick’s view from Google"
+          },
+          {
+            "atSeconds": 570,
+            "label": "The withholding conjecture"
+          },
+          {
+            "atSeconds": 787,
+            "label": "Choosing a Gemini interface"
+          },
+          {
+            "atSeconds": 923,
+            "label": "Remote access to a working session"
+          },
+          {
+            "atSeconds": 993,
+            "label": "The model family"
+          },
+          {
+            "atSeconds": 1249,
+            "label": "Specifying a research loop"
+          },
+          {
+            "atSeconds": 1355,
+            "label": "Continuous coding agents"
+          },
+          {
+            "atSeconds": 1635,
+            "label": "Apps receding into the background"
+          },
+          {
+            "atSeconds": 1887,
+            "label": "Testing a video edit"
+          },
+          {
+            "atSeconds": 2121,
+            "label": "Naming and future releases"
+          },
+          {
+            "atSeconds": 2230,
+            "label": "Keeping team knowledge findable"
+          },
+          {
+            "atSeconds": 2505,
+            "label": "Specifying the desired result"
+          }
+        ]
+      },
+      "published": "2026-12-10",
+      "updated": "2026-12-11T00:10:27Z",
+      "overview": "Riley Brown asks how Gemini 4 Neon changed Suhail Doshi’s team. A GPU kernel, a coding loop and an unfinished change raise the same question. How much time does the next engineer spend finding and checking the work?",
+      "whyItMatters": "More proposed changes can save time on handoffs or create a review queue. Measure the cost of review, rework and accepted outcomes.",
+      "ghostMeshTakeaway": "Make shared work legible to the next person, compare matched handoffs and retain a named reviewer.",
+      "verdict": "Worth studying",
+      "architectureImpact": "experiment recommended",
+      "falsification": "Randomly assign each comparable arrival by fair coin flip to the ordinary or agent-prepared handoff. Keep the acceptance test and reviewer capacity fixed. Measure median wait from ready for review to first review start among reviewed items and count ready items never reviewed. For every assigned item, including abandoned attempts, price active preparation, review and rework minutes at the preset rate for each role and add compute charges. Divide each group’s total by its accepted changes. With zero acceptances, report spend and defer expansion. Expand only if median wait and cost per accepted change fall, the share of assigned items accepted holds or rises, and the share of accepted changes corrected or reopened in the fixed follow-up after acceptance holds or falls.",
+      "evidenceState": "unverified",
+      "freshness": "English automatic captions checked against the intake digest on December 10, 2026. Google’s publications describe tools and evaluations. A separate field experiment measured proposal quality. The interview’s service, staffing and internal-workflow outcomes remain unmeasured here.",
+      "lastEvidenceChecked": "2026-12-11T00:10:27Z",
+      "claims": [
+        {
+          "id": "r83-kernel",
+          "proposition": "Doshi says his inference team began doing GPU kernel work it had expected to need a specialist to do.",
+          "kind": "participant-report",
+          "status": "unverified",
+          "asOf": "2026-12-10",
+          "assessment": "A change in what this team would attempt is the immediate organizational claim.",
+          "limits": "Staffing records, a hiring counterfactual and a controlled performance run are unavailable.",
+          "sourceLocation": "03:18 · the-kernel",
+          "references": [
+            "video"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r83-fivefold",
+          "proposition": "Doshi recalls an approximately half-hour run, seven proposed improvements and a roughly fivefold speedup for the optimized work.",
+          "kind": "participant-report",
+          "status": "unverified",
+          "asOf": "2026-12-10",
+          "assessment": "The multiplier first appears as the model’s answer. Doshi says his team inspected the changes, merged them and saw substantial improvements.",
+          "limits": "The workload, hardware, baseline, correctness comparison and service-level measurements were not supplied. The seven changes share one reported factor.",
+          "sourceLocation": "08:13 · the-kernel",
+          "references": [
+            "video"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r83-withholding",
+          "proposition": "Doshi speculates about another lab withholding capabilities in machine-learning engineering.",
+          "kind": "speaker-inference",
+          "status": "unverified",
+          "asOf": "2026-12-10",
+          "assessment": "The episode labels the proposed explanation as a theory. A difference between public models and internal versions admits several explanations.",
+          "limits": "There is no evidence here establishing a deliberate removal, its motive or a causal comparison across vendors.",
+          "sourceLocation": "09:26 · what-a-score-measures",
+          "references": [
+            "video"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r83-interfaces",
+          "proposition": "The conversation distinguishes the Gemini app, AI Studio and Antigravity as ways to access the model.",
+          "kind": "product-description",
+          "status": "corroborated",
+          "asOf": "2026-12-10",
+          "assessment": "Google DeepMind lists all three distribution channels and describes tier-dependent access. Doshi also discusses his personal need for remote access.",
+          "limits": "Availability alone does not show equivalent interfaces, entitlements or productivity. The separate mobile-tool story remains personal experience.",
+          "sourceLocation": "13:10 · what-a-score-measures",
+          "references": [
+            "video",
+            "neon"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r83-harness",
+          "proposition": "Google positions Neon between Hydrogen and Carbon. Its model card reports different SWE-sweep scores for Neon under two harnesses.",
+          "kind": "provider-evaluation",
+          "status": "corroborated",
+          "asOf": "2026-12-10",
+          "assessment": "The provider’s table lists 39.0% with its provider harness and 12.8% with the Mini-SWE harness. These are published scores for a coding evaluation.",
+          "limits": "The table does not measure Doshi’s service, mechanism-specific causes or the time colleagues spend reviewing work. GhostMesh did not rerun it.",
+          "sourceLocation": "Google DeepMind, Neon model card, Evaluation / SWE-sweep. Interview context on the model family at 16:33.",
+          "references": [
+            "neon"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r83-supervision",
+          "proposition": "Doshi says he asks a quiet-running model for intermediate updates and values remote access to the session.",
+          "kind": "participant-report",
+          "status": "unverified",
+          "asOf": "2026-12-10",
+          "assessment": "He describes using Paseo for access from a phone and requesting progress reports when Neon gives little feedback. Both affect the cost of tending an ongoing task.",
+          "limits": "The account records one operator’s preferences. No comparison measured time saved by either practice.",
+          "sourceLocation": "19:38 · what-a-score-measures",
+          "references": [
+            "video"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r83-goals",
+          "proposition": "Doshi describes moving effort from individual prompts into a loop that tests candidates against an expressed objective.",
+          "kind": "speaker-advice",
+          "status": "unverified",
+          "asOf": "2026-12-10",
+          "assessment": "The speaker proposes investing in the mechanism that keeps trying, with a goal specific enough to evaluate each attempt.",
+          "limits": "An incomplete objective can reward a local improvement while users see a regression. No sequence of measured research outcomes was supplied.",
+          "sourceLocation": "20:50 · the-loop",
+          "references": [
+            "video"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r83-loops",
+          "proposition": "Doshi describes machine-to-machine bug handoffs. Kilpatrick describes recurring bots and a change in how Google engineers receive their suggestions.",
+          "kind": "participant-report",
+          "status": "unverified",
+          "asOf": "2026-12-10",
+          "assessment": "These are distinct speakers and settings. Kilpatrick recalls earlier suggestions sending engineers in the wrong direction.",
+          "limits": "Internal change histories, rejection rates, reviewer time and downstream incidents were unavailable. A public product feature cannot establish internal results.",
+          "sourceLocation": "22:35 · the-loop",
+          "references": [
+            "video"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r83-swarm",
+          "proposition": "Google publicly described a preview in which a single Antigravity request could distribute work across agents.",
+          "kind": "vendor-feature",
+          "status": "corroborated",
+          "asOf": "2026-12-10",
+          "assessment": "Google’s Carbon announcement describes parallel, isolated workspaces and verification roles. This supplies a public example relevant to the agent-to-agent discussion.",
+          "limits": "The announcement covers a product capability. It provides no replication of either guest’s private engineering workflow.",
+          "sourceLocation": "Google’s Carbon announcement, /swarm preview. Interview context on collaboration at 24:55.",
+          "references": [
+            "swarm"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r83-proposal-quality",
+          "proposition": "In a separate randomized product-development study, professionals using AI alone produced proposals comparable in rated quality to pairs working without AI.",
+          "kind": "external-study-result",
+          "status": "corroborated",
+          "asOf": "2026-12-10",
+          "assessment": "Dell’Acqua and colleagues compare conditions in a preregistered Procter & Gamble workshop and report a continuing role for human selection.",
+          "limits": "The measured output was a product proposal for evaluation. Software delivery, staffing, ongoing operating cost and these guests’ teams were outside the study.",
+          "sourceLocation": "Organization Science, abstract and results on new product development. Comparison prompted by the interview’s collaboration discussion at 25:08.",
+          "references": [
+            "teams"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r83-developer-time",
+          "proposition": "METR’s early-2025 randomized study found longer completion times when experienced developers could use AI on work in their own repositories.",
+          "kind": "external-study-result",
+          "status": "corroborated",
+          "asOf": "2026-12-10",
+          "assessment": "The researchers report a 19% increase in time in that study. This gives a measured counterexample to assuming that access to an assistant always saves time.",
+          "limits": "The study concerned earlier tools, a selected developer population and task completion. It supplies no direct estimate for Neon or Doshi’s company.",
+          "sourceLocation": "METR, July 2025 randomized trial on experienced developers. Comparison prompted by the interview’s collaboration discussion at 25:08.",
+          "references": [
+            "developer-time"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r83-products",
+          "proposition": "The speakers expect some software interfaces to recede as agents use products in the background.",
+          "kind": "speaker-inference",
+          "status": "unverified",
+          "asOf": "2026-12-10",
+          "assessment": "A discussion of email triage illustrates choosing whom to contact while delegating some drafting.",
+          "limits": "Personal use supplies neither market adoption data nor evidence that underlying products or records disappear.",
+          "sourceLocation": "27:10 · beyond-code",
+          "references": [
+            "video"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r83-video-edit",
+          "proposition": "Brown says he gave Neon footage and suggested editing tools, then liked the resulting vlog cut.",
+          "kind": "creator-report",
+          "status": "unverified",
+          "asOf": "2026-12-10",
+          "assessment": "The host describes an edit he tried before the interview and offers to share the result with a guest.",
+          "limits": "No finished cut, comparison edit, viewer evaluation or editor-cost reconciliation was examined. At 42:28 Brown offers to edit this episode with Gemini. The published edit remains unverified.",
+          "sourceLocation": "32:36 · beyond-code",
+          "references": [
+            "video"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r83-programming-tools",
+          "proposition": "Kilpatrick argues that stronger coding can help with media work when software can operate the underlying tools.",
+          "kind": "speaker-inference",
+          "status": "unverified",
+          "asOf": "2026-12-10",
+          "assessment": "This offers a mechanism for Brown’s tool-assisted editing example. It requires access to the editing operations and a usable instruction for the desired result.",
+          "limits": "No evaluation of editing quality, creative judgment or transfer across all domains accompanies the argument.",
+          "sourceLocation": "34:00 · beyond-code",
+          "references": [
+            "video"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r83-records",
+          "proposition": "Doshi describes a 90-day Slack retention rule and more durable homes for documents, tasks, code and reusable skills.",
+          "kind": "participant-report",
+          "status": "unverified",
+          "asOf": "2026-12-10",
+          "assessment": "He describes Google Drive for documents, Linear for tasks and GitHub for code. The retention example explains where teammates expect persistent decisions to live.",
+          "limits": "This is one team’s reported practice. Its retention policy and access controls were not audited, and suitability elsewhere depends on the records involved.",
+          "sourceLocation": "38:36 · shared-memory",
+          "references": [
+            "video"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r83-unfinished",
+          "proposition": "Doshi says a colleague’s agent picked up his unfinished changes without a direct handoff.",
+          "kind": "participant-report",
+          "status": "unverified",
+          "asOf": "2026-12-10",
+          "assessment": "The anecdote illustrates machine-assisted discovery of work in progress, including its uncertain readiness.",
+          "limits": "No change history, tests, author sign-off or subsequent outcome was supplied for this example.",
+          "sourceLocation": "39:58 · shared-memory",
+          "references": [
+            "video"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r83-test",
+          "proposition": "GhostMesh proposes testing whether clear goals and reusable handoffs reduce the total cost of an accepted change.",
+          "kind": "editorial-inference",
+          "status": "unverified",
+          "asOf": "2026-12-10",
+          "assessment": "GhostMesh would randomly assign comparable handoffs by fair coin flip under the same acceptance test and reviewer capacity. Compare median wait from ready for review to review start and cost per accepted change, counting labor at preset rates by role and compute charges for all attempts.",
+          "limits": "This is a proposed test. The interview and external sources do not supply its result. METR’s earlier task-time study challenges any assumption of a universal saving.",
+          "sourceLocation": "41:44 · ghostmesh-verdict",
+          "references": [
+            "video"
+          ],
+          "counterevidence": [
+            "developer-time"
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "video",
+          "title": "Gemini 4 Neon Changed His Company in a Week",
+          "author": "Riley Brown",
+          "publisher": "Riley Brown",
+          "url": "https://www.youtube.com/watch?v=VwKJVavqmqA",
+          "publicationDate": "2026-12-09",
+          "datePrecision": "day",
+          "eventDate": null,
+          "location": "Selected speech cues in the 42:49 interview",
+          "sourceType": "primary-creator-video",
+          "independence": "First-person accounts by Doshi, Kilpatrick and Brown. Kilpatrick represents the model developer.",
+          "evidenceFamily": "interview",
+          "checkedAt": "2026-12-11T00:10:27Z"
+        },
+        {
+          "id": "neon",
+          "title": "Gemini 4 Neon model card",
+          "author": "Google DeepMind",
+          "publisher": "Google DeepMind",
+          "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+          "publicationDate": "2026-11",
+          "datePrecision": "month",
+          "eventDate": null,
+          "location": "Model Information, Distribution and the two SWE-sweep rows in Evaluation",
+          "sourceType": "primary-vendor-documentation",
+          "independence": "First-party model description and developer-reported benchmark scores.",
+          "evidenceFamily": "google",
+          "checkedAt": "2026-12-11T00:10:27Z"
+        },
+        {
+          "id": "swarm",
+          "title": "Gemini 4 Carbon is now available",
+          "author": "Google",
+          "publisher": "Google",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+          "publicationDate": "2026-11-10",
+          "datePrecision": "day",
+          "eventDate": null,
+          "location": "Launch description of the Antigravity /swarm preview",
+          "sourceType": "primary-vendor-documentation",
+          "independence": "First-party product announcement. It describes the available feature and its intended use.",
+          "evidenceFamily": "google",
+          "checkedAt": "2026-12-11T00:10:27Z"
+        },
+        {
+          "id": "developer-time",
+          "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+          "author": "Joel Becker, Nate Rush, Beth Barnes and David Rein",
+          "publisher": "METR",
+          "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+          "publicationDate": "2025-07-10",
+          "datePrecision": "day",
+          "eventDate": null,
+          "location": "Randomized trial on developers working in familiar open-source repositories",
+          "sourceType": "primary-research",
+          "independence": "Independent of the interview. Historical task-time result with early-2025 tools and a selected population.",
+          "evidenceFamily": "metr-task-trial",
+          "checkedAt": "2026-12-11T00:10:27Z"
+        },
+        {
+          "id": "teams",
+          "title": "The Cybernetic Teammate: A Field Experiment on Generative AI and Teamwork",
+          "author": "Fabrizio Dell’Acqua and colleagues",
+          "publisher": "Organization Science",
+          "url": "https://pubsonline.informs.org/doi/10.1287/orsc.2025.20702",
+          "publicationDate": "2026-06-12",
+          "datePrecision": "day",
+          "eventDate": null,
+          "location": "Abstract, experiment design and results on solution quality and selection",
+          "sourceType": "primary-research",
+          "independence": "Original field experiment at Procter & Gamble, conducted with the company. Separate from the interview and its software workloads.",
+          "evidenceFamily": "pg-field-experiment",
+          "checkedAt": "2026-12-11T00:10:27Z"
+        }
+      ],
+      "relationships": [
+        {
+          "target": "reader:when-code-gets-cheap-ambition-becomes-the-test",
+          "type": "responds to",
+          "reason": "Doshi’s earlier interview with Brown makes cheaper experiments a reason to try more ambitious work. Return to that argument to see exactly what the new kernel story adds to his earlier expectations.",
+          "provenance": [
+            "/intelligence-changes-the-economics-of-coordination/",
+            "/when-code-gets-cheap-ambition-becomes-the-test/"
+          ],
+          "basis": "curated-editorial-comparison",
+          "direction": "outgoing"
+        },
+        {
+          "target": "reader:when-code-gets-cheap-where-does-the-work-wait",
+          "type": "companion",
+          "reason": "Vijaye Raji’s account of parallel coding work follows delays into Git, testing and review. It supplies a practical place to look when an agent produces a patch before a colleague can accept it.",
+          "provenance": [
+            "/intelligence-changes-the-economics-of-coordination/",
+            "/when-code-gets-cheap-where-does-the-work-wait/"
+          ],
+          "basis": "curated-editorial-comparison",
+          "direction": "outgoing"
+        },
+        {
+          "target": "reader:the-director-is-replaceable-the-scene-is-not",
+          "type": "companion",
+          "reason": "Brown demonstrated an editable filmmaking workflow. GhostMesh later rendered its own 24-second identity film, and the GhostMesh owner rejected it on creative grounds. Brown liked his vlog cut. Both judgments came from someone watching the finished work.",
+          "provenance": [
+            "/intelligence-changes-the-economics-of-coordination/",
+            "/the-director-is-replaceable-the-scene-is-not/"
+          ],
+          "basis": "curated-editorial-comparison",
+          "direction": "outgoing"
+        }
+      ],
+      "relationshipDisposition": "Three Readers revisit Doshi’s earlier interview, follow work into the software review queue and compare Brown’s vlog edit with the GhostMesh film its owner rejected.",
+      "relationshipReview": {
+        "reviewedAt": "2026-12-10",
+        "reviewedCatalogSize": 82,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:when-code-gets-cheap-ambition-becomes-the-test",
+          "reader:when-code-gets-cheap-where-does-the-work-wait",
+          "reader:the-director-is-replaceable-the-scene-is-not"
+        ],
+        "rationale": "Screened the 82 preceding Reader records. These three cover the returning guest’s earlier claim, an engineering handoff under load and an actual creative rejection. Each canonical page matched the local canonical projection and each served receipt matched the accepted record. None appeared in the preceding six Readers’ outgoing links. Beyond Vibe Coding also covers review but adds less about queueing than Raji’s account."
+      },
+      "sharePlaneRelationships": [
+        {
+          "title": "The Meter Is Not the Measure",
+          "url": "https://shareplane.malott.ai/artifacts/the-meter-is-not-the-measure/",
+          "type": "companion",
+          "reason": "Its worked distinction between a priced token, a tested task and an accepted outcome gives Doshi’s fivefold claim a precise follow-up question. Which part of his team’s bill or review time actually changed?",
+          "basis": "curated-editorial-comparison"
+        }
+      ],
+      "sharePlaneReview": {
+        "reviewedAt": "2026-12-10",
+        "decision": "linked",
+        "rationale": "Screened 121 public Works against canonical catalog digest 34b81f44fcebffdb2e313ba910f694897dedf661c04839d2b0cb0414b2f4b8ed. The Meter Is Not the Measure was used once in the previous six Readers. Its accounting units directly address the unresolved cost of the seven proposed improvements. The canonical article matched the immutable finalized HTML at 2233e06ab14b93781a76d6498f448532c6c2e637 and Work 119’s production witness, SHA-256 5fcb0838fbe68ce898f742a99b76504a51f3b70110f6e227b3159614b136da36. When the Gate Moves also addresses acceptance, but its current bytes differ from the original release witness. The software-prototyping comparison is narrower than the interview’s cross-domain handoff."
+      },
+      "review": {
+        "status": "accepted-for-owner-review",
+        "summary": "Independent editorial and focused correction review accepted for owner consideration. Owner publication approval remains pending."
+      },
+      "revisionHistory": [],
+      "editorialOrder": 82,
+      "variant": "editorial",
+      "accent": "teal",
+      "archiveCall": {
+        "label": "Examine the handoff",
+        "text": "Follow a kernel change, a recurring bug report and an unfinished patch to the person who can decide whether each is ready."
+      },
+      "editorialDepth": {
+        "schemaVersion": 1,
+        "receiptPath": "content/editorial-depth/intelligence-changes-the-economics-of-coordination.json"
+      },
+      "rank": 82
     },
     {
       "id": "reader:intelligence-is-accelerating-authority-must-not-drift",

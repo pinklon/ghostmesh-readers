@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "reader": "reader:intelligence-changes-the-economics-of-coordination",
+  "status": "editorial-candidate",
+  "purpose": "Original illustrated handoff board and a separately typeset social cover.",
+  "designSource": {
+    "path": "content/reader-artwork/reader83-cover-original.svg",
+    "sha256": "eb8a38129afedcea1dc4b19ba2dd8c5c10504a762aab9792d7639230187d979a"
+  },
+  "masters": {
+    "hero": {
+      "sha256": "79b4d7b7bd6395a986446da24b8788489ef162e9206a9ca8d4ba76df43d53932",
+      "dimensions": [
+        1800,
+        945
+      ]
+    }
+  },
+  "published": {
+    "illustration": {
+      "url": "/reader83/handoff.svg",
+      "sha256": "6b6f45687852a3b77ec61c565acc5cdf44094554e1de7c83d6786e5b874ff352",
+      "dimensions": [
+        920,
+        490
+      ]
+    },
+    "og": {
+      "url": "/reader83/og.png",
+      "sha256": "c84af70d65c1b9bcfe3ce60fce5f9ca20a6688c4e682c108163d96a9abbce3a4",
+      "dimensions": [
+        1200,
+        630
+      ]
+    }
+  },
+  "limits": "Conceptual editorial illustration. The three cords illustrate stages of work and encode no measured counts or performance."
+}

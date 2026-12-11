@@ -3,11 +3,11 @@
   "scope": "Local public editorial reading routes; no independent corroboration or cross-site graph admission.",
   "authority": "catalog-curated-editorial",
   "visibility": "public",
-  "readerCount": 82,
-  "assessmentCount": 82,
-  "relationshipCount": 192,
-  "sharePlaneRelationshipCount": 62,
-  "sharePlaneReviewCount": 42,
+  "readerCount": 83,
+  "assessmentCount": 83,
+  "relationshipCount": 195,
+  "sharePlaneRelationshipCount": 63,
+  "sharePlaneReviewCount": 43,
   "sharePlaneEdges": [
     {
       "from": "reader:when-code-gets-cheap-where-does-the-work-wait",
@@ -501,6 +501,14 @@
       "url": "https://shareplane.malott.ai/artifacts/the-proof-arrived-before-the-understanding/",
       "type": "companion",
       "reason": "Separates formal or surface validity from semantic correspondence and justified reliance. This experiment illustrates that distinction: valid citation labels and supported fragments did not establish complete answers.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:intelligence-changes-the-economics-of-coordination",
+      "title": "The Meter Is Not the Measure",
+      "url": "https://shareplane.malott.ai/artifacts/the-meter-is-not-the-measure/",
+      "type": "companion",
+      "reason": "Its worked distinction between a priced token, a tested task and an accepted outcome gives Doshi’s fivefold claim a precise follow-up question. Which part of his team’s bill or review time actually changed?",
       "basis": "curated-editorial-comparison"
     }
   ],
@@ -1839,6 +1847,23 @@
           "reader:the-agent-that-remembers-why-it-changed"
         ],
         "rationale": "Screened 81 prior Readers using incumbent lexical shortlist and reviewed relevant summaries. Reader 70 addresses task-specific model selection, Reader 75 fixed-weight context continuity and evidentiary boundaries. Both live pages normalize byte-exactly to current canonical site output (only hostname and content-addressed shell URLs), receipts match current source, and authored articles/source maps match approved merges 93e76d86 and 0a119439. Reader 70 editorial-depth change is review-evidence hash only; article and evidence revision unchanged. Excluded Reader 43 because political bias is a different construct; Reader 48 because scientific execution integrity is less directly complementary; Reader 47 is useful simple retrieval background but historical approval revision not established in this pass."
+      }
+    },
+    {
+      "id": "reader:intelligence-changes-the-economics-of-coordination",
+      "slug": "intelligence-changes-the-economics-of-coordination",
+      "title": "Intelligence Changes the Economics of Coordination",
+      "url": "https://youtube.shareplane.malott.ai/intelligence-changes-the-economics-of-coordination/",
+      "review": {
+        "reviewedAt": "2026-12-10",
+        "reviewedCatalogSize": 82,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:when-code-gets-cheap-ambition-becomes-the-test",
+          "reader:when-code-gets-cheap-where-does-the-work-wait",
+          "reader:the-director-is-replaceable-the-scene-is-not"
+        ],
+        "rationale": "Screened the 82 preceding Reader records. These three cover the returning guest’s earlier claim, an engineering handoff under load and an actual creative rejection. Each canonical page matched the local canonical projection and each served receipt matched the accepted record. None appeared in the preceding six Readers’ outgoing links. Beyond Vibe Coding also covers review but adds less about queueing than Raji’s account."
       }
     }
   ],
@@ -4139,6 +4164,42 @@
       "reason": "Examines continuity and fixed-weight harness evidence without conflating benchmark gains with operational authority. The present calibration isolates selection of context, not model training.",
       "provenance": [
         "/the-agent-that-remembers-why-it-changed/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:intelligence-changes-the-economics-of-coordination",
+      "to": "reader:when-code-gets-cheap-ambition-becomes-the-test",
+      "type": "responds to",
+      "reason": "Doshi’s earlier interview with Brown makes cheaper experiments a reason to try more ambitious work. Return to that argument to see exactly what the new kernel story adds to his earlier expectations.",
+      "provenance": [
+        "/intelligence-changes-the-economics-of-coordination/",
+        "/when-code-gets-cheap-ambition-becomes-the-test/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:intelligence-changes-the-economics-of-coordination",
+      "to": "reader:when-code-gets-cheap-where-does-the-work-wait",
+      "type": "companion",
+      "reason": "Vijaye Raji’s account of parallel coding work follows delays into Git, testing and review. It supplies a practical place to look when an agent produces a patch before a colleague can accept it.",
+      "provenance": [
+        "/intelligence-changes-the-economics-of-coordination/",
+        "/when-code-gets-cheap-where-does-the-work-wait/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:intelligence-changes-the-economics-of-coordination",
+      "to": "reader:the-director-is-replaceable-the-scene-is-not",
+      "type": "companion",
+      "reason": "Brown demonstrated an editable filmmaking workflow. GhostMesh later rendered its own 24-second identity film, and the GhostMesh owner rejected it on creative grounds. Brown liked his vlog cut. Both judgments came from someone watching the finished work.",
+      "provenance": [
+        "/intelligence-changes-the-economics-of-coordination/",
+        "/the-director-is-replaceable-the-scene-is-not/"
       ],
       "basis": "curated-editorial-comparison",
       "direction": "outgoing"

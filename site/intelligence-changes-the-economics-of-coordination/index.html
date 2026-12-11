@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en" data-reader="ghostmesh-editorial-v1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153a35">
+  <title>Intelligence Changes the Economics of Coordination | GhostMesh Reader #83</title>
+  <meta name="description" content="Riley Brown, Suhail Doshi and Logan Kilpatrick on Gemini 4 Neon, GPU kernels and the cost of checking work passed between people and agents.">
+  <link rel="canonical" href="https://youtube.shareplane.malott.ai/intelligence-changes-the-economics-of-coordination/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Intelligence Changes the Economics of Coordination">
+  <meta property="og:description" content="Riley Brown, Suhail Doshi and Logan Kilpatrick on Gemini 4 Neon, GPU kernels and the cost of checking work passed between people and agents.">
+  <meta property="og:url" content="https://youtube.shareplane.malott.ai/intelligence-changes-the-economics-of-coordination/">
+  <meta property="og:image" content="https://youtube.shareplane.malott.ai/reader83/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Three patch cords lead to a test panel and one checked record on the illustrated cover of GhostMesh Reader 83.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Intelligence Changes the Economics of Coordination">
+  <meta name="twitter:description" content="Riley Brown, Suhail Doshi and Logan Kilpatrick on Gemini 4 Neon, GPU kernels and the cost of checking work passed between people and agents.">
+  <meta name="twitter:image" content="https://youtube.shareplane.malott.ai/reader83/og.png">
+  <meta name="twitter:image:alt" content="Three patch cords lead to a test panel and one checked record on the illustrated cover of GhostMesh Reader 83.">
+  <link rel="alternate" type="application/rss+xml" title="GhostMesh Readers and Scout" href="/feed.xml"><script src="/assets/theme.js"></script><script src="/assets/reader-search.js" defer></script><link rel="stylesheet" href="/assets/reader-chrome.css"><link rel="stylesheet" href="/assets/knowledge.css"><link rel="stylesheet" href="/assets/reader-refresh.css">
+  <style>
+:root {
+  color-scheme: dark;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --gm-bg: #131619;
+  --gm-paper: #1b2024;
+  --gm-soft: #252c32;
+  --gm-ink: #f3eee4;
+  --gm-muted: #bdc4c7;
+  --gm-border: #525a60;
+  --gm-accent: #ffc18e;
+  --r69-cool: #a8d3d3;
+  --r69-measure: 720px;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --gm-bg: #f7f4ed;
+  --gm-paper: #eee8dd;
+  --gm-soft: #e9e3d9;
+  --gm-ink: #211f1b;
+  --gm-muted: #4f5759;
+  --gm-border: #99928a;
+  --gm-accent: #871f2e;
+  --r69-cool: #215b61;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--gm-bg); color: var(--gm-ink); font-family: var(--sans); }
+a { color: var(--gm-accent); text-underline-offset: .19em; }
+:focus-visible { outline: 2px solid var(--gm-accent); outline-offset: 4px; }
+.skip { position: absolute; z-index: 30; left: 12px; top: 12px; padding: .6rem; background: var(--gm-bg); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.gm-site-header { background: var(--gm-bg); color: var(--gm-ink); border-bottom: 1px solid var(--gm-border); }
+.gm-site-header-inner { display: flex; min-height: 70px; margin-inline: auto; align-items: center; }
+.gm-site-brand { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; color: var(--gm-ink); text-decoration: none; font-weight: 750; }
+.gm-site-brand img, .gm-site-footer img { padding: 3px; border-radius: 4px; background: #171b22; }
+.gm-site-brand em { color: var(--gm-accent); font-style: normal; }
+.gm-site-brand span { padding-left: 10px; border-left: 1px solid var(--gm-border); color: var(--gm-muted); font: 650 10px var(--mono); }
+.gm-site-nav { display: flex; flex-wrap: wrap; margin-left: auto; }
+.gm-site-nav a { border-bottom: 2px solid transparent; color: var(--gm-muted); text-decoration: none; font-weight: 650; }
+.gm-site-nav a:is(:focus-visible, :hover) { color: var(--gm-ink); border-color: var(--gm-accent); }
+.gm-reader-footer { margin-top: 0; }
+.gm-theme-control svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+:root[data-theme="light"] .gm-theme-sun, :root:not([data-theme="light"]) .gm-theme-moon { display: none; }
+.gm-theme-control[hidden] { display: none; }
+
+.r69-layout {
+  width: min(1220px, calc(100% - 64px));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--r69-measure)) minmax(0, 1fr);
+  gap: 32px;
+}
+.r69-main { grid-column: 2; grid-row: 1; min-width: 0; overflow-wrap: anywhere; padding-top: clamp(40px, 7vw, 108px); }
+.r69-rail { grid-column: 1; grid-row: 1; align-self: start; position: sticky; top: 24px; padding-top: clamp(40px, 7vw, 108px); }
+.r69-rail nav { border-top: 1px solid var(--gm-border); padding: 14px 0; max-width: 172px; }
+.r69-rail a { display: block; color: var(--gm-muted); text-decoration: none; font-size: .81rem; line-height: 1.35; padding-block: 6px; }
+.r69-rail a:is(:focus-visible, :hover) { color: var(--gm-accent); text-decoration: underline; }
+.r69-rail strong { display: block; margin-bottom: 9px; color: var(--r69-cool); font-size: .83rem; }
+.r69-mobile-toc { display: none; }
+.r69-kicker { display: flex; align-items: center; gap: 12px; color: var(--r69-cool); font: 650 .81rem/1.4 var(--mono); }
+.r69-kicker::before { content: ""; width: 30px; border-top: 1px solid; }
+.r69-hero h1 { margin: 22px 0 20px; font: 500 clamp(2.55rem, 6.2vw, 5.9rem)/.98 var(--serif); letter-spacing: -.065em; text-wrap: balance; }
+.r69-dek { max-width: 33ch; margin: 0 0 26px; font: italic clamp(1.29rem, 2.3vw, 1.85rem)/1.3 var(--serif); color: var(--gm-muted); }
+.r69-meta { margin-block: 0 12px; color: var(--gm-muted); font-size: .88rem; line-height: 1.65; }
+.r69-verdict { margin: 24px 0 0; padding: 16px 19px; border-inline-start: 2px solid var(--gm-accent); background: var(--gm-paper); line-height: 1.65; }
+.r69-main h2 { margin: 0 0 16px; font: 500 clamp(1.88rem, 3.6vw, 2.65rem)/1.1 var(--serif); letter-spacing: -.045em; text-wrap: balance; }
+.r69-main section[id] { scroll-margin-top: 24px; }
+.r69-prose { font: clamp(1.06rem, 1.75vw, 1.23rem)/1.7 var(--serif); }
+.r69-prose section { padding-top: clamp(30px, 5vw, 54px); margin-top: clamp(28px, 5vw, 52px); border-top: 1px solid var(--gm-border); }
+.r69-prose section > p { margin: 0 0 1.15em; }
+.r69-prose section:first-child > p:first-of-type { font-size: 1.26em; color: var(--r69-cool); }
+.r69-main .gm-publication-status { color: var(--gm-muted); font-size: .75rem; line-height: 1.5; margin: 20px 0 0; }
+
+.r69-ledger { margin: 0; padding: clamp(17px, 4vw, 29px); background: var(--gm-paper); border: 1px solid var(--gm-border); border-top: 2px solid var(--r69-cool); font-family: var(--sans); }
+.r69-ledger figcaption { font: 500 clamp(1.45rem, 2.5vw, 2.05rem)/1.16 var(--serif); margin-bottom: 18px; }
+.r69-ledger-stages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block: 1px solid var(--gm-border); }
+.r69-ledger-stages p { display: flex; flex-direction: column; justify-content: center; margin: 0; padding: 17px 16px 17px 0; min-width: 0; color: var(--gm-ink); font-size: 1.06rem; }
+.r69-ledger-stages p:nth-child(2) { border-left: 1px solid var(--gm-accent); padding: 17px; color: var(--r69-cool); }
+.r69-ledger-stages small { color: var(--gm-muted); font-size: .8rem; }
+.r69-ledger ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0; margin: 0; list-style: none; }
+.r69-ledger li { padding: 14px 8px 0 0; color: var(--gm-muted); font-size: .79rem; line-height: 1.4; }
+.r69-ledger li + li { border-left: 1px solid var(--gm-border); padding-left: 10px; }
+
+.r69-source { margin-top: 44px; }
+.r69-source > p { color: var(--gm-muted); line-height: 1.55; font-size: .88rem; }
+.r69-source .player { display: grid; position: relative; width: 100%; background: #171d22; overflow: hidden; }
+.r69-source .player img, .r69-source .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.r69-source .player img { object-fit: cover; }
+.r69-source .player button { align-self: end; justify-self: start; z-index: 1; margin: 0 0 14px 14px; padding: .55em .85em; color: #fff; background: #171d22e8; border: 1px solid #bfccd1; border-radius: 4px; font: 650 .82rem var(--sans); cursor: pointer; }
+.r69-source .player button:hover { background: #303a40; }
+.r69-source .player button:focus-visible { outline-color: #fff; }
+.r69-chapter-note { color: var(--gm-muted); font-size: .83rem; line-height: 1.55; }
+.r69-source .source-chapters a { display: grid; grid-template-columns: 4.1rem minmax(0, 1fr); align-items: start; gap: 12px; padding: 10px 0; border-block-end: 1px solid var(--gm-border); text-decoration: none; color: var(--gm-ink); font-size: .88rem; }
+.r69-source .source-chapters a:is(:focus-visible, :hover) { color: var(--gm-accent); text-decoration: underline; }
+.r69-source .source-chapters time { color: var(--r69-cool); font: 650 .8rem/1.5 var(--mono); }
+
+.r69-main :is(.gm-brief, .gm-evidence, .gm-related, .gm-work-routes, .gm-source-scope) { width: 100%; max-width: none; margin-inline: 0; }
+.r69-main .gm-brief { margin: 18px 0 32px; padding: 0; border: 0; }
+.r69-main .gm-brief-point { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--gm-border); border-top: 0; }
+.r69-main .gm-brief .gm-brief-point p { font: .87rem/1.55 var(--sans); }
+.r69-main .gm-brief-index { color: var(--r69-cool); padding-top: 2px; }
+.r69-main .gm-evidence { display: block; margin-top: 50px; }
+.r69-main .gm-evidence-intro { position: static; top: auto; align-self: stretch; padding-bottom: 24px; }
+.r69-main .gm-evidence-body { border-left: 0; padding-left: 0; }
+.r69-main .gm-claim-list details { color: var(--gm-ink); }
+.r69-main .gm-claim-list { border-top: 1px solid var(--gm-border); margin-top: 20px; }
+.r69-main .gm-claim-list details { display: block; border-bottom: 1px solid var(--gm-border); }
+.r69-main .gm-claim-list summary { display: block; position: relative; list-style: none; cursor: pointer; padding: 18px 34px 18px 0; min-height: 76px; }
+.r69-main .gm-claim-list summary::-webkit-details-marker { display: none; }
+.r69-main .gm-claim-list summary::after { content: "+"; position: absolute; top: 18px; right: 7px; color: var(--gm-accent); font-size: 1.35rem; line-height: 1; }
+.r69-main .gm-claim-list details[open] summary::after { content: "−"; }
+.r69-main .gm-claim-label { display: block; font: 750 .66rem/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gm-muted); }
+.r69-main .gm-claim-status { display: inline-block; margin-left: 10px; color: var(--gm-accent); }
+.r69-main .gm-claim-proposition { display: block; margin-top: 7px; font: 650 1rem/1.45 var(--sans); overflow-wrap: anywhere; }
+.r69-main .gm-claim-detail { display: block; padding: 0 30px 18px 0; font: .88rem/1.6 var(--sans); color: var(--gm-muted); }
+.r69-main .gm-claim-detail p { margin: 0 0 12px; }
+.r69-main .gm-evidence-intro p { font: .91rem/1.65 var(--sans); color: var(--gm-muted); margin: 0 0 12px; }
+.r69-main .gm-evidence-body h3 { margin: 24px 0 7px; font: 650 1.12rem/1.3 var(--sans); }
+.r69-main .gm-evidence-hint { color: var(--gm-muted); font-size: .84rem; }
+
+.r69-main .gm-cards { display: block; }
+.r69-main .gm-cards > article { margin-bottom: 8px; }
+.r69-main .gm-work-routes, .r69-main .gm-source-scope { border-top: 1px solid var(--gm-border); margin-top: 36px; padding-top: 27px; }
+.r69-main .gm-work-routes .gm-backmatter-note { color: var(--gm-muted); font-size: .91rem; line-height: 1.6; }
+.r69-main .gm-work-grid { list-style: none; margin: 26px 0 0; padding: 0; }
+.r69-main .gm-work-grid > li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) 1.5rem; column-gap: 14px; row-gap: 8px; align-items: baseline; padding: 23px 0 26px; border-top: 1px solid var(--gm-border); }
+.r69-main .gm-work-grid > li::before { content: '03'; grid-column: 1; grid-row: 1 / span 3; color: var(--gm-accent); font: 700 .72rem/1.7 var(--mono); }
+.r69-main .gm-work-kind { display: block; grid-column: 2; color: var(--gm-accent); font: 700 .76rem/1.5 var(--mono); letter-spacing: .11em; text-transform: uppercase; }
+.r69-main .gm-work-grid a { display: block; grid-column: 2; color: var(--gm-ink); font: 750 1.16rem/1.32 var(--sans); text-decoration: none; }
+.r69-main .gm-work-grid a:hover, .r69-main .gm-work-grid a:focus-visible { color: var(--gm-accent); text-decoration: underline; }
+.r69-main .gm-work-grid a::after { content: '↗'; float: right; color: var(--gm-accent); font: 500 1.12rem/1.2 var(--sans); }
+.r69-main .gm-work-grid > li > span:last-child { display: block; grid-column: 2 / -1; color: var(--gm-muted); font-size: .88rem; line-height: 1.55; }
+@media (max-width: 560px) { .r69-main .gm-work-grid > li { grid-template-columns: 1.8rem minmax(0, 1fr); column-gap: 10px; } }
+.r69-source-scope p, .r69-source-scope li { color: var(--gm-muted); font-size: .91rem; line-height: 1.65; }
+.r69-source-scope ol { list-style: none; padding: 0; }
+.r69-source-scope li { border-top: 1px solid var(--gm-border); padding: 9px 0; }
+.r69-source-scope li span { display: block; }
+.r69-main .gm-sharebar { width: 100%; margin-inline: 0; }
+@media (max-width: 1080px) {
+  .r69-layout { grid-template-columns: minmax(0, var(--r69-measure)); justify-content: center; }
+  .r69-main { grid-column: 1; }
+  .r69-rail { display: none; }
+  .r69-mobile-toc { display: block; margin: 25px 0; border-block: 1px solid var(--gm-border); padding: 9px 0; }
+  .r69-mobile-toc summary { cursor: pointer; min-height: 30px; padding: 4px 0; font-weight: 650; }
+  .r69-mobile-toc a { display: block; padding: 5px 0; font-size: .89rem; }
+}
+@media (max-width: 520px) {
+  .r69-layout { width: calc(100% - 38px); }
+  .r69-ledger-stages { grid-template-columns: 1fr; }
+  .r69-ledger-stages p:nth-child(2) { border-left: 0; border-top: 1px solid var(--gm-accent); padding-inline: 0; }
+  .r69-ledger ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .r69-ledger li { padding-bottom: 9px; }
+  .r69-ledger li:nth-child(3) { border-left: 0; padding-left: 0; }
+  .r69-ledger li:nth-child(n+3) { border-top: 1px solid var(--gm-border); }
+}
+
+  /* Accepted Reader shell and search control styles from Reader #68. */
+.gm-site-header{position:relative;z-index:20;--gm-bg:#0f1115;--gm-ink:#f4f5f7;--gm-border:#4c525d;--gm-paper:#151920;--gm-muted:#b8bec9;--gm-accent:#ff879a}.gm-site-header-inner{width:min(1280px,calc(100% - 48px))}.gm-site-tagline{font:500 .68rem/1.3 var(--sans);color:var(--gm-muted);white-space:nowrap;margin:0}.gm-header-actions{display:flex;gap:.6rem;align-items:center}.gm-search-control{width:42px;height:42px;border:1px solid var(--gm-border);border-radius:50%;display:grid;place-items:center;color:var(--gm-ink)}.gm-search-control svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.8;fill:none}.gm-theme-control input{accent-color:var(--gm-accent);width:15px;height:15px}.gm-reader-footer{--gm-bg:#0f1115;--gm-ink:#f4f5f7;--gm-border:#4c525d;--gm-muted:#b8bec9;--gm-accent:#ff879a;background:#0f1115;color:#f4f5f7;padding:0}.gm-reader-footer-inner{max-width:1180px;padding:36px 26px;grid-template-columns:minmax(260px,1fr) minmax(280px,1.25fr);gap:2rem}.gm-footer-brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}.gm-footer-brand strong{font:740 15px/1.2 var(--sans);letter-spacing:.18em}.gm-footer-brand strong em{font-style:normal;color:#e4314d}.gm-reader-footer-note,.gm-reader-footer-note a{color:#abb0bb;font:12px/1.65 var(--sans)}.gm-footer-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.6rem 1rem;align-items:center}.gm-footer-links a{color:#e4e7ee;text-decoration:none;font:650 .77rem var(--sans)}
+@media(max-width:1080px){.gm-site-tagline{display:none}.gm-site-header-inner{flex-wrap:wrap;gap:.5rem;padding:10px 0}.gm-site-nav{order:3;width:100%;justify-content:space-between;gap:.2rem}.gm-site-nav a{padding:.55rem .3rem!important}.gm-header-actions{margin-left:auto}}@media(max-width:700px){.gm-site-header-inner{width:calc(100% - 30px)}.gm-site-brand span{display:none}.gm-site-nav{overflow-x:auto;flex-wrap:nowrap}.gm-site-nav a{flex:none!important}.gm-reader-footer-inner{grid-template-columns:1fr}.gm-footer-links{justify-content:flex-start}}
+.gm-site-header-inner{min-height:64px;gap:15px}
+.gm-site-brand{font-size:13px;letter-spacing:.1em}
+.gm-site-tagline{max-width:245px;margin:0;color:var(--gm-muted);font:600 12px/1.3 system-ui;letter-spacing:0}
+.gm-site-nav{gap:2px}
+.gm-site-nav a{padding:8px 7px;font-size:12px}
+.gm-header-actions{display:flex;align-items:center;gap:8px}
+.gm-search-control,.gm-theme-control{display:grid;place-items:center;flex:none;width:37px;height:37px;min-width:37px;min-height:37px;margin:0;padding:0;border:1px solid var(--gm-border);border-radius:50%;background:transparent;color:var(--gm-ink)!important;text-decoration:none!important}
+.gm-search-control:hover,.gm-theme-control:hover{border-color:var(--gm-accent);background:var(--gm-soft)}
+.gm-search-control:focus-visible,.gm-theme-control:focus-visible{outline:3px solid var(--gm-accent);outline-offset:3px}
+.gm-search-control svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.gm-theme-control svg{width:17px;height:17px}
+.gm-reader-search{width:min(680px,calc(100vw - 32px));max-height:min(760px,85dvh);padding:26px;border:1px solid var(--gm-border);background:var(--gm-bg);color:var(--gm-ink);box-shadow:0 24px 80px #0008}
+.gm-reader-search::backdrop{background:#030507b8}
+.gm-reader-search-head{display:flex;align-items:start;justify-content:space-between;gap:20px;border-bottom:1px solid var(--gm-border);padding-bottom:16px;margin-bottom:18px}
+.gm-reader-search-head p{font:700 10px/1.5 ui-monospace,monospace;letter-spacing:.12em;color:var(--gm-accent);margin:0 0 8px}
+.gm-reader-search-head h2{font:650 clamp(25px,4vw,36px)/1.12 system-ui;letter-spacing:-.045em;margin:0}
+.gm-reader-search-head button{flex:none;width:34px;height:34px;background:transparent;color:var(--gm-ink);border:1px solid var(--gm-border);border-radius:50%;font:25px/1 system-ui;cursor:pointer}
+.gm-reader-search label{display:block;font:650 13px/1.4 system-ui;margin-bottom:8px}
+.gm-reader-search input{display:block;width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--gm-border);border-radius:3px;background:var(--gm-paper);color:var(--gm-ink);font:16px/1.4 system-ui}
+.gm-reader-search input:focus-visible,.gm-reader-search-head button:focus-visible{outline:3px solid var(--gm-accent);outline-offset:2px}
+.gm-reader-search-scope,.gm-reader-search [data-reader-search-status]{font:12px/1.55 system-ui;color:var(--gm-muted);margin:12px 0}
+.gm-reader-search a{color:var(--gm-accent)}
+.gm-reader-search [data-reader-search-results]{overflow:auto;max-height:48dvh}
+.gm-reader-search [data-reader-search-results]>a{display:block;padding:14px 2px;border-top:1px solid var(--gm-border);text-decoration:none;color:var(--gm-ink)}
+.gm-reader-search [data-reader-search-results]>a:hover,.gm-reader-search [data-reader-search-results]>a:focus-visible{background:var(--gm-soft);outline:2px solid var(--gm-accent);outline-offset:-2px}
+.gm-reader-search [data-reader-search-results] small,.gm-reader-search [data-reader-search-results] strong,.gm-reader-search [data-reader-search-results] span{display:block}
+.gm-reader-search [data-reader-search-results] small{font:650 10px/1.5 ui-monospace,monospace;letter-spacing:.08em;color:var(--gm-accent)}
+.gm-reader-search [data-reader-search-results] strong{font:650 17px/1.3 system-ui;margin:3px 0}
+.gm-reader-search [data-reader-search-results] span{font:13px/1.5 system-ui;color:var(--gm-muted)}
+.gm-library-match-snippet{padding:11px 14px;background:var(--gm-soft);border-left:2px solid var(--gm-accent);color:var(--gm-ink)!important;font:13px/1.55 system-ui}
+@media(max-width:700px){
+ .gm-site-header-inner{width:calc(100% - 40px);min-height:112px;padding-block:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:46px 30px 36px;gap:0 8px}
+ .gm-site-brand{grid-column:1;grid-row:1;font-size:12px}
+ .gm-site-brand span{display:none}
+ .gm-site-tagline{grid-column:1/-1;grid-row:2;align-self:center;max-width:none;font-size:12px}
+ .gm-header-actions{grid-column:2;grid-row:1}
+ .gm-site-nav{grid-column:1/-1;grid-row:3;width:100%;margin:0;justify-content:space-between;gap:0;flex-wrap:nowrap}
+ .gm-site-nav a{font-size:11px;padding:8px 3px;white-space:nowrap}
+ .gm-reader-search{padding:18px}
+}
+
+.gm-theme-control .gm-theme-label.gm-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}.gm-header-actions .gm-search-control,.gm-header-actions .gm-theme-control{width:37px;min-width:37px;height:37px;min-height:37px}.gm-site-header-inner{flex-wrap:nowrap}@media(min-width:701px) and (max-width:1080px){.gm-site-header-inner{display:flex;flex-wrap:nowrap;gap:12px;padding:0}.gm-site-nav{order:0;width:auto;flex:1;justify-content:flex-end;gap:0;margin-left:auto;overflow:visible}.gm-site-nav a{padding:8px 5px!important;white-space:nowrap}.gm-header-actions{flex:none;margin-left:0}}@media(max-width:700px){.gm-site-header-inner{display:grid;flex-wrap:initial;min-height:112px;padding-block:0}.gm-site-tagline{display:block;grid-column:1/-1;grid-row:2}.gm-site-nav{display:flex;order:initial;grid-column:1/-1;grid-row:3;width:100%;overflow-x:auto;justify-content:space-between}.gm-header-actions{grid-column:2;grid-row:1}.gm-theme-control{margin:0}}
+.gm-reader-footer{font-family:var(--sans)!important}
+.gm-reader-footer .gm-reader-footer-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2rem;align-items:start;max-width:1180px;margin:auto;padding:2rem 1.5rem}
+.gm-reader-footer .gm-footer-links{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:flex-end;gap:.65rem 1.1rem}
+.gm-reader-footer .gm-footer-links a{display:inline;color:var(--gm-ink,#f4f5f7);font:650 .78rem/1.5 var(--sans)}
+.gm-reader-footer .gm-footer-more{display:flex;flex-wrap:wrap;gap:.55rem 1.4rem;grid-column:1/-1}
+
+@media(max-width:700px){.gm-reader-footer .gm-reader-footer-inner{grid-template-columns:1fr;padding:2rem 1.25rem}.gm-reader-footer .gm-footer-links{justify-content:flex-start}}
+
+/* Keep the accepted mobile navigation spacing above the older route-level !important rules. */
+@media(max-width:700px){.gm-site-header .gm-site-nav{gap:0!important}.gm-site-header .gm-site-nav a{padding:8px 3px!important;font-size:11px!important}}
+
+/* Reader 83. The printed dispatch board and the evidence figures share their ink colors. */
+#article {
+  --plate-line: #5e8174;
+  --plate-ink: #aee3c9;
+  --plate-panel: #1a302c;
+  --plate-tint: #28483f;
+  --plate-warm: #ffb890;
+  --r69-cool: var(--plate-ink);
+}
+:root[data-theme="light"] #article {
+  --plate-line: #778d7b;
+  --plate-ink: #185e4d;
+  --plate-panel: #eef1e5;
+  --plate-tint: #cfddd0;
+  --plate-warm: #914024;
+}
+.r69-main, .r69-rail { padding-top: clamp(36px, 4.7vw, 70px); }
+.r69-hero h1 { margin: 16px 0; font-size: clamp(2.65rem, 5.65vw, 4.95rem); letter-spacing: -.052em; line-height: 1.02; }
+.r69-hero .r69-dek { max-width: 36em; font: 500 clamp(1.18rem, 2.1vw, 1.55rem)/1.45 var(--serif); }
+.r69-hero .r69-meta { color: var(--gm-muted); font: 600 .85rem/1.6 var(--sans); }
+.r69-hero { margin-bottom: clamp(22px, 3vw, 40px); }
+.r83-opening p, .r83-assessment p, .r83-prose > section > p {
+  margin: 0 0 1.1em; font: clamp(1.065rem, 1.5vw, 1.21rem)/1.68 var(--serif);
+}
+.r83-opening h2 { margin-bottom: .65em; }
+.r83-assessment {
+  padding: 1.1rem 0 1.1rem clamp(16px, 2vw, 28px);
+  margin: 1.6rem 0 1.7rem; border-left: 4px solid var(--plate-ink);
+}
+.r83-assessment h2 { font: 750 .85rem/1.45 var(--sans); color: var(--plate-ink); letter-spacing: .04em; }
+.r83-assessment p, .r83-prose > section > p:last-child { margin-bottom: 0; }
+#article figure { box-sizing: border-box; max-width: 100%; min-width: 0; }
+#article .r83-plate { margin: 1.4rem 0 2rem; }
+.r83-plate img { width: 100%; height: auto; display: block; border: 1px solid #7c8777; }
+#article figure figcaption { margin: .85rem 0 0; color: var(--gm-muted); font: .9rem/1.57 var(--sans); text-align: left; }
+.r83-folio { padding: 1.3rem 0; margin: 2.25rem 0; border-block: 1px solid var(--gm-border); }
+.r83-folio h2 { margin-bottom: .7rem; }
+.r83-folio dl { margin: 0; }
+.r83-folio dl > div { display: grid; grid-template-columns: minmax(6.6rem, 19%) 1fr; gap: .85rem; padding: .4rem 0; }
+.r83-folio dt { color: var(--gm-muted); font: 660 .8rem/1.6 var(--sans); }
+.r83-folio dd, .r83-folio p { margin: 0; font: .95rem/1.6 var(--sans); }
+.r83-folio p { margin-top: .8rem; }
+#article .gm-brief-point h3 { margin: 0 0 .2rem; font: 720 1.05rem/1.35 var(--sans); }
+#article .gm-brief-point p { margin: 0; }
+.r69-source { margin: 2.8rem 0; }
+.r69-source .player { aspect-ratio: 16 / 9; border: 1px solid var(--gm-border); }
+.r69-source .player [hidden] { display: none; }
+#article .r83-chapters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; margin: 1.4rem 0; }
+#article .r83-chapters .chapter { min-width: 0; margin: 0; padding: .8rem 0 1rem; border: 0; border-top: 1px solid var(--gm-border); border-radius: 0; background: transparent; }
+#article .r83-chapters h3 { font: 680 1rem/1.4 var(--sans); margin: .18rem 0 .4rem; color: var(--gm-ink); }
+#article .r83-chapters time { color: var(--plate-ink); font: 650 .79rem/1.4 var(--mono); }
+#article .r83-chapters .gm-chapter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin: 0; }
+#article .r83-chapters a, #article .r83-chapters button { display: inline-flex; align-items: center; border: 0; padding: .38rem 0; color: var(--gm-accent); background: none; font: 650 .84rem/1.4 var(--sans); text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
+#article .r83-prose { font-size: 1.12rem; }
+#article .r83-prose > section { margin: 2.6rem 0 0; padding: 2.2rem 0 0; }
+#article .r83-prose > section > p:first-of-type { color: var(--gm-ink); }
+#article .r83-prose > section h2 { margin: .05rem 0 1.1rem; }
+#article figure.r83-panel {
+  margin: 1.8rem 0 2.2rem; padding: clamp(16px, 3vw, 28px); background: var(--plate-panel);
+  color: var(--gm-ink); border: 1px solid var(--plate-line); border-top: 3px solid var(--plate-ink);
+}
+#article figure.r83-panel h3 { margin: 0 0 .4rem; font: 650 clamp(1.3rem, 2.6vw, 1.75rem)/1.18 var(--serif); }
+#article .r83-unit { margin: .35rem 0 1.15rem; font: .81rem/1.45 var(--sans); color: var(--gm-muted); }
+.r83-bars { margin: 1rem 0 .25rem; }
+.r83-bars > div { margin: 0 0 .85rem; position: relative; }
+.r83-bars dt, .r83-bars dd strong { font: 680 .92rem/1.5 var(--sans); }
+.r83-bars dd { margin: 0; }
+.r83-bars dd strong { position: absolute; right: 0; top: 0; color: var(--plate-ink); font-variant-numeric: tabular-nums; }
+.r83-track { display: block; margin-top: .34rem; width: 100%; height: 15px; background: var(--plate-tint); border-inline: 1px solid var(--plate-line); }
+.r83-track i { display: block; height: 100%; background: var(--plate-ink); }
+.r83-bars > div:nth-child(2) i { background: var(--plate-warm); }
+.r83-axis { display: flex; justify-content: space-between; color: var(--gm-muted); font: .72rem/1.4 var(--mono); }
+.r83-transfer { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; list-style: none; margin: 1.25rem 0; padding: 0; }
+.r83-transfer li { padding: .65rem 0 .25rem; border-top: 1px solid var(--plate-line); }
+.r83-transfer li > span { display: block; color: var(--plate-warm); font: 650 1.62rem/1.3 var(--sans); }
+.r83-transfer strong { font: 720 1rem/1.6 var(--sans); }
+.r83-transfer p { margin: .25rem 0 0; font: .9rem/1.56 var(--sans); }
+#article .r83-prose .r83-verdict { font: 550 clamp(1.45rem, 2.8vw, 2rem)/1.22 var(--serif); color: var(--plate-ink); }
+.r83-cue { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.r83-sources { margin-top: 3.2rem; padding-top: 1.6rem; border-top: 2px solid var(--plate-line); }
+.r83-sources > p, .gm-source-scope > p { line-height: 1.65; }
+#article .gm-work-grid > li { grid-template-columns: minmax(0,1fr); }
+#article .gm-work-grid > li::before { content: none; }
+#article .gm-work-grid > li > * { grid-column: 1; }
+@media (max-width: 640px) {
+  #article .r83-chapters { grid-template-columns: 1fr; }
+  .r83-transfer { grid-template-columns: 1fr; gap: 0; }
+  .r83-transfer li { display: grid; grid-template-columns: 2.1rem 1fr; gap: .5rem; padding: .75rem 0; }
+  .r83-transfer p { margin-top: 0; }
+}
+@media (max-width: 400px) {
+  .r83-folio dl > div { grid-template-columns: 1fr; gap: .1rem; }
+}
+#article .r83-ledger { list-style: none; margin: 1.4rem 0 2.2rem; padding: 0; counter-reset: sources; }
+.r83-ledger li { counter-increment: sources; display: grid; grid-template-columns: 2rem 1fr; gap: .7rem; border-top: 1px solid var(--gm-border); padding: .9rem 0; }
+.r83-ledger li::before { content: counter(sources, decimal-leading-zero); color: var(--plate-ink); font: 650 .8rem/1.6 var(--mono); }
+.r83-ledger strong { font: 700 1rem/1.5 var(--sans); }
+.r83-ledger li p { margin: .2rem 0 0; font: .94rem/1.6 var(--sans); }
+.r83-full-chapters { border-block: 1px solid var(--gm-border); padding: .9rem 0; }
+.r83-full-chapters summary { cursor: pointer; font: 700 .94rem/1.5 var(--sans); }
+.r83-full-chapters > p { color: var(--gm-muted); font: .9rem/1.55 var(--sans); }
+.r83-full-chapters ol { list-style: none; padding: 0; margin: 0; }
+.r83-full-chapters li a { display: grid; grid-template-columns: 3.2rem 1fr; gap: .5rem; padding: .4rem 0; font: .92rem/1.5 var(--sans); }
+.r83-full-chapters time { font-variant-numeric: tabular-nums; }
+</style>
+<meta name="gm-share-description" content="Riley Brown asks how Gemini 4 Neon changed Suhail Doshi’s team. A GPU kernel, a coding loop and an unfinished change raise the same question. How much time does the next engineer spend finding and checking the work?"></head>
+<body data-reader="ghostmesh-editorial-v1" data-variant="editorial">
+<a class="skip" href="#article">Skip to article</a>
+<header class="gm-site-header"><div class="gm-site-header-inner"><a class="gm-site-brand" href="/" aria-label="GhostMesh Readers home"><img src="/brand/ghostmesh-mark.svg" width="45" height="34" alt=""><strong>GHOST<em>MESH</em></strong><span>READERS</span></a><p class="gm-site-tagline">Context endures. Possibility evolves.</p><nav class="gm-site-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/readers/">Readers</a><a href="/map/">Map</a><a href="/knowledge/">Knowledge</a><a href="/scout/">Scout</a><a href="/#about">About</a></nav><div class="gm-header-actions"><a class="gm-search-control" href="/readers/#search" aria-label="Search Reader articles; without JavaScript, browse the Reader archive" data-reader-search-open title="Search Reader articles"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></a><button class="gm-theme-control" id="theme-toggle" data-theme-toggle type="button" aria-label="Light appearance" aria-pressed="false" hidden><svg class="gm-theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><svg class="gm-theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.9A8.7 8.7 0 0 1 8.1 3.8 8.7 8.7 0 1 0 20.2 15.9Z"/></svg><span class="gm-theme-label gm-visually-hidden">Appearance</span></button></div></div><dialog class="gm-reader-search" data-reader-search aria-labelledby="gm-search-title"><div class="gm-reader-search-head"><div><p>GHOSTMESH / READER SEARCH</p><h2 id="gm-search-title">Search the published readings.</h2></div><button type="button" data-reader-search-close aria-label="Close Reader search">×</button></div><label for="gm-search-input">Search article text from all public Readers</label><input id="gm-search-input" type="search" autocomplete="off" placeholder="A claim, source or phrase"><p class="gm-reader-search-scope">Results are limited to the public Reader articles on this site. <a href="/readers/">Browse all Readers</a>.</p><p data-reader-search-status role="status" aria-live="polite">Type to search the public Reader articles.</p><div data-reader-search-results></div></dialog></header>
+<div class="r69-layout">
+<main id="article" class="r69-main" tabindex="-1">
+  <div class="r69-hero">
+    <p class="r69-kicker">GhostMesh Readers · Reader 83</p>
+    <h1>Intelligence Changes the Economics of Coordination</h1>
+    <p class="r69-dek">Suhail Doshi says Gemini 4 Neon found seven ways to speed up his team’s software. The missing number is what his colleagues spent checking them.</p>
+    <p class="r69-meta">Riley Brown in conversation with Suhail Doshi and Logan Kilpatrick · December 9, 2026</p>
+    <p class="gm-publication-status" data-gm-release-status=""><strong>Publication status:</strong> Independent editorial review accepted for owner consideration. Publication has not been authorized.</p>
+  </div>
+  <details class="r69-mobile-toc"><summary>Explore this Reader</summary><nav aria-label="Article contents">
+<a href="#opening">Opening</a>
+<a href="#assessment">Assessment</a>
+<a href="#reader-folio">Folio</a>
+<a href="#source">Interview and chapters</a>
+<a href="#the-kernel">The fivefold claim</a>
+<a href="#what-a-score-measures">What a score measures</a>
+<a href="#the-loop">Recurring bots</a>
+<a href="#across-a-desk">Two workplace experiments</a>
+<a href="#beyond-code">Editing and judgment</a>
+<a href="#shared-memory">The unfinished patch</a>
+<a href="#ghostmesh-verdict">Thinking</a>
+<a href="#sources-and-evidence">Sources and evidence</a>
+<a href="#related-thinking"><span>Related thinking</span></a>
+<a href="#shareplane-thinking">SharePlane Work</a>
+<a href="#reasonpack-provenance">Method and limits</a>
+  </nav></details>
+<section id="opening" class="r83-opening">
+  <h2>A week inside an inference team</h2>
+  <p>When Riley Brown asks Suhail Doshi what changed at his company, Doshi describes a job he had expected to leave to a specialist. His team sells access to open models through an API. Making that service faster can mean rewriting a GPU kernel, a small program that controls how a chip does one piece of the work. Doshi says Gemini 4 Neon gave his engineers changes worth shipping within a week of trying it.</p>
+  <p>Brown has a second guest, Logan Kilpatrick of Google DeepMind. Kilpatrick describes engineers becoming more receptive to suggestions from recurring bots. Later, Doshi recounts a colleague’s agent picking up a change he had barely finished writing. Across those stories, three jobs come into view. Someone takes on unfamiliar work, someone finds a collaborator, and someone decides whether the result is ready for another person to use. Only the last one can turn a promising patch into a shared obligation.</p>
+</section>
+<section id="assessment" class="r83-assessment">
+  <h2>GhostMesh assessment</h2>
+  <p>A testable proposal might save a specialist time deciding where to start. It might also take the receiving engineer longer to check. The interview gives a team a reason to measure both sides of that handoff.</p>
+</section>
+<figure id="handoff-board" class="gm-editorial-figure r83-plate">
+  <img src="/reader83/handoff.svg" width="920" height="490" alt="Three proposal cords enter a test panel. One checked record emerges at the far side.">
+  <figcaption>Finding a change, checking its behavior and accepting it into someone else’s work are three different jobs. Original GhostMesh illustration.</figcaption>
+</figure>
+<section id="reader-folio" class="r83-folio">
+  <h2>Folio</h2>
+  <dl>
+    <div><dt>Edition</dt><dd>GhostMesh Readers · 83<br>Intelligence Changes the Economics of Coordination</dd></div>
+    <div><dt>Candidate dated</dt><dd><time datetime="2026-12-10">December 10, 2026</time></dd></div>
+    <div><dt>Original source</dt><dd>Riley Brown with Suhail Doshi and Logan Kilpatrick · December 9, 2026 · 42:49</dd></div>
+  </dl>
+  <p><a href="#source">Watch the interview</a> · <a href="#external-evidence">Inspect the claims</a> · <a href="#reasonpack-provenance">Source custody</a></p>
+</section>
+<section class="gm-brief" id="at-a-glance" aria-labelledby="brief-title">
+  <div class="gm-brief-heading"><h2 id="brief-title">The argument in three moves</h2></div>
+  <div class="gm-brief-point"><span class="gm-brief-index">01</span><div><h3>Price the question</h3><p>An engineer can try an unfamiliar kernel change before asking a scarce specialist to take it on.</p></div></div>
+  <div class="gm-brief-point"><span class="gm-brief-index">02</span><div><h3>Follow the patch</h3><p>A model can find another person’s work while its author is still deciding what to keep.</p></div></div>
+  <div class="gm-brief-point"><span class="gm-brief-index">03</span><div><h3>Count the second person’s time</h3><p>A useful handoff saves the recipient work after tests, questions and corrections enter the bill.</p></div></div>
+</section>
+<section id="source" class="r69-source" aria-labelledby="source-title">
+  <h2 id="source-title">Original video</h2>
+  <div class="player gm-media-frame" data-gm-aspect="16:9" id="player">
+    <img src="https://i.ytimg.com/vi/VwKJVavqmqA/hqdefault.jpg" loading="lazy" decoding="async" width="480" height="360" alt="">
+    <button id="play" type="button" aria-label="Play the original Riley Brown interview" hidden>Play original interview</button>
+  </div>
+  <p class="r69-chapter-note"><a href="https://www.youtube.com/watch?v=VwKJVavqmqA">Gemini 4 Neon Changed His Company in a Week</a> · Riley Brown · 42:49. The thumbnail comes from YouTube. Playback starts on request. These eight Reader-selected listening points come from the automatic captions.</p>
+  <nav class="chapters source-chapters r83-chapters" id="chapters" aria-label="Reader-selected video cues">
+      <div class="chapter"><time datetime="PT198S">03:18</time><h3>Why the team revisited kernel work</h3><p><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=198s">Watch from 03:18 on YouTube</a></p></div>
+      <div class="chapter"><time datetime="PT493S">08:13</time><h3>The run behind the fivefold claim</h3><p><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=493s">Watch from 08:13 on YouTube</a></p></div>
+      <div class="chapter"><time datetime="PT790S">13:10</time><h3>Choosing a place to use Neon</h3><p><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=790s">Watch from 13:10 on YouTube</a></p></div>
+      <div class="chapter"><time datetime="PT1355S">22:35</time><h3>A bug moves between agents</h3><p><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=1355s">Watch from 22:35 on YouTube</a></p></div>
+      <div class="chapter"><time datetime="PT1495S">24:55</time><h3>What it costs to enlist a colleague</h3><p><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=1495s">Watch from 24:55 on YouTube</a></p></div>
+      <div class="chapter"><time datetime="PT1956S">32:36</time><h3>Who judges a video edit?</h3><p><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=1956s">Watch from 32:36 on YouTube</a></p></div>
+      <div class="chapter"><time datetime="PT2316S">38:36</time><h3>Where team decisions live</h3><p><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=2316s">Watch from 38:36 on YouTube</a></p></div>
+      <div class="chapter"><time datetime="PT2504S">41:44</time><h3>What to specify before handing off</h3><p><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=2504s">Watch from 41:44 on YouTube</a></p></div>
+  </nav>
+  <details class="r83-full-chapters"><summary>All 16 creator chapter starts</summary>
+    <p>Times come from Brown’s video description. These short labels are GhostMesh summaries. Each link opens the original at that point.</p>
+    <ol>
+      <li><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=0s"><time datetime="PT0S">00:00</time> Opening montage</a></li>
+      <li><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=61s"><time datetime="PT61S">01:01</time> Doshi’s change of mind</a></li>
+      <li><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=204s"><time datetime="PT204S">03:24</time> Kernel engineering</a></li>
+      <li><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=273s"><time datetime="PT273S">04:33</time> Software improving software</a></li>
+      <li><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=347s"><time datetime="PT347S">05:47</time> Kilpatrick’s view from Google</a></li>
+      <li><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=570s"><time datetime="PT570S">09:30</time> The withholding conjecture</a></li>
+      <li><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=787s"><time datetime="PT787S">13:07</time> Choosing a Gemini interface</a></li>
+      <li><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=923s"><time datetime="PT923S">15:23</time> Remote access to a working session</a></li>
+      <li><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=993s"><time datetime="PT993S">16:33</time> The model family</a></li>
+      <li><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=1249s"><time datetime="PT1249S">20:49</time> Specifying a research loop</a></li>
+      <li><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=1355s"><time datetime="PT1355S">22:35</time> Continuous coding agents</a></li>
+      <li><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=1635s"><time datetime="PT1635S">27:15</time> Apps receding into the background</a></li>
+      <li><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=1887s"><time datetime="PT1887S">31:27</time> Testing a video edit</a></li>
+      <li><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=2121s"><time datetime="PT2121S">35:21</time> Naming and future releases</a></li>
+      <li><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=2230s"><time datetime="PT2230S">37:10</time> Keeping team knowledge findable</a></li>
+      <li><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=2505s"><time datetime="PT2505S">41:45</time> Specifying the desired result</a></li>
+    </ol>
+  </details>
+</section>
+<article class="r69-prose r83-prose" aria-label="Analysis">
+<section id="the-kernel">
+  <h2>What ran five times faster?</h2>
+  <p>Doshi says his team competes to serve models such as Kimi and DeepSeek efficiently. At <a class="r83-cue" href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=198s">03:18</a>, he explains why he had expected to defer hiring a GPU kernel engineer. If model assistance improved enough, someone already on the team might be able to do the work. His surprise was the timing. A job he had been willing to postpone suddenly looked worth trying.</p>
+  <p>He gives a more revealing account at <a class="r83-cue" href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=493s">08:13</a>. The model worked for about half an hour with little visible feedback, then reported a roughly fivefold speedup. Doshi’s first instinct was to look for the usual trick. Earlier models, he says, could appear to make something faster by removing work the system actually needed. This time he says the team found seven changes, inspected them, merged them and saw a substantial improvement after shipping.</p>
+  <p>The fivefold figure originates in the model’s answer as Doshi remembers it. He reports the team’s subsequent judgment in broader terms. We have no timing trace that identifies the timed operation, its baseline, the hardware or its share of end-to-end latency. Even a much faster kernel can leave a customer waiting on memory transfers or a queue. There is no basis for multiplying seven gains together, applying the factor to the service bill, or counting a salary saved.</p>
+  <p>Doshi expected to need a specialist to write kernels. He does not say who screened ideas before the team tried Neon or how long that took. An engineer could bring a diff and a correctness check to the first conversation with a specialist. Would that save specialist time once the specialist has checked both the patch and the test?</p>
+</section>
+<section id="what-a-score-measures">
+  <h2>The tool around the model matters</h2>
+  <p>Brown asks which interface a business owner should open at <a class="r83-cue" href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=790s">13:10</a>. The guests discuss the Gemini app, AI Studio and Antigravity. At <a class="r83-cue" href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=947s">15:47</a> Doshi explains why he turns to a tool called Paseo to reach an ongoing session from his phone. That preference concerns access to work already in motion. The model can be available in several places while the files, permissions, tools and people able to finish a particular task differ from one place to the next.</p>
+  <p>There is a smaller cost inside a single session. At <a class="r83-cue" href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=1178s">19:38</a> Doshi says Neon gives him little sign of progress while it works. He asks it to report intermediate progress so he can decide when to intervene. That is time spent supervising even a capable model.</p>
+  <p>In the model-family discussion at <a class="r83-cue" href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=993s">16:33</a>, Kilpatrick places Neon in the middle tier. Google describes Neon as adapted from Carbon and positioned between fast everyday execution and longer-horizon reasoning. Its own evaluation gives a concrete reason to keep the surrounding tool setup in view. An agent harness is the software that gives a model tools and manages its attempts. Google reports two results for Neon on the same named coding benchmark.</p>
+  <figure id="harness-scores" class="gm-editorial-figure r83-panel">
+    <h3>One model, two SWE-sweep scores</h3>
+    <p class="r83-unit">Google’s reported score · percent</p>
+    <dl class="r83-bars">
+      <div><dt>Provider harness</dt><dd><strong>39.0%</strong><span class="r83-track" aria-hidden="true"><i style="width:39%"></i></span></dd></div>
+      <div><dt>Mini-SWE harness</dt><dd><strong>12.8%</strong><span class="r83-track" aria-hidden="true"><i style="width:12.8%"></i></span></dd></div>
+    </dl>
+    <div class="r83-axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+    <figcaption>Both bars use the full 0–100% scale. Google’s November 2026 table identifies the harness for each row. The table contains no timing or staffing measurement from Doshi’s service. <a href="https://deepmind.google/models/model-cards/gemini-4-neon/">Google DeepMind model card, Evaluation</a></figcaption>
+  </figure>
+  <p>A buyer can ask which of these configurations the engineering team will actually get. They cannot identify why one supplier does better on Doshi’s tasks. At <a class="r83-cue" href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=566s">09:26</a> he ventures a theory that a competing lab deliberately withheld some machine-learning capability. The conversation supplies neither an internal decision record nor a matched comparison. That speculation adds no evidence to the kernel account.</p>
+</section>
+<section id="the-loop">
+  <h2>What a loop relieves, and who gets interrupted</h2>
+  <p>At <a class="r83-cue" href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=1250s">20:50</a> Doshi describes an engineer specifying the outcome and building a loop that can keep trying to reach it. At <a class="r83-cue" href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=1355s">22:35</a> he gives the idea a division of labor. One agent can spot a bug. Another can work on a repair and ship if specified criteria are met. His colleague’s line about having more AI employees than human ones is a description of how many things can be in motion. It supplies no equivalent headcount or labor output.</p>
+  <p>Kilpatrick supplies the receiving engineer’s side at <a class="r83-cue" href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=1410s">23:30</a>. Earlier bots sometimes produced half-finished fixes that sent colleagues in the wrong direction. He says recurring bots have recently made suggestions that engineers find more useful. At <a class="r83-cue" href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=1495s">24:55</a> he describes the friction of enlisting a person already occupied with another system. An agent costs less social effort to ask. The change may be valuable even if every consequential answer still needs a person. It depends on whether that person gets a reproducible failure and a focused patch, or another plausible idea to investigate.</p>
+  <p>Google did publicly describe an Antigravity preview that could distribute work across agents, including separate workspaces and verification roles. That is evidence that the product supported this pattern. Neither the launch description nor the interview supplies Google’s internal rejection rate or incident history. A team can test a smaller proposition by letting the loop collect a failing case and prepare a candidate. Give the engineer who owns that behavior the evidence needed to accept, revise or discard it. <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/">Google’s Carbon and Antigravity announcement</a></p>
+</section>
+<section id="across-a-desk">
+  <h2>Two experiments put a price on different things</h2>
+  <p>As the guests imagine teams routing questions through agents at <a class="r83-cue" href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=1508s">25:08</a>, a prior workplace experiment offers a comparison. In a preregistered product-development workshop at Procter &amp; Gamble, researchers assigned professionals to work alone or in pairs, with or without AI. The authors report that individuals with AI produced proposals of comparable rated quality to pairs working without it. The outputs also drew more evenly on technical and commercial considerations. A colleague’s way of looking at the problem had become easier to bring into an early draft. Human judgment still mattered in selecting ideas. <a href="https://pubsonline.informs.org/doi/10.1287/orsc.2025.20702">Dell’Acqua and colleagues, <i>Organization Science</i></a></p>
+  <p>Now change the task. METR randomized whether experienced open-source developers could use early-2025 AI tools on work in their own repositories. The researchers report that developers took 19% longer when tools were allowed. This historical result concerns familiar software and a different generation of tools. It supplies a counterexample to an automatic time saving, and no estimate for Neon. <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">METR developer-productivity trial</a></p>
+  <p>The studies fit together once the deliverable is named. One measured the quality of a proposed solution. The other timed the work of completing a real repository task. A model might reduce the cost of crossing from commercial to technical language, then increase the cost of checking local assumptions in code. Both results could hold in the same company on the same afternoon. The business question is which kind of crossing consumes the time of the people you actually have.</p>
+</section>
+<section id="beyond-code">
+  <h2>An editor knows when a cut works</h2>
+  <p>At <a class="r83-cue" href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=1630s">27:10</a> the guests consider a world in which agents use more services behind the scenes while people see fewer separate products. An email example makes that claim concrete. A person can ask for help sorting correspondence, decide who deserves a reply and delegate some writing. The inbox still stores the thread, and the person sending the message still owns the relationship. A disappearing screen tells us little about whether the underlying service lost a customer.</p>
+  <p>Brown offers a harder case at <a class="r83-cue" href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=1956s">32:36</a>. He says he gave Neon some vlog footage in Antigravity, suggested tools he already knew made better cuts and asked for a creative edit. He liked the result. His knowledge of the tools is one input, and his taste is the acceptance test. At <a class="r83-cue" href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=2040s">34:00</a> Kilpatrick argues that coding ability can reach into media work because software can operate the tools used to make an edit. The vlog cut and a comparison editor’s version were unavailable for this Reader. At <a class="r83-cue" href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=2548s">42:28</a> Brown offers to edit this episode with Gemini. How the published episode was cut remains unknown.</p>
+  <p>In a kernel experiment the operator can pin a workload and check that outputs remain correct. An edit can pass its technical checks while a pause, reaction or change in emphasis tells the wrong story. If the director spends the saved cutting time trying to explain what felt wrong, the location of the work has changed again. Counting candidate edits alone would miss it.</p>
+</section>
+<section id="shared-memory">
+  <h2>The patch that arrived too early</h2>
+  <p>Late in the interview Brown asks how to run an actual team this way. At <a class="r83-cue" href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=2316s">38:36</a> Doshi describes a 90-day expiry for Slack messages. People who want something to persist put it elsewhere. In his account, documents live in Drive, tasks in Linear, code in GitHub, and reusable skills in a repository. That convention reduces the number of people an agent has to ask where a decision lives. The expiry period is one team’s choice. The useful part is that a colleague can find what the team meant to keep.</p>
+  <p>Then, at <a class="r83-cue" href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=2398s">39:58</a>, an engineer tells Doshi that an agent found his unfinished work and brought his changes into another task. The colleague picked up the changes before Doshi could say which parts were ready. He gives no timings for finding or checking the draft. We do not know whether the changes were correct, accepted, revised or discarded.</p>
+  <figure id="handoff-record" class="gm-editorial-figure r83-panel">
+    <h3>What the receiving engineer needs</h3>
+    <ol class="r83-transfer">
+      <li><span aria-hidden="true">↗</span><div><strong>Discovered</strong><p>Point to the exact work in progress. Keep its draft status visible.</p></div></li>
+      <li><span aria-hidden="true">⇄</span><div><strong>Checked</strong><p>Carry a test and its result against the version the recipient can use.</p></div></li>
+      <li><span aria-hidden="true">✓</span><div><strong>Accepted</strong><p>Name the person who can take the dependency and record their decision.</p></div></li>
+    </ol>
+    <figcaption>A proposed record for Doshi’s unfinished-patch example. The interview establishes discovery by a colleague’s agent. The test and acceptance decision are what a recipient would still need to establish.</figcaption>
+  </figure>
+  <p>An agent could point a colleague to the exact revision and its author while keeping the draft out of the colleague’s release. The author could then explain which parts are safe to use. The trial below can test whether a team saves time locating unfinished work and how much time the handoff still takes to check.</p>
+</section>
+<section id="ghostmesh-verdict">
+  <h2>Thinking</h2>
+  <p class="r83-verdict">Measure the handoff all the way to acceptance.</p>
+  <p>Our thesis is that better models can change which questions are economical to ask. Doshi’s kernel story gives a reason to try a task a team had deferred. His unfinished patch gives a reason to measure what the next engineer inherits. Together they support a trial of cheaper coordination. They leave firmwide productivity, a hiring decision and the reliability of unattended shipping open.</p>
+  <p>At <a class="r83-cue" href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=2504s">41:44</a> Doshi advises specifying the desired result at the start. Pick one recurring, low-risk handoff, such as passing a reproduced bug to the engineer responsible for a component. Set the acceptance condition, follow-up window and dollar rate per labor minute for each role in advance. Randomly assign each comparable item as it arrives with one fair coin flip. Heads gets the ordinary handoff and tails gets the agent-prepared handoff. Keep the reviewer pool, capacity, permissions and test workload fixed.</p>
+  <p>Record when the request arrives, when the item is ready for review, when a reviewer starts and when the reviewer decides. The interval from ready to start measures the queue wait. Report the median wait for reviewed items in each group, the number of ready items that never reached review and the elapsed time from request to decision.</p>
+  <p>Log active preparation, review and rework minutes by role. Within those minutes, mark time spent by specialists and time spent locating the author or revision. For each group, multiply each role’s minutes by its preset rate and add the compute charges. Include work on every assigned item, even abandoned attempts. Divide that total by the number of accepted changes. If either group accepts none, report its spend and zero acceptances and defer expansion.</p>
+  <p>Expand only if the agent-prepared group has a shorter median queue wait and a lower cost per accepted change. It must also accept at least as large a share of assigned items, with no higher share of accepted changes corrected or reopened during the fixed follow-up after acceptance. If the first patch arrives sooner but review and rework absorb the gain, keep the narrower discovery aid.</p>
+</section>
+</article>
+<section id="sources-and-evidence" class="r83-sources">
+  <h2>Sources and evidence</h2>
+  <p>The interview establishes what the speakers report. Google’s model card and launch announcement establish published scores and product features. The two field experiments supply comparisons with measured outcomes in different settings. Each claim below identifies the source that can support it.</p>
+  <ol class="gm-source-list r83-ledger">
+    <li><div><strong>The speakers’ account</strong><p>Follow the model’s initial speed claim into Doshi’s account of inspection and shipping. <a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=493s">Brown’s interview, 08:13</a></p></div></li>
+    <li><div><strong>Model and harness</strong><p>Inspect the two SWE-sweep rows together and check which distribution channel is named. <a href="https://deepmind.google/models/model-cards/gemini-4-neon/">DeepMind’s Neon model card</a></p></div></li>
+    <li><div><strong>Product capability</strong><p>Google’s launch description gives the scope of the public multi-agent feature discussed here. <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/">Google’s Carbon announcement</a></p></div></li>
+    <li><div><strong>What a team produces</strong><p>The unit of evaluation in the P&amp;G workshop was a proposed solution judged by evaluators. <a href="https://pubsonline.informs.org/doi/10.1287/orsc.2025.20702">Dell’Acqua and colleagues’ published field experiment</a></p></div></li>
+    <li><div><strong>How long engineering work takes</strong><p>The METR trial timed work on familiar repositories with the tools available in early 2025. <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">METR’s randomized developer trial</a></p></div></li>
+  </ol>
+  <section class="gm-evidence" id="external-evidence"><div class="gm-evidence-intro"><p class="gm-kicker">Claim register / revision 2026-12-11</p><h2>Corroboration &amp; counterevidence</h2><p>English automatic captions checked against the intake digest on December 10, 2026. Google’s publications describe tools and evaluations. A separate field experiment measured proposal quality. The interview’s service, staffing and internal-workflow outcomes remain unmeasured here.</p><p>Custody proves what was retained, not that a claim is true. Source assertions, vendor documentation, independent measurements and GhostMesh proposals have different evidentiary reach.</p><p><strong>What would change the call?</strong> Randomly assign each comparable arrival by fair coin flip to the ordinary or agent-prepared handoff. Keep the acceptance test and reviewer capacity fixed. Measure median wait from ready for review to first review start among reviewed items and count ready items never reviewed. For every assigned item, including abandoned attempts, price active preparation, review and rework minutes at the preset rate for each role and add compute charges. Divide each group’s total by its accepted changes. With zero acceptances, report spend and defer expansion. Expand only if median wait and cost per accepted change fall, the share of assigned items accepted holds or rises, and the share of accepted changes corrected or reopened in the fixed follow-up after acceptance holds or falls.</p><p><a href="/intelligence-changes-the-economics-of-coordination/receipt.json">Public sanitized evidence receipt</a>. Review: accepted-for-owner-review.</p></div><div class="gm-evidence-body"><h3>Claims under inspection</h3><p class="gm-evidence-hint">Open a claim to see its source location, support, counterevidence and limits.</p><div class="gm-claim-list"><details id="r83-kernel"><summary><span class="gm-claim-label">Source or factual assertion <span class="gm-claim-status">Unverified</span></span><span class="gm-claim-proposition">Doshi says his inference team began doing GPU kernel work it had expected to need a specialist to do.</span></summary><div class="gm-claim-detail"><p>Claim ID: <code>r83-kernel</code>. As of 2026-12-10. Kind: participant-report. Mapped source location: 03:18 · the-kernel</p><p>Supporting evidence type: primary-creator-video. Counterevidence type: None qualified. These labels describe the mapped record, not an article-wide verification score.</p><p>A change in what this team would attempt is the immediate organizational claim.</p><p>Limits: Staffing records, a hiring counterfactual and a controlled performance run are unavailable.</p><p>Supporting evidence: <a href="#ref-video">Riley Brown: Gemini 4 Neon Changed His Company in a Week</a></p><p>Counterevidence / constraints: None qualified</p></div></details><details id="r83-fivefold"><summary><span class="gm-claim-label">Source or factual assertion <span class="gm-claim-status">Unverified</span></span><span class="gm-claim-proposition">Doshi recalls an approximately half-hour run, seven proposed improvements and a roughly fivefold speedup for the optimized work.</span></summary><div class="gm-claim-detail"><p>Claim ID: <code>r83-fivefold</code>. As of 2026-12-10. Kind: participant-report. Mapped source location: 08:13 · the-kernel</p><p>Supporting evidence type: primary-creator-video. Counterevidence type: None qualified. These labels describe the mapped record, not an article-wide verification score.</p><p>The multiplier first appears as the model’s answer. Doshi says his team inspected the changes, merged them and saw substantial improvements.</p><p>Limits: The workload, hardware, baseline, correctness comparison and service-level measurements were not supplied. The seven changes share one reported factor.</p><p>Supporting evidence: <a href="#ref-video">Riley Brown: Gemini 4 Neon Changed His Company in a Week</a></p><p>Counterevidence / constraints: None qualified</p></div></details><details id="r83-withholding"><summary><span class="gm-claim-label">Advice / interpretation <span class="gm-claim-status">Unverified</span></span><span class="gm-claim-proposition">Doshi speculates about another lab withholding capabilities in machine-learning engineering.</span></summary><div class="gm-claim-detail"><p>Claim ID: <code>r83-withholding</code>. As of 2026-12-10. Kind: speaker-inference. Mapped source location: 09:26 · what-a-score-measures</p><p>Supporting evidence type: primary-creator-video. Counterevidence type: None qualified. These labels describe the mapped record, not an article-wide verification score.</p><p>The episode labels the proposed explanation as a theory. A difference between public models and internal versions admits several explanations.</p><p>Limits: There is no evidence here establishing a deliberate removal, its motive or a causal comparison across vendors.</p><p>Supporting evidence: <a href="#ref-video">Riley Brown: Gemini 4 Neon Changed His Company in a Week</a></p><p>Counterevidence / constraints: None qualified</p></div></details><details id="r83-interfaces"><summary><span class="gm-claim-label">Source or factual assertion <span class="gm-claim-status">Corroborated</span></span><span class="gm-claim-proposition">The conversation distinguishes the Gemini app, AI Studio and Antigravity as ways to access the model.</span></summary><div class="gm-claim-detail"><p>Claim ID: <code>r83-interfaces</code>. As of 2026-12-10. Kind: product-description. Mapped source location: 13:10 · what-a-score-measures</p><p>Supporting evidence type: primary-creator-video, primary-vendor-documentation. Counterevidence type: None qualified. These labels describe the mapped record, not an article-wide verification score.</p><p>Google DeepMind lists all three distribution channels and describes tier-dependent access. Doshi also discusses his personal need for remote access.</p><p>Limits: Availability alone does not show equivalent interfaces, entitlements or productivity. The separate mobile-tool story remains personal experience.</p><p>Supporting evidence: <a href="#ref-video">Riley Brown: Gemini 4 Neon Changed His Company in a Week</a>, <a href="#ref-neon">Google DeepMind: Gemini 4 Neon model card</a></p><p>Counterevidence / constraints: None qualified</p></div></details><details id="r83-harness"><summary><span class="gm-claim-label">Source or factual assertion <span class="gm-claim-status">Corroborated</span></span><span class="gm-claim-proposition">Google positions Neon between Hydrogen and Carbon. Its model card reports different SWE-sweep scores for Neon under two harnesses.</span></summary><div class="gm-claim-detail"><p>Claim ID: <code>r83-harness</code>. As of 2026-12-10. Kind: provider-evaluation. Mapped source location: Google DeepMind, Neon model card, Evaluation / SWE-sweep. Interview context on the model family at 16:33.</p><p>Supporting evidence type: primary-vendor-documentation. Counterevidence type: None qualified. These labels describe the mapped record, not an article-wide verification score.</p><p>The provider’s table lists 39.0% with its provider harness and 12.8% with the Mini-SWE harness. These are published scores for a coding evaluation.</p><p>Limits: The table does not measure Doshi’s service, mechanism-specific causes or the time colleagues spend reviewing work. GhostMesh did not rerun it.</p><p>Supporting evidence: <a href="#ref-neon">Google DeepMind: Gemini 4 Neon model card</a></p><p>Counterevidence / constraints: None qualified</p></div></details><details id="r83-supervision"><summary><span class="gm-claim-label">Source or factual assertion <span class="gm-claim-status">Unverified</span></span><span class="gm-claim-proposition">Doshi says he asks a quiet-running model for intermediate updates and values remote access to the session.</span></summary><div class="gm-claim-detail"><p>Claim ID: <code>r83-supervision</code>. As of 2026-12-10. Kind: participant-report. Mapped source location: 19:38 · what-a-score-measures</p><p>Supporting evidence type: primary-creator-video. Counterevidence type: None qualified. These labels describe the mapped record, not an article-wide verification score.</p><p>He describes using Paseo for access from a phone and requesting progress reports when Neon gives little feedback. Both affect the cost of tending an ongoing task.</p><p>Limits: The account records one operator’s preferences. No comparison measured time saved by either practice.</p><p>Supporting evidence: <a href="#ref-video">Riley Brown: Gemini 4 Neon Changed His Company in a Week</a></p><p>Counterevidence / constraints: None qualified</p></div></details><details id="r83-goals"><summary><span class="gm-claim-label">Advice / interpretation <span class="gm-claim-status">Unverified</span></span><span class="gm-claim-proposition">Doshi describes moving effort from individual prompts into a loop that tests candidates against an expressed objective.</span></summary><div class="gm-claim-detail"><p>Claim ID: <code>r83-goals</code>. As of 2026-12-10. Kind: speaker-advice. Mapped source location: 20:50 · the-loop</p><p>Supporting evidence type: primary-creator-video. Counterevidence type: None qualified. These labels describe the mapped record, not an article-wide verification score.</p><p>The speaker proposes investing in the mechanism that keeps trying, with a goal specific enough to evaluate each attempt.</p><p>Limits: An incomplete objective can reward a local improvement while users see a regression. No sequence of measured research outcomes was supplied.</p><p>Supporting evidence: <a href="#ref-video">Riley Brown: Gemini 4 Neon Changed His Company in a Week</a></p><p>Counterevidence / constraints: None qualified</p></div></details><details id="r83-loops"><summary><span class="gm-claim-label">Source or factual assertion <span class="gm-claim-status">Unverified</span></span><span class="gm-claim-proposition">Doshi describes machine-to-machine bug handoffs. Kilpatrick describes recurring bots and a change in how Google engineers receive their suggestions.</span></summary><div class="gm-claim-detail"><p>Claim ID: <code>r83-loops</code>. As of 2026-12-10. Kind: participant-report. Mapped source location: 22:35 · the-loop</p><p>Supporting evidence type: primary-creator-video. Counterevidence type: None qualified. These labels describe the mapped record, not an article-wide verification score.</p><p>These are distinct speakers and settings. Kilpatrick recalls earlier suggestions sending engineers in the wrong direction.</p><p>Limits: Internal change histories, rejection rates, reviewer time and downstream incidents were unavailable. A public product feature cannot establish internal results.</p><p>Supporting evidence: <a href="#ref-video">Riley Brown: Gemini 4 Neon Changed His Company in a Week</a></p><p>Counterevidence / constraints: None qualified</p></div></details><details id="r83-swarm"><summary><span class="gm-claim-label">Source or factual assertion <span class="gm-claim-status">Corroborated</span></span><span class="gm-claim-proposition">Google publicly described a preview in which a single Antigravity request could distribute work across agents.</span></summary><div class="gm-claim-detail"><p>Claim ID: <code>r83-swarm</code>. As of 2026-12-10. Kind: vendor-feature. Mapped source location: Google’s Carbon announcement, /swarm preview. Interview context on collaboration at 24:55.</p><p>Supporting evidence type: primary-vendor-documentation. Counterevidence type: None qualified. These labels describe the mapped record, not an article-wide verification score.</p><p>Google’s Carbon announcement describes parallel, isolated workspaces and verification roles. This supplies a public example relevant to the agent-to-agent discussion.</p><p>Limits: The announcement covers a product capability. It provides no replication of either guest’s private engineering workflow.</p><p>Supporting evidence: <a href="#ref-swarm">Google: Gemini 4 Carbon is now available</a></p><p>Counterevidence / constraints: None qualified</p></div></details><details id="r83-proposal-quality"><summary><span class="gm-claim-label">Source or factual assertion <span class="gm-claim-status">Corroborated</span></span><span class="gm-claim-proposition">In a separate randomized product-development study, professionals using AI alone produced proposals comparable in rated quality to pairs working without AI.</span></summary><div class="gm-claim-detail"><p>Claim ID: <code>r83-proposal-quality</code>. As of 2026-12-10. Kind: external-study-result. Mapped source location: Organization Science, abstract and results on new product development. Comparison prompted by the interview’s collaboration discussion at 25:08.</p><p>Supporting evidence type: primary-research. Counterevidence type: None qualified. These labels describe the mapped record, not an article-wide verification score.</p><p>Dell’Acqua and colleagues compare conditions in a preregistered Procter &amp; Gamble workshop and report a continuing role for human selection.</p><p>Limits: The measured output was a product proposal for evaluation. Software delivery, staffing, ongoing operating cost and these guests’ teams were outside the study.</p><p>Supporting evidence: <a href="#ref-teams">Organization Science: The Cybernetic Teammate: A Field Experiment on Generative AI and Teamwork</a></p><p>Counterevidence / constraints: None qualified</p></div></details><details id="r83-developer-time"><summary><span class="gm-claim-label">Source or factual assertion <span class="gm-claim-status">Corroborated</span></span><span class="gm-claim-proposition">METR’s early-2025 randomized study found longer completion times when experienced developers could use AI on work in their own repositories.</span></summary><div class="gm-claim-detail"><p>Claim ID: <code>r83-developer-time</code>. As of 2026-12-10. Kind: external-study-result. Mapped source location: METR, July 2025 randomized trial on experienced developers. Comparison prompted by the interview’s collaboration discussion at 25:08.</p><p>Supporting evidence type: primary-research. Counterevidence type: None qualified. These labels describe the mapped record, not an article-wide verification score.</p><p>The researchers report a 19% increase in time in that study. This gives a measured counterexample to assuming that access to an assistant always saves time.</p><p>Limits: The study concerned earlier tools, a selected developer population and task completion. It supplies no direct estimate for Neon or Doshi’s company.</p><p>Supporting evidence: <a href="#ref-developer-time">METR: Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity</a></p><p>Counterevidence / constraints: None qualified</p></div></details><details id="r83-products"><summary><span class="gm-claim-label">Advice / interpretation <span class="gm-claim-status">Unverified</span></span><span class="gm-claim-proposition">The speakers expect some software interfaces to recede as agents use products in the background.</span></summary><div class="gm-claim-detail"><p>Claim ID: <code>r83-products</code>. As of 2026-12-10. Kind: speaker-inference. Mapped source location: 27:10 · beyond-code</p><p>Supporting evidence type: primary-creator-video. Counterevidence type: None qualified. These labels describe the mapped record, not an article-wide verification score.</p><p>A discussion of email triage illustrates choosing whom to contact while delegating some drafting.</p><p>Limits: Personal use supplies neither market adoption data nor evidence that underlying products or records disappear.</p><p>Supporting evidence: <a href="#ref-video">Riley Brown: Gemini 4 Neon Changed His Company in a Week</a></p><p>Counterevidence / constraints: None qualified</p></div></details><details id="r83-video-edit"><summary><span class="gm-claim-label">Source or factual assertion <span class="gm-claim-status">Unverified</span></span><span class="gm-claim-proposition">Brown says he gave Neon footage and suggested editing tools, then liked the resulting vlog cut.</span></summary><div class="gm-claim-detail"><p>Claim ID: <code>r83-video-edit</code>. As of 2026-12-10. Kind: creator-report. Mapped source location: 32:36 · beyond-code</p><p>Supporting evidence type: primary-creator-video. Counterevidence type: None qualified. These labels describe the mapped record, not an article-wide verification score.</p><p>The host describes an edit he tried before the interview and offers to share the result with a guest.</p><p>Limits: No finished cut, comparison edit, viewer evaluation or editor-cost reconciliation was examined. At 42:28 Brown offers to edit this episode with Gemini. The published edit remains unverified.</p><p>Supporting evidence: <a href="#ref-video">Riley Brown: Gemini 4 Neon Changed His Company in a Week</a></p><p>Counterevidence / constraints: None qualified</p></div></details><details id="r83-programming-tools"><summary><span class="gm-claim-label">Advice / interpretation <span class="gm-claim-status">Unverified</span></span><span class="gm-claim-proposition">Kilpatrick argues that stronger coding can help with media work when software can operate the underlying tools.</span></summary><div class="gm-claim-detail"><p>Claim ID: <code>r83-programming-tools</code>. As of 2026-12-10. Kind: speaker-inference. Mapped source location: 34:00 · beyond-code</p><p>Supporting evidence type: primary-creator-video. Counterevidence type: None qualified. These labels describe the mapped record, not an article-wide verification score.</p><p>This offers a mechanism for Brown’s tool-assisted editing example. It requires access to the editing operations and a usable instruction for the desired result.</p><p>Limits: No evaluation of editing quality, creative judgment or transfer across all domains accompanies the argument.</p><p>Supporting evidence: <a href="#ref-video">Riley Brown: Gemini 4 Neon Changed His Company in a Week</a></p><p>Counterevidence / constraints: None qualified</p></div></details><details id="r83-records"><summary><span class="gm-claim-label">Source or factual assertion <span class="gm-claim-status">Unverified</span></span><span class="gm-claim-proposition">Doshi describes a 90-day Slack retention rule and more durable homes for documents, tasks, code and reusable skills.</span></summary><div class="gm-claim-detail"><p>Claim ID: <code>r83-records</code>. As of 2026-12-10. Kind: participant-report. Mapped source location: 38:36 · shared-memory</p><p>Supporting evidence type: primary-creator-video. Counterevidence type: None qualified. These labels describe the mapped record, not an article-wide verification score.</p><p>He describes Google Drive for documents, Linear for tasks and GitHub for code. The retention example explains where teammates expect persistent decisions to live.</p><p>Limits: This is one team’s reported practice. Its retention policy and access controls were not audited, and suitability elsewhere depends on the records involved.</p><p>Supporting evidence: <a href="#ref-video">Riley Brown: Gemini 4 Neon Changed His Company in a Week</a></p><p>Counterevidence / constraints: None qualified</p></div></details><details id="r83-unfinished"><summary><span class="gm-claim-label">Source or factual assertion <span class="gm-claim-status">Unverified</span></span><span class="gm-claim-proposition">Doshi says a colleague’s agent picked up his unfinished changes without a direct handoff.</span></summary><div class="gm-claim-detail"><p>Claim ID: <code>r83-unfinished</code>. As of 2026-12-10. Kind: participant-report. Mapped source location: 39:58 · shared-memory</p><p>Supporting evidence type: primary-creator-video. Counterevidence type: None qualified. These labels describe the mapped record, not an article-wide verification score.</p><p>The anecdote illustrates machine-assisted discovery of work in progress, including its uncertain readiness.</p><p>Limits: No change history, tests, author sign-off or subsequent outcome was supplied for this example.</p><p>Supporting evidence: <a href="#ref-video">Riley Brown: Gemini 4 Neon Changed His Company in a Week</a></p><p>Counterevidence / constraints: None qualified</p></div></details><details id="r83-test"><summary><span class="gm-claim-label">Advice / interpretation <span class="gm-claim-status">Unverified</span></span><span class="gm-claim-proposition">GhostMesh proposes testing whether clear goals and reusable handoffs reduce the total cost of an accepted change.</span></summary><div class="gm-claim-detail"><p>Claim ID: <code>r83-test</code>. As of 2026-12-10. Kind: editorial-inference. Mapped source location: 41:44 · ghostmesh-verdict</p><p>Supporting evidence type: primary-creator-video. Counterevidence type: primary-research. These labels describe the mapped record, not an article-wide verification score.</p><p>GhostMesh would randomly assign comparable handoffs by fair coin flip under the same acceptance test and reviewer capacity. Compare median wait from ready for review to review start and cost per accepted change, counting labor at preset rates by role and compute charges for all attempts.</p><p>Limits: This is a proposed test. The interview and external sources do not supply its result. METR’s earlier task-time study challenges any assumption of a universal saving.</p><p>Supporting evidence: <a href="#ref-video">Riley Brown: Gemini 4 Neon Changed His Company in a Week</a></p><p>Counterevidence / constraints: <a href="#ref-developer-time">METR: Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity</a></p></div></details></div><h3>External references and independence</h3><article id="ref-video"><h4><a href="https://www.youtube.com/watch?v=VwKJVavqmqA">Gemini 4 Neon Changed His Company in a Week</a></h4><p>Riley Brown · Riley Brown · Published 2026-12-09; last update not specified.  Event / measurement: Not specified; do not substitute publication date. Checked 2026-12-11T00:10:27Z.</p><p>Location: Selected speech cues in the 42:49 interview. Type: primary-creator-video. First-person accounts by Doshi, Kilpatrick and Brown. Kilpatrick represents the model developer.</p></article><article id="ref-neon"><h4><a href="https://deepmind.google/models/model-cards/gemini-4-neon/">Gemini 4 Neon model card</a></h4><p>Google DeepMind · Google DeepMind · Published 2026-11; last update not specified.  Event / measurement: Not specified; do not substitute publication date. Checked 2026-12-11T00:10:27Z.</p><p>Location: Model Information, Distribution and the two SWE-sweep rows in Evaluation. Type: primary-vendor-documentation. First-party model description and developer-reported benchmark scores.</p></article><article id="ref-swarm"><h4><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/">Gemini 4 Carbon is now available</a></h4><p>Google · Google · Published 2026-11-10; last update not specified.  Event / measurement: Not specified; do not substitute publication date. Checked 2026-12-11T00:10:27Z.</p><p>Location: Launch description of the Antigravity /swarm preview. Type: primary-vendor-documentation. First-party product announcement. It describes the available feature and its intended use.</p></article><article id="ref-developer-time"><h4><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity</a></h4><p>Joel Becker, Nate Rush, Beth Barnes and David Rein · METR · Published 2025-07-10; last update not specified.  Event / measurement: Not specified; do not substitute publication date. Checked 2026-12-11T00:10:27Z.</p><p>Location: Randomized trial on developers working in familiar open-source repositories. Type: primary-research. Independent of the interview. Historical task-time result with early-2025 tools and a selected population.</p></article><article id="ref-teams"><h4><a href="https://pubsonline.informs.org/doi/10.1287/orsc.2025.20702">The Cybernetic Teammate: A Field Experiment on Generative AI and Teamwork</a></h4><p>Fabrizio Dell’Acqua and colleagues · Organization Science · Published 2026-06-12; last update not specified.  Event / measurement: Not specified; do not substitute publication date. Checked 2026-12-11T00:10:27Z.</p><p>Location: Abstract, experiment design and results on solution quality and selection. Type: primary-research. Original field experiment at Procter &amp; Gamble, conducted with the company. Separate from the interview and its software workloads.</p></article></div></section>
+</section>
+<section class="gm-related" id="related-thinking"><p class="gm-kicker">Continue the inquiry</p><h2>Related thinking</h2><p>Three Readers revisit Doshi’s earlier interview, follow work into the software review queue and compare Brown’s vlog edit with the GhostMesh film its owner rejected.</p><div class="gm-cards"><article><span class="gm-related-index">01</span><div class="gm-related-copy"><p class="gm-kicker">responds to</p><h3><a href="/when-code-gets-cheap-ambition-becomes-the-test/">When Code Gets Cheap, Ambition Becomes the Test</a></h3><p>Doshi’s earlier interview with Brown makes cheaper experiments a reason to try more ambitious work. Return to that argument to see exactly what the new kernel story adds to his earlier expectations.</p></div><span class="gm-related-arrow" aria-hidden="true">↗</span></article><article><span class="gm-related-index">02</span><div class="gm-related-copy"><p class="gm-kicker">companion</p><h3><a href="/when-code-gets-cheap-where-does-the-work-wait/">When code gets cheap, where does the work wait?</a></h3><p>Vijaye Raji’s account of parallel coding work follows delays into Git, testing and review. It supplies a practical place to look when an agent produces a patch before a colleague can accept it.</p></div><span class="gm-related-arrow" aria-hidden="true">↗</span></article><article><span class="gm-related-index">03</span><div class="gm-related-copy"><p class="gm-kicker">companion</p><h3><a href="/the-director-is-replaceable-the-scene-is-not/">The Director Is Replaceable. The Scene Is Not.</a></h3><p>Brown demonstrated an editable filmmaking workflow. GhostMesh later rendered its own 24-second identity film, and the GhostMesh owner rejected it on creative grounds. Brown liked his vlog cut. Both judgments came from someone watching the finished work.</p></div><span class="gm-related-arrow" aria-hidden="true">↗</span></article></div></section>
+<section id="shareplane-thinking" class="gm-work-routes"><h2>SharePlane Work comparison</h2><p class="gm-backmatter-note">Separately reviewed editorial connections, not independent validation of the video.</p><ul class="gm-work-grid"><li><span class="gm-work-kind">companion</span><a href="https://shareplane.malott.ai/artifacts/the-meter-is-not-the-measure/">The Meter Is Not the Measure</a><span>Its worked distinction between a priced token, a tested task and an accepted outcome gives Doshi’s fivefold claim a precise follow-up question. Which part of his team’s bill or review time actually changed?</span></li></ul></section><section id="reasonpack-provenance" class="gm-source-scope">
+  <h2>Method and limits</h2>
+  <p>We inspected the original English automatic captions and checked their SHA-256 against the source intake. The 2,661 display cues run from 00:00.259 to 42:38.518. Repeated words carried across successive caption displays were counted once when reading. The last 10.482 seconds of the 42:49 video fall beyond the caption track. The seeks locate passages approximately. Speaker turns and wording have no independent listening certification.</p>
+  <p>We checked YouTube’s public upload record, duration and 16 creator chapter starts, reconciled its embed title and channel, and read the four external primary publications linked in the register. The internal code, Google team records, financial data and finished video edit remain unavailable. The handoff board is an original conceptual drawing. The chart reproduces Google’s published numbers. The proposed team trial has yet to be run. <a href="/intelligence-changes-the-economics-of-coordination/receipt.json">Inspect the sanitized source receipt</a>.</p>
+</section>
+
+<div class="gm-sharebar" data-gm-share=""><span class="gm-share-label">Share this Reader</span>
+  <div class="gm-share-actions"><button type="button" class="gm-share-button" data-native-share="">Share</button>
+  <button type="button" class="gm-share-button" data-copy-link="">Copy link</button>
+  <a class="gm-share-email" data-email-link="" href="mailto:?subject=GhostMesh%20Reader%2083">Email</a>
+  <span class="gm-share-message" data-gm-share-message="" role="status" aria-live="polite"></span></div>
+</div>
+</main>
+<aside class="r69-rail rail"><nav aria-label="Reader chapter navigation">
+<a href="#opening">Opening</a>
+<a href="#assessment">Assessment</a>
+<a href="#reader-folio">Folio</a>
+<a href="#source">Interview and chapters</a>
+<a href="#the-kernel">The fivefold claim</a>
+<a href="#what-a-score-measures">What a score measures</a>
+<a href="#the-loop">Recurring bots</a>
+<a href="#across-a-desk">Two workplace experiments</a>
+<a href="#beyond-code">Editing and judgment</a>
+<a href="#shared-memory">The unfinished patch</a>
+<a href="#ghostmesh-verdict">Thinking</a>
+<a href="#sources-and-evidence">Sources and evidence</a>
+<a href="#related-thinking">Related thinking</a><a href="#shareplane-thinking">SharePlane Work</a>
+<a href="#reasonpack-provenance">Method and limits</a>
+</nav></aside>
+</div>
+<footer aria-label="GhostMesh destinations" class="gm-reader-footer gm-site-footer"><div class="gm-reader-footer-inner"><div><a class="gm-footer-brand" href="/"><img alt="" class="gm-logo-mark" height="34" src="/brand/ghostmesh-mark.svg" width="45"><strong>GHOST<em>MESH</em></strong></a><p class="gm-reader-footer-note">Read the source. Examine the evidence. Challenge the interpretation.<br>GhostMesh editorial · © 2026 GhostMesh / Tony Malott.</p></div><nav aria-label="Reader footer navigation" class="gm-footer-links"><a href="/">Readers home</a><a href="/readers/">All Readers</a><a href="/map/">Relationship map</a><a href="/knowledge/">Public knowledge</a><a href="/scout/">Scout</a><a href="/feed.xml">Subscribe via RSS</a><a href="https://ghostmesh.ai/">GhostMesh.ai ↗</a><a href="https://shareplane.malott.ai/">SharePlane ↗</a><a href="https://malott.ai/">Tony Malott ↗</a><a href="mailto:ghostmesh@malott.ai?subject=GhostMesh%20Reader%20feedback">Contact GhostMesh ✉</a></nav></div></footer>
+<script>
+  const play = document.getElementById("play");
+  const player = document.getElementById("player");
+  const poster = player.querySelector("img");
+  function hideMissingPoster() { poster.hidden = true; }
+  poster.addEventListener("error", hideMissingPoster);
+  if (poster.complete && !poster.naturalWidth) hideMissingPoster();
+  play.hidden = false;
+  play.addEventListener("click", () => {
+    if (player.querySelector("iframe")) return;
+    const frame = document.createElement("iframe");
+    frame.title = "Original Riley Brown interview with Suhail Doshi and Logan Kilpatrick";
+    frame.allow = "autoplay; encrypted-media; picture-in-picture";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.src = "https://www.youtube-nocookie.com/embed/VwKJVavqmqA?autoplay=1";
+    player.replaceChildren(frame);
+    frame.focus();
+  });
+</script>
+<script src="/assets/reader-share.js" defer></script>
+</body>
+</html>
