@@ -142,7 +142,14 @@
     }
   },
   "independentCorroboration": "none",
-  "ownerDecision": null,
+  "ownerDecision": {
+    "kind": "conversation",
+    "owner": "Tony Malott",
+    "approval": "Approved. Publish the Reader 84 editorial refinement at exact PR #265 head 6d8b0a559d7cb243260b8ae47dd432eb2c89de3e. Merge, deploy directly to Production, independently verify, and close issue #264.",
+    "approvalDate": "2026-12-10",
+    "articleSha256": "68f22a0ee4cf983e78393277b74c44f99c73f53f9be7d1ac72c2425450a746f4",
+    "evidenceRevision": "28dc3d4916520f276a196a697ad24daba89bbd9d3d3495bbf8ac0e2bbeb7a014"
+  },
   "decision": "accept",
   "gaps": [],
   "decisionRationale": "Prior independent acceptance carries forward after focused independent acceptance of the two added framing passages and navigation labels. Exact revised manuscript, unchanged evidence, artwork and relationship scope verified. Owner publication approval pending.",
