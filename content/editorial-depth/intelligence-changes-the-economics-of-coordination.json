@@ -208,7 +208,14 @@
     }
   },
   "independentCorroboration": "none",
-  "ownerDecision": null,
+  "ownerDecision": {
+    "kind": "conversation",
+    "owner": "Tony Malott",
+    "approval": "Owner instruction: “Excellent. Post it to production.” In response to Reader 83 immutable preview and reviewed PR #259 head 1e18e5ab86d762d2308655e990ce0d30422c8e48.",
+    "approvalDate": "2026-12-10",
+    "articleSha256": "4f3ec4600372b52c9c2a1c20de8ea644b4741a9ee5c660ce8e126debf6918e1e",
+    "evidenceRevision": "77dabd61c56d04ae93f7a10f0235bd2ea8d7d10c6e25020de39411d843d81477"
+  },
   "decision": "accept",
   "gaps": [],
   "decisionRationale": "Independent editorial acceptance carries forward after separately accepted two-identifier player correction. Exact article, source map and evidence bindings verified. Owner publication decision remains pending.",
