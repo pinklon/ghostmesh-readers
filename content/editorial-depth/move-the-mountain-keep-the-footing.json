@@ -142,7 +142,14 @@
     }
   },
   "independentCorroboration": "none",
-  "ownerDecision": null,
+  "ownerDecision": {
+    "kind": "conversation",
+    "owner": "Tony Malott",
+    "approval": "Approved. Publish GhostMesh Reader 84, Move the Mountain, Keep the Footing, at exact PR #263 head dd00ce95ad391ad824568e3e337ae6b22c8a37aa. Complete the protected merge, direct Production deployment, independent verification and issue #262 closeout.",
+    "approvalDate": "2026-12-10",
+    "articleSha256": "6b1d4c2e2f32c22f2bfb6dbd55f17d1eeb844edcd33993dc6702cc58b651a609",
+    "evidenceRevision": "28dc3d4916520f276a196a697ad24daba89bbd9d3d3495bbf8ac0e2bbeb7a014"
+  },
   "decision": "accept",
   "gaps": [],
   "decisionRationale": "The evidence supports the attributed claims and the proposed trial. No independent outcome is asserted.",
