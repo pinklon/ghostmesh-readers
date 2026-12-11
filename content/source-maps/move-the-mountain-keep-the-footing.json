@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:move-the-mountain-keep-the-footing",
+  "sourceId": "7DuqiSJj5kA",
+  "sourceAidSha256": "571a514e947326e2cfa4484a3a0d5617801986f9c1ec1eb0e4de27a07ba90065",
+  "points": [
+    {
+      "atSeconds": 64,
+      "sectionId": "unstack",
+      "claimIds": [
+        "r84-separation"
+      ],
+      "cueParaphrase": "Herk demonstrates asking an image model to separate parts of an existing picture.",
+      "privateAidCheck": "At roughly 01:04 Herk introduces an unstack request. The still at 01:10 shows separated elements against transparency."
+    },
+    {
+      "atSeconds": 104,
+      "sectionId": "directions",
+      "claimIds": [
+        "r84-roles"
+      ],
+      "cueParaphrase": "Herk assigns image operations to Nano Banana 3 and uses Claude Code with Scrollcraft to assemble sites.",
+      "privateAidCheck": "The workflow account begins near 01:43. Later, around 04:15 and 08:09, Herk describes taste, approval and the latitude he gave the skill."
+    },
+    {
+      "atSeconds": 154,
+      "sectionId": "footing",
+      "claimIds": [
+        "r84-contact"
+      ],
+      "cueParaphrase": "Herk describes foreground rocks and a figure passing in front of type as other planes move.",
+      "privateAidCheck": "The split into rocks, person and background is narrated around 02:34. The sampled overview at 02:30 and composition at 02:51 support the subject and layer account."
+    },
+    {
+      "atSeconds": 196,
+      "sectionId": "unstack",
+      "claimIds": [
+        "r84-resolution"
+      ],
+      "cueParaphrase": "Herk names the top output resolution while describing the model connection.",
+      "privateAidCheck": "Around 03:16 Herk mentions the upper resolution. The native versus upscaled distinction comes from Google, not the audio."
+    },
+    {
+      "atSeconds": 278,
+      "sectionId": "footing",
+      "claimIds": [
+        "r84-dress"
+      ],
+      "cueParaphrase": "Herk shows how a user can select a different background or dress treatment in the layered scene.",
+      "privateAidCheck": "From about 04:38 Herk names the subject, rocks and backdrop and describes switching the sky or dress independently."
+    },
+    {
+      "atSeconds": 345,
+      "sectionId": "product",
+      "claimIds": [
+        "r84-trophy"
+      ],
+      "cueParaphrase": "Herk says he supplied three phone photographs of a trophy from different angles.",
+      "privateAidCheck": "The trophy account spans a long ASR cue beginning at 05:44.940. The still at 06:05 shows the trophy presentation."
+    },
+    {
+      "atSeconds": 375,
+      "sectionId": "product",
+      "claimIds": [
+        "r84-headphones"
+      ],
+      "cueParaphrase": "Herk extends the product example to headphones and points to their surface detail.",
+      "privateAidCheck": "The headphone example occurs within the long cue starting at 06:14.920. The 06:35 still labels the headphones as generated and shows a detail page. No physical reference pair was available."
+    },
+    {
+      "atSeconds": 430,
+      "sectionId": "directions",
+      "claimIds": [
+        "r84-recipe"
+      ],
+      "cueParaphrase": "Herk describes a reusable skill that carries decisions about scroll, layering and the arrangement of type.",
+      "privateAidCheck": "The passage starting around 07:10 credits default movement to the skill. Herk then describes the site for which he developed it."
+    },
+    {
+      "atSeconds": 532,
+      "sectionId": "ghostmesh-verdict",
+      "claimIds": [
+        "r84-trial"
+      ],
+      "cueParaphrase": "Herk cautions viewers to apply their own judgment and keep enhanced product shots faithful.",
+      "privateAidCheck": "Around 08:52 Herk explicitly asks viewers to apply their taste and keep lighting, views and enhanced imagery representative of the actual product."
+    },
+    {
+      "atSeconds": 553,
+      "sectionId": "motion",
+      "claimIds": [
+        "r84-motion"
+      ],
+      "cueParaphrase": "Herk describes a small hover effect in a final product-page example.",
+      "privateAidCheck": "The cue near 09:13 introduces the final hover example. The fallback and reading test are GhostMesh’s application of W3C guidance."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "host": "https://youtube.shareplane.malott.ai",
-  "revision": "2026-12-11T00:10:27Z",
+  "revision": "2026-12-11T03:04:00Z",
   "categories": [
     "AI & Technology",
     "Society & Politics",
@@ -31025,6 +31025,392 @@
           "publicationBoundary": "Original editorial analysis, original artwork, public references, timestamp locators and this sanitized custody summary."
         },
         "editorialStatus": "INDEPENDENT_REVIEW_PENDING"
+      }
+    },
+    {
+      "id": "reader:move-the-mountain-keep-the-footing",
+      "slug": "move-the-mountain-keep-the-footing",
+      "title": "Move the Mountain, Keep the Footing",
+      "category": "AI & Technology",
+      "tags": [
+        "web design",
+        "editable layers",
+        "product photography",
+        "art direction",
+        "reduced motion"
+      ],
+      "entities": [],
+      "source": {
+        "platform": "YouTube",
+        "url": "https://www.youtube.com/watch?v=7DuqiSJj5kA",
+        "videoId": "7DuqiSJj5kA",
+        "title": "Nano Banana 3 Just Changed Claude Web Design Forever",
+        "creator": "Nate Herk | AI Automation",
+        "mediaAspect": "16:9",
+        "durationSeconds": 579,
+        "uploadDate": "2026-12-09",
+        "dateNote": "The retained watch metadata supplies the channel, upload date, duration and eight creator chapter boundaries.",
+        "captionType": "Private CPU Whisper large-v3 English transcription. Original caption retrieval returned HTTP 429.",
+        "creatorChapters": [
+          {
+            "atSeconds": 0,
+            "label": "Intro"
+          },
+          {
+            "atSeconds": 20,
+            "label": "What Nano Banana 3 Does"
+          },
+          {
+            "atSeconds": 101,
+            "label": "Claude Code + Scrollcraft"
+          },
+          {
+            "atSeconds": 142,
+            "label": "Layers and Depth"
+          },
+          {
+            "atSeconds": 190,
+            "label": "Connecting the API Key"
+          },
+          {
+            "atSeconds": 344,
+            "label": "Product Consistency"
+          },
+          {
+            "atSeconds": 423,
+            "label": "Building With Scrollcraft"
+          },
+          {
+            "atSeconds": 530,
+            "label": "What to Watch Out For"
+          }
+        ]
+      },
+      "published": "2026-12-10",
+      "updated": "2026-12-11T03:04:00Z",
+      "overview": "Nate Herk turns a mountain scene into independently moving planes and uses three phone photos to stage a trophy. Each demonstration raises a different question about what an edit must preserve.",
+      "whyItMatters": "A moving foreground can hide a headline. A plausible new product angle can change the lettering a customer relies on. Both can survive a quick visual review.",
+      "ghostMeshTakeaway": "Name the allowed edit, the assets that must stay fixed and the real reference a person will use to accept the result.",
+      "verdict": "Worth studying",
+      "architectureImpact": "experiment recommended",
+      "falsification": "Pair comparable edit briefs by difficulty and randomly assign the two tasks in each pair to opposite workflows. Hold references, acceptance rules, test device and attempt budget fixed. For each arm divide all generation charges and priced active labor, including failures and rework, by accepted assets. Report zero acceptances as spend with no unit estimate. Retain the layered workflow only if unit cost falls, acceptance rate holds or improves and all required fidelity, contact, reading and performance checks pass.",
+      "evidenceState": "unverified",
+      "freshness": "The December demonstration and Google’s launch materials describe editing capabilities. The September skill snapshot supplies design context. Product accuracy and production economics have no independent measurement here.",
+      "lastEvidenceChecked": "2026-12-11T03:04:00Z",
+      "claims": [
+        {
+          "id": "r84-separation",
+          "proposition": "Herk demonstrates asking an image model to separate parts of an existing picture.",
+          "kind": "creator-report",
+          "status": "unverified",
+          "asOf": "2026-12-10",
+          "assessment": "A sampled AI Studio view shows isolated assets. Google describes transparency and filling the areas exposed when an object moves.",
+          "limits": "Generated fill supplies a plausible background. The concealed scene has no photographic witness in the original view.",
+          "sourceLocation": "01:04 · unstack",
+          "references": [
+            "video",
+            "model"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r84-roles",
+          "proposition": "Herk assigns image operations to Nano Banana 3 and uses Claude Code with Scrollcraft to assemble sites.",
+          "kind": "creator-report",
+          "status": "unverified",
+          "asOf": "2026-12-10",
+          "assessment": "He attributes the recurring scroll and typography choices to the skill and describes approving the direction.",
+          "limits": "This account identifies roles. It supplies no execution trace for the demonstrated builds.",
+          "sourceLocation": "01:44 · directions",
+          "references": [
+            "video"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r84-contact",
+          "proposition": "Herk describes foreground rocks and a figure passing in front of type as other planes move.",
+          "kind": "creator-report",
+          "status": "unverified",
+          "asOf": "2026-12-10",
+          "assessment": "The September depth notes distinguish differential travel, occlusion and a common pivot for two touching surfaces.",
+          "limits": "The notes describe a design practice. The sampled December frames cannot establish scroll rates, alignment through travel or the December implementation.",
+          "sourceLocation": "02:34 · footing",
+          "references": [
+            "video",
+            "skill"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r84-resolution",
+          "proposition": "Google lists native 1K and 2K generation, with 4K and 8K available through upscaling.",
+          "kind": "vendor-capability",
+          "status": "corroborated",
+          "asOf": "2026-12-10",
+          "assessment": "The two launch documents qualify the resolution shorthand in Herk’s narration. Google Cloud also describes layered SVGs with editable text via the API.",
+          "limits": "Both documents represent the same vendor. Output size alone measures neither recovered detail nor product fidelity.",
+          "sourceLocation": "03:16 · unstack (video context; specification from Google)",
+          "references": [
+            "model",
+            "cloud"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r84-dress",
+          "proposition": "Herk shows how a user can select a different background or dress treatment in the layered scene.",
+          "kind": "creator-report",
+          "status": "unverified",
+          "asOf": "2026-12-10",
+          "assessment": "The demonstration makes individual elements addressable through a control.",
+          "limits": "No files or pixel comparisons establish that every unselected layer remained byte-identical.",
+          "sourceLocation": "04:38 · footing",
+          "references": [
+            "video"
+          ],
+          "counterevidence": [
+            "skill"
+          ]
+        },
+        {
+          "id": "r84-trophy",
+          "proposition": "Herk says he supplied three phone photographs of a trophy from different angles.",
+          "kind": "creator-report",
+          "status": "unverified",
+          "asOf": "2026-12-10",
+          "assessment": "A sampled trophy page shows the object against large lettering. He judges the resulting product presentation consistent.",
+          "limits": "The original trophy, reference files and generated views were unavailable for a dimensional or inscription check.",
+          "sourceLocation": "05:45 · product",
+          "references": [
+            "video"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r84-headphones",
+          "proposition": "Herk extends the product example to headphones and points to their surface detail.",
+          "kind": "creator-report",
+          "status": "unverified",
+          "asOf": "2026-12-10",
+          "assessment": "The sampled detail view labels the headphones as generated and shows lettering on an earcup. Google separately advertises product consistency across edits.",
+          "limits": "A legible close-up does not establish an accurate mark, an available colorway or a faithful unseen side.",
+          "sourceLocation": "06:15 · product",
+          "references": [
+            "video",
+            "cloud"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r84-recipe",
+          "proposition": "Herk describes a reusable skill that carries decisions about scroll, layering and the arrangement of type.",
+          "kind": "creator-report",
+          "status": "unverified",
+          "asOf": "2026-12-10",
+          "assessment": "The pinned public skill covers depth, separate mobile composition and visual verification. Its optional generation adapter differs from the Google route described in the video.",
+          "limits": "The commit is dated September 30. No identity between that snapshot and the December skill was established.",
+          "sourceLocation": "07:10 · directions",
+          "references": [
+            "video",
+            "skill"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r84-motion",
+          "proposition": "A reader should be able to reach the same product information with decorative movement disabled.",
+          "kind": "editorial-inference",
+          "status": "unverified",
+          "asOf": "2026-12-10",
+          "assessment": "W3C explains that interaction-triggered nonessential motion can be disabled under criterion 2.3.3, Level AAA.",
+          "limits": "This is independent design context and a proposed reading test. No accessibility conformance finding is made about Herk’s sites.",
+          "sourceLocation": "09:13 · motion",
+          "references": [
+            "video",
+            "motion"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r84-trial",
+          "proposition": "GhostMesh proposes comparing the cost and fidelity of an accepted revision in two editing workflows.",
+          "kind": "editorial-inference",
+          "status": "unverified",
+          "asOf": "2026-12-10",
+          "assessment": "Herk’s closing warning asks viewers to keep enhanced images truthful to the product. Matched briefs could test whether layers reduce revision work while preserving that constraint.",
+          "limits": "There are no trial results, conversion estimates or observed cost savings.",
+          "sourceLocation": "08:52 · ghostmesh-verdict",
+          "references": [
+            "video"
+          ],
+          "counterevidence": []
+        }
+      ],
+      "references": [
+        {
+          "id": "video",
+          "title": "Nano Banana 3 Just Changed Claude Web Design Forever",
+          "author": "Nate Herk",
+          "publisher": "Nate Herk | AI Automation",
+          "url": "https://www.youtube.com/watch?v=7DuqiSJj5kA",
+          "publicationDate": "2026-12-09",
+          "datePrecision": "day",
+          "eventDate": null,
+          "location": "Eight creator chapters, with separate Reader-selected speech cues and bounded still samples.",
+          "sourceType": "primary-creator-video",
+          "independence": "Creator demonstrations, preferences and promotion. No independent product or workflow evaluation.",
+          "evidenceFamily": "herk",
+          "checkedAt": "2026-12-11T03:04:00Z"
+        },
+        {
+          "id": "model",
+          "title": "Nano Banana 3 brings precise creative control to your images",
+          "author": "Google",
+          "publisher": "Google",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "publicationDate": "2026-12-08",
+          "datePrecision": "day",
+          "eventDate": null,
+          "location": "What’s new and What’s improved, including layer fill and output resolution.",
+          "sourceType": "primary-vendor-documentation",
+          "independence": "The model maker describes supported operations and its own quality claims.",
+          "evidenceFamily": "google",
+          "checkedAt": "2026-12-11T03:04:00Z",
+          "lastUpdated": "2026-12-09"
+        },
+        {
+          "id": "cloud",
+          "title": "Introducing Nano Banana 3: Precision and control over every image, at enterprise scale",
+          "author": "Stanley Tack and Wendi Ding",
+          "publisher": "Google Cloud",
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3",
+          "publicationDate": "2026-12-08",
+          "datePrecision": "day",
+          "eventDate": null,
+          "location": "What’s new and What’s improved, including SVG output via the API and subject consistency.",
+          "sourceType": "primary-vendor-documentation",
+          "independence": "Same vendor evidence family as the launch post.",
+          "evidenceFamily": "google",
+          "checkedAt": "2026-12-11T03:04:00Z"
+        },
+        {
+          "id": "skill",
+          "title": "Scroll Craft, September repository snapshot",
+          "author": "Nate Herk",
+          "publisher": "GitHub",
+          "url": "https://github.com/nateherkai/scroll-craft/tree/75d81f74e83692add18cd7a8a8e078b8a887a579",
+          "publicationDate": "2026-09-30",
+          "datePrecision": "day",
+          "eventDate": null,
+          "location": "Pinned README, SKILL.md, hero-depth.md, verify.md and optional generation adapter.",
+          "sourceType": "primary-repository",
+          "independence": "A creator-owned design reference predating the video and model launch. The running December version is unknown.",
+          "evidenceFamily": "herk",
+          "checkedAt": "2026-12-11T03:04:00Z",
+          "dateNote": "Commit date. Original distribution date unknown."
+        },
+        {
+          "id": "motion",
+          "title": "Understanding SC 2.3.3: Animation from Interactions (Level AAA)",
+          "author": "Accessibility Guidelines Working Group",
+          "publisher": "W3C WAI",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions",
+          "publicationDate": "unknown",
+          "datePrecision": "unknown",
+          "eventDate": null,
+          "location": "WCAG 2.2 Understanding document, Intent and Techniques.",
+          "sourceType": "independent-standard-guidance",
+          "independence": "Independent accessibility guidance. It does not assess the showcased sites.",
+          "evidenceFamily": "w3c",
+          "checkedAt": "2026-12-11T03:04:00Z",
+          "dateNote": "Original page publication date unknown.",
+          "lastUpdated": "2025-09-16"
+        }
+      ],
+      "relationships": [
+        {
+          "target": "reader:the-director-is-replaceable-the-scene-is-not",
+          "type": "extends",
+          "reason": "Reader 80 follows a film back to the editable scene and records an owner rejecting a technically completed render. Here the editable unit becomes smaller. A designer can keep the approved subject while sending a single background back for revision.",
+          "provenance": [
+            "/move-the-mountain-keep-the-footing/",
+            "/the-director-is-replaceable-the-scene-is-not/"
+          ],
+          "basis": "curated-editorial-comparison",
+          "direction": "outgoing"
+        },
+        {
+          "target": "reader:when-every-ai-website-looks-good",
+          "type": "companion",
+          "reason": "Reader 50 asks what a visitor can understand or do on a polished AI-built site. Apply its test of purposeful motion to the headline that slips behind Herk’s ridge. Can a visitor still read the message and find the next action?",
+          "provenance": [
+            "/move-the-mountain-keep-the-footing/",
+            "/when-every-ai-website-looks-good/"
+          ],
+          "basis": "curated-editorial-comparison",
+          "direction": "outgoing"
+        }
+      ],
+      "sharePlaneRelationships": [
+        {
+          "title": "The Meter Is Not the Measure",
+          "url": "https://shareplane.malott.ai/artifacts/the-meter-is-not-the-measure/",
+          "type": "companion",
+          "reason": "Use its distinction between a provider’s billing unit and an accepted task when comparing image workflows. A rejected generation incurs a charge, and the person correcting an inscription spends time on the same asset.",
+          "basis": "curated-editorial-comparison"
+        }
+      ],
+      "review": {
+        "status": "accepted-for-owner-review",
+        "summary": "Independent editorial, source and privacy review accepted the exact manuscript and evidence for owner consideration. Publication approval remains pending."
+      },
+      "revisionHistory": [],
+      "editorialOrder": 83,
+      "variant": "editorial",
+      "accent": "teal",
+      "archiveCall": {
+        "label": "Inspect the edit",
+        "text": "Follow a moving ridge, a trophy inscription and the person who can decide whether the picture still represents the product."
+      },
+      "legacyReceipt": {
+        "schema": "ghostmesh-reader-receipt-v2",
+        "source": {
+          "url": "https://www.youtube.com/watch?v=7DuqiSJj5kA",
+          "videoId": "7DuqiSJj5kA"
+        },
+        "custody": {
+          "status": "private-asr-digest-verified",
+          "note": "Private source identity and complete retained ASR checked against the intake digest."
+        },
+        "sourceInspection": {
+          "method": "The retained English CPU Whisper large-v3 VTT matched its intake SHA-256. All 97 cues were read from 00:00.000 through 09:38.620 of the 09:39 source. The eight chapter starts come from the creator metadata. Thirteen checksum-verified stills were sampled outside the key-setup segment.",
+          "transcriptSha256": "571a514e947326e2cfa4484a3a0d5617801986f9c1ec1eb0e4de27a07ba90065",
+          "chapterMethod": "Eight creator chapter boundaries from source metadata. Reader analysis links separately select approximate speech cues.",
+          "caveat": "The caption request returned HTTP 429 and was not retried. Audio extraction reported one Opus packet-header warning. Machine wording and cue boundaries are approximate. Sampled stills do not show continuous motion. No independent listening certification, original product inspection or production measurements.",
+          "publicationBoundary": "Original prose, conceptual artwork, public references, source locations and sanitized custody facts."
+        },
+        "editorialStatus": "INDEPENDENT_REVIEW_PENDING"
+      },
+      "relationshipDisposition": "One Reader follows the editable scene into creative review. A second asks whether a polished website helps the visitor complete a task.",
+      "relationshipReview": {
+        "reviewedAt": "2026-12-10",
+        "reviewedCatalogSize": 83,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:the-director-is-replaceable-the-scene-is-not",
+          "reader:when-every-ai-website-looks-good"
+        ],
+        "rationale": "Screened all 83 earlier Readers. Reader 80 recurs once in the recent six and supplies the unusual combination of an editable scene and actual creative rejection. Reader 50 supplies a visitor task for evaluating motion. The Taste Is in the Loop also concerns design iteration but adds less on retained assets or visitor comprehension. Both selected canonical pages matched the accepted main projection and their served receipts matched main byte for byte."
+      },
+      "sharePlaneReview": {
+        "reviewedAt": "2026-12-10",
+        "decision": "linked",
+        "rationale": "Screened 122 public Works against the publisher catalog SHA-256 2959496641cc7b7542b1b56daa3aa28b33d28c233172bba43b5ff6cdf3d50b79. Taste Is Infrastructure was the closest design comparison, but the live file includes a style insertion beyond canonical metadata compared with the owner-locked edition. The six Bichon website concepts also differ from their earlier approved HTML in the shell. The Meter Is Not the Measure recurs twice in the previous six Readers. Its distinction between a paid attempt and an accepted unit gives this product-image trial a concrete denominator. Served bytes match the finalized Work 119 HTML at 2233e06ab14b93781a76d6498f448532c6c2e637, SHA-256 5fcb0838fbe68ce898f742a99b76504a51f3b70110f6e227b3159614b136da36."
+      },
+      "editorialDepth": {
+        "schemaVersion": 1,
+        "receiptPath": "content/editorial-depth/move-the-mountain-keep-the-footing.json"
       }
     }
   ],
