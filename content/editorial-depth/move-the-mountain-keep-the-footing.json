@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:move-the-mountain-keep-the-footing",
+  "sourceId": "7DuqiSJj5kA",
+  "sourceAidSha256": "571a514e947326e2cfa4484a3a0d5617801986f9c1ec1eb0e4de27a07ba90065",
+  "sourceDigest": "131cca6e9d7ee69ce9038ebb0ea6cb765087c43494bcd085246ec5f664fb138c",
+  "sourceMapEvidenceSha256": "02b8b7e3bc7ea5e968f56acf7037c5ba2d7aec992891ea696e32471b2afeadcf",
+  "reviewEvidenceSha256": "90f7fa1a72a7018e331c099c423138d74f72c26eb4f76f557624f78330bfb737",
+  "articleSha256": "6b1d4c2e2f32c22f2bfb6dbd55f17d1eeb844edcd33993dc6702cc58b651a609",
+  "evidenceRevision": "28dc3d4916520f276a196a697ad24daba89bbd9d3d3495bbf8ac0e2bbeb7a014",
+  "candidateAuthor": "pinklon",
+  "complexity": {
+    "tier": "extended",
+    "factors": [
+      "ten mapped claims",
+      "multiple evidence roles"
+    ],
+    "rationale": "The edit, the displayed product and the provider specification require different evidence."
+  },
+  "sourceMap": [
+    {
+      "atSeconds": 64,
+      "sectionId": "unstack",
+      "claimIds": [
+        "r84-separation"
+      ],
+      "rationale": "At roughly 01:04 Herk introduces an unstack request. The still at 01:10 shows separated elements against transparency."
+    },
+    {
+      "atSeconds": 104,
+      "sectionId": "directions",
+      "claimIds": [
+        "r84-roles"
+      ],
+      "rationale": "The workflow account begins near 01:43. Later, around 04:15 and 08:09, Herk describes taste, approval and the latitude he gave the skill."
+    },
+    {
+      "atSeconds": 154,
+      "sectionId": "footing",
+      "claimIds": [
+        "r84-contact"
+      ],
+      "rationale": "The split into rocks, person and background is narrated around 02:34. The sampled overview at 02:30 and composition at 02:51 support the subject and layer account."
+    },
+    {
+      "atSeconds": 196,
+      "sectionId": "unstack",
+      "claimIds": [
+        "r84-resolution"
+      ],
+      "rationale": "Around 03:16 Herk mentions the upper resolution. The native versus upscaled distinction comes from Google, not the audio."
+    },
+    {
+      "atSeconds": 278,
+      "sectionId": "footing",
+      "claimIds": [
+        "r84-dress"
+      ],
+      "rationale": "From about 04:38 Herk names the subject, rocks and backdrop and describes switching the sky or dress independently."
+    },
+    {
+      "atSeconds": 345,
+      "sectionId": "product",
+      "claimIds": [
+        "r84-trophy"
+      ],
+      "rationale": "The trophy account spans a long ASR cue beginning at 05:44.940. The still at 06:05 shows the trophy presentation."
+    },
+    {
+      "atSeconds": 375,
+      "sectionId": "product",
+      "claimIds": [
+        "r84-headphones"
+      ],
+      "rationale": "The headphone example occurs within the long cue starting at 06:14.920. The 06:35 still labels the headphones as generated and shows a detail page. No physical reference pair was available."
+    },
+    {
+      "atSeconds": 430,
+      "sectionId": "directions",
+      "claimIds": [
+        "r84-recipe"
+      ],
+      "rationale": "The passage starting around 07:10 credits default movement to the skill. Herk then describes the site for which he developed it."
+    },
+    {
+      "atSeconds": 532,
+      "sectionId": "ghostmesh-verdict",
+      "claimIds": [
+        "r84-trial"
+      ],
+      "rationale": "Around 08:52 Herk explicitly asks viewers to apply their taste and keep lighting, views and enhanced imagery representative of the actual product."
+    },
+    {
+      "atSeconds": 553,
+      "sectionId": "motion",
+      "claimIds": [
+        "r84-motion"
+      ],
+      "rationale": "The cue near 09:13 introduces the final hover example. The fallback and reading test are GhostMesh’s application of W3C guidance."
+    }
+  ],
+  "assessment": {
+    "sourceCoverage": {
+      "disposition": "covered",
+      "rationale": "All ten unique claims map to timed passages. The long product cues are approximate."
+    },
+    "supportingArgument": {
+      "disposition": "covered",
+      "rationale": "The sky swap supports a bounded edit. A clean cutout can still lose contact with the ground."
+    },
+    "evidenceRoles": {
+      "disposition": "covered",
+      "rationale": "Google documents its specification. Herk supplies demonstrations and design notes. W3C supplies motion guidance."
+    },
+    "counterargument": {
+      "disposition": "covered",
+      "rationale": "A flat hero can be cheaper when the job requires one approved crop and no later edits."
+    },
+    "tradeoffs": {
+      "disposition": "covered",
+      "rationale": "Separation buys selective edits at the cost of edge repair, alignment and extra review."
+    },
+    "falsifiability": {
+      "disposition": "covered",
+      "rationale": "Matched assignments, fixed caps and independent acceptance criteria permit the layered workflow to lose."
+    },
+    "originalSynthesis": {
+      "disposition": "covered",
+      "rationale": "The lighthouse contact point connects layer geometry with the question of who approves an edit."
+    },
+    "performance": {
+      "disposition": "covered",
+      "rationale": "The proposed test fixes device and network profiles, transfer limits and a motion-off reading check."
+    },
+    "economics": {
+      "disposition": "covered",
+      "rationale": "Each arm charges setup, labor and retries against accepted assets and handles zero acceptances."
+    },
+    "threatGovernance": {
+      "disposition": "covered",
+      "rationale": "Product sign-off remains human. The public candidate keeps private source media outside the release."
+    }
+  },
+  "independentCorroboration": "none",
+  "ownerDecision": {
+    "kind": "conversation",
+    "owner": "Tony Malott",
+    "approval": "Approved. Publish GhostMesh Reader 84, Move the Mountain, Keep the Footing, at exact PR #263 head dd00ce95ad391ad824568e3e337ae6b22c8a37aa. Complete the protected merge, direct Production deployment, independent verification and issue #262 closeout.",
+    "approvalDate": "2026-12-10",
+    "articleSha256": "6b1d4c2e2f32c22f2bfb6dbd55f17d1eeb844edcd33993dc6702cc58b651a609",
+    "evidenceRevision": "28dc3d4916520f276a196a697ad24daba89bbd9d3d3495bbf8ac0e2bbeb7a014"
+  },
+  "decision": "accept",
+  "gaps": [],
+  "decisionRationale": "The evidence supports the attributed claims and the proposed trial. No independent outcome is asserted.",
+  "assessedAt": "2026-12-11T03:31:20Z"
+}

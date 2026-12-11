@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "reader": "reader:move-the-mountain-keep-the-footing",
+  "status": "editorial-candidate",
+  "purpose": "Original exploded lighthouse seascape and separately drawn explanatory plate.",
+  "designSource": {
+    "path": "content/reader-artwork/reader84-cover-original.svg",
+    "sha256": "86a4bf0c9ad213c129e47ce9300498ee5905a9bed528436c3425a4493f5cae80"
+  },
+  "masters": {
+    "hero": {
+      "sha256": "5b73013257600b337b669a6d74e6d95ecc44d8c916b358820df6f6b2f5ea8803",
+      "dimensions": [
+        1800,
+        945
+      ]
+    }
+  },
+  "published": {
+    "illustration": {
+      "url": "/reader84/depth-study.svg",
+      "sha256": "2d59bb28921846b771705e35d1b2e6f737ad3373b3aef4fdbbdd2daef1c74713",
+      "dimensions": [
+        480,
+        350
+      ]
+    },
+    "og": {
+      "url": "/reader84/og.png",
+      "sha256": "0935f08ce5fcb3a259a9c87369f8068c92097fc6cd5584c7e115032b2122522d",
+      "dimensions": [
+        1200,
+        630
+      ]
+    }
+  },
+  "limits": "Conceptual drawings of an invented scene. Offsets separate the plates for inspection and encode no measured motion."
+}

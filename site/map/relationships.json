@@ -3,11 +3,11 @@
   "scope": "Local public editorial reading routes; no independent corroboration or cross-site graph admission.",
   "authority": "catalog-curated-editorial",
   "visibility": "public",
-  "readerCount": 83,
-  "assessmentCount": 83,
-  "relationshipCount": 195,
-  "sharePlaneRelationshipCount": 63,
-  "sharePlaneReviewCount": 43,
+  "readerCount": 84,
+  "assessmentCount": 84,
+  "relationshipCount": 197,
+  "sharePlaneRelationshipCount": 64,
+  "sharePlaneReviewCount": 44,
   "sharePlaneEdges": [
     {
       "from": "reader:when-code-gets-cheap-where-does-the-work-wait",
@@ -509,6 +509,14 @@
       "url": "https://shareplane.malott.ai/artifacts/the-meter-is-not-the-measure/",
       "type": "companion",
       "reason": "Its worked distinction between a priced token, a tested task and an accepted outcome gives Doshi’s fivefold claim a precise follow-up question. Which part of his team’s bill or review time actually changed?",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:move-the-mountain-keep-the-footing",
+      "title": "The Meter Is Not the Measure",
+      "url": "https://shareplane.malott.ai/artifacts/the-meter-is-not-the-measure/",
+      "type": "companion",
+      "reason": "Use its distinction between a provider’s billing unit and an accepted task when comparing image workflows. A rejected generation incurs a charge, and the person correcting an inscription spends time on the same asset.",
       "basis": "curated-editorial-comparison"
     }
   ],
@@ -1864,6 +1872,22 @@
           "reader:the-director-is-replaceable-the-scene-is-not"
         ],
         "rationale": "Screened the 82 preceding Reader records. These three cover the returning guest’s earlier claim, an engineering handoff under load and an actual creative rejection. Each canonical page matched the local canonical projection and each served receipt matched the accepted record. None appeared in the preceding six Readers’ outgoing links. Beyond Vibe Coding also covers review but adds less about queueing than Raji’s account."
+      }
+    },
+    {
+      "id": "reader:move-the-mountain-keep-the-footing",
+      "slug": "move-the-mountain-keep-the-footing",
+      "title": "Move the Mountain, Keep the Footing",
+      "url": "https://youtube.shareplane.malott.ai/move-the-mountain-keep-the-footing/",
+      "review": {
+        "reviewedAt": "2026-12-10",
+        "reviewedCatalogSize": 83,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:the-director-is-replaceable-the-scene-is-not",
+          "reader:when-every-ai-website-looks-good"
+        ],
+        "rationale": "Screened all 83 earlier Readers. Reader 80 recurs once in the recent six and supplies the unusual combination of an editable scene and actual creative rejection. Reader 50 supplies a visitor task for evaluating motion. The Taste Is in the Loop also concerns design iteration but adds less on retained assets or visitor comprehension. Both selected canonical pages matched the accepted main projection and their served receipts matched main byte for byte."
       }
     }
   ],
@@ -4200,6 +4224,30 @@
       "provenance": [
         "/intelligence-changes-the-economics-of-coordination/",
         "/the-director-is-replaceable-the-scene-is-not/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:move-the-mountain-keep-the-footing",
+      "to": "reader:the-director-is-replaceable-the-scene-is-not",
+      "type": "extends",
+      "reason": "Reader 80 follows a film back to the editable scene and records an owner rejecting a technically completed render. Here the editable unit becomes smaller. A designer can keep the approved subject while sending a single background back for revision.",
+      "provenance": [
+        "/move-the-mountain-keep-the-footing/",
+        "/the-director-is-replaceable-the-scene-is-not/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:move-the-mountain-keep-the-footing",
+      "to": "reader:when-every-ai-website-looks-good",
+      "type": "companion",
+      "reason": "Reader 50 asks what a visitor can understand or do on a polished AI-built site. Apply its test of purposeful motion to the headline that slips behind Herk’s ridge. Can a visitor still read the message and find the next action?",
+      "provenance": [
+        "/move-the-mountain-keep-the-footing/",
+        "/when-every-ai-website-looks-good/"
       ],
       "basis": "curated-editorial-comparison",
       "direction": "outgoing"

@@ -1117,6 +1117,18 @@
         "path": "site/intelligence-changes-the-economics-of-coordination/index.html",
         "sha256": "db883bd8ae042d3ff39dcb556eece513d8d61ddee34cd96574a0ed621719cfaa"
       }
+    },
+    {
+      "id": "urn:ghostmesh-readers:reader:move-the-mountain-keep-the-footing",
+      "type": "Reader",
+      "visibility": "public",
+      "epistemicStatus": "source-editorial",
+      "label": "Move the Mountain, Keep the Footing",
+      "url": "https://youtube.shareplane.malott.ai/move-the-mountain-keep-the-footing/",
+      "source": {
+        "path": "site/move-the-mountain-keep-the-footing/index.html",
+        "sha256": "5c1460fdf0f6514a0b7c7ae5f5918955c5112db44aff974fc4054d787f3e0d25"
+      }
     }
   ],
   "relationships": [

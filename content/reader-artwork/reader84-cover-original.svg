@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Move the Mountain, Keep the Footing</title>
+  <desc id="desc">An exploded paper seascape pairs a lighthouse with its headland. The ridge and the sky occupy separate translucent plates.</desc>
+  <defs>
+    <linearGradient id="sea" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#153443"/><stop offset="1" stop-color="#315966"/></linearGradient>
+    <linearGradient id="sky" x2=".2" y2="1"><stop stop-color="#f3c48b"/><stop offset="1" stop-color="#f9e8ba"/></linearGradient>
+    <pattern id="rule" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32H32V0" fill="none" stroke="#c8e5dc" stroke-opacity=".13"/></pattern>
+    <path id="plate" d="M0 0 329 -47 450 22 119 80Z"/>
+  </defs>
+  <rect width="1200" height="630" fill="#102d38"/>
+  <path d="M578 0h622v630H578z" fill="url(#sea)"/>
+  <path d="M578 0h622v630H578z" fill="url(#rule)"/>
+  <g font-family="Helvetica,Arial,sans-serif" fill="#f7ebd0">
+    <text x="62" y="83" font-size="24" letter-spacing="3">GHOSTMESH READERS</text>
+    <path d="M62 111H502" stroke="#6f9c9e" stroke-width="2"/>
+    <text x="58" y="240" font-family="Georgia,serif" font-size="77"><tspan x="58">Move the</tspan><tspan x="58" dy="84">Mountain,</tspan><tspan x="58" dy="84">Keep the</tspan><tspan x="58" dy="84" fill="#ffd094">Footing</tspan></text>
+    <text x="62" y="561" font-size="22" letter-spacing="2">READER 84</text>
+  </g>
+  <g transform="translate(640 155)">
+    <g fill="none" stroke="#c3dcd3" stroke-width="1.5" stroke-dasharray="4 8"><path d="M0 0v252m329-299v252m121-183v252M119 80v252"/></g>
+    <use href="#plate" fill="url(#sky)" stroke="#fff2d2" stroke-width="2"/>
+    <ellipse cx="275" cy="8" rx="35" ry="14" fill="#d57d4d"/>
+    <g transform="translate(0 120)"><use href="#plate" fill="#86b0b4" fill-opacity=".33" stroke="#a8d4ce" stroke-width="2"/>
+      <path d="m22 12 84-38 48 11 63-57 48 32 49-18 88 43-284 73z" fill="#648e9b"/><path d="m154-15 63-57-16 44 36-9-16 28-103 67z" fill="#8ab6bc"/></g>
+    <g transform="translate(0 245)"><use href="#plate" fill="#447b80" stroke="#abdbcd" stroke-width="2"/>
+      <path d="m3 3 112-23 54-24 94 6 55 29 89 23-288 50z" fill="#c68459"/>
+      <path d="m3 3 112-23 54-24 94 6-75 21-81 36-32 9z" fill="#f4ca8f"/>
+      <path d="m119 80 288-66-16 17-264 63z" fill="#975e45"/>
+      <g transform="translate(191 -36)">
+        <ellipse rx="33" ry="9" fill="#915f46"/>
+        <path d="m-20 0 8-102h23L22 0q-20 8-42 0" fill="#f8e5c4"/>
+        <path d="m-15-54 2-25h27l2 25z" fill="#c56944"/>
+        <path d="M-16-102v-25h31v25z" fill="#edbc78" stroke="#213c42" stroke-width="4"/>
+        <path d="m-24-127 23-19 24 19zM-21-103h41v7h-41z" fill="#233f45"/>
+      </g>
+    </g>
+  </g>
+  <path d="M633 550h495" stroke="#9ebfba"/>
+  <text x="633" y="584" fill="#f7ebd0" font-family="Helvetica,Arial,sans-serif" font-size="19" letter-spacing="2">STUDY IN THREE PLANES</text>
+</svg>
