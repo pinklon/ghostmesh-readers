@@ -5,8 +5,8 @@
   "sourceAidSha256": "571a514e947326e2cfa4484a3a0d5617801986f9c1ec1eb0e4de27a07ba90065",
   "sourceDigest": "131cca6e9d7ee69ce9038ebb0ea6cb765087c43494bcd085246ec5f664fb138c",
   "sourceMapEvidenceSha256": "02b8b7e3bc7ea5e968f56acf7037c5ba2d7aec992891ea696e32471b2afeadcf",
-  "reviewEvidenceSha256": "90f7fa1a72a7018e331c099c423138d74f72c26eb4f76f557624f78330bfb737",
-  "articleSha256": "6b1d4c2e2f32c22f2bfb6dbd55f17d1eeb844edcd33993dc6702cc58b651a609",
+  "reviewEvidenceSha256": "f74f4cc1d0de963ae75e9fa06dee478ebead7f7f857d6ffd94d3a16b0f652067",
+  "articleSha256": "68f22a0ee4cf983e78393277b74c44f99c73f53f9be7d1ac72c2425450a746f4",
   "evidenceRevision": "28dc3d4916520f276a196a697ad24daba89bbd9d3d3495bbf8ac0e2bbeb7a014",
   "candidateAuthor": "pinklon",
   "complexity": {
@@ -126,7 +126,7 @@
     },
     "originalSynthesis": {
       "disposition": "covered",
-      "rationale": "The lighthouse contact point connects layer geometry with the question of who approves an edit."
+      "rationale": "The lighthouse contact point connects layer geometry with the question of who approves an edit. The revised assessment and verdict explicitly connect editable asset continuity to GhostMesh and preserve the conditional trial decision."
     },
     "performance": {
       "disposition": "covered",
@@ -142,16 +142,9 @@
     }
   },
   "independentCorroboration": "none",
-  "ownerDecision": {
-    "kind": "conversation",
-    "owner": "Tony Malott",
-    "approval": "Approved. Publish GhostMesh Reader 84, Move the Mountain, Keep the Footing, at exact PR #263 head dd00ce95ad391ad824568e3e337ae6b22c8a37aa. Complete the protected merge, direct Production deployment, independent verification and issue #262 closeout.",
-    "approvalDate": "2026-12-10",
-    "articleSha256": "6b1d4c2e2f32c22f2bfb6dbd55f17d1eeb844edcd33993dc6702cc58b651a609",
-    "evidenceRevision": "28dc3d4916520f276a196a697ad24daba89bbd9d3d3495bbf8ac0e2bbeb7a014"
-  },
+  "ownerDecision": null,
   "decision": "accept",
   "gaps": [],
-  "decisionRationale": "The evidence supports the attributed claims and the proposed trial. No independent outcome is asserted.",
-  "assessedAt": "2026-12-11T03:31:20Z"
+  "decisionRationale": "Prior independent acceptance carries forward after focused independent acceptance of the two added framing passages and navigation labels. Exact revised manuscript, unchanged evidence, artwork and relationship scope verified. Owner publication approval pending.",
+  "assessedAt": "2026-12-11T03:57:38Z"
 }

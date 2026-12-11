@@ -49,6 +49,14 @@ Reader #83 (PR #259, issue #258) verified the direct Production path with one ow
 - Validate the homepage, archive and category card with the actual admitted artwork. Written-source Readers 76+ reuse the manifest-bound 1200x630 share art; keep historical Reader 71 square artwork and video source thumbnails/opt-in playback unchanged. Inspect image loading and full composition at desktop/mobile in both themes, not just article metadata. Never silently substitute a text tile for mandatory existing art.
 - Use the already-proven GitHub merge account alias or provider default, preserve segfault execution attribution, and check exact-head CI before merge. Avoid duplicate qualification and repeat approvals. Close with the existing independent Production readback and receipt-only status projection; no extra Development stage for content-only releases. Shared presentation changes still receive normal scoped preview and release authorization.
 
+## Reader #85 onward: visible GhostMesh editorial identity
+
+Reader #84 demonstrated that strong independent analysis can still lose its unmistakable editorial voice. Preserve the source-first narrative and distinct visual treatment, but make our position visible at both ends of the argument. Use the same existing Creative Lock, independent review, browser checks and publication decision.
+
+- **Opening: GhostMesh Assessment.** Near the opening, before the Folio or main source discussion, use a visible `section#assessment` with the heading “GhostMesh Assessment”. Explain why this source matters to GhostMesh, the initial interpretation and its limits; do not claim an outcome before examining the evidence.
+- **Closing: GhostMesh Verdict.** Use the existing `section#ghostmesh-verdict`, visibly headed “GhostMesh Verdict”, as the earned conclusion before source and relationship endmatter. State our own thesis, practical implications, tradeoffs, limitations and a concrete decision or falsifiable next step. Preserve the established Thinking content and stable anchor. Do not merely paraphrase the source or repeat the opening.
+- Confirm both labels, their order, their actual rendered reading experience and the strength of the distinct GhostMesh voice in the existing initial preflight and independent review. Source-first writing, visual creativity and evidence boundaries remain unchanged. No additional gate, boilerplate or retroactive revision of other published Readers.
+
 ## Mandatory complete edition: Reader #76 onward
 
 These requirements apply to every new Reader by default, without another owner reminder. They are part of the existing Creative Lock, independent review, site check and exact-candidate preview, not another approval gate. Older published Readers and their receipts remain unchanged.

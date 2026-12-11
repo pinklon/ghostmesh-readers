@@ -20,6 +20,25 @@ class Tags(HTMLParser):
 
 
 class VisualContractTest(unittest.TestCase):
+    def test_reader84_onward_has_explicit_ghostmesh_editorial_identity(self):
+        catalog = json.loads((ROOT / 'content/catalog.json').read_text())
+        for reader in catalog['readers']:
+            if reader['editorialOrder'] < 83:
+                continue
+            slug = reader['slug']
+            for page in (ROOT / 'content/readers' / f'{slug}.html',
+                         ROOT / 'site' / slug / 'index.html'):
+                with self.subTest(slug=slug, page=page):
+                    raw = page.read_text()
+                    for anchor, heading in (('assessment', 'GhostMesh Assessment'),
+                                            ('ghostmesh-verdict', 'GhostMesh Verdict')):
+                        match = re.search(r'<section\b[^>]*\bid="' + anchor + r'"[^>]*>(.*?)</section>', raw, re.S)
+                        self.assertIsNotNone(match, anchor)
+                        self.assertRegex(match.group(1), r'(?i)<h2\b[^>]*>\s*' + heading + r'\s*</h2>')
+                    self.assertLess(raw.index('id="assessment"'), raw.index('id="reader-folio"'))
+                    self.assertLess(raw.index('id="reader-folio"'), raw.index('id="ghostmesh-verdict"'))
+                    self.assertLess(raw.index('id="ghostmesh-verdict"'), raw.index('id="sources-and-evidence"'))
+
     def test_reader66_generated_share_and_footer_are_styled(self):
         page = (ROOT / 'site/uncensored-private-or-sovereign/index.html').read_text()
         self.assertIn('data-layout-family="annotated-editorial"', page)
