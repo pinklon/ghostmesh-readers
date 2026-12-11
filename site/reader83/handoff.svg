@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="490" viewBox="0 0 920 490" role="img" aria-labelledby="plate-title plate-desc">
+  <title id="plate-title">The handoff board</title>
+  <desc id="plate-desc">Three patch cords bring proposed changes to a test panel. Only one signal continues to a paper record bearing a check mark. An editorial illustration of discovery, testing and acceptance.</desc>
+  <defs>
+    <pattern id="paper" width="9" height="9" patternUnits="userSpaceOnUse">
+      <path d="M1 2h1m4 5h.7" stroke="#817658" stroke-width=".8" opacity=".24"/>
+    </pattern>
+    <pattern id="engraving" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M-1 5l6-6m-2 8l5-5" fill="none" stroke="#183634" opacity=".28" stroke-width="1"/>
+    </pattern>
+    <pattern id="holes" width="13" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.7" fill="#9ab6a5"/>
+    </pattern>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#8ba99a"/><stop offset=".42" stop-color="#d3d9bb"/><stop offset="1" stop-color="#9ab39d"/>
+    </linearGradient>
+    <linearGradient id="socket-metal" x2=".3" y2="1">
+      <stop stop-color="#fbefc9"/><stop offset=".52" stop-color="#c1b994"/><stop offset="1" stop-color="#587268"/>
+    </linearGradient>
+    <g id="socket" stroke="#1d3834">
+      <ellipse cy="3" rx="16" ry="13" fill="#365047" opacity=".45" stroke="none"/>
+      <ellipse rx="15" ry="12" fill="url(#socket-metal)" stroke-width="2.5"/>
+      <ellipse rx="8.2" ry="6.4" fill="#193633" stroke-width="1.8"/>
+      <path d="M-10-4q4-5 10-5" fill="none" stroke="#fcf4d8" stroke-width="2"/>
+    </g>
+    <g id="screw" stroke="#36534b" stroke-width="1.4">
+      <ellipse rx="4.5" ry="3.6" fill="#c8ceb1"/><path d="m-2.3 1.6 4.6-3.2"/>
+    </g>
+  </defs>
+  <rect width="920" height="490" fill="#f1ead6"/>
+  <rect width="920" height="490" fill="url(#paper)"/>
+  <g fill="none" stroke="#c6bea6" stroke-width="1">
+    <path d="M34 54h852M34 443h852"/>
+    <path d="M54 63v360m198-360v360m198-360v360m198-360v360m198-360v360" stroke-dasharray="2 7"/>
+  </g>
+  <g fill="#39574f" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3">
+    <text x="36" y="38">THE HANDOFF BOARD</text>
+  </g>
+  <!-- A cutaway dispatch console. The raised rim, gasket and face use the same vanishing lines. -->
+  <path d="m80 306 126-164 514-5 102 83-94 171-524 11z" fill="#8d8b73" opacity=".25"/>
+  <path d="m73 283 125-155 506-12 103 75-104 170-526 12-104-68z" fill="#38564f" stroke="#193a34" stroke-width="3"/>
+  <path d="m73 283 110 63 523-12 101-143v22L706 369l-525 14-108-69z" fill="#294a43" stroke="#1a3933" stroke-width="3"/>
+  <path d="m75 291 107 63 523-13m-525 20 524-12" fill="none" stroke="#8ba696" stroke-width="2"/>
+  <path d="m198 128 508-12 101 75-104 147-521 14-109-69z" fill="url(#steel)" stroke="#243e36" stroke-width="3"/>
+  <path d="m211 143 480-12 87 65-88 126-495 14-92-55z" fill="#678878" stroke="#426656" stroke-width="2"/>
+  <path d="m210 148 478-13 85 63-88 119-488 13-87-51z" fill="url(#engraving)"/>
+  <g fill="none" stroke="#eae6c6" stroke-width="2" opacity=".8">
+    <path d="m84 281 119-145 500-13m-521 221 518-15 96-138"/>
+  </g>
+  <g><use href="#screw" x="113" y="282"/><use href="#screw" x="208" y="137"/><use href="#screw" x="693" y="125"/><use href="#screw" x="766" y="194"/><use href="#screw" x="687" y="327"/><use href="#screw" x="192" y="342"/></g>
+  <!-- Engraved sockets and the three independent paths into the checking panel. -->
+  <path d="m217 172 107-3-87 121-105 4z" fill="#2d5149" stroke="#1e4038" stroke-width="2"/>
+  <path d="m220 178 96-3-80 109-93 4z" fill="url(#holes)" opacity=".6"/>
+  <g><use href="#socket" x="259" y="191"/><use href="#socket" x="225" y="234"/><use href="#socket" x="194" y="274"/></g>
+  <path d="m404 176 97-3-83 115-98 3z" fill="#c9c9ab" stroke="#35564b" stroke-width="3"/>
+  <path d="m410 185 72-2m-97 37 71-2m-96 37 71-2" stroke="#8c9d89" stroke-width="2"/>
+  <g><use href="#socket" x="446" y="191"/><use href="#socket" x="416" y="234"/><use href="#socket" x="387" y="272"/></g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#263d34" stroke-width="13" opacity=".24" transform="translate(3 8)">
+      <path d="M259 188c11-63 68-75 94-26s65 91 93 26"/>
+      <path d="M225 232c-6-44 49-68 88-23s85 111 103 22"/>
+      <path d="M194 272c-13-26 3-55 34-54 68 0 107 142 159 53"/>
+    </g>
+    <g stroke="#223f39" stroke-width="12">
+      <path d="M259 188c11-63 68-75 94-26s65 91 93 26"/>
+      <path d="M225 232c-6-44 49-68 88-23s85 111 103 22"/>
+      <path d="M194 272c-13-26 3-55 34-54 68 0 107 142 159 53"/>
+    </g>
+    <path d="M259 188c11-63 68-75 94-26s65 91 93 26" stroke="#df6840" stroke-width="8"/>
+    <path d="M225 232c-6-44 49-68 88-23s85 111 103 22" stroke="#efd19a" stroke-width="8"/>
+    <path d="M194 272c-13-26 3-55 34-54 68 0 107 142 159 53" stroke="#4f9a96" stroke-width="8"/>
+    <path d="M271 153c20-33 56-36 73-6m-104 57c18-16 44-18 65 4m-85 12c29-5 54 21 73 43" stroke="#fff7d9" stroke-width="2" opacity=".74"/>
+  </g>
+  <!-- A separate acceptance docket leaves the machine, with a single witnessed check. -->
+  <path d="m526 226 149-3 40 26-17 25-173 4-29-18z" fill="#23443c" stroke="#1a3932" stroke-width="3"/>
+  <path d="m518 249 165-3 12 7-166 4z" fill="#112e28"/>
+  <path d="m527 244 152-2c15-28 37-51 68-73l-147 1c-31 21-57 50-73 74z" fill="#394c3b" opacity=".25" transform="translate(5 5)"/>
+  <path d="m528 245 148-3c16-30 43-56 71-76 18-13 32-27 40-43l-147 2c-9 17-26 30-43 43-27 20-53 48-69 77z" fill="#fbf3d7" stroke="#38584a" stroke-width="2.6"/>
+  <path d="m639 125 148-2c-8 16-21 29-37 41l-147 3c15-12 26-22 36-42z" fill="#f4d8ab"/>
+  <path d="m597 171 142-3m-153 17 82-2m-94 15 69-2m-80 14 84-2m-95 15 85-1" fill="none" stroke="#a2a18a" stroke-width="2"/>
+  <path d="m676 190 29-.5-17 22-28 .7z" fill="#e0ebd7" stroke="#376356" stroke-width="2.7"/>
+  <path d="m674 201 4 5 16-12" fill="none" stroke="#205747" stroke-width="4" stroke-linecap="round"/>
+  <g fill="none" stroke="#65796b" stroke-width="1.6">
+    <path d="m165 315-29 56H59m349-55-13 57h54m259-180 48-37h76"/>
+    <circle cx="165" cy="315" r="3" fill="#65796b"/><circle cx="408" cy="316" r="3" fill="#65796b"/>
+  </g>
+  <g font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#233f38">
+    <text x="57" y="411">Find</text><text x="389" y="411">Check</text><text x="759" y="146">Accept</text>
+  </g>
+</svg>

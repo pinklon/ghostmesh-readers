@@ -23,6 +23,7 @@ PUBLIC_TEXT_PATHS={'robots.txt','_headers','llms.txt','social/previews/home.png'
 # Tony approved publication of this exact standalone source asset on November 7.
 # This admits its fixed path and bytes, not Python files generally or execution.
 PUBLIC_PINNED_TEXT_ASSETS={
+ 'reader83/og.png':'c84af70d65c1b9bcfe3ce60fce5f9ca20a6688c4e682c108163d96a9abbce3a4',
  'reader82/og.png':'5d7a3649d6f077d2c283ea548b2813570ed1bba1bb4d33059494e0d733fc7bfc',
  'reader81/og.png':'ad7372722414a3d0ae72ed310b4d94e1101a590df518698f2e1321e20cdb1a51',
  'reader80/og.png':'6c5038345628502902538af133ce6cbfde91acd1872ed362b31de6e22e4e9d2c',
