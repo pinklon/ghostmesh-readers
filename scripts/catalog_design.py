@@ -93,6 +93,16 @@ CALLS = {
 }
 
 
+def written_editorial_cover(reader):
+    """Reuse the mandatory, separately validated artwork of written Readers 76+."""
+    if reader['source'].get('kind') not in {'article', 'repository', 'paper'} or reader.get('editorialOrder', -1) < 75:
+        return None
+    number = reader['editorialOrder'] + 1
+    return (f'<img class="gm-reader-cover" src="/reader{number}/og.png" '
+            'width="1200" height="630" loading="lazy" decoding="async" '
+            f'alt="Original GhostMesh editorial artwork: {_e(reader["title"])}">')
+
+
 def _poster(reader):
     # Reader 71 is a written-source investigation; use its approved original
     # GhostMesh artwork rather than the generic plain-text article fallback.
@@ -100,6 +110,9 @@ def _poster(reader):
         return ('<img class="r71-card-cover" src="/reader71/square.png" '
                 'width="800" height="800" loading="lazy" decoding="async" '
                 'alt="GhostMesh Reader 71 editorial thumbnail: Claude, Lean, and the Riemann Hypothesis. Conceptual illustration, not a proof diagram.">')
+    cover = written_editorial_cover(reader)
+    if cover:
+        return cover
     source = reader['source']
     if source.get('kind') in {'article', 'repository'}:
         return (f'<div class="gm-archive-source-unknown">{_e(source["publisher"])}<br>'

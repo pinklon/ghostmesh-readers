@@ -230,6 +230,11 @@ def home_card(r,number,featured=False):
  tag='h2' if featured else 'h3'
  unverified=sum(c['status']=='unverified' for c in r['claims'])
  source=r['source']
+ if __package__:
+  from .catalog_design import written_editorial_cover
+ else:
+  from catalog_design import written_editorial_cover
+ cover=written_editorial_cover(r)
  if source.get('kind') in {'article','repository'}:
   repository=source.get('kind')=='repository'
   visual=(f'<div class="gm-home-visual gm-home-paper"><span class="gm-home-visual-label">GM / READER {number:02d} · ORIGINAL ARTICLE</span>'
@@ -242,6 +247,10 @@ def home_card(r,number,featured=False):
         f'<p class="gm-tags">{esc(" / ".join(r["tags"]))}</p>'
         f'<div class="gm-home-actions"><a class="gm-home-open" href="/{esc(r["slug"])}/">Open Reader →</a>'
         f'<a class="gm-home-source" href="{esc(source["url"])}">{("Pinned repository" if repository else "Original article")} ↗</a></div></div>')
+  if cover:
+   visual=(f'<div class="gm-home-visual gm-home-paper" data-reader-art="{r["editorialOrder"]+1}">'
+           '<span class="gm-home-visual-label">GHOSTMESH / ORIGINAL EDITORIAL ART</span>'+cover+
+           '<span class="gm-home-visual-label">ORIGINAL SOURCE / DIRECT LINK</span></div>')
   if repository:visual=visual.replace('ORIGINAL ARTICLE','SOURCE CODE REPOSITORY').replace('ORIGINAL SOURCE / DIRECT LINK','PINNED COMMIT / DIRECT LINK')
   if r['slug']=='claude-lean-and-the-riemann-hypothesis':
    visual=('<div class="gm-home-visual gm-home-paper" data-reader-art="71">'
@@ -256,7 +265,7 @@ def home_card(r,number,featured=False):
   else:
    from catalog_design import paper_cover
   visual=(f'<div class="gm-home-visual gm-home-paper"><span class="gm-home-visual-label">GM / READER {number:02d} · RESEARCH PAPER</span>'
-          +paper_cover(source)+
+          +(cover or paper_cover(source))+
           '<span class="gm-home-visual-label">ORIGINAL READER ART / PINNED PAPER ↗</span></div>')
   copy=(f'<div class="gm-home-copy"><p class="gm-kicker">{esc(r["category"])} / {r["published"]}</p>'
         f'<{tag}><a href="/{r["slug"]}/">{esc(r["title"])}</a></{tag}>'
