@@ -340,3 +340,6 @@ body#home .gm-home-visual[data-reader-art="71"] .gm-home-visual-label{z-index:1;
 .gm-reader-search [data-reader-search-results] .gm-result-match,body#home .gm-home-live .gm-result-match {font:12px/1.5 system-ui;color:var(--gm-muted);margin-top:7px;padding-inline-start:9px;border-inline-start:2px solid var(--gm-border)}
 .gm-reader-search [data-reader-search-results] .gm-result-tags,body#home .gm-home-live .gm-result-tags {display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
 .gm-reader-search [data-reader-search-results] .gm-result-tags span,body#home .gm-home-live .gm-result-tags span {font:600 11px/1.4 system-ui;color:var(--gm-accent);border:1px solid var(--gm-border);padding:2px 5px;border-radius:2px;margin:0}
+
+/* Reuse original written-Reader artwork, without cropping or a fake video player. */
+body#home .gm-home-visual .gm-reader-cover{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:contain;align-self:center;min-width:0;border-radius:4px}

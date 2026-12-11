@@ -145,7 +145,7 @@ class VisualContractTest(unittest.TestCase):
         self.assertEqual(len(panels), len(playable))
         self.assertCountEqual([a.get('data-source-platform') for a in panels],
                               [reader['source']['platform'] for reader in playable])
-        self.assertEqual(home.count('class="gm-home-visual gm-home-paper"'), written_count)
+        self.assertEqual(sum('gm-home-paper' in a.get('class', '').split() for _, a in parsed.tags), written_count)
         self.assertEqual(sum(tag == 'iframe' for tag, _ in parsed.tags), 0)
         self.assertEqual(home.count('class="gm-home-open"'), 7)
         self.assertEqual(home.count('class="gm-home-source"'), 7)
@@ -153,6 +153,37 @@ class VisualContractTest(unittest.TestCase):
         self.assertIn('button.addEventListener', script)
         self.assertNotIn('autoplay=1', script)
         self.assertNotIn('download', script)
+
+    def test_written_reader_covers_reuse_admitted_artwork(self):
+        from scripts.generate_site import home_card
+        from scripts.catalog_design import card
+        catalog = json.loads((ROOT / 'content/catalog.json').read_text())
+        written = [r for r in catalog['readers'] if r['editorialOrder'] >= 75
+                   and r['source'].get('kind') in {'article', 'repository', 'paper'}]
+        self.assertTrue(written)
+        archive = (ROOT / 'site/readers/index.html').read_text()
+        for reader in written:
+            number = reader['editorialOrder'] + 1
+            route = f'/reader{number}/og.png'
+            with self.subTest(reader=number):
+                self.assertTrue((ROOT / 'site' / route.lstrip('/')).is_file())
+                reader = {**reader, 'rank': reader['editorialOrder']}
+                for markup in (home_card(reader, 2), card(reader)):
+                    self.assertIn(f'src="{route}"', markup)
+                    self.assertIn('class="gm-reader-cover"', markup)
+                    self.assertIn(html.escape(reader['source']['url'], quote=True), markup)
+                    self.assertNotIn('data-home-player', markup)
+                    self.assertNotIn('<iframe', markup)
+                self.assertIn(f'src="{route}"', archive)
+                category = catalog['categories'].index(reader['category'])
+                category_page = (ROOT / f'site/readers/categories/{category}/index.html').read_text()
+                self.assertIn(f'src="{route}"', category_page)
+        video = next(r for r in catalog['readers'] if r['editorialOrder'] == 82)
+        video = {**video, 'rank': video['editorialOrder']}
+        for markup in (home_card(video, 3), card(video)):
+            self.assertIn('data-home-player', markup)
+            self.assertIn('https://i.ytimg.com/vi/VwKJVavqmqA/hqdefault.jpg', markup)
+            self.assertNotIn('gm-reader-cover', markup)
 
     def test_visible_deconstruction_numbers_are_unique(self):
         catalog = json.loads((ROOT / 'content/catalog.json').read_text())
