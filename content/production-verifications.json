@@ -226,5 +226,17 @@
       "sitemap-http-200",
       "claim-register-http-200"
     ]
+  },
+  "move-the-mountain-keep-the-footing": {
+    "mergeCommit": "0afb0f9dcb72e273022b149dd4b048ff9d566a5e",
+    "url": "https://readers.ghostmesh.ai/move-the-mountain-keep-the-footing/",
+    "verifiedAt": "2026-12-11T03:45:41Z",
+    "checks": [
+      "article-http-200",
+      "receipt-http-200",
+      "catalog-http-200",
+      "sitemap-http-200",
+      "claim-register-http-200"
+    ]
   }
 }
