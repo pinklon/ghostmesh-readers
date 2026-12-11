@@ -334,10 +334,11 @@ a { color: var(--gm-accent); text-underline-offset: .19em; }
     <h1>Move the Mountain, Keep the Footing</h1>
     <p class="r69-dek">Nate Herk can change the sky behind a woman in a red dress. The more interesting job is deciding what should stay exactly where it was.</p>
     <p class="r69-meta">Nate Herk | AI Automation · December 9, 2026 · Web design</p>
-    <p class="gm-publication-status" data-gm-release-status=""><strong>Publication status:</strong> Published December 10, 2026. Production release verified.</p>
+    <p class="gm-publication-status" data-gm-release-status=""><strong>Publication status:</strong> Owner-approved for release, subject to protected merge and production verification. This page does not attest deployment.</p>
   </div>
   <details class="r69-mobile-toc"><summary>Explore this Reader</summary><nav aria-label="Article contents">
 <a href="#opening">The mountain scene</a>
+<a href="#assessment">GhostMesh Assessment</a>
 <a href="#reader-folio">Folio</a>
 <a href="#source">Video and chapters</a>
 <a href="#unstack">What fills the gap?</a>
@@ -345,7 +346,7 @@ a { color: var(--gm-accent); text-underline-offset: .19em; }
 <a href="#directions">Who directs the page?</a>
 <a href="#product">The trophy and headphones</a>
 <a href="#motion">Motion and reading</a>
-<a href="#ghostmesh-verdict">Thinking</a>
+<a href="#ghostmesh-verdict">GhostMesh Verdict</a>
 <a href="#sources-and-evidence">Sources and evidence</a>
 <a href="#related-thinking"><span>Related thinking</span></a>
 <a href="#shareplane-thinking">SharePlane Work</a>
@@ -355,6 +356,10 @@ a { color: var(--gm-accent); text-underline-offset: .19em; }
   <h2>The edge of the dress</h2>
   <p>The train of a red dress streams above black rock. Behind it, a mountain almost disappears into cloud. On Nate Herk’s demonstration page, a line of type can pass behind the woman as the visitor scrolls. A single photograph could give us the color and the silhouette. To slip a word behind that dress, the page needs to know where its edge is.</p>
   <p>Herk credits Google’s Nano Banana 3 with splitting pictures into editable assets, Claude Code with building the pages, and a reusable skill called Scrollcraft with much of their visual direction. The clearest reason to try that combination comes a little later, when he shows how he can choose another sky or another dress. A client asking for evening light has just given the designer a small job. Whether the job stays small depends on what the edit leaves alone.</p>
+</section>
+<section id="assessment" class="r84-assessment" aria-labelledby="assessment-title">
+  <h2 id="assessment-title">GhostMesh Assessment</h2>
+  <p>For GhostMesh, the important distinction is between generating a finished picture and maintaining an editable scene. A layer matters when we can change it without disturbing approved assets, their relationships or the intent of the design. That is a continuity problem as much as a creative one. Herk's demonstrations make this workflow worth testing; they do not establish that it is more economical or faithful.</p>
 </section>
 <figure class="gm-editorial-figure r84-study" id="depth-study">
   <img src="/reader84/depth-study.svg" width="480" height="350" alt="Exploded seascape. The sky sits at the back, COAST sits in the middle, and a lighthouse stands on the front headland. A ring marks the contact between tower and ground.">
@@ -422,13 +427,14 @@ a { color: var(--gm-accent); text-underline-offset: .19em; }
   <p>W3C’s explanation of WCAG 2.2 criterion 2.3.3 places interaction-triggered animation at Level AAA and discusses disabling nonessential parallax. A static composition is one way to honor a reduced-motion preference. Keep essential copy in reading order, show the action in its final position, and let the visitor reach it without scrolling through an empty animation sequence. That is a design check for a future build. The sampled screens cannot certify the sites in the video. <a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions">W3C guidance on animation from interactions</a></p>
 </section>
 <section id="ghostmesh-verdict">
-  <h2>Thinking</h2>
+  <h2>GhostMesh Verdict</h2>
   <p class="r84-verdict">The value of a layer shows up on the next revision.</p>
   <p>Herk’s strongest argument is the small edit a client can name. Keep this product, change the light. His warning at <a class="r84-cue" href="https://www.youtube.com/watch?v=7DuqiSJj5kA&amp;t=532s">08:52</a> sets the acceptance condition. The new picture still has to represent the product, and someone still has to judge the result. For a one-off hero with a single approved crop, a flat image may well be simpler. Cutting layers, filling their edges and checking intermediate positions all consume time.</p>
   <p><strong>A proposed GhostMesh trial.</strong> Prepare pairs of comparable revision tasks, such as two background changes with equally well-covered reference angles. Flip a fair coin within each pair to assign one task to fresh flat-image regeneration and the other to layered editing. Give both the same brief, source quality, operator pool, time and spend caps, acceptance rubric and device profile. Charge the layered arm for its initial separation. Fix the requested deliverable at one finished asset per assignment.</p>
   <p>Before editing, mark the allowed region, the protected details and the permitted crop. For a layered edit, hash every file required to stay untouched. For both workflows, compare decoded pixels outside the allowed region at the same registered dimensions and preset tolerance. Also inspect the composite against real reference views for logos, lettering, geometry, shadows and contact points. A matching file digest cannot catch a misplaced layer. An unsupported product angle goes back for a reference.</p>
   <p>Record active preparation, review and rework minutes at preset role rates. Add all generation charges, including retries and abandoned jobs. Divide that total in each arm by its accepted assets. Report assigned, accepted and rejected or abandoned counts alongside the unit cost. With zero acceptances, report spend and leave the unit estimate undefined. Separately report elapsed time from assignment to decision, which includes waiting.</p>
   <p>A human reviewer checks the phone crop, headline, action and motion-off reading order under the same network and device profile. Set load-time and transferred-byte limits before allocation and test each finished page against them. Keep the workflow only if its cost per accepted asset falls, its accepted share holds or improves, and all required checks pass. Otherwise retain the simpler treatment. This trial has yet to run.</p>
+  <p><strong>Our verdict.</strong> Adopt the discipline, not the demonstration. Preserve approved assets, contact points, semantic content and product references as part of the editable state. Let generation change only what the brief permits, and retain human acceptance of the result. Until the proposed trial shows a lower cost per accepted asset without sacrificing fidelity or usability, keep layered editing a candidate technique rather than our default.</p>
 </section>
 </article>
 <section id="sources-and-evidence" class="r84-sources">
@@ -456,6 +462,7 @@ a { color: var(--gm-accent); text-underline-offset: .19em; }
 </main>
 <aside class="r69-rail rail"><nav aria-label="Reader chapter navigation">
 <a href="#opening">The mountain scene</a>
+<a href="#assessment">GhostMesh Assessment</a>
 <a href="#reader-folio">Folio</a>
 <a href="#source">Video and chapters</a>
 <a href="#unstack">What fills the gap?</a>
@@ -463,7 +470,7 @@ a { color: var(--gm-accent); text-underline-offset: .19em; }
 <a href="#directions">Who directs the page?</a>
 <a href="#product">The trophy and headphones</a>
 <a href="#motion">Motion and reading</a>
-<a href="#ghostmesh-verdict">Thinking</a>
+<a href="#ghostmesh-verdict">GhostMesh Verdict</a>
 <a href="#sources-and-evidence">Sources and evidence</a>
 <a href="#related-thinking">Related thinking</a><a href="#shareplane-thinking">SharePlane Work</a>
 <a href="#reasonpack-provenance">Method and limits</a>
