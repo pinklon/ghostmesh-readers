@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:the-architecture-of-perception",
+  "sourceId": "meta-brain-perception-decoder-2dd06b0",
+  "sourceAidSha256": "10845261046ec380804dc108bf1f3baf94bb9288d09e0c6b5adc0e26cc5b7c42",
+  "points": [
+    {
+      "atSeconds": null,
+      "sectionId": "signal",
+      "claimIds": [
+        "r85-study-design",
+        "r85-historical-lineage"
+      ],
+      "cueParaphrase": "Study design, four participants, 263 hours and 29.8-second decoder window; historical movie and still-image decoding precedents.",
+      "privateAidCheck": "Author and independent reviewer inspected pinned manuscript passages for the mapped section. Supporting research passages were checked by author; external replication was not performed."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "benchmarks",
+      "claimIds": [
+        "r85-generation-retrieval",
+        "r85-generalization"
+      ],
+      "cueParaphrase": "Generation retrieval measures normalized ranks. Matched ID/OOD comparator scores and SEM; significant 16/17 ID and numerical 17/17 OOD with emotion exception. Visual training set filtering does not rule out all exposure.",
+      "privateAidCheck": "Pinned manuscript section and relevant figure or method inspected; numerical and methodological findings reviewed independently. No independent replication."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "context",
+      "claimIds": [
+        "r85-window"
+      ],
+      "cueParaphrase": "Held-out-film latent retrieval improves from 1.49 to 29.8 seconds, then slightly declines at 59.6 seconds. This is not generation fidelity or a universal cognitive optimum.",
+      "privateAidCheck": "Pinned manuscript section and relevant figure or method inspected; numerical and methodological findings reviewed independently. No independent replication."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "representations",
+      "claimIds": [
+        "r85-transfer",
+        "r85-platonic-hypothesis"
+      ],
+      "cueParaphrase": "Transfer, 5% fine-tuning, rank-64 bottleneck and twelve ordered pairs over four people. Platonic convergence is a hypothesis, not a proof.",
+      "privateAidCheck": "Author and independent reviewer inspected pinned manuscript passages for the mapped section. Supporting research passages were checked by author; external replication was not performed."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "judges",
+      "claimIds": [
+        "r85-concepts"
+      ],
+      "cueParaphrase": "Pooled verified concept counts, shuffled controls and distinct ID/OOD denominators; judge agreement and correlated features limit interpretation.",
+      "privateAidCheck": "Pinned manuscript section and relevant figure or method inspected; numerical and methodological findings reviewed independently. No independent replication."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "provenance",
+      "claimIds": [
+        "r85-generative-bias",
+        "r85-ablation-precedent",
+        "r85-proposed-test",
+        "r85-implementation-status"
+      ],
+      "cueParaphrase": "Generative priors can add unsupported features. Tang ablation precedent motivates a proposed held-out matched-versus-control pilot with 5-point balanced-accuracy gain and maximum 10% false positives; no run. Code release pending at captured revision.",
+      "privateAidCheck": "Author and independent reviewer inspected pinned manuscript passages for the mapped section. Supporting research passages were checked by author; external replication was not performed."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "sovereignty",
+      "claimIds": [
+        "r85-limits",
+        "r85-cooperation"
+      ],
+      "cueParaphrase": "Four participants and known external stimuli; Tang cooperation finding is specific to its decoder. No private-thought, clinical, forensic or permanent privacy claim.",
+      "privateAidCheck": "Author and independent reviewer inspected pinned manuscript passages for the mapped section. Supporting research passages were checked by author; external replication was not performed."
+    }
+  ]
+}

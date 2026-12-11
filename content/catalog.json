@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "host": "https://youtube.shareplane.malott.ai",
-  "revision": "2026-12-11T03:04:00Z",
+  "revision": "2026-12-11T23:13:44.111436+00:00",
   "categories": [
     "AI & Technology",
     "Society & Politics",
@@ -31411,6 +31411,423 @@
       "editorialDepth": {
         "schemaVersion": 1,
         "receiptPath": "content/editorial-depth/move-the-mountain-keep-the-footing.json"
+      }
+    },
+    {
+      "id": "reader:the-architecture-of-perception",
+      "slug": "the-architecture-of-perception",
+      "title": "The Architecture of Perception",
+      "category": "AI & Technology",
+      "tags": [
+        "neural decoding",
+        "representation",
+        "context",
+        "inference",
+        "evidence",
+        "uncertainty",
+        "cognitive sovereignty"
+      ],
+      "entities": [],
+      "source": {
+        "kind": "article",
+        "identity": "meta-brain-perception-decoder-2dd06b0",
+        "url": "https://github.com/facebookresearch/brain-perception-decoder/blob/2dd06b003e5b2c469f92052083258948dbc5d800/paper/brain_perception_decoder.pdf",
+        "title": "Brain Perception Decoder: Reconstructing Long-Form Videos, Sounds and Language from fMRI",
+        "authors": "Marlène Careil, Joséphine Raugel, Hubert Banville, Simon Dahan, Stéphane d’Ascoli, Julien Gadonneix, Shubh Khanna, Jarod Lévy, Jérémy Rapin, Elisa Cascardi, Valentin Wyart, Yohann Benchetrit, and Jean-Rémi King",
+        "publisher": "Meta FAIR and academic collaborators",
+        "publicationDate": "unknown",
+        "updatedDate": "2026-12-10",
+        "dateNote": "Original manuscript publication date unknown; author verified repository metadata for commit 2dd06b003e5b2c469f92052083258948dbc5d800 dated December 10, 2026 UTC. Remote correspondence and date were not independently reverified."
+      },
+      "published": "2026-12-11",
+      "updated": "2026-12-11T23:13:44.111436+00:00",
+      "overview": "Meta FAIR reconstructs visual, auditory and linguistic features of movies from measured neural activity and learned generative representations.",
+      "whyItMatters": "A compelling reconstruction can combine genuine evidence and plausible invented detail; evaluate the distinction before relying on it.",
+      "ghostMeshTakeaway": "Test the contribution of observed evidence separately from model priors, quantify uncertainty, and abstain when support is inadequate.",
+      "verdict": "Worth studying",
+      "architectureImpact": "experiment recommended",
+      "falsification": "On held-out stimuli, reject the proposed evidence-dependence measure if matched conditioning fails to improve balanced accuracy by at least 5 percentage points over the strongest supported control or exceeds 10% false positives on absent-feature trials; inconclusive if precision inadequate. Pilot design criteria only.",
+      "claims": [
+        {
+          "id": "r85-study-design",
+          "proposition": "Four participants, 263 hours, 20 TR of 1.49 seconds, 29.8-second reconstruction window; common encoder and modality-specific generators.",
+          "kind": "reported-study",
+          "asOf": "2026-12-11",
+          "status": "unverified",
+          "assessment": "Author-reported finding or methodological statement, inspected against pinned manuscript at §1 pp2–3; §4.1; Appendix A pp23–24.",
+          "limits": "Small cohort; indirect signal; no private-thought claim.",
+          "sourceLocation": "signal",
+          "references": [
+            "meta-manuscript"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r85-generation-retrieval",
+          "proposition": "ID video/audio/language .889/.935/.883 vs .645/.852/.696, SEM .008/.007/.010 vs .005/.008/.003. OOD .687/.796/.731 vs .549/.708/.634, SEM .004/.011/.011 vs .001/.007/.004.",
+          "kind": "reported-study",
+          "asOf": "2026-12-11",
+          "status": "unverified",
+          "assessment": "Author-reported finding or methodological statement, inspected against pinned manuscript at §2.2 pp3–5; Fig3; Appendix E pp28–29.",
+          "limits": "Normalized rank; chance .5. Figure 3 held-out emotion comparison against Tang not significant; FAD exception in distribution.",
+          "sourceLocation": "benchmarks",
+          "references": [
+            "meta-manuscript"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r85-generalization",
+          "proposition": "Above-chance score reductions computed as 1-(OOD-.5)/(ID-.5): video 51.9%, audio 32.0%, language 39.7%. The authors removed 110555 matching training segments.",
+          "kind": "reported-study",
+          "asOf": "2026-12-11",
+          "status": "unverified",
+          "assessment": "Author-reported finding or methodological statement, inspected against pinned manuscript at §2.2; Appendix A p23; derived arithmetic.",
+          "limits": "Descriptive transform only; no causal information-loss or all-upstream contamination guarantee.",
+          "sourceLocation": "benchmarks",
+          "references": [
+            "meta-manuscript"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r85-window",
+          "proposition": "At 1.49 to 29.8 seconds, OOD latent scores .892 to .933, .717 to .827, .874 to .906, joint .949 to .976. 59.6 seconds slightly lower.",
+          "kind": "reported-study",
+          "asOf": "2026-12-11",
+          "status": "unverified",
+          "assessment": "Author-reported finding or methodological statement, inspected against pinned manuscript at §2.4 pp9–10; Fig6d; Appendix F.3.",
+          "limits": "Specific controlled ablation on held-out film, not generation retrieval or general cognitive optimum.",
+          "sourceLocation": "context",
+          "references": [
+            "meta-manuscript"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r85-transfer",
+          "proposition": "Unadapted decoder retained 41–55% of own above-chance performance; 5% fine-tuning recovers 77–90%; 12 ordered pairs. Rank-64 bottleneck small loss.",
+          "kind": "reported-study",
+          "asOf": "2026-12-11",
+          "status": "unverified",
+          "assessment": "Author-reported finding or methodological statement, inspected against pinned manuscript at §2.4 pp9–10; Fig6b/e; Appendix F.3.",
+          "limits": "Four people; dependent pairs; low rank is model readout, not dimensionality of mind.",
+          "sourceLocation": "representations",
+          "references": [
+            "meta-manuscript"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r85-concepts",
+          "proposition": "ID concepts 94/96 video, 77/81 audio, 80/113 language; shuffled pipelines at most one verified per modality. OOD 83/97, 81/91, 77/125.",
+          "kind": "reported-study",
+          "asOf": "2026-12-11",
+          "status": "unverified",
+          "assessment": "Author-reported finding or methodological statement, inspected against pinned manuscript at §2.3 p6; Fig5; Appendix F.2.",
+          "limits": "Differing concept sets; correlated judge errors and scene features possible.",
+          "sourceLocation": "judges",
+          "references": [
+            "meta-manuscript"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r85-generative-bias",
+          "proposition": "Authors acknowledge plausible unsupported generated details and limited fidelity of metrics.",
+          "kind": "reported-study",
+          "asOf": "2026-12-11",
+          "status": "unverified",
+          "assessment": "Author-reported finding or methodological statement, inspected against pinned manuscript at §3 pp10–11.",
+          "limits": "No unique allocation of output detail to signal or prior.",
+          "sourceLocation": "provenance",
+          "references": [
+            "meta-manuscript"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r85-limits",
+          "proposition": "Study decodes known external stimuli; four participants, slow macroscopic fMRI, imperfect fidelity.",
+          "kind": "reported-study",
+          "asOf": "2026-12-11",
+          "status": "unverified",
+          "assessment": "Author-reported finding or methodological statement, inspected against pinned manuscript at §3 p11.",
+          "limits": "No validated clinical readiness, private thought decoding, or permanent privacy guarantee.",
+          "sourceLocation": "sovereignty",
+          "references": [
+            "meta-manuscript",
+            "tang-2023"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r85-historical-lineage",
+          "proposition": "Bayesian natural-movie reconstruction preceded this study; later work used latent diffusion for still-image reconstruction.",
+          "kind": "historical-research",
+          "asOf": "2026-12-11",
+          "status": "unverified",
+          "assessment": "Nishimoto abstract (2011); Takagi and Nishimoto abstract (2023).",
+          "limits": "Earlier modalities and datasets are not direct benchmark corroboration.",
+          "sourceLocation": "signal",
+          "references": [
+            "nishimoto-2011",
+            "takagi-2023"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r85-platonic-hypothesis",
+          "proposition": "The Platonic Representation Hypothesis proposes convergence toward shared representations across AI models.",
+          "kind": "research-hypothesis",
+          "asOf": "2026-12-11",
+          "status": "unverified",
+          "assessment": "Huh et al. (2024), abstract.",
+          "limits": "Position hypothesis; does not prove universal convergence or identify human cognitive representations.",
+          "sourceLocation": "representations",
+          "references": [
+            "huh-2024",
+            "meta-manuscript"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r85-ablation-precedent",
+          "proposition": "Tang et al. compared removing fMRI data with resetting autoregressive context; the experiment supports dependence on neural data in that decoder.",
+          "kind": "reported-study",
+          "asOf": "2026-12-11",
+          "status": "unverified",
+          "assessment": "Tang et al. (2023), Extended Data Fig. 9.",
+          "limits": "Different language-decoding study, not validation of our proposed multimodal feature-level provenance experiment.",
+          "sourceLocation": "provenance",
+          "references": [
+            "tang-2023"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r85-proposed-test",
+          "proposition": "Compare matched, mismatched, supported prior-only and corrupted conditioning; preregister a five-point balanced-accuracy improvement over the strongest control and maximum 10% false positives on absent-feature trials.",
+          "kind": "editorial-inference",
+          "asOf": "2026-12-11",
+          "status": "unverified",
+          "assessment": "Proposed pilot criteria, with blinded labels, declared denominators, and participant/stimulus uncertainty; not measured outcomes.",
+          "limits": "Proposed thresholds, not validated standards. Reject if criteria fail; report inconclusive if precision inadequate. No run or unique causal allocation claimed.",
+          "sourceLocation": "provenance",
+          "references": [
+            "meta-manuscript",
+            "tang-2023"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r85-implementation-status",
+          "proposition": "The Brain Perception Decoder repository states code will be released upon acceptance.",
+          "kind": "author-project-status",
+          "asOf": "2026-12-11",
+          "status": "unverified",
+          "assessment": "Repository README inspected in prior source acquisition.",
+          "limits": "Availability at captured revision; no successful reproduction or released-code claim.",
+          "sourceLocation": "provenance",
+          "references": [
+            "meta-code"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r85-cooperation",
+          "proposition": "Tang et al. reported that subject cooperation was required to train and apply their tested semantic decoder.",
+          "kind": "reported-study",
+          "asOf": "2026-12-11",
+          "status": "unverified",
+          "assessment": "Tang et al., abstract and Privacy implications; Extended Data Fig. 6.",
+          "limits": "Specific 2023 decoder and experimental conditions; not a permanent privacy guarantee or evidence of current Meta decoding performance.",
+          "sourceLocation": "sovereignty",
+          "references": [
+            "tang-2023"
+          ],
+          "counterevidence": []
+        }
+      ],
+      "references": [
+        {
+          "id": "meta-manuscript",
+          "title": "Brain Perception Decoder: Reconstructing Long-Form Videos, Sounds and Language from fMRI",
+          "author": "Marlène Careil, Joséphine Raugel, Hubert Banville, Simon Dahan, Stéphane d’Ascoli, Julien Gadonneix, Shubh Khanna, Jarod Lévy, Jérémy Rapin, Elisa Cascardi, Valentin Wyart, Yohann Benchetrit, and Jean-Rémi King",
+          "publisher": "Meta FAIR and academic collaborators",
+          "url": "https://github.com/facebookresearch/brain-perception-decoder/blob/2dd06b003e5b2c469f92052083258948dbc5d800/paper/brain_perception_decoder.pdf",
+          "publicationDate": "unknown",
+          "datePrecision": null,
+          "dateNote": "Original manuscript publication date unknown; author verified repository metadata for commit 2dd06b003e5b2c469f92052083258948dbc5d800 dated December 10, 2026 UTC. Remote correspondence and date were not independently reverified.",
+          "eventDate": null,
+          "location": "Sections 1, 2.2–2.4, 3, Appendices A, E and F",
+          "sourceType": "primary-manuscript",
+          "independence": "Authors report their own study; not an independent replication.",
+          "evidenceFamily": "meta-brain-perception-decoder",
+          "checkedAt": "2026-12-11T22:45:03.645089+00:00"
+        },
+        {
+          "id": "huh-2024",
+          "title": "Position: The Platonic Representation Hypothesis",
+          "author": "Minyoung Huh, Brian Cheung, Tongzhou Wang, Phillip Isola",
+          "publisher": "ICML / PMLR",
+          "url": "https://proceedings.mlr.press/v235/huh24a.html",
+          "publicationDate": "2024",
+          "datePrecision": "year",
+          "dateNote": "Conference proceedings year; exact day not asserted.",
+          "eventDate": null,
+          "location": "Abstract; discussion of convergence, limitations and counterexamples",
+          "sourceType": "position-paper",
+          "independence": "Separate research hypothesis about AI representation alignment, not replication of Meta’s neural decoding.",
+          "evidenceFamily": "huh-2024",
+          "checkedAt": "2026-12-11T22:59:54.571787+00:00"
+        },
+        {
+          "id": "tang-2023",
+          "title": "Semantic reconstruction of continuous language from non-invasive brain recordings",
+          "author": "Jerry Tang, Amanda LeBel, Shailee Jain, Alexander G. Huth",
+          "publisher": "Nature Neuroscience",
+          "url": "https://www.nature.com/articles/s41593-023-01304-9",
+          "publicationDate": "2023-05-01",
+          "datePrecision": "day",
+          "dateNote": "Version of record published May 1, 2023.",
+          "eventDate": null,
+          "location": "Abstract, Privacy implications, Extended Data Figs. 6 and 9.",
+          "sourceType": "independent-different-construct-study",
+          "independence": "Earlier independent language-decoding study; different data and methods, not a replication of the Meta study.",
+          "evidenceFamily": "tang-2023",
+          "checkedAt": "2026-12-11T22:59:54.571787+00:00"
+        },
+        {
+          "id": "nishimoto-2011",
+          "title": "Reconstructing visual experiences from brain activity evoked by natural movies",
+          "author": "Shinji Nishimoto et al.",
+          "publisher": "Current Biology",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21945275/",
+          "publicationDate": "2011-10-11",
+          "datePrecision": "day",
+          "dateNote": "Issue date; online article date September 22, 2011.",
+          "eventDate": null,
+          "location": "Abstract, Bayesian reconstruction with natural-movie prior",
+          "sourceType": "independent-different-construct-study",
+          "independence": "Earlier independent natural-movie decoding; not evidence of Meta benchmark accuracy.",
+          "evidenceFamily": "nishimoto-2011",
+          "checkedAt": "2026-12-11T22:59:54.571787+00:00"
+        },
+        {
+          "id": "takagi-2023",
+          "title": "High-Resolution Image Reconstruction With Latent Diffusion Models From Human Brain Activity",
+          "author": "Yu Takagi and Shinji Nishimoto",
+          "publisher": "CVPR",
+          "url": "https://openaccess.thecvf.com/content/CVPR2023/html/Takagi_High-Resolution_Image_Reconstruction_With_Latent_Diffusion_Models_From_Human_Brain_CVPR_2023_paper.html",
+          "publicationDate": "2023",
+          "datePrecision": "year",
+          "dateNote": "Conference year; paper abstract inspected through indexed primary text and conference index.",
+          "eventDate": null,
+          "location": "Abstract and introduction; latent diffusion for still images",
+          "sourceType": "independent-different-construct-study",
+          "independence": "Earlier visual reconstruction using diffusion; different task, not a comparison on Meta’s benchmark.",
+          "evidenceFamily": "takagi-2023",
+          "checkedAt": "2026-12-11T22:59:54.571787+00:00"
+        },
+        {
+          "id": "meta-code",
+          "title": "Brain Perception Decoder repository",
+          "author": "Meta FAIR and academic collaborators",
+          "publisher": "GitHub",
+          "url": "https://github.com/facebookresearch/brain-perception-decoder",
+          "publicationDate": "unknown",
+          "datePrecision": null,
+          "dateNote": "README revision and release statement inspected by author; original publication date unknown.",
+          "eventDate": null,
+          "location": "README, release statement",
+          "sourceType": "author-project-documentation",
+          "independence": "Same research team; repository status, not independent scientific evidence.",
+          "evidenceFamily": "meta-brain-perception-decoder",
+          "checkedAt": "2026-12-11T22:59:54.571787+00:00"
+        }
+      ],
+      "evidenceState": "unverified",
+      "freshness": "Pinned Meta manuscript inspected; supporting primary source abstracts and Tang extended-data ablation caption checked. No independent replication.",
+      "lastEvidenceChecked": "2026-12-11T23:10:03.076193+00:00",
+      "relationships": [
+        {
+          "target": "reader:the-agent-that-remembers-why-it-changed",
+          "type": "companion",
+          "reason": "Continuity of engineering rationale and evidence is distinct from authority to infer or act. This provides a practical contrast to the distinction between neural evidence and generative reconstruction.",
+          "provenance": [
+            "/the-agent-that-remembers-why-it-changed/"
+          ],
+          "basis": "curated-editorial-comparison",
+          "direction": "outgoing"
+        },
+        {
+          "target": "reader:the-context-advantage-has-a-ceiling",
+          "type": "companion",
+          "reason": "Context coverage and accepted answer quality are separate measures. That bounded calibration complements this paper’s distinction between latent retrieval and fidelity of generated outputs.",
+          "provenance": [
+            "/the-context-advantage-has-a-ceiling/"
+          ],
+          "basis": "curated-editorial-comparison",
+          "direction": "outgoing"
+        }
+      ],
+      "relationshipDisposition": "Two editorial comparisons, not scientific corroboration. Previously verified publication and repository/deployment continuity support the selected revisions. Fresh served-page and receipt readback was unavailable (HTTP 403); no current live-byte verification is claimed.",
+      "relationshipReview": {
+        "reviewedAt": "2026-12-11",
+        "reviewedCatalogSize": 84,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:the-agent-that-remembers-why-it-changed",
+          "reader:the-context-advantage-has-a-ceiling"
+        ],
+        "rationale": "Screened 84 prior Readers using the existing lexical shortlist and editorial assessment. Selected Reader 75 for continuity and evidence/authority boundaries, Reader 82 for context coverage versus accepted outcomes. Authenticated Cloudflare Production deployment e1437df4-4acd-43df-ad6b-b5ba04f18958 identifies source 92935d6be4832578b9b2f9251f97c12043b06662. Both authored and receipt blobs match the prior verified release d857f235fa89aa428d4841bba1957943fa1f0216, deployed source and current main 62f96c9f5436440e296b3c923bf41597e81199b8. Reader 75 rendered HTML unchanged; Reader 82 only prior-to-deployed publication-status text changed, deployed/current identical. Prior HTTP 403 not retried. Owner authorized this Reader-specific continuity evidence in place of fresh served-byte proof. Other related themes were excluded in favor of these distinct comparisons; no replication claim."
+      },
+      "sharePlaneRelationships": [
+        {
+          "title": "The Proof Arrived Before the Understanding",
+          "url": "https://shareplane.malott.ai/artifacts/the-proof-arrived-before-the-understanding/",
+          "type": "companion",
+          "reason": "Separates formal validity from warranted semantic reliance. This is the closest epistemic complement to the distinction between a plausible generated scene and evidence that its details were recovered from measured neural activity.",
+          "basis": "curated-editorial-comparison"
+        }
+      ],
+      "sharePlaneReview": {
+        "reviewedAt": "2026-12-11",
+        "decision": "linked",
+        "rationale": "Screened 123 records in the captured public Work inventory (observed October 28, 2026; retrieved December 11, not a fresh observation). Selected The Proof Arrived Before the Understanding, classified VERIFIED_DIRECT_EDITORIAL_V3 in that inventory, based on its direct semantic-fidelity argument and previously verified owner-authorized immutable publication HTML SHA-256 102d08b60679e9462c74b836634bd5855f55b834bff525eaba8c931e243d0a71, plus subsequent independent canonical and immutable readback receipt. Current live readback returned HTTP 403 and was not retried; current provider and exact-byte continuity for this Work remain UNKNOWN. Admitted as a historical verified editorial connection under the Reader-specific owner exception, not a fresh availability claim. The Mind Is Sparse was excluded because the captured corpus classified it as historical redirect or alias. No corroboration implied."
+      },
+      "review": {
+        "status": "accepted-for-owner-review",
+        "summary": "Independent local source, editorial and privacy assessment accepted after focused corrections; relationship admission scoped to this Reader. Owner publication authority and hosted qualification pending."
+      },
+      "revisionHistory": [],
+      "editorialOrder": 84,
+      "variant": "editorial",
+      "accent": "violet",
+      "archiveCall": {
+        "label": "Test evidence dependence",
+        "text": "Compare matched signals with counterfactual conditioning; distinguish provenance from plausibility."
+      },
+      "legacyReceipt": {
+        "schema": "ghostmesh-reader-receipt-v2",
+        "source": {
+          "url": "https://github.com/facebookresearch/brain-perception-decoder/blob/2dd06b003e5b2c469f92052083258948dbc5d800/paper/brain_perception_decoder.pdf"
+        },
+        "custody": {
+          "status": "private-snapshot-inspected",
+          "note": "Author acquired the PDF from a commit-pinned repository URL; independent reviewer verified retained PDF/text digest, not remote commit-to-byte correspondence. Figures 3 and 6 inspected by author."
+        },
+        "sourceInspection": {
+          "method": "Author captured pinned-link PDF, extracted text, selected figures, supporting primary passages and README; independent reviewer matched retained PDF and text to digest and checked reported study findings. Remote revision correspondence and date remain author-reported.",
+          "caveat": "Source-reported findings; no independent replication, completed GhostMesh experiment, or population-wide generalization.",
+          "publicationBoundary": "Original analysis, public links and original conceptual and quantitative artwork only.",
+          "sourceNoteSha256": "10845261046ec380804dc108bf1f3baf94bb9288d09e0c6b5adc0e26cc5b7c42"
+        }
+      },
+      "editorialDepth": {
+        "schemaVersion": 1,
+        "receiptPath": "content/editorial-depth/the-architecture-of-perception.json"
       }
     }
   ],

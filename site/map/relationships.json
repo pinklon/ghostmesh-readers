@@ -3,11 +3,11 @@
   "scope": "Local public editorial reading routes; no independent corroboration or cross-site graph admission.",
   "authority": "catalog-curated-editorial",
   "visibility": "public",
-  "readerCount": 84,
-  "assessmentCount": 84,
-  "relationshipCount": 197,
-  "sharePlaneRelationshipCount": 64,
-  "sharePlaneReviewCount": 44,
+  "readerCount": 85,
+  "assessmentCount": 85,
+  "relationshipCount": 199,
+  "sharePlaneRelationshipCount": 65,
+  "sharePlaneReviewCount": 45,
   "sharePlaneEdges": [
     {
       "from": "reader:when-code-gets-cheap-where-does-the-work-wait",
@@ -517,6 +517,14 @@
       "url": "https://shareplane.malott.ai/artifacts/the-meter-is-not-the-measure/",
       "type": "companion",
       "reason": "Use its distinction between a provider’s billing unit and an accepted task when comparing image workflows. A rejected generation incurs a charge, and the person correcting an inscription spends time on the same asset.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:the-architecture-of-perception",
+      "title": "The Proof Arrived Before the Understanding",
+      "url": "https://shareplane.malott.ai/artifacts/the-proof-arrived-before-the-understanding/",
+      "type": "companion",
+      "reason": "Separates formal validity from warranted semantic reliance. This is the closest epistemic complement to the distinction between a plausible generated scene and evidence that its details were recovered from measured neural activity.",
       "basis": "curated-editorial-comparison"
     }
   ],
@@ -1888,6 +1896,22 @@
           "reader:when-every-ai-website-looks-good"
         ],
         "rationale": "Screened all 83 earlier Readers. Reader 80 recurs once in the recent six and supplies the unusual combination of an editable scene and actual creative rejection. Reader 50 supplies a visitor task for evaluating motion. The Taste Is in the Loop also concerns design iteration but adds less on retained assets or visitor comprehension. Both selected canonical pages matched the accepted main projection and their served receipts matched main byte for byte."
+      }
+    },
+    {
+      "id": "reader:the-architecture-of-perception",
+      "slug": "the-architecture-of-perception",
+      "title": "The Architecture of Perception",
+      "url": "https://youtube.shareplane.malott.ai/the-architecture-of-perception/",
+      "review": {
+        "reviewedAt": "2026-12-11",
+        "reviewedCatalogSize": 84,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:the-agent-that-remembers-why-it-changed",
+          "reader:the-context-advantage-has-a-ceiling"
+        ],
+        "rationale": "Screened 84 prior Readers using the existing lexical shortlist and editorial assessment. Selected Reader 75 for continuity and evidence/authority boundaries, Reader 82 for context coverage versus accepted outcomes. Authenticated Cloudflare Production deployment e1437df4-4acd-43df-ad6b-b5ba04f18958 identifies source 92935d6be4832578b9b2f9251f97c12043b06662. Both authored and receipt blobs match the prior verified release d857f235fa89aa428d4841bba1957943fa1f0216, deployed source and current main 62f96c9f5436440e296b3c923bf41597e81199b8. Reader 75 rendered HTML unchanged; Reader 82 only prior-to-deployed publication-status text changed, deployed/current identical. Prior HTTP 403 not retried. Owner authorized this Reader-specific continuity evidence in place of fresh served-byte proof. Other related themes were excluded in favor of these distinct comparisons; no replication claim."
       }
     }
   ],
@@ -4248,6 +4272,28 @@
       "provenance": [
         "/move-the-mountain-keep-the-footing/",
         "/when-every-ai-website-looks-good/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-architecture-of-perception",
+      "to": "reader:the-agent-that-remembers-why-it-changed",
+      "type": "companion",
+      "reason": "Continuity of engineering rationale and evidence is distinct from authority to infer or act. This provides a practical contrast to the distinction between neural evidence and generative reconstruction.",
+      "provenance": [
+        "/the-agent-that-remembers-why-it-changed/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-architecture-of-perception",
+      "to": "reader:the-context-advantage-has-a-ceiling",
+      "type": "companion",
+      "reason": "Context coverage and accepted answer quality are separate measures. That bounded calibration complements this paper’s distinction between latent retrieval and fidelity of generated outputs.",
+      "provenance": [
+        "/the-context-advantage-has-a-ceiling/"
       ],
       "basis": "curated-editorial-comparison",
       "direction": "outgoing"
