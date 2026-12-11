@@ -1129,6 +1129,18 @@
         "path": "site/move-the-mountain-keep-the-footing/index.html",
         "sha256": "23813725c643e8c7d2083c4efdddad975173cb9484368b6f00c2422e53a17bfc"
       }
+    },
+    {
+      "id": "urn:ghostmesh-readers:reader:the-architecture-of-perception",
+      "type": "Reader",
+      "visibility": "public",
+      "epistemicStatus": "source-editorial",
+      "label": "The Architecture of Perception",
+      "url": "https://youtube.shareplane.malott.ai/the-architecture-of-perception/",
+      "source": {
+        "path": "site/the-architecture-of-perception/index.html",
+        "sha256": "0705dc0c24bd50f039a124258642a80896067423313faf0293ff2f7cdc1884e2"
+      }
     }
   ],
   "relationships": [

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "reader": "reader:the-architecture-of-perception",
+  "status": "editorial-candidate",
+  "purpose": "Original procedural GhostMesh cover depicting signal, latent representation and generative reconstruction.",
+  "masters": {
+    "hero": {
+      "sha256": "1b1c410fe75187365eed49e2a1a4716f31322a3fe39129a47489894c2b6fadfa",
+      "dimensions": [
+        1800,
+        945
+      ]
+    }
+  },
+  "published": {
+    "og": {
+      "url": "/reader85/og.png",
+      "sha256": "a36096924157b648cbf1cf21d804374a1dd3b124f70320ec1f20330376b8f96b",
+      "dimensions": [
+        1200,
+        630
+      ]
+    }
+  },
+  "limits": "Conceptual illustration; not anatomical, an actual fMRI measurement or a decoded stimulus."
+}
