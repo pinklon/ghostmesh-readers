@@ -1,26 +1,34 @@
 {
   "schemaVersion": 1,
   "reader": "reader:the-architecture-of-perception",
-  "status": "editorial-candidate",
-  "purpose": "Original procedural GhostMesh cover depicting signal, latent representation and generative reconstruction.",
+  "status": "editorial-revision-candidate",
+  "purpose": "Original generated cinematic interpretation of an observer, a city, and a changing reconstructed world; separately composed share image.",
   "masters": {
     "hero": {
-      "sha256": "1b1c410fe75187365eed49e2a1a4716f31322a3fe39129a47489894c2b6fadfa",
+      "sha256": "bf23fb946fde9531d53b0e1c59f43389f824571b72a4f4d45b3fa974572394b0",
       "dimensions": [
-        1800,
-        945
+        1672,
+        941
       ]
     }
   },
   "published": {
+    "hero": {
+      "url": "/reader85/hero.png",
+      "sha256": "4c37ae15ee3fa9daf3b263478e16c84d96a2199c72cd7dced516cc7b8a32bdf9",
+      "dimensions": [
+        1672,
+        941
+      ]
+    },
     "og": {
       "url": "/reader85/og.png",
-      "sha256": "a36096924157b648cbf1cf21d804374a1dd3b124f70320ec1f20330376b8f96b",
+      "sha256": "3e7c22018dac59f3caea2e14e899859520fdff1dd74f9da6655082e5f2e2234e",
       "dimensions": [
         1200,
         630
       ]
     }
   },
-  "limits": "Conceptual illustration; not anatomical, an actual fMRI measurement or a decoded stimulus."
+  "limits": "Original AI-generated editorial illustration, not an fMRI image, actual decoded output, participant or experimental stimulus. Prior published artwork preserved in Git history."
 }
