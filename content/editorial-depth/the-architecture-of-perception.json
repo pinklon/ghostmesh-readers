@@ -127,7 +127,14 @@
     }
   },
   "independentCorroboration": "none",
-  "ownerDecision": null,
+  "ownerDecision": {
+    "kind": "conversation",
+    "owner": "Tony Malott",
+    "approval": "Much better. Approved to publish the revised Reader 85 through PR #270 at exact head 731d8e9865d2b7ef3084683e5959adf421169f05 once all triggered checks and reviews clear. Independently verify Production.",
+    "approvalDate": "2026-12-11",
+    "articleSha256": "3d152fec56d93a715ce66c9aedfa2c1faa446a0ab3e3493c09213bacc4b6f7be",
+    "evidenceRevision": "62264ac3fe1b4e93f22cc35fb92280338e63e91b1ba9eb46653f41d1a579cb27"
+  },
   "decision": "accept",
   "gaps": [
     {
