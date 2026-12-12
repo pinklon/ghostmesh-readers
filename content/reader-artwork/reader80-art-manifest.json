@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "reader": "reader:the-director-is-replaceable-the-scene-is-not",
+  "status": "editorial-candidate-pending-preview",
+  "purpose": "Original layered scene and projected cinematic frame metaphor.",
+  "masters": {
+    "hero": {
+      "sha256": "6c5038345628502902538af133ce6cbfde91acd1872ed362b31de6e22e4e9d2c",
+      "dimensions": [
+        1200,
+        630
+      ]
+    }
+  },
+  "published": {
+    "og": {
+      "url": "/reader80/og.png",
+      "sha256": "6c5038345628502902538af133ce6cbfde91acd1872ed362b31de6e22e4e9d2c",
+      "dimensions": [
+        1200,
+        630
+      ]
+    }
+  },
+  "limits": "Original raster artwork at delivery resolution; not a Blender frame or performance measurement."
+}

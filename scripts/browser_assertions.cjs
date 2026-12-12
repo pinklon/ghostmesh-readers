@@ -41,4 +41,40 @@ function readerShellProblems(m, width) {
  if(m.shareControls!==1)out.push('shared share controls');
  return out;
 }
-module.exports={archiveComplete,currentReaderShell,readerShellProblems};
+// Interior measurements supplement the shell smoke; they do not certify design quality.
+async function currentReaderInterior(page) {
+ return page.evaluate(()=>{
+  const box=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,height:r.height};};
+  const sections=['reader-folio','ghostmesh-verdict','related-thinking','shareplane-thinking','sources-and-evidence','external-evidence']
+    .flatMap(id=>{const e=document.getElementById(id);return e?[{id,...box(e),scroll:e.scrollWidth,client:e.clientWidth}]:[];});
+  const figures=[...document.querySelectorAll('figure.gm-editorial-figure')].map((e,i)=>({
+    id:e.id||'figure-'+(i+1),...box(e),scroll:e.scrollWidth,client:e.clientWidth,
+    caption:!!e.querySelector('figcaption'),
+    children:[...e.querySelectorAll('svg,img')].map(box)
+  }));
+  const tables=[...document.querySelectorAll('main table, article table')].map((e,i)=>({
+    id:e.id||'table-'+(i+1),...box(e),
+    columns:[...e.querySelectorAll('tr > th,tr > td')].map(c=>({width:box(c).width,text:(c.textContent||'').trim()}))
+  }));
+  return {sections,figures,tables};
+ });
+}
+function readerInteriorProblems(m,width) {
+ const out=[];
+ const outside=e=>e.left < -1 || e.right > width+1;
+ for(const e of [...m.sections,...m.figures]){
+  if(e.width<=0 || e.height<=0 || outside(e))out.push(e.id+': missing or outside viewport');
+  if(e.scroll>e.client+2)out.push(e.id+': interior horizontal overflow');
+ }
+ for(const f of m.figures){
+  if(!f.caption)out.push(f.id+': missing caption');
+  if(f.children.some(c=>c.left<f.left-1 || c.right>f.right+1))out.push(f.id+': figure child outside container');
+ }
+ // Flag compressed text columns on wide screens; responsive scrollable
+ // mobile tables are judged in the existing visual pass, not prohibited.
+ if(width>=1000)for(const t of m.tables){
+  if(t.columns.some(c=>c.text.length>=12 && c.width<72))out.push(t.id+': compressed text column');
+ }
+ return out;
+}
+module.exports={archiveComplete,currentReaderShell,readerShellProblems,currentReaderInterior,readerInteriorProblems};

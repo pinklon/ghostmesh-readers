@@ -90,3 +90,5 @@
 
 /* Written-source Reader #71: owner-approved editorial cover, not video art. */
 .gm-archive-visual img.r71-card-cover{display:block;width:100%;height:auto;aspect-ratio:1/1;max-height:360px;object-fit:cover;border:1px solid var(--gm-border);border-radius:5px;background:#0d1519}
+
+.gm-archive-visual img.gm-reader-cover{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:contain;min-width:0;border:1px solid var(--gm-border);border-radius:5px}

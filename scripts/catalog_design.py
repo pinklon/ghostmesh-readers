@@ -93,6 +93,18 @@ CALLS = {
 }
 
 
+def written_editorial_cover(reader):
+    """Use original editorial art for written Readers 76+ and video listings 86+."""
+    order = reader.get('editorialOrder', -1)
+    written = reader['source'].get('kind') in {'article', 'repository', 'paper'}
+    if not ((written and order >= 75) or (reader['source'].get('platform') == 'YouTube' and order >= 85)):
+        return None
+    number = reader['editorialOrder'] + 1
+    return (f'<img class="gm-reader-cover" src="/reader{number}/og.png" '
+            'width="1200" height="630" loading="lazy" decoding="async" '
+            f'alt="Original GhostMesh editorial artwork: {_e(reader["title"])}">')
+
+
 def _poster(reader):
     # Reader 71 is a written-source investigation; use its approved original
     # GhostMesh artwork rather than the generic plain-text article fallback.
@@ -100,6 +112,9 @@ def _poster(reader):
         return ('<img class="r71-card-cover" src="/reader71/square.png" '
                 'width="800" height="800" loading="lazy" decoding="async" '
                 'alt="GhostMesh Reader 71 editorial thumbnail: Claude, Lean, and the Riemann Hypothesis. Conceptual illustration, not a proof diagram.">')
+    cover = written_editorial_cover(reader)
+    if cover and reader["source"].get("platform") != "YouTube":
+        return cover
     source = reader['source']
     if source.get('kind') in {'article', 'repository'}:
         return (f'<div class="gm-archive-source-unknown">{_e(source["publisher"])}<br>'
@@ -116,7 +131,7 @@ def _poster(reader):
     pattern = r'[A-Za-z0-9_-]{11}' if platform == 'YouTube' else r'[A-Za-z0-9_-]+'
     if not isinstance(source_id, str) or not re.fullmatch(pattern, source_id):
         raise ValueError('Unsafe catalog source ID')
-    preview = (f'<img src="https://i.ytimg.com/vi/{_e(source_id)}/hqdefault.jpg" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="">'
+    preview = cover or (f'<img src="https://i.ytimg.com/vi/{_e(source_id)}/hqdefault.jpg" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="">'
                if platform == 'YouTube' else '<span class="gm-home-source-fallback">Original Instagram Reel<br>Source image unavailable</span>')
     return (f'<div class="gm-library-frame gm-archive-source-frame" data-home-player data-source-platform="{_e(platform)}" '
             f'data-source-id="{_e(source_id)}" data-gm-aspect="{_e(aspect)}">'

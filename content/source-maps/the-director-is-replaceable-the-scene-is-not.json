@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:the-director-is-replaceable-the-scene-is-not",
+  "sourceId": "96dhYm4z89Y",
+  "sourceAidSha256": "ec74c113edfe3cb0fe36f4ea8124e7479c5eea9002a5f1ceb9cd3010301058d4",
+  "points": [
+    {
+      "atSeconds": 17,
+      "sectionId": "source",
+      "claimIds": [
+        "r80-c01"
+      ],
+      "cueParaphrase": "Brown describes agent-assisted Blender filmmaking.",
+      "privateAidCheck": "Creator chapter metadata and retained automatic transcript; not listening-certified."
+    },
+    {
+      "atSeconds": 122,
+      "sectionId": "3-the-experiment-four-gpus-did-not-behave-like-four-times-one-gpu",
+      "claimIds": [
+        "r80-c02"
+      ],
+      "cueParaphrase": "Creator compares reported cloud render time with estimated local time.",
+      "privateAidCheck": "Creator chapter metadata and retained automatic transcript; not listening-certified."
+    },
+    {
+      "atSeconds": 148,
+      "sectionId": "source",
+      "claimIds": [
+        "r80-c03"
+      ],
+      "cueParaphrase": "Creator describes connecting a GPU rental execution surface.",
+      "privateAidCheck": "Creator chapter metadata and retained automatic transcript; not listening-certified."
+    },
+    {
+      "atSeconds": 235,
+      "sectionId": "1-directing-is-a-different-job-from-rendering",
+      "claimIds": [
+        "r80-c04"
+      ],
+      "cueParaphrase": "Creator describes editable Blender scenes and Cycles rendering.",
+      "privateAidCheck": "Creator chapter metadata and retained automatic transcript; not listening-certified."
+    },
+    {
+      "atSeconds": 351,
+      "sectionId": "source",
+      "claimIds": [
+        "r80-c05"
+      ],
+      "cueParaphrase": "Creator reports repeated creative iteration.",
+      "privateAidCheck": "Creator chapter metadata and retained automatic transcript; not listening-certified."
+    },
+    {
+      "atSeconds": 439,
+      "sectionId": "source",
+      "claimIds": [
+        "r80-c06"
+      ],
+      "cueParaphrase": "Creator describes remote direction from a phone.",
+      "privateAidCheck": "Creator chapter metadata and retained automatic transcript; not listening-certified."
+    },
+    {
+      "atSeconds": 538,
+      "sectionId": "source",
+      "claimIds": [
+        "r80-c07"
+      ],
+      "cueParaphrase": "Creator presents commercial Higgsfield offer.",
+      "privateAidCheck": "Creator chapter metadata and retained automatic transcript; not listening-certified."
+    }
+  ]
+}

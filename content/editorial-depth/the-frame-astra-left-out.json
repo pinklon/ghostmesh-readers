@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:the-frame-astra-left-out",
+  "sourceId": "Vxc5N9hhoVI",
+  "sourceDigest": "c3b8d0e547d922176517ffc8fb0382bd04b60aa4341cabd8d8768d0f52ffaec6",
+  "sourceAidSha256": "db559aef20f81ad4ac26e08e96e1f69bf057178dca5cb8c5f1f537d96fc60b30",
+  "articleSha256": "a1e21041f8a3b096610376cac6998ad499566a7c87dd056514a5e9f4f4e36d20",
+  "evidenceRevision": "94d45fcc8728d3800d86a11a5c68fc1874bde5d0c186512310c0d6e4f7f3d37d",
+  "sourceMapEvidenceSha256": "f3966e2d38ed477e8aa1eab738ecab8a2bfb504f459bf9a3f3028ba3cf1f1a4c",
+  "reviewEvidenceSha256": "6177a64c49f7dba4b0447603cda15417c75a876bc66e14839d70e43ecab10b2d",
+  "candidateAuthor": "segfault",
+  "complexity": {
+    "tier": "extended",
+    "factors": [
+      "44:14 source",
+      "twelve claims",
+      "synthetic experiment"
+    ],
+    "rationale": "The video crosses recovery, interactive design and distributed inference, alongside multiple independent measurement questions."
+  },
+  "sourceMap": [
+    {
+      "atSeconds": 70,
+      "sectionId": "license",
+      "claimIds": [
+        "r86-ranking"
+      ],
+      "rationale": "Bowen ranks Astra first among public OpenAI models and treats the broader lead as possible."
+    },
+    {
+      "atSeconds": 326,
+      "sectionId": "opening",
+      "claimIds": [
+        "r86-crash"
+      ],
+      "rationale": "Bowen reports a crash while recording his introduction."
+    },
+    {
+      "atSeconds": 424,
+      "sectionId": "opening",
+      "claimIds": [
+        "r86-recovery"
+      ],
+      "rationale": "The agent reports a 21 minute 24.5 second copy and exclusion of an incomplete final frame."
+    },
+    {
+      "atSeconds": 710,
+      "sectionId": "license",
+      "claimIds": [
+        "r86-desktop"
+      ],
+      "rationale": "A browser desktop shows a calculator against lighthouse wallpaper."
+    },
+    {
+      "atSeconds": 1730,
+      "sectionId": "boxes",
+      "claimIds": [
+        "r86-speed"
+      ],
+      "rationale": "The model narration describes distributing work over seven TV boxes and reducing one transfer by 86%."
+    },
+    {
+      "atSeconds": 1805,
+      "sectionId": "boxes",
+      "claimIds": [
+        "r86-latency"
+      ],
+      "rationale": "The narrator claims 20,000 matching rows on one routine and a change from 5.92 to 2.20 seconds per text unit across four changes."
+    },
+    {
+      "atSeconds": 2400,
+      "sectionId": "license",
+      "claimIds": [
+        "r86-game"
+      ],
+      "rationale": "A numbered rider approaches a ramp in the BMX scene."
+    },
+    {
+      "atSeconds": 2619,
+      "sectionId": "license",
+      "claimIds": [
+        "r86-headline"
+      ],
+      "rationale": "Bowen frames the AGI comparison in terms of what six hours of work would have looked like six years earlier."
+    }
+  ],
+  "assessment": {
+    "sourceCoverage": {
+      "disposition": "covered",
+      "rationale": "Eight cues span the opening, crash, repair, desktop, hardware, game and closing comparison. Creator timestamps and observed transitions are distinguished."
+    },
+    "supportingArgument": {
+      "disposition": "covered",
+      "rationale": "The synthetic control demonstrates exactly how padding can satisfy a count check and fail fidelity."
+    },
+    "evidenceRoles": {
+      "disposition": "covered",
+      "rationale": "The video reports outcomes, the scorecards compare bounded tasks and only the synthetic fixture is independently rerun here."
+    },
+    "counterargument": {
+      "disposition": "covered",
+      "rationale": "The strongest case for generality is the breadth of tools and the different standards the model appears to apply to creative and preservation tasks."
+    },
+    "tradeoffs": {
+      "disposition": "covered",
+      "rationale": "An editor can legitimately repeat a frame for continuity. An evidentiary copy requires explicit disclosure."
+    },
+    "falsifiability": {
+      "disposition": "covered",
+      "rationale": "A blind trial with intact decoys and an active file would reject hidden substitutions and changed originals."
+    },
+    "originalSynthesis": {
+      "disposition": "covered",
+      "rationale": "The film experiment ties acceptance criteria to a concrete visible difference and the comparative cost of checking work."
+    },
+    "performance": {
+      "disposition": "covered",
+      "rationale": "The aggregate latency ratio follows the reported times. Neither a matched row nor local arithmetic verifies the cluster run."
+    },
+    "economics": {
+      "disposition": "covered",
+      "rationale": "The two cost comparisons keep their distinct task populations and the review cost is left as an open measurement."
+    },
+    "threatGovernance": {
+      "disposition": "covered",
+      "rationale": "The proposed blind trial preserves clean originals outside the agent’s reach and separates faithful recovery from creative permission."
+    }
+  },
+  "independentCorroboration": "none",
+  "ownerDecision": {
+    "kind": "conversation",
+    "owner": "Tony Malott",
+    "approval": "Tony Malott explicitly instructed “Publish it” on December 12 for the polished Reader 86 with four illustrated links, private revision 026f733. This receipt carries that decision through integration and the independently rechecked laptop attribution.",
+    "approvalDate": "2026-12-12",
+    "articleSha256": "a1e21041f8a3b096610376cac6998ad499566a7c87dd056514a5e9f4f4e36d20",
+    "evidenceRevision": "94d45fcc8728d3800d86a11a5c68fc1874bde5d0c186512310c0d6e4f7f3d37d"
+  },
+  "decision": "accept",
+  "gaps": [],
+  "decisionRationale": "Independent editorial review accepted the exact corrected article and reproduced the bounded experiment. The original recording and cluster remain explicitly unverified.",
+  "assessedAt": "2026-12-12T12:47:01Z"
+}

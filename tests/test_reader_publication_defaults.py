@@ -9,12 +9,36 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from catalog_design import card
-from check_site import new_reader_canonical_errors
+from check_site import new_reader_canonical_errors, forward_reader_artwork_errors
 from editorial_depth import evidence_revision
 from generate_site import projected_publication_status
 
 
 class ReaderPublicationDefaults(unittest.TestCase):
+    def test_illustrated_reader_survives_publication(self):
+        root = Path(__file__).resolve().parents[1]
+        data = json.loads((root / "content/catalog.json").read_text())
+        for reader in data["readers"]:
+            if reader["editorialOrder"] < 85:
+                continue
+            number = reader["editorialOrder"] + 1
+            html = (root / "site" / reader["slug"] / "index.html").read_text()
+            if reader["source"].get("platform") == "YouTube":
+                self.assertIn(f'src="/reader{number}/og.png"', card(reader))
+                self.assertIn("vi/" + reader["source"]["videoId"] + "/", html)
+            if not reader.get("relationships") or not reader.get("sharePlaneRelationships"):
+                continue
+            art = json.loads((root / "content/reader-artwork" / f"reader{number}-art-manifest.json").read_text())
+            routes = {"/" + edge["target"].removeprefix("reader:") + "/" for edge in reader["relationships"]}
+            routes.update(edge["url"] for edge in reader["sharePlaneRelationships"])
+            self.assertEqual(routes, set(art["relatedCovers"]))
+            for url, entry in art["relatedCovers"].items():
+                image = f'/reader{number}/' + entry["file"]
+                self.assertIn(f'href="{url}"><img src="{image}"', html)
+                self.assertEqual(entry["thumbnail"], hashlib.sha256((root / "site" / image[1:]).read_bytes()).hexdigest())
+            self.assertLess(html.index('id="ghostmesh-verdict"'), html.index('id="related-thinking"'))
+            self.assertLess(html.index('id="shareplane-thinking"'), html.index('id="sources-and-evidence"'))
+
     def test_new_reader_archive_call_lives_in_catalog_not_generator_code(self):
         reader = {
             'slug': 'test-future-reader', 'title': 'Test future Reader',
@@ -112,6 +136,33 @@ class ReaderPublicationDefaults(unittest.TestCase):
         self.assertIn('projected publication-status',
                       new_reader_canonical_errors(future, '<p class="gm-publication-status">Old state</p>')[0])
         self.assertEqual(new_reader_canonical_errors({'slug': 'historical', 'editorialOrder': 50}, ''), [])
+
+    def test_forward_share_card_requires_correct_identity_and_pinned_bytes(self):
+        import check_site
+        repo = Path(__file__).resolve().parents[1]
+        host = "https://readers.ghostmesh.ai"
+        reader = {"slug": "future", "id": "reader:future", "title": "Future", "editorialOrder": 75}
+        values = {"og:type": "article", "og:title": "Future", "og:url": host+"/future/", "og:image": host+"/reader76/og.png", "og:image:width": "1200", "og:image:height": "630", "twitter:card": "summary_large_image", "twitter:image": host+"/reader76/og.png", "og:description": "A source-specific editorial description", "og:image:alt": "An original explanatory illustration"}
+        html = '<html><head><link rel="canonical" href="'+host+'/future/">'+''.join('<meta property="'+k+'" content="'+v+'">' for k,v in values.items())+'</head></html>'
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            self.assertIn("decodable 1200x630", " ".join(forward_reader_artwork_errors(root, reader, html, host)))
+            self.assertEqual([], forward_reader_artwork_errors(root, dict(reader, editorialOrder=74), "", host))
+            image = (repo / 'site/social/previews/home.png').read_bytes()
+            master = (repo / 'content/reader-artwork/reader71-hero-original.png').read_bytes()
+            digest = hashlib.sha256(image).hexdigest()
+            (root/'site/reader76').mkdir(parents=True)
+            (root/'site/reader76/og.png').write_bytes(image)
+            (root/'content/reader-artwork').mkdir(parents=True)
+            (root/'content/reader-artwork/reader76-hero-original.png').write_bytes(master)
+            (root/'content/reader-artwork/reader76-art-manifest.json').write_text(json.dumps({"schemaVersion":1,"reader":"reader:future","masters":{"hero":{"sha256":hashlib.sha256(master).hexdigest()}},"published":{"og":{"url":"/reader76/og.png","sha256":digest,"dimensions":[1200,630]}}}))
+            with patch.dict(check_site.PUBLIC_PINNED_TEXT_ASSETS, {"reader76/og.png":digest}):
+                self.assertEqual([], forward_reader_artwork_errors(root, reader, html, host))
+                self.assertIn("social metadata og:image", " ".join(forward_reader_artwork_errors(root, reader, html.replace('/reader76/og.png','/reader75/og.png'), host)))
+                (root/'site/reader76/og.png').write_bytes((repo / 'site/reader71/og.png').read_bytes())
+                self.assertIn("decodable 1200x630", " ".join(forward_reader_artwork_errors(root, reader, html, host)))
+                (root/'site/reader76/og.png').write_bytes(b'invalid')
+                self.assertIn("exact-byte asset allowlist", " ".join(forward_reader_artwork_errors(root, reader, html, host)))
 
     def test_existing_reader_without_marker_remains_byte_identical(self):
         historical = '<p class="gm-publication-status">Original review text</p>'

@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:intelligence-changes-the-economics-of-coordination",
+  "sourceId": "VwKJVavqmqA",
+  "sourceAidSha256": "e1cd1337bd5d21a82c5367b04ff5a8379fb3d4eda7807fe39d48355bc789f4a8",
+  "points": [
+    {
+      "atSeconds": 198,
+      "sectionId": "the-kernel",
+      "claimIds": [
+        "r83-kernel"
+      ],
+      "cueParaphrase": "Doshi describes his earlier expectation that the team could postpone hiring specialist kernel help.",
+      "privateAidCheck": "Doshi links the hiring expectation to writing kernels. The cues give no baseline for who screened ideas, how much specialist time that took or whether hiring changed."
+    },
+    {
+      "atSeconds": 493,
+      "sectionId": "the-kernel",
+      "claimIds": [
+        "r83-fivefold"
+      ],
+      "cueParaphrase": "Doshi recalls waiting roughly half an hour, inspecting seven changes and seeing improvement after his team shipped them.",
+      "privateAidCheck": "Checked the sequence across 08:13–09:13. The factor begins as a model-reported result. The later production improvement is the speaker’s account, without a numerical service trace."
+    },
+    {
+      "atSeconds": 566,
+      "sectionId": "what-a-score-measures",
+      "claimIds": [
+        "r83-withholding"
+      ],
+      "cueParaphrase": "Doshi offers a theory about deliberately withholding machine-learning capability at a competing lab.",
+      "privateAidCheck": "The surrounding conversation explicitly treats this as speculation. It provides no private evidence of the competing lab’s conduct."
+    },
+    {
+      "atSeconds": 790,
+      "sectionId": "what-a-score-measures",
+      "claimIds": [
+        "r83-interfaces"
+      ],
+      "cueParaphrase": "Brown asks which of several Google interfaces a business owner or creator should use.",
+      "privateAidCheck": "This cue grounds the interface question. The model card separately establishes the distribution channels."
+    },
+    {
+      "atSeconds": 947,
+      "sectionId": "what-a-score-measures",
+      "claimIds": [
+        "r83-supervision"
+      ],
+      "cueParaphrase": "Doshi describes using a separate open-source tool to keep work accessible from his phone.",
+      "privateAidCheck": "Paseo is identified as the speaker’s preferred way to reach ongoing sessions. No product capability comparison was independently run."
+    },
+    {
+      "atSeconds": 993,
+      "sectionId": "what-a-score-measures",
+      "claimIds": [
+        "r83-harness"
+      ],
+      "cueParaphrase": "The speakers turn to differences between the Gemini models and their intended work.",
+      "privateAidCheck": "Checked the family discussion. The two harness scores are GhostMesh’s external comparison from the model card’s SWE-sweep rows, not numbers spoken at this cue."
+    },
+    {
+      "atSeconds": 1178,
+      "sectionId": "what-a-score-measures",
+      "claimIds": [
+        "r83-supervision"
+      ],
+      "cueParaphrase": "Doshi describes the lack of progress feedback while Neon works and discusses asking for intermediate updates.",
+      "privateAidCheck": "This passage concerns operator experience and the supervision burden. The account includes no timing comparison."
+    },
+    {
+      "atSeconds": 1250,
+      "sectionId": "the-loop",
+      "claimIds": [
+        "r83-goals"
+      ],
+      "cueParaphrase": "The conversation turns to AI research and expressing a desired outcome for repeated experiments.",
+      "privateAidCheck": "Later cues describe building the loop itself. This maps a proposed work practice, without certifying autonomous research progress."
+    },
+    {
+      "atSeconds": 1355,
+      "sectionId": "the-loop",
+      "claimIds": [
+        "r83-loops"
+      ],
+      "cueParaphrase": "Doshi introduces agents working continuously, including finding a problem and handing it off for repair.",
+      "privateAidCheck": "Checked the change of speaker around 23:20. Doshi’s team and Kilpatrick’s account of Google are distinct settings."
+    },
+    {
+      "atSeconds": 1410,
+      "sectionId": "the-loop",
+      "claimIds": [
+        "r83-loops"
+      ],
+      "cueParaphrase": "Kilpatrick describes recurring bots at Google and contrasts recent suggestions with earlier unhelpful fixes.",
+      "privateAidCheck": "The speaker reports engineers’ experience. There is no change log, rejection-rate series or independent result in the cues."
+    },
+    {
+      "atSeconds": 1495,
+      "sectionId": "the-loop",
+      "claimIds": [
+        "r83-swarm"
+      ],
+      "cueParaphrase": "Kilpatrick discusses the effort involved in recruiting a person to collaborate compared with involving an agent.",
+      "privateAidCheck": "The public swarm preview is cited as product context in the Reader. This cue does not claim that Kilpatrick used that feature internally."
+    },
+    {
+      "atSeconds": 1508,
+      "sectionId": "across-a-desk",
+      "claimIds": [
+        "r83-proposal-quality",
+        "r83-developer-time"
+      ],
+      "cueParaphrase": "The guests imagine ways collaboration might change when an agent can take part in a handoff.",
+      "privateAidCheck": "The cue identifies the interview question. The P&G ratings and METR task times come from separately linked primary research; neither result is spoken in the video."
+    },
+    {
+      "atSeconds": 1630,
+      "sectionId": "beyond-code",
+      "claimIds": [
+        "r83-products"
+      ],
+      "cueParaphrase": "The discussion turns to agents consuming more tokens while familiar product surfaces become less visible.",
+      "privateAidCheck": "The forecast leads into a personal email-triage example. No adoption, revenue or staffing series appears here."
+    },
+    {
+      "atSeconds": 1956,
+      "sectionId": "beyond-code",
+      "claimIds": [
+        "r83-video-edit"
+      ],
+      "cueParaphrase": "Brown describes giving vlog footage and familiar cutting tools to Neon through Antigravity.",
+      "privateAidCheck": "Brown reports liking the earlier vlog cut. At 42:28 Brown offers to edit this episode with Gemini. The offer leaves the published episode’s editing method unverified."
+    },
+    {
+      "atSeconds": 2040,
+      "sectionId": "beyond-code",
+      "claimIds": [
+        "r83-programming-tools"
+      ],
+      "cueParaphrase": "Kilpatrick explains why he sees coding ability as useful across tasks, including operating media tools.",
+      "privateAidCheck": "The passage offers a mechanism for cross-domain use. It supplies no controlled editing-quality or labor-cost measurement."
+    },
+    {
+      "atSeconds": 2316,
+      "sectionId": "shared-memory",
+      "claimIds": [
+        "r83-records"
+      ],
+      "cueParaphrase": "Doshi describes expiring Slack messages and choosing particular tools for durable documents, tasks and code.",
+      "privateAidCheck": "The 90-day rule is reported as his team’s working practice. Its actual configuration and consequences were not inspected."
+    },
+    {
+      "atSeconds": 2398,
+      "sectionId": "shared-memory",
+      "claimIds": [
+        "r83-unfinished"
+      ],
+      "cueParaphrase": "Doshi recalls another engineer’s agent discovering changes he had not finished and incorporating them.",
+      "privateAidCheck": "Doshi reports surprise. The cues give no time spent locating or checking the draft and no evidence of approval, production use or correctness."
+    },
+    {
+      "atSeconds": 2504,
+      "sectionId": "ghostmesh-verdict",
+      "claimIds": [
+        "r83-test"
+      ],
+      "cueParaphrase": "The closing advice asks the operator to describe the intended result more precisely before delegating.",
+      "privateAidCheck": "Random assignment, timing the review queue and pricing labor and compute per accepted change belong to GhostMesh’s proposed trial. The episode supplies no trial result."
+    }
+  ]
+}

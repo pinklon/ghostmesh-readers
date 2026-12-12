@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "reader": "reader:the-locks-still-hold-the-clock-has-changed",
+  "status": "editorial-candidate-pending-preview",
+  "purpose": "Original lock-and-clock editorial metaphor, separate from source imagery.",
+  "masters": {
+    "hero": {
+      "sha256": "999bc81db791da20c748fb992bc328c292c500c5ec14a1613ab692ba90ad5be4",
+      "dimensions": [
+        2400,
+        1260
+      ]
+    }
+  },
+  "published": {
+    "og": {
+      "url": "/reader79/og.png",
+      "sha256": "c44992220323ebdceecee9ef3367e2cad19789122b3fa983fd49b1397d059d0c",
+      "dimensions": [
+        1200,
+        630
+      ]
+    }
+  },
+  "limits": "Conceptual metaphor, not a cryptographic break or measured risk rate."
+}

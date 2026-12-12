@@ -151,6 +151,37 @@ def related(r,byid):
     out+=f'<article><span class="gm-related-index">↗</span><div class="gm-related-copy"><p class="gm-kicker">External study / outside the Reader graph</p><h3><a href="{esc(ref["url"])}">{esc(ref["title"])}</a></h3><p>{esc(ref["independence"])}</p></div><span class="gm-related-arrow" aria-hidden="true">↗</span></article>'
  out+='</div>'
  return out+'</section>'
+def illustrated_connections(r,byid):
+ """Project the existing editorial relationships using locally pinned covers."""
+ number=r['editorialOrder']+1
+ manifest=json.loads((ROOT/'content/reader-artwork'/f'reader{number}-art-manifest.json').read_text())
+ art=manifest['relatedCovers']
+ seen=set()
+ def card(edge,work):
+  target=edge if work else byid[edge['target']]
+  url=edge['url'] if work else '/'+target['slug']+'/'
+  entry=art[url]
+  filename=entry['file']
+  if not re.fullmatch(r'[a-z0-9-]+\.jpg',filename):
+   raise ValueError('Unsafe related thumbnail name')
+  path=f'reader{number}/'+filename
+  if hashlib.sha256((SITE/path).read_bytes()).hexdigest()!=entry['thumbnail']:
+   raise ValueError('Related thumbnail changed: '+url)
+  seen.add(url)
+  width,height=manifest['published'][filename[:-4]]['dimensions']
+  kind='gm-work-kind' if work else 'gm-related-copy'
+  return (f'<a href="{esc(url)}"><img src="/{path}" alt="" width="{width}" height="{height}">'
+          f'<span><small class="{kind}">{esc(entry["label"])}<b aria-hidden="true">↗</b></small>'
+          f'<strong>{esc(target["title"])}</strong><span class="why86">{esc(edge["reason"])}</span></span></a>')
+ readers=''.join(card(x,False) for x in r['relationships'])
+ works=''.join(card(x,True) for x in r['sharePlaneRelationships'])
+ if not readers or not works or set(art)!=seen:
+  raise ValueError('Illustrated links must match both reviewed relationship sets')
+ return ('<section id="related-thinking" class="gm-related shelf86"><h2>Related Thinking</h2>'
+         '<h3>GhostMesh Readers</h3><div class="r86grid gm-cards">'+readers+'</div>'
+         '<section id="shareplane-thinking" class="gm-work-routes"><h3>SharePlane Works</h3>'
+         '<div class="gm-work-grid">'+works+'</div></section></section>')
+
 def governed_reader_connections(raw, r, byid):
  """Project reviewed Reader/Work connections for #54 onward, without editing
  independently accepted authored article bytes or introducing a second graph.
@@ -164,6 +195,8 @@ def governed_reader_connections(raw, r, byid):
   raise ValueError(f'{slug}: missing canonical related-thinking section')
  if raw.count('id="shareplane-thinking"'):
   raise ValueError(f'{slug}: authored SharePlane Work section conflicts with catalog projection')
+ if r['editorialOrder']>=85 and r.get('relationships') and r.get('sharePlaneRelationships'):
+  return raw[:related_section.start()]+illustrated_connections(r,byid)+raw[related_section.end():]
  reader_html=related(r,byid)
  if not r['relationships']:
   # Preserve any separate independent-study cards for paper Readers even
@@ -177,7 +210,7 @@ def governed_reader_connections(raw, r, byid):
                    '<a href="'+esc(x['url'])+'">'+esc(x['title'])+'</a>'
                    '<span>'+esc(x['reason'])+'</span></li>' for x in works)
  work_html=('<section id="shareplane-thinking" class="gm-work-routes"><h2>SharePlane Work comparison</h2>'
-            '<p class="gm-backmatter-note">Separately reviewed editorial connections, not independent validation of the video.</p>'
+            + ('<p class="gm-backmatter-note">Separately reviewed editorial connections, not independent validation of the original source.</p>' if r.get("editorialOrder",-1)>=80 and r["source"].get("kind") in {"article","paper","repository"} else '<p class="gm-backmatter-note">Separately reviewed editorial connections, not independent validation of the video.</p>')
             +('<ul class="gm-work-grid">'+work_rows+'</ul>' if works else
               '<p class="gm-route-empty">No SharePlane Work connection admitted after separate review. '
               +esc(r['sharePlaneReview']['rationale'])+'</p>')+'</section>')
@@ -230,6 +263,11 @@ def home_card(r,number,featured=False):
  tag='h2' if featured else 'h3'
  unverified=sum(c['status']=='unverified' for c in r['claims'])
  source=r['source']
+ if __package__:
+  from .catalog_design import written_editorial_cover
+ else:
+  from catalog_design import written_editorial_cover
+ cover=written_editorial_cover(r)
  if source.get('kind') in {'article','repository'}:
   repository=source.get('kind')=='repository'
   visual=(f'<div class="gm-home-visual gm-home-paper"><span class="gm-home-visual-label">GM / READER {number:02d} · ORIGINAL ARTICLE</span>'
@@ -242,6 +280,10 @@ def home_card(r,number,featured=False):
         f'<p class="gm-tags">{esc(" / ".join(r["tags"]))}</p>'
         f'<div class="gm-home-actions"><a class="gm-home-open" href="/{esc(r["slug"])}/">Open Reader →</a>'
         f'<a class="gm-home-source" href="{esc(source["url"])}">{("Pinned repository" if repository else "Original article")} ↗</a></div></div>')
+  if cover:
+   visual=(f'<div class="gm-home-visual gm-home-paper" data-reader-art="{r["editorialOrder"]+1}">'
+           '<span class="gm-home-visual-label">GHOSTMESH / ORIGINAL EDITORIAL ART</span>'+cover+
+           '<span class="gm-home-visual-label">ORIGINAL SOURCE / DIRECT LINK</span></div>')
   if repository:visual=visual.replace('ORIGINAL ARTICLE','SOURCE CODE REPOSITORY').replace('ORIGINAL SOURCE / DIRECT LINK','PINNED COMMIT / DIRECT LINK')
   if r['slug']=='claude-lean-and-the-riemann-hypothesis':
    visual=('<div class="gm-home-visual gm-home-paper" data-reader-art="71">'
@@ -256,7 +298,7 @@ def home_card(r,number,featured=False):
   else:
    from catalog_design import paper_cover
   visual=(f'<div class="gm-home-visual gm-home-paper"><span class="gm-home-visual-label">GM / READER {number:02d} · RESEARCH PAPER</span>'
-          +paper_cover(source)+
+          +(cover or paper_cover(source))+
           '<span class="gm-home-visual-label">ORIGINAL READER ART / PINNED PAPER ↗</span></div>')
   copy=(f'<div class="gm-home-copy"><p class="gm-kicker">{esc(r["category"])} / {r["published"]}</p>'
         f'<{tag}><a href="/{r["slug"]}/">{esc(r["title"])}</a></{tag}>'
@@ -273,7 +315,7 @@ def home_card(r,number,featured=False):
  elif platform=='YouTube':
   source_id=source['videoId']
   if not re.fullmatch(r'[A-Za-z0-9_-]{11}',source_id):raise ValueError('Unsafe YouTube ID for home preview')
-  preview=f'<img src="https://i.ytimg.com/vi/{source_id}/hqdefault.jpg" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="">'
+  preview=cover or f'<img src="https://i.ytimg.com/vi/{source_id}/hqdefault.jpg" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="">'
  elif platform=='Instagram':
   source_id=source['shortcode']
   if not re.fullmatch(r'[A-Za-z0-9_-]+',source_id):raise ValueError('Unsafe Instagram shortcode for home preview')

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="350" viewBox="0 0 480 350" role="img" aria-labelledby="t d">
+  <title id="t">Exploded view of a lighthouse scene</title>
+  <desc id="d">Three plates pulled apart for inspection. The sky sits behind the lettering, which passes behind the lighthouse. The lighthouse and its ground share the circled contact point.</desc>
+  <defs><pattern id="guides" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18h18V0" fill="none" stroke="#466570" stroke-width=".6"/></pattern></defs>
+  <rect width="480" height="350" fill="#153541"/><rect width="480" height="350" fill="url(#guides)"/>
+  <g fill="none" stroke="#afc9ca" stroke-dasharray="3 6"><path d="M48 56v178M293 31v178M375 73v178M130 98v178"/></g>
+  <path d="m48 56 245-25 82 42-245 25z" fill="#eec69a" stroke="#ffdfaf"/>
+  <ellipse cx="235" cy="60" rx="21" ry="8" fill="#ad5d3b"/>
+  <path d="m89 71 54-29 28 10 33-31 28 27 28-6 48 23-177 21z" fill="#567d88"/>
+  <path d="m48 145 245-25 82 42-245 25z" fill="#456c7a" stroke="#a1c4c6"/>
+  <text transform="matrix(1 -.105 .52 .73 107 165)" fill="#fff4db" font-family="Georgia,serif" font-weight="bold" font-size="46">COAST</text>
+  <path d="m48 234 245-25 82 42-245 25z" fill="#65a09f" stroke="#b6d8cd"/>
+  <path d="m53 237 90-22 42-18 52 1 30 17 50 19-186 31z" fill="#daa36d"/>
+  <path d="m53 237 90-22 42-18 52 1-57 13-80 34z" fill="#ffe3b1"/>
+  <g transform="translate(200 205)">
+    <path d="m-13 0 5-62h14l7 62q-13 5-26 0" fill="#fff0cb"/>
+    <path d="m-10-30 1-16H8l2 16z" fill="#b4583b"/>
+    <path d="M-12-62v-14H9v14z" fill="#e8b162" stroke="#193d49" stroke-width="3"/>
+    <path d="m-16-77 14-12 15 12z" fill="#203c44"/>
+    <ellipse cy="1" rx="21" ry="7" fill="none" stroke="#ffedbc" stroke-width="3"/>
+  </g>
+  <g stroke="#f7e9ca" fill="none"><path d="M331 54h54m-26 95h26m-16 91h16M198 214l-25 86H59"/></g>
+  <g fill="#fff4dc" font-family="Helvetica,Arial,sans-serif" font-weight="bold" font-size="20">
+    <text x="392" y="61">Sky</text><text x="392" y="155">Type</text><text x="392" y="246">Land</text><text x="56" y="326">Shared footing</text>
+  </g>
+</svg>

@@ -4,7 +4,7 @@ const siteOrigin=(process.env.GM_SITE_ORIGIN || 'http://127.0.0.1:8765').replace
 require('fs').mkdirSync(output+'/screenshots',{recursive:true});
 const { chromium } = require('playwright');
 const fs=require('fs');
-const {archiveComplete,currentReaderShell,readerShellProblems}=require('./browser_assertions.cjs');
+const {archiveComplete,currentReaderShell,readerShellProblems,currentReaderInterior,readerInteriorProblems}=require('./browser_assertions.cjs');
 (async()=>{
  const browser=await chromium.launch({headless:true,channel:"chrome"});
  const cat=JSON.parse(fs.readFileSync('content/catalog.json'));
@@ -32,6 +32,19 @@ const {archiveComplete,currentReaderShell,readerShellProblems}=require('./browse
     const before=await currentReaderShell(page);
     const issues=readerShellProblems(before,width);
     if(issues.length)failures.push({path,width,theme,stage:'initial',issues,metrics:before});
+    // Capture actual interior evidence, not only the top viewport. Preserve
+    // initial theme in screenshot names and record section/figure geometry.
+    const interior=await currentReaderInterior(page);
+    result.interior=interior;
+    const interiorIssues=readerInteriorProblems(interior,width);
+    if(interiorIssues.length)failures.push({path,width,theme,stage:'interior',issues:interiorIssues,metrics:interior});
+    await page.screenshot({path:`${output}/screenshots/${path}-full-${width}-${theme}.png`,fullPage:true});
+    for(const section of interior.sections){
+     await page.locator('#'+section.id).screenshot({path:`${output}/screenshots/${path}-${section.id}-${width}-${theme}.png`});
+    }
+    for(let i=0;i<interior.figures.length;i++){
+     await page.locator('figure.gm-editorial-figure').nth(i).screenshot({path:`${output}/screenshots/${path}-figure-${i+1}-${width}-${theme}.png`});
+    }
     const toggle=page.locator('[data-theme-toggle]');
     if(await toggle.count()===1){
      await toggle.click();

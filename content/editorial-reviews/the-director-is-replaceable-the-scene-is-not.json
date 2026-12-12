@@ -1,0 +1,30 @@
+{
+  "readerId": "reader:the-director-is-replaceable-the-scene-is-not",
+  "sourceId": "96dhYm4z89Y",
+  "sourceAidSha256": "ec74c113edfe3cb0fe36f4ea8124e7479c5eea9002a5f1ceb9cd3010301058d4",
+  "articleSha256": "117ea13976b9f952cdb5d68337623fcc4ae1c47ecb9a5f5f4739d6c5edd45712",
+  "evidenceRevision": "218dfbd92ea290a7ebfe3d8d4cdd95da57509a32041f21e749db514140ca0586",
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-07T06:23:56Z",
+  "provenance": {
+    "kind": "codex-task-agent",
+    "reference": "Independent read-only initial HOLD, focused delta HOLD and final ACCEPT FOR OWNER REVIEW on December 6, 2026 Pacific. Exact reports retained by publisher. Public-safe supplement issue comment 7473626110.",
+    "limits": "Offline retained source, automatic cues and publisher evidence review; reviewer did not independently reproduce the creator benchmark, view source video, or query live provider."
+  },
+  "summary": "ACCEPT FOR OWNER REVIEW. Final review confirmed both verification gaps closed after the substantive delta review: canonical preview and authored/source-map binding match, and native issue comment identity and exact body match the sanitized supplement.",
+  "findings": [
+    "Extended treatment fits the seven mapped creator chapters and the separate GhostMesh experiment. The 0:17 film and 5:51 iteration cues now point to the creator discussion. All seven anchors resolve. The timed and plain transcripts match the manifest by digest and byte count.",
+    "Editable scenes, assets and recipes preserve decisions a later director can revise. The two completed films and their separate creative rejections show why technical completion is insufficient for creative acceptance.",
+    "Brown\u2019s render figures, local estimate, seven versions and phone direction are attributed to his commercial demonstration. The article and catalog distinguish those claims from first-party measurements, publisher-reported provider observations and owner critique. Both relationship planes provide editorial context.",
+    "The article recognizes that editable projects can hide dependencies and that larger independent queues may favor cloud rendering. Both points limit the local-default recommendation to the tested workload.",
+    "Local previews avoid rental setup and transfer. Distributed cloud execution can reduce render time, while portability adds work to capture assets, configuration and unresolved creative decisions.",
+    "Revise representative Identity V1 shots against the earlier creative reference before scaling resolution. Retest placement at comparable quality and total cost. The earlier source master and audience evaluation remain gaps.",
+    "The production loop connects durable creative state, replaceable execution and accountable judgment. The article identifies where the Blender analogy stops supporting ownership and provenance claims.",
+    "The 30-frame comparison states the timing-boundary and Blender-version differences and the absence of pixel parity. The supplement reports full decodes, 2,250 and 720 source-frame hash checks, 2,249 and 719 interval checks, and 648.573 s guarded elapsed for Identity V1. The earlier Identity receipt corroborates the video digest, decode and interval count.",
+    "The reported rental duration and rate reconcile to 161.12 credits. The 3.36-credit render interval is a separate estimate. The supplement records idle termination and a later zero-byte persistent-storage reading. Output survival and whole-system local cost remain unknown.",
+    "The article ties execution to scoped authorization, admission checks, custody and stop behavior. The reviewed public-facing files contain no raw transcript or private paths. Both films\u2019 creative rejections are explicit and carry no Reader publication authority.",
+    "Final independent review confirmed corrected canonical preview SHA-256 c412ace8fb480c7b8e71229568da927c4728647128661211816f1b35456376ca and 4/4 browser witnesses in the binding.",
+    "Final independent review confirmed native public-safe issue comment 7473626110 and exact body SHA-256 575f438923fdcfa33ac6db59b2370ac7ba33aeae98a039fb6bbeb2c0d52b3104. The plain-text supplement adds only a final newline."
+  ],
+  "conclusion": "accept-for-owner-review"
+}

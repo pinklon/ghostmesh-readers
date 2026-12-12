@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:intelligence-finds-its-voice",
+  "sourceId": "fEq_UxAnMVg",
+  "sourceAidSha256": "cc46465561ea108749f5769e6d7f5b229351d38f168fa55d53f2a5f608ee9e75",
+  "articleSha256": "84b19766b9aedc18f48c3a444e0006e7e057d3705c203842936c7c6895240fbf",
+  "evidenceRevision": "d63536e830df8d975a2b1ce2fc748b0bcaea5c6888d53ed8fe49fff0de48247f",
+  "reviewedAt": "2026-12-06T01:41:09Z",
+  "provenance": {
+    "kind": "codex-task-agent",
+    "reference": "Separate independent read-only Reader 77 review and bounded presentation-delta review on December 5, 2026 PT; exact actual reports retained by publisher.",
+    "limits": "Offline inspection of retained source aids and candidate bytes; no independent listening, live source retrieval, creator demonstration reproduction or publication approval."
+  },
+  "summary": "ACCEPT FOR OWNER REVIEW. Independent editorial/source/privacy review accepted the original candidate, and separately accepted the canonical reading-brief and provenance styling delta. Publisher qualified the previous canonical output; corrected final build requires technical readback. Owner publication authority pending.",
+  "findings": [
+    "Independent reviewer matched 27 manuscript paragraphs and seven inline links in order against authored and generated pages.",
+    "Independent reviewer checked all 15 timed claim mappings against distinct source transcript representations and where relevant repaired cues with offsets; all 21 creator chapters matched the retained chapter record. Residual unreliable source passages were excluded; speech is not listening-certified.",
+    "Six external claims maintain their documented attribution and limits, and sponsorship is disclosed. Proposals and vendor descriptions are distinguished from GhostMesh results.",
+    "Folio, Thinking, both catalog-projected relationship planes, evidence, matching original artwork and substantive figure were present; no inspected private source paths or transcript filenames exposed. Live relationship revision parity and external source retrieval were publisher checks, not independent review.",
+    "The independent delta reviewer accepted the three-move brief and source-scope class, with all other prior article bytes, catalog and source map unchanged. Canonical delivered hostname and browser evidence require publisher qualification."
+  ],
+  "conclusion": "accept-for-owner-review"
+}

@@ -1021,6 +1021,138 @@
         "path": "site/the-agent-that-remembers-why-it-changed/index.html",
         "sha256": "246202d004be9b3ed4f45c7bc7bfcb98fa88c657eaebeeac8e7ed102ac5f8b92"
       }
+    },
+    {
+      "id": "urn:ghostmesh-readers:reader:persistence-is-not-autonomy",
+      "type": "Reader",
+      "visibility": "public",
+      "epistemicStatus": "source-editorial",
+      "label": "Persistence Is Not Autonomy",
+      "url": "https://youtube.shareplane.malott.ai/persistence-is-not-autonomy/",
+      "source": {
+        "path": "site/persistence-is-not-autonomy/index.html",
+        "sha256": "f95f90dc351f8e66cdc11d0342909786bf8781c89d44f84a3973f925a728711b"
+      }
+    },
+    {
+      "id": "urn:ghostmesh-readers:reader:intelligence-finds-its-voice",
+      "type": "Reader",
+      "visibility": "public",
+      "epistemicStatus": "source-editorial",
+      "label": "Intelligence Finds Its Voice",
+      "url": "https://youtube.shareplane.malott.ai/intelligence-finds-its-voice/",
+      "source": {
+        "path": "site/intelligence-finds-its-voice/index.html",
+        "sha256": "fd9d2019a9d2c18ba6b6fcae916d21f81177c7cfecb3ed73fd4ea19a5bd2945b"
+      }
+    },
+    {
+      "id": "urn:ghostmesh-readers:reader:the-whole-machine-is-the-accelerator",
+      "type": "Reader",
+      "visibility": "public",
+      "epistemicStatus": "source-editorial",
+      "label": "The Whole Machine Is the Accelerator",
+      "url": "https://youtube.shareplane.malott.ai/the-whole-machine-is-the-accelerator/",
+      "source": {
+        "path": "site/the-whole-machine-is-the-accelerator/index.html",
+        "sha256": "d9237a09b45a406e22bb445fcb76b68f6a5299b135065fd07e770d314ff6c3f3"
+      }
+    },
+    {
+      "id": "urn:ghostmesh-readers:reader:the-locks-still-hold-the-clock-has-changed",
+      "type": "Reader",
+      "visibility": "public",
+      "epistemicStatus": "source-editorial",
+      "label": "The Locks Still Hold. The Clock Has Changed.",
+      "url": "https://youtube.shareplane.malott.ai/the-locks-still-hold-the-clock-has-changed/",
+      "source": {
+        "path": "site/the-locks-still-hold-the-clock-has-changed/index.html",
+        "sha256": "1b955b6306af131c95c969e3f369b348fa07cf72a1d4b79a59e0cb027a8d9af3"
+      }
+    },
+    {
+      "id": "urn:ghostmesh-readers:reader:the-director-is-replaceable-the-scene-is-not",
+      "type": "Reader",
+      "visibility": "public",
+      "epistemicStatus": "source-editorial",
+      "label": "The Director Is Replaceable. The Scene Is Not.",
+      "url": "https://youtube.shareplane.malott.ai/the-director-is-replaceable-the-scene-is-not/",
+      "source": {
+        "path": "site/the-director-is-replaceable-the-scene-is-not/index.html",
+        "sha256": "99851ec1c2621f18abda50db6d629a290a51defadcb8420301d7ae5baf0a870b"
+      }
+    },
+    {
+      "id": "urn:ghostmesh-readers:reader:intelligence-is-accelerating-authority-must-not-drift",
+      "type": "Reader",
+      "visibility": "public",
+      "epistemicStatus": "source-editorial",
+      "label": "Intelligence Is Accelerating. Authority Must Not Drift.",
+      "url": "https://youtube.shareplane.malott.ai/intelligence-is-accelerating-authority-must-not-drift/",
+      "source": {
+        "path": "site/intelligence-is-accelerating-authority-must-not-drift/index.html",
+        "sha256": "d9253a6bbe485cf0788c2131d02a851537394f29bdd9bd3db6f215b9ee9d2f39"
+      }
+    },
+    {
+      "id": "urn:ghostmesh-readers:reader:the-context-advantage-has-a-ceiling",
+      "type": "Reader",
+      "visibility": "public",
+      "epistemicStatus": "source-editorial",
+      "label": "The Context Advantage Has a Ceiling",
+      "url": "https://youtube.shareplane.malott.ai/the-context-advantage-has-a-ceiling/",
+      "source": {
+        "path": "site/the-context-advantage-has-a-ceiling/index.html",
+        "sha256": "797de82ff016ac3ffaf6eaf8cc5b48c29e3c7e4271d94a284652c57c5dea3620"
+      }
+    },
+    {
+      "id": "urn:ghostmesh-readers:reader:intelligence-changes-the-economics-of-coordination",
+      "type": "Reader",
+      "visibility": "public",
+      "epistemicStatus": "source-editorial",
+      "label": "Intelligence Changes the Economics of Coordination",
+      "url": "https://youtube.shareplane.malott.ai/intelligence-changes-the-economics-of-coordination/",
+      "source": {
+        "path": "site/intelligence-changes-the-economics-of-coordination/index.html",
+        "sha256": "db883bd8ae042d3ff39dcb556eece513d8d61ddee34cd96574a0ed621719cfaa"
+      }
+    },
+    {
+      "id": "urn:ghostmesh-readers:reader:move-the-mountain-keep-the-footing",
+      "type": "Reader",
+      "visibility": "public",
+      "epistemicStatus": "source-editorial",
+      "label": "Move the Mountain, Keep the Footing",
+      "url": "https://youtube.shareplane.malott.ai/move-the-mountain-keep-the-footing/",
+      "source": {
+        "path": "site/move-the-mountain-keep-the-footing/index.html",
+        "sha256": "23813725c643e8c7d2083c4efdddad975173cb9484368b6f00c2422e53a17bfc"
+      }
+    },
+    {
+      "id": "urn:ghostmesh-readers:reader:the-architecture-of-perception",
+      "type": "Reader",
+      "visibility": "public",
+      "epistemicStatus": "source-editorial",
+      "label": "The Architecture of Perception",
+      "url": "https://youtube.shareplane.malott.ai/the-architecture-of-perception/",
+      "source": {
+        "path": "site/the-architecture-of-perception/index.html",
+        "sha256": "b334da231d13f235fefc16185de9250253a13074220f2837cdd4797abf5c5d03"
+      }
+    },
+    {
+      "id": "urn:ghostmesh-readers:reader:the-frame-astra-left-out",
+      "type": "Reader",
+      "visibility": "public",
+      "epistemicStatus": "source-editorial",
+      "label": "The Frame Astra Left Out",
+      "url": "https://youtube.shareplane.malott.ai/the-frame-astra-left-out/",
+      "source": {
+        "path": "site/the-frame-astra-left-out/index.html",
+        "sha256": "c5e8b23d2351c88cf7588e2ab6ea38b05a6a7dc05e1a0cf6285ae1d946cd43ed"
+      }
     }
   ],
   "relationships": [

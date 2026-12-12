@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:the-whole-machine-is-the-accelerator",
+  "sourceId": "6B0rdCDR7E8",
+  "sourceAidSha256": "08cb6b4ef1b1f80e74b0c9cf46c649b497eb6056da81c201754010fcfc61c29c",
+  "articleSha256": "c073bab9115fca1b046c17fb3b288521a846d818beae9d19b0d02066541e01a8",
+  "evidenceRevision": "f29cec485892bcde39d0daee8c922d818b70e0aca7a18120228c93fc75320c5b",
+  "reviewedAt": "2026-12-06T13:47:14Z",
+  "provenance": {
+    "kind": "codex-task-agent",
+    "reference": "Separate read-only Reader 78 initial review, corrected output-budget/source review and canonical-reference URL-only delta review, December 6, 2026 PT; exact reports retained by publisher.",
+    "limits": "Offline inspection of retained captions, pinned source documentation and experimental receipts. No independent listening, visual source certification, replay, four external-source retrievals, or live delivery by reviewer."
+  },
+  "summary": "ACCEPT FOR OWNER REVIEW. Independent review identified ambiguous generation caps, accepted the corrected manuscript and closer 12-window caption pass, then accepted only the canonical first-party reference URL delta. Publisher independently handles live delivery and browser qualification.",
+  "findings": [
+    "Initial reviewer verified 23 paragraphs and 19 inline manuscript links, 13 chapter identities, source map, both relationship planes, Folio, Thinking, brief, evidence, two figures and artwork dimensions/hashes.",
+    "Reviewer identified the 128 versus 48 output cap ambiguity. Focused re-review accepted the exact sentence correction, checked all 12 caption windows directly and retained the earlier scoped findings.",
+    "Reviewer inspected two pinned Strata documents and checked attribution of the other four public references against the publisher recheck; no independent live retrieval of those four sources claimed.",
+    "Paired local receipt supports bounded comparison and exact marker results. Same checkpoint and inputs, different representations, KV, MTP and timing boundaries; one repetition, no independent replay or quality equivalence.",
+    "Final URL-only delta accepted: same first-party measurements path and fragment at canonical Readers hostname, no substantive changes. Inspected page did not expose private source paths or raw transcripts."
+  ],
+  "conclusion": "accept-for-owner-review"
+}

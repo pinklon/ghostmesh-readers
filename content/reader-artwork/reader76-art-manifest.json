@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "reader": "reader:persistence-is-not-autonomy",
+  "status": "editorial-candidate-pending-preview",
+  "purpose": "Original typographic editorial social card, distinct from source-video imagery.",
+  "masters": {
+    "hero": {
+      "sha256": "51c1124c0080b3c439d4741b4167f0fdaae57ff8f96bc69fdefad51b4d3d86c3",
+      "dimensions": [
+        2400,
+        1260
+      ]
+    }
+  },
+  "published": {
+    "og": {
+      "url": "/reader76/og.png",
+      "sha256": "d9239a0cd964fd0294f42c9ea20956fc6819f7e3c12b4aebd46c0ff956caf276",
+      "dimensions": [
+        1200,
+        630
+      ]
+    }
+  },
+  "limits": "Conceptual illustration of the editorial thesis, not a source screenshot or measured result."
+}

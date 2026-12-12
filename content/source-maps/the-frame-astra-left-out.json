@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:the-frame-astra-left-out",
+  "sourceId": "Vxc5N9hhoVI",
+  "sourceAidSha256": "db559aef20f81ad4ac26e08e96e1f69bf057178dca5cb8c5f1f537d96fc60b30",
+  "points": [
+    {
+      "atSeconds": 70,
+      "sectionId": "license",
+      "claimIds": [
+        "r86-ranking"
+      ],
+      "cueParaphrase": "Bowen ranks Astra first among public OpenAI models and treats the broader lead as possible.",
+      "privateAidCheck": "Opening automatic captions at 01:10–01:18 distinguish OpenAI from the wider field."
+    },
+    {
+      "atSeconds": 326,
+      "sectionId": "opening",
+      "claimIds": [
+        "r86-crash"
+      ],
+      "cueParaphrase": "Bowen reports a crash while recording his introduction.",
+      "privateAidCheck": "At 05:26–05:46 the captions describe the failed recording and the request for recovery."
+    },
+    {
+      "atSeconds": 424,
+      "sectionId": "opening",
+      "claimIds": [
+        "r86-recovery"
+      ],
+      "cueParaphrase": "The agent reports a 21 minute 24.5 second copy and exclusion of an incomplete final frame.",
+      "privateAidCheck": "Read the reply on the 07:04 frame. The precise duration and omitted frame come from screen text, not the automatic captions."
+    },
+    {
+      "atSeconds": 710,
+      "sectionId": "license",
+      "claimIds": [
+        "r86-desktop"
+      ],
+      "cueParaphrase": "A browser desktop shows a calculator against lighthouse wallpaper.",
+      "privateAidCheck": "Inspected the 11:50 video frame for the calculator and the lighthouse background."
+    },
+    {
+      "atSeconds": 1730,
+      "sectionId": "boxes",
+      "claimIds": [
+        "r86-speed"
+      ],
+      "cueParaphrase": "The model narration describes distributing work over seven TV boxes and reducing one transfer by 86%.",
+      "privateAidCheck": "Compared the 28:50–29:35 automatic captions with the two-vector diagram at 29:10."
+    },
+    {
+      "atSeconds": 1805,
+      "sectionId": "boxes",
+      "claimIds": [
+        "r86-latency"
+      ],
+      "cueParaphrase": "The narrator claims 20,000 matching rows on one routine and a change from 5.92 to 2.20 seconds per text unit across four changes.",
+      "privateAidCheck": "Checked the 28:53 baseline and 30:05–30:19 caption sequence for scope and units."
+    },
+    {
+      "atSeconds": 2400,
+      "sectionId": "license",
+      "claimIds": [
+        "r86-game"
+      ],
+      "cueParaphrase": "A numbered rider approaches a ramp in the BMX scene.",
+      "privateAidCheck": "Inspected the 40:00 frame for the rider and ramp and checked surrounding commentary."
+    },
+    {
+      "atSeconds": 2619,
+      "sectionId": "license",
+      "claimIds": [
+        "r86-headline"
+      ],
+      "cueParaphrase": "Bowen frames the AGI comparison in terms of what six hours of work would have looked like six years earlier.",
+      "privateAidCheck": "Checked the three-computer and subscription account at 43:02–43:10 and the conditional framing at 43:39–43:52."
+    }
+  ]
+}

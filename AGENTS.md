@@ -2,6 +2,8 @@
 
 For every Reader or Scout publication, fetch current GitHub main and read this file, docs/READER_RELEASE_RUNBOOK.md and docs/NEXT_READER.md (Scout: docs/SCOUT_RESEARCH_CONTRIBUTING.md). Do not rely on an old checkout, prior agent memory, historical deployment receipt or legacy PR instructions.
 
+Every new Reader (#76 onward) must satisfy the [mandatory complete-edition contract](docs/NEXT_READER.md#mandatory-complete-edition-reader-76-onward) before review: Folio, Thinking, both relationship planes, Sources/Evidence, original article share artwork and meaningful supporting graphics. Do not wait for the owner to restate these requirements.
+
 ## Sole publication destination (effective November 28, 2026 Pacific)
 
 - Canonical: https://readers.ghostmesh.ai/

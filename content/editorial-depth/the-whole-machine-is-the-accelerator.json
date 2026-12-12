@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:the-whole-machine-is-the-accelerator",
+  "sourceId": "6B0rdCDR7E8",
+  "sourceDigest": "a6d7ac42f88419876d8904d645fac23bcd39a9efaed10ea6256b4fbe60fcf984",
+  "sourceAidSha256": "08cb6b4ef1b1f80e74b0c9cf46c649b497eb6056da81c201754010fcfc61c29c",
+  "articleSha256": "c073bab9115fca1b046c17fb3b288521a846d818beae9d19b0d02066541e01a8",
+  "evidenceRevision": "f29cec485892bcde39d0daee8c922d818b70e0aca7a18120228c93fc75320c5b",
+  "sourceMapEvidenceSha256": "97a71e76df256d73d32bcfaf55ef700524872d65d85991cb859a9ccae63bde48",
+  "reviewEvidenceSha256": "4defa318d67de3f01f43d0df6873ef0f49108a879fb67081acbf52e91c111616",
+  "candidateAuthor": "segfault",
+  "complexity": {
+    "tier": "extended",
+    "factors": [
+      "Twenty-five claims include original local experimental results and timestamped creator reports.",
+      "Technical comparisons must distinguish timing, memory, representation and workload differences."
+    ],
+    "rationale": "Extended treatment is warranted because the article interprets original bounded experiments alongside the source and publisher documentation."
+  },
+  "sourceMap": [
+    {
+      "atSeconds": 46,
+      "sectionId": "capacity-and-useful-computation-are-different-quantities",
+      "claimIds": [
+        "r78-c01"
+      ],
+      "rationale": "Mapped caption-grounded creator report with approximate cue navigation and stated limits: Presenter-attributed: Weight storage exceeds the presenter’s 24 GB GPU; his configuration uses quantization and offloading."
+    },
+    {
+      "atSeconds": 131,
+      "sectionId": "capacity-and-useful-computation-are-different-quantities",
+      "claimIds": [
+        "r78-c02"
+      ],
+      "rationale": "Mapped caption-grounded creator report with approximate cue navigation and stated limits: Presenter-attributed: Presenter explains sparse MoE routing and active versus stored parameters."
+    },
+    {
+      "atSeconds": 165,
+      "sectionId": "strata-s-architectural-opportunity",
+      "claimIds": [
+        "r78-c03"
+      ],
+      "rationale": "Mapped caption-grounded creator report with approximate cue navigation and stated limits: Presenter-attributed: Frequently accessed experts on GPU; nonresident experts in system RAM."
+    },
+    {
+      "atSeconds": 182,
+      "sectionId": "strata-s-architectural-opportunity",
+      "claimIds": [
+        "r78-c04"
+      ],
+      "rationale": "Mapped caption-grounded creator report with approximate cue navigation and stated limits: Presenter-attributed: N-gram table requires sparse row access rather than full GPU residency."
+    },
+    {
+      "atSeconds": 194,
+      "sectionId": "strata-s-architectural-opportunity",
+      "claimIds": [
+        "r78-c05"
+      ],
+      "rationale": "Mapped caption-grounded creator report with approximate cue navigation and stated limits: Presenter-attributed: Speculative token proposal and verification described."
+    },
+    {
+      "atSeconds": 348,
+      "sectionId": "what-the-video-establishes-and-what-it-does-not",
+      "claimIds": [
+        "r78-c06"
+      ],
+      "rationale": "Mapped caption-grounded creator report with approximate cue navigation and stated limits: Presenter-attributed: Hardware and model quantization choices affect memory requirements."
+    },
+    {
+      "atSeconds": 502,
+      "sectionId": "what-the-video-establishes-and-what-it-does-not",
+      "claimIds": [
+        "r78-c07"
+      ],
+      "rationale": "Mapped caption-grounded creator report with approximate cue navigation and stated limits: Presenter-attributed: Installation walkthrough demonstrates intended setup."
+    },
+    {
+      "atSeconds": 766,
+      "sectionId": "what-the-video-establishes-and-what-it-does-not",
+      "claimIds": [
+        "r78-c08"
+      ],
+      "rationale": "Mapped caption-grounded creator report with approximate cue navigation and stated limits: Presenter-attributed: OpenCode integration shown/described; not an independent tool-correctness test."
+    },
+    {
+      "atSeconds": 991,
+      "sectionId": "what-the-video-establishes-and-what-it-does-not",
+      "claimIds": [
+        "r78-c09"
+      ],
+      "rationale": "Mapped caption-grounded creator report with approximate cue navigation and stated limits: Presenter-attributed: Reported creator comparison in his own configuration, no independent replay."
+    },
+    {
+      "atSeconds": 1056,
+      "sectionId": "what-the-video-establishes-and-what-it-does-not",
+      "claimIds": [
+        "r78-c10"
+      ],
+      "rationale": "Mapped caption-grounded creator report with approximate cue navigation and stated limits: Presenter-attributed: Smaller resident 35B model provides counterexample to universal Strata advantage."
+    },
+    {
+      "atSeconds": 1089,
+      "sectionId": "what-the-video-establishes-and-what-it-does-not",
+      "claimIds": [
+        "r78-c11"
+      ],
+      "rationale": "Mapped caption-grounded creator report with approximate cue navigation and stated limits: Presenter-attributed: Reported extended-context hidden marker test; not comprehensive comprehension."
+    },
+    {
+      "atSeconds": 1146,
+      "sectionId": "what-the-video-establishes-and-what-it-does-not",
+      "claimIds": [
+        "r78-c12"
+      ],
+      "rationale": "Mapped caption-grounded creator report with approximate cue navigation and stated limits: Presenter-attributed: Creator qualifies model coverage, setup effort, and concurrency."
+    }
+  ],
+  "assessment": {
+    "sourceCoverage": {
+      "disposition": "covered",
+      "rationale": "Twelve timed creator reports, thirteen original chapters, six technical references and seven original measurement claims, with distinct evidence roles."
+    },
+    "supportingArgument": {
+      "disposition": "covered",
+      "rationale": "Sparse execution, lookup access and memory placement enable useful local intelligence; tests contrast one existing runtime with Strata."
+    },
+    "evidenceRoles": {
+      "disposition": "covered",
+      "rationale": "Creator report, primary publisher documentation and local engineering observations remain explicitly distinct; no independent benchmark replay claimed."
+    },
+    "counterargument": {
+      "disposition": "covered",
+      "rationale": "A smaller model fitting in VRAM favored the competing engine in creator report; both local arms retrieved exact markers; no universal winner."
+    },
+    "tradeoffs": {
+      "disposition": "covered",
+      "rationale": "Discusses format differences, context headroom, startup cost, memory hierarchy, MTP, and distinct runtime configuration."
+    },
+    "falsifiability": {
+      "disposition": "covered",
+      "rationale": "Compare frozen coding/tool fixtures and repeated warm requests; retain existing route if accepted-task time, correctness or resource cost does not improve."
+    },
+    "originalSynthesis": {
+      "disposition": "covered",
+      "rationale": "The workstation is a heterogeneous execution fabric, not a graphics card surrounded by irrelevant components."
+    },
+    "performance": {
+      "disposition": "covered",
+      "rationale": "Original 128-token capped decode and 4K/32K/64K retrieval reported with exact measured intervals, denominator limits and single-repetition qualification."
+    },
+    "economics": {
+      "disposition": "covered",
+      "rationale": "Reuse verified local weights and existing tooling; conversion footprint and initialization costs matter. No energy or outcome-cost measurement claimed."
+    },
+    "threatGovernance": {
+      "disposition": "covered",
+      "rationale": "Read-only original weights, isolated sequential experiments, preserved services; no production authority or private source data included."
+    }
+  },
+  "independentCorroboration": "none",
+  "ownerDecision": {
+    "kind": "conversation",
+    "owner": "Tony Malott",
+    "approval": "December 6, 2026 PT: after reviewing the immutable qualified Reader 78 preview at PR #247 head 15714170c4f036da845d2746094dd666edf59f67, Tony explicitly approved publication: Go ahead and publish it. Approved to publish. Visual-density feedback applies to future Readers, not a revision of this reviewed edition.",
+    "approvalDate": "2026-12-06",
+    "articleSha256": "c073bab9115fca1b046c17fb3b288521a846d818beae9d19b0d02066541e01a8",
+    "evidenceRevision": "f29cec485892bcde39d0daee8c922d818b70e0aca7a18120228c93fc75320c5b"
+  },
+  "decision": "accept",
+  "gaps": [
+    {
+      "type": "source",
+      "severity": "nonblocking",
+      "rationale": "Source captions support approximate attribution; no independent listening or visual certification."
+    },
+    {
+      "type": "evidence",
+      "severity": "nonblocking",
+      "rationale": "Single sequential local comparison, no independent replay or repeatability, coding/tool/concurrency/energy qualification."
+    }
+  ],
+  "decisionRationale": "Independent editorial/source/privacy review accepted the corrected output budgets and caption attribution, and separately accepted the canonical URL-only delta. Owner publication authority pending.",
+  "assessedAt": "2026-12-06T13:47:14Z",
+  "presentationMarkupSha256": "e9ce8cfe583d8bbfbb9f491bd0de2a401eaa73173bd421d83b880e9bb38faec8"
+}

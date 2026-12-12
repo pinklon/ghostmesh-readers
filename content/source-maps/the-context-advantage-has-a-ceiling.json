@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:the-context-advantage-has-a-ceiling",
+  "sourceId": "balise-paper-trail-v21",
+  "sourceAidSha256": "61909090d9ae4ff46cdd0aca2b0a9e190b15539c9ead5b9e58bf382cb067cd2e",
+  "points": [
+    {
+      "atSeconds": null,
+      "sectionId": "coverage",
+      "claimIds": [
+        "r82-pool",
+        "r82-retrieval"
+      ],
+      "cueParaphrase": "The bounded candidate pool contains any listed reference for only 14 of 25 open questions. Enhanced selection increased listed reference incidences from 22 to 31 out of 178.",
+      "privateAidCheck": "Publisher checked retained calibration manifest and digest-bound sanitized experimental record; independent editorial review considers the supplied public-safe evidence, not raw records."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "outcomes",
+      "claimIds": [
+        "r82-frontier",
+        "r82-local"
+      ],
+      "cueParaphrase": "Frontier strict score rose from −18 to −10. The three-question local smoke did not improve answer correctness.",
+      "privateAidCheck": "Publisher checked retained calibration manifest and digest-bound sanitized experimental record; independent editorial review considers the supplied public-safe evidence, not raw records."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "cost",
+      "claimIds": [
+        "r82-cost"
+      ],
+      "cueParaphrase": "Frontier batches and local sequential smoke are not comparable throughput benchmarks.",
+      "privateAidCheck": "Publisher checked retained calibration manifest and digest-bound sanitized experimental record; independent editorial review considers the supplied public-safe evidence, not raw records."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "experiment",
+      "claimIds": [
+        "r82-method"
+      ],
+      "cueParaphrase": "Open-set calibration is not held-out validation.",
+      "privateAidCheck": "Publisher checked retained calibration manifest and digest-bound sanitized experimental record; independent editorial review considers the supplied public-safe evidence, not raw records."
+    }
+  ]
+}

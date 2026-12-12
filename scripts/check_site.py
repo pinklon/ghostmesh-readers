@@ -8,6 +8,7 @@ import hashlib,json,os,re,sys,xml.etree.ElementTree as ET
 from generate_site import projections,CATEGORIES,validate_text,validate_link_only_source,validate_paper_source,validate_article_source,validate_repository_source,validate_media_source
 from editorial_depth import validate_reader as validate_editorial_depth
 from reader_canonical import errors as canonical_reader_errors
+from check_social import png_size, Head as SocialHead
 from scout_feed import validate_scout,validate_events
 from scout_pages import validate_editions,review_url,edition_url
 from scout_research import validate_research
@@ -22,6 +23,29 @@ PUBLIC_TEXT_PATHS={'robots.txt','_headers','llms.txt','social/previews/home.png'
 # Tony approved publication of this exact standalone source asset on November 7.
 # This admits its fixed path and bytes, not Python files generally or execution.
 PUBLIC_PINNED_TEXT_ASSETS={
+ 'reader86/hero.jpg':'e57db844bc16accb9aa28429860c20dbef42aa3d65a30163fad918fa789bc403',
+ 'reader86/og.png':'27ba5046720c7987eaa1e140cf3faae2bffcff130ef203d58082ca3540a73495',
+ 'reader86/original.png':'9c8ba765dc58ae2840dfa5e821b71e4babc65a874dfc81703b459cebb2db1b74',
+ 'reader86/clone.png':'8e6c700af7c981326446d86b4806548023b13ee31482b88b62aeab8e3e3928bc',
+ 'reader86/delta.png':'8d0c0a88c1f1a4968f0c5cfa47f8737a4c4efa2608fc929d13301832a9f5e0af',
+ 'reader86/r85.jpg':'80f7f0a26c3e205a9c84216262b79681b2f22cac5b459f08204cf23c72e20951',
+ 'reader86/r83.jpg':'dcbae31b9c88f304ce7ce89a6292ec0b0045374033782ecd421e153be4471c2a',
+ 'reader86/w118.jpg':'23c8e08e4eac7d8979317f1e4aa35712098d66c6733aa454e53be6230ebd163b',
+ 'reader86/w119.jpg':'5da3420de59c98cc3d61e9bcbf12347a4d6d9057e08a41a08d056829c9e30343',
+ 'reader85/hero.png':'4c37ae15ee3fa9daf3b263478e16c84d96a2199c72cd7dced516cc7b8a32bdf9',
+ 'reader85/participant-transfer.png':'ed68a8cc9e2355cd3ac6d212989fe630ff193cc9768d40a8eb2ed1606901e4d2',
+ 'reader85/og.png':'3e7c22018dac59f3caea2e14e899859520fdff1dd74f9da6655082e5f2e2234e',
+ 'reader85/generation-retrieval.png':'86d5408298c70e140b4f7168093830d429e9d92b1223e9c97821df6f4143ba0d',
+ 'reader85/context-window.png':'a2927927a10333512faff1b9ec4764df2ba46b8810c1112b5365427856a71227',
+ 'reader84/og.png':'0935f08ce5fcb3a259a9c87369f8068c92097fc6cd5584c7e115032b2122522d',
+ 'reader83/og.png':'c84af70d65c1b9bcfe3ce60fce5f9ca20a6688c4e682c108163d96a9abbce3a4',
+ 'reader82/og.png':'5d7a3649d6f077d2c283ea548b2813570ed1bba1bb4d33059494e0d733fc7bfc',
+ 'reader81/og.png':'ad7372722414a3d0ae72ed310b4d94e1101a590df518698f2e1321e20cdb1a51',
+ 'reader80/og.png':'6c5038345628502902538af133ce6cbfde91acd1872ed362b31de6e22e4e9d2c',
+ 'reader79/og.png':'c44992220323ebdceecee9ef3367e2cad19789122b3fa983fd49b1397d059d0c',
+ 'reader78/og.png':'1d2706b66db5127b2ab2580ff013d3a18859b3cd9b28600808bf0e0f06709b64',
+ 'reader77/og.png':'28586646e34aeebe32e6e80e74562a3ff4f7e4b743af210ce8396a3a20b35ea0',
+ 'reader76/og.png':'d9239a0cd964fd0294f42c9ea20956fc6819f7e3c12b4aebd46c0ff956caf276',
  'reader71/hero.png':'c19e4cfca32dfbad31af4d87def7757d0d4fa181fbae9000612df35acbe83164',
  'reader71/square.png':'ebb29949c1f01cd8e8720cf5e72f028013812bc52f6169b78b975defeacc5db9',
  'reader71/og.png':'51becffbfceee3d071500923ebac4670958befb4231c447be389e5524e76ec7c',
@@ -53,6 +77,39 @@ def new_reader_canonical_errors(reader, authored):
   errors.append(f'{slug}: new Reader archiveCall must live in catalog, not a Python registry')
  if authored.count('<p class="gm-publication-status" data-gm-release-status="">')!=1:
   errors.append(f'{slug}: new Reader needs one projected publication-status marker before independent review')
+ return errors
+
+def forward_reader_artwork_errors(root, reader, html, host):
+ """Use the existing article artwork and pinned asset policy, forward only."""
+ if reader.get('editorialOrder',0)<75:return []
+ slug=reader['slug']; number=reader['editorialOrder']+1; prefix=f'reader{number}'; errors=[]
+ def need(ok,msg):
+  if not ok:errors.append(f'{slug}: {msg}')
+ head=SocialHead();head.feed(html)
+ route=f'/{prefix}/og.png'; url=host+route
+ for key,value in {'og:type':'article','og:title':reader['title'],'og:url':host+'/'+slug+'/',
+                   'og:image':url,'og:image:width':'1200','og:image:height':'630',
+                   'twitter:card':'summary_large_image','twitter:image':url}.items():
+  need(head.meta.get(key)==[value],f'article-specific social metadata {key}')
+ need(head.canonical==[host+'/'+slug+'/'],'social canonical identity')
+ for key in ('og:description','og:image:alt'):
+  vals=head.meta.get(key,[]);need(len(vals)==1 and len(vals[0].strip())>=20,f'meaningful {key}')
+ image=root/'site'/route.lstrip('/'); payload=image.read_bytes() if image.is_file() else b''
+ digest=hashlib.sha256(payload).hexdigest()
+ need(bool(payload) and png_size(payload)==(1200,630),'decodable 1200x630 article share image')
+ need(PUBLIC_PINNED_TEXT_ASSETS.get(route.lstrip('/'))==digest,'share image exact-byte asset allowlist admission')
+ manifest=root/'content/reader-artwork'/f'{prefix}-art-manifest.json'
+ try:
+  m=json.loads(manifest.read_text()); og=m['published']['og']; masters=m['masters']
+  need(m['reader']==reader['id'] and m['schemaVersion']==1,'artwork manifest Reader identity')
+  need(og['url']==route and og['sha256']==digest and og['dimensions']==[1200,630],'artwork manifest share image binding')
+  need(isinstance(masters,dict) and bool(masters),'original artwork master required')
+  for name,entry in masters.items():
+   if not re.fullmatch(r'[a-z][a-z0-9-]*',name):raise ValueError('invalid master name')
+   master=root/'content/reader-artwork'/f'{prefix}-{name}-original.png'
+   need(master.is_file() and hashlib.sha256(master.read_bytes()).hexdigest()==entry['sha256'],'artwork master hash binding')
+ except (OSError,ValueError,KeyError,TypeError,AttributeError):
+  need(False,'valid original artwork manifest required')
  return errors
 
 def source_custody_errors(reader):
@@ -155,6 +212,7 @@ def check(root=ROOT, *, local_only=False):
   slug=r['slug'];p=site/slug/'index.html';raw=p.read_text();a=pages[p]
   annotated=(slug=='uncensored-private-or-sovereign' and 'data-layout-family="annotated-editorial"' in raw)
   errors.extend(canonical_reader_errors(r,raw))
+  errors.extend(forward_reader_artwork_errors(root,r,raw,data['host']))
   require(raw.count('src="/assets/reader-search.js"')==1,
           f'{slug}: shared Search controller missing or duplicated')
   if r['editorialOrder'] >= 67:  # Reader #68 forward; historical metadata remains unchanged.
@@ -300,6 +358,9 @@ def check(root=ROOT, *, local_only=False):
    if public_path in PUBLIC_PINNED_TEXT_ASSETS:
     require(hashlib.sha256(payload).hexdigest()==PUBLIC_PINNED_TEXT_ASSETS[public_path],f'Pinned public asset digest mismatch: {public_path}')
    require(not capture_signature(payload),f'Private source capture signature: {p.relative_to(site)}')
+   if p.suffix.lower()=='.jpg' and public_path in PUBLIC_PINNED_TEXT_ASSETS:
+    require(payload.startswith(bytes.fromhex('ffd8ff')) and payload.endswith(bytes.fromhex('ffd9')),f'Invalid pinned JPEG: {public_path}')
+    continue
    if p.suffix.lower()=='.png':
     continue
    try:payload.decode('utf-8')

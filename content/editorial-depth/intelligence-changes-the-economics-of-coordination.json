@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:intelligence-changes-the-economics-of-coordination",
+  "sourceId": "VwKJVavqmqA",
+  "sourceAidSha256": "e1cd1337bd5d21a82c5367b04ff5a8379fb3d4eda7807fe39d48355bc789f4a8",
+  "articleSha256": "4f3ec4600372b52c9c2a1c20de8ea644b4741a9ee5c660ce8e126debf6918e1e",
+  "evidenceRevision": "77dabd61c56d04ae93f7a10f0235bd2ea8d7d10c6e25020de39411d843d81477",
+  "sourceDigest": "51bcbc897451f08ea89161a3450c669c6de37adddab925a9e8b330ca770b8c68",
+  "sourceMapEvidenceSha256": "f03b83ce9cc230137e779ffc2a75399bfc5ac68f67122347cd6799a7532e5a19",
+  "reviewEvidenceSha256": "4224dcce147aea92daf213e3c7ee5e155bd5c9d120d1447b22d355a4008b21bb",
+  "candidateAuthor": "UNKNOWN",
+  "complexity": {
+    "tier": "extended",
+    "factors": [
+      "42:49 interview",
+      "17 consequential claims",
+      "Two workplace studies and a proposed trial"
+    ],
+    "rationale": "The episode links kernel performance, team coordination and creative work. Each requires a different outcome and source."
+  },
+  "sourceMap": [
+    {
+      "atSeconds": 198,
+      "sectionId": "the-kernel",
+      "claimIds": [
+        "r83-kernel"
+      ],
+      "rationale": "Doshi describes postponing specialist hiring. This establishes his expectation about kernel work."
+    },
+    {
+      "atSeconds": 493,
+      "sectionId": "the-kernel",
+      "claimIds": [
+        "r83-fivefold"
+      ],
+      "rationale": "The model reported the factor after about half an hour. Doshi later describes seven changes and improvement after shipping."
+    },
+    {
+      "atSeconds": 566,
+      "sectionId": "what-a-score-measures",
+      "claimIds": [
+        "r83-withholding"
+      ],
+      "rationale": "Doshi offers a conjecture about a competitor. The passage supplies no internal evidence of its intent."
+    },
+    {
+      "atSeconds": 790,
+      "sectionId": "what-a-score-measures",
+      "claimIds": [
+        "r83-interfaces"
+      ],
+      "rationale": "Brown asks which interface to use. The DeepMind distribution list separately identifies the channels."
+    },
+    {
+      "atSeconds": 947,
+      "sectionId": "what-a-score-measures",
+      "claimIds": [
+        "r83-supervision"
+      ],
+      "rationale": "The remote-session discussion identifies Paseo and mobile access as an operator preference."
+    },
+    {
+      "atSeconds": 993,
+      "sectionId": "what-a-score-measures",
+      "claimIds": [
+        "r83-harness"
+      ],
+      "rationale": "The interview introduces the model family. Both harness percentages come from the provider evaluation."
+    },
+    {
+      "atSeconds": 1178,
+      "sectionId": "what-a-score-measures",
+      "claimIds": [
+        "r83-supervision"
+      ],
+      "rationale": "Doshi describes little visible progress and asking for intermediate updates. Supervision time was unmeasured."
+    },
+    {
+      "atSeconds": 1250,
+      "sectionId": "the-loop",
+      "claimIds": [
+        "r83-goals"
+      ],
+      "rationale": "The research discussion leads to specifying an objective for repeated attempts. It describes a proposed practice."
+    },
+    {
+      "atSeconds": 1355,
+      "sectionId": "the-loop",
+      "claimIds": [
+        "r83-loops"
+      ],
+      "rationale": "Doshi describes continuous agents and a conditional bug handoff within his own team."
+    },
+    {
+      "atSeconds": 1410,
+      "sectionId": "the-loop",
+      "claimIds": [
+        "r83-loops"
+      ],
+      "rationale": "Kilpatrick describes Google engineers receiving recurring suggestions and recalls earlier unhelpful fixes."
+    },
+    {
+      "atSeconds": 1495,
+      "sectionId": "the-loop",
+      "claimIds": [
+        "r83-swarm"
+      ],
+      "rationale": "The social cost of enlisting a colleague is the interview context. Google's announcement documents the preview."
+    },
+    {
+      "atSeconds": 1508,
+      "sectionId": "across-a-desk",
+      "claimIds": [
+        "r83-proposal-quality",
+        "r83-developer-time"
+      ],
+      "rationale": "The interview motivates comparing collaboration costs. Proposal ratings and task times come from the two original studies."
+    },
+    {
+      "atSeconds": 1630,
+      "sectionId": "beyond-code",
+      "claimIds": [
+        "r83-products"
+      ],
+      "rationale": "The forecast concerns interfaces receding as agents consume services. The email example supplies no adoption measure."
+    },
+    {
+      "atSeconds": 1956,
+      "sectionId": "beyond-code",
+      "claimIds": [
+        "r83-video-edit"
+      ],
+      "rationale": "Brown reports liking a prior vlog edit made with suggested tools. His later offer concerns another edit."
+    },
+    {
+      "atSeconds": 2040,
+      "sectionId": "beyond-code",
+      "claimIds": [
+        "r83-programming-tools"
+      ],
+      "rationale": "Kilpatrick proposes coding as a way to operate media tools. Editing quality and labor cost were unmeasured."
+    },
+    {
+      "atSeconds": 2316,
+      "sectionId": "shared-memory",
+      "claimIds": [
+        "r83-records"
+      ],
+      "rationale": "Doshi describes 90-day Slack expiry and durable homes for documents, tasks, code and skills."
+    },
+    {
+      "atSeconds": 2398,
+      "sectionId": "shared-memory",
+      "claimIds": [
+        "r83-unfinished"
+      ],
+      "rationale": "Doshi recalls a colleague's agent including unfinished changes. Their subsequent acceptance and correctness are unknown."
+    },
+    {
+      "atSeconds": 2504,
+      "sectionId": "ghostmesh-verdict",
+      "claimIds": [
+        "r83-test"
+      ],
+      "rationale": "The closing advice concerns defining the desired outcome. The comparative handoff trial is GhostMesh's proposal."
+    }
+  ],
+  "assessment": {
+    "sourceCoverage": {
+      "disposition": "covered",
+      "rationale": "Eighteen mapped cues cover all 17 claims. The 16 creator chapter starts agree with retained metadata. The final 10.482 seconds lack captions."
+    },
+    "supportingArgument": {
+      "disposition": "covered",
+      "rationale": "Staffing and unfinished-work baseline unknowns are explicit; the proposed trial measures specialist and discovery time."
+    },
+    "evidenceRoles": {
+      "disposition": "covered",
+      "rationale": "Brown’s vlog and episode-edit offer, Kilpatrick’s argument and the GhostMesh film owner rejection are separately attributed."
+    },
+    "counterargument": {
+      "disposition": "covered",
+      "rationale": "METR measured slower completion on familiar repositories. The P&G proposal ratings address a different outcome. Both comparisons are explicitly bounded."
+    },
+    "tradeoffs": {
+      "disposition": "covered",
+      "rationale": "Saved preparation can transfer work into review, creative revision or assuming a dependency on an unfinished patch."
+    },
+    "falsifiability": {
+      "disposition": "covered",
+      "rationale": "Fair coin assignment, measured queue wait, all-attempt cost and acceptance and correction rates define the expansion rule."
+    },
+    "originalSynthesis": {
+      "disposition": "covered",
+      "rationale": "The distinction between discovering, checking and accepting a change connects the kernel story to the unfinished patch and a named recipient."
+    },
+    "performance": {
+      "disposition": "covered",
+      "rationale": "The fivefold figure starts as a model report. The provider chart accurately shows 39.0% and 12.8% for its two SWE-sweep harnesses."
+    },
+    "economics": {
+      "disposition": "covered",
+      "rationale": "Preset role rates for labor and compute across all attempts yield comparable cost per accepted change; zero acceptances defer expansion."
+    },
+    "threatGovernance": {
+      "disposition": "covered",
+      "rationale": "Visible draft status, fixed permissions, reproducible checks and a named accepting engineer address premature dependency on unfinished work."
+    }
+  },
+  "independentCorroboration": "none",
+  "ownerDecision": {
+    "kind": "conversation",
+    "owner": "Tony Malott",
+    "approval": "Owner instruction: “Excellent. Post it to production.” In response to Reader 83 immutable preview and reviewed PR #259 head 1e18e5ab86d762d2308655e990ce0d30422c8e48.",
+    "approvalDate": "2026-12-10",
+    "articleSha256": "4f3ec4600372b52c9c2a1c20de8ea644b4741a9ee5c660ce8e126debf6918e1e",
+    "evidenceRevision": "77dabd61c56d04ae93f7a10f0235bd2ea8d7d10c6e25020de39411d843d81477"
+  },
+  "decision": "accept",
+  "gaps": [],
+  "decisionRationale": "Independent editorial acceptance carries forward after separately accepted two-identifier player correction. Exact article, source map and evidence bindings verified. Owner publication decision remains pending.",
+  "assessedAt": "2026-12-11T01:17:39Z"
+}

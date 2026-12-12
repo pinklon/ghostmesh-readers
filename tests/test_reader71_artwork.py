@@ -69,10 +69,27 @@ class Reader71ArtTest(unittest.TestCase):
             self.assertEqual(head.meta.get(key), [expected], key)
 
     def test_home_and_archive_publish_same_cover(self):
-        for page in ["site/index.html","site/readers/index.html","site/readers/categories/2/index.html"]:
+        from sys import path
+        path.insert(0, str(ROOT / "scripts"))
+        from generate_site import home_card
+        catalog = json.loads((ROOT / "content/catalog.json").read_text())
+        readers = sorted(catalog["readers"], key=lambda r: (r["published"], r["slug"]), reverse=True)
+        reader = next(r for r in readers if r["slug"] == SLUG)
+        reader = {**reader, "rank": reader["editorialOrder"]}
+        # A historical Reader can age out of the six recent home cards.
+        # Its home-card renderer must still produce the exact approved cover.
+        for featured in (False, True):
+            markup = home_card(reader, 71, featured)
+            self.assertEqual(markup.count('src="/reader71/square.png"'), 1)
+            self.assertIn('class="r71-card-cover"', markup)
+        recent = [r["id"] for r in readers if r["id"] != catalog["featuredId"]][:6]
+        visible = reader["id"] in [catalog["featuredId"], *recent]
+        home = (ROOT / "site/index.html").read_text()
+        self.assertEqual(home.count('src="/reader71/square.png"'), int(visible))
+        for page in ["site/readers/index.html", "site/readers/categories/2/index.html"]:
             markup = (ROOT/page).read_text()
             self.assertEqual(markup.count('src="/reader71/square.png"'), 1, page)
-            self.assertIn('class="r71-card-cover"',markup)
+            self.assertIn('class="r71-card-cover"', markup)
 
     def test_theme_toggle_selects_exactly_one_icon(self):
         source = (ROOT / "content/readers/claude-lean-and-the-riemann-hypothesis.html").read_text()

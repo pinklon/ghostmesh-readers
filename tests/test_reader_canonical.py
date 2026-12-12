@@ -102,6 +102,16 @@ class CanonicalReaderContract(unittest.TestCase):
         # This is forward only. Earlier published pages retain their receipts.
         self.assertNotIn("exactly one shared site footer", " ".join(errors(self.reference, duplicated)))
 
+    def test_reader76_requires_folio_thinking_and_captioned_figure(self):
+        future = self.future(editorialOrder=75)
+        problems = " ".join(errors(future, self.html))
+        self.assertIn("visible editorial section reader-folio", problems)
+        self.assertIn("captioned thesis-specific editorial figure", problems)
+        complete = self.html.replace("</article>", '<section id="reader-folio"><h2>Folio</h2></section><section id="ghostmesh-verdict"><h2>Thinking</h2></section><figure class="gm-editorial-figure"><svg></svg><figcaption>Source-specific mechanism</figcaption></figure></article>', 1)
+        self.assertEqual([], errors(future, complete))
+        self.assertIn("captioned thesis-specific editorial figure", " ".join(errors(future, complete.replace("<figcaption>", "<div>").replace("</figcaption>", "</div>"))))
+        self.assertEqual([], errors(self.future(editorialOrder=74), self.html))
+
     def test_historical_reader_is_not_retroactively_blocked(self):
         old = self.future(slug="historical-reader", published="2026-11-09", editorialOrder=30)
         self.assertEqual([], errors(old, "<html></html>"))

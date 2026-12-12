@@ -3,11 +3,11 @@
   "scope": "Local public editorial reading routes; no independent corroboration or cross-site graph admission.",
   "authority": "catalog-curated-editorial",
   "visibility": "public",
-  "readerCount": 75,
-  "assessmentCount": 75,
-  "relationshipCount": 173,
-  "sharePlaneRelationshipCount": 53,
-  "sharePlaneReviewCount": 35,
+  "readerCount": 86,
+  "assessmentCount": 86,
+  "relationshipCount": 201,
+  "sharePlaneRelationshipCount": 67,
+  "sharePlaneReviewCount": 46,
   "sharePlaneEdges": [
     {
       "from": "reader:when-code-gets-cheap-where-does-the-work-wait",
@@ -429,6 +429,118 @@
       "url": "https://shareplane.malott.ai/artifacts/the-confidence-to-delegate/",
       "type": "companion",
       "reason": "Distinguishes model capability from operational assurance and warranted delegation. A record of historical rationale does not grant newer operational authority.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:persistence-is-not-autonomy",
+      "title": "Intelligence Has No Fixed Address",
+      "url": "https://shareplane.malott.ai/artifacts/intelligence-has-no-fixed-address/",
+      "type": "companion",
+      "reason": "Separates authoritative workflow state from the location of model computation. Reader 76 applies that architectural separation to recurring responsibility and replaceable workers.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:intelligence-finds-its-voice",
+      "title": "Intelligence Has No Fixed Address",
+      "url": "https://shareplane.malott.ai/artifacts/intelligence-has-no-fixed-address/",
+      "type": "companion",
+      "reason": "Separates owned workflow state from the location of inference; the voice layer is another replaceable interface.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:the-whole-machine-is-the-accelerator",
+      "title": "Intelligence Has No Fixed Address",
+      "url": "https://shareplane.malott.ai/artifacts/intelligence-has-no-fixed-address/",
+      "type": "companion",
+      "reason": "The location of inference can vary without relocating authoritative context or operational state; the workstation is one execution fabric.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:the-locks-still-hold-the-clock-has-changed",
+      "title": "The Distance Between Knowing and Doing Is Collapsing",
+      "url": "https://shareplane.malott.ai/artifacts/the-distance-between-knowing-and-doing-is-collapsing/",
+      "type": "foundation",
+      "reason": "AI reduces the cognitive and coordination friction between information and action; this Work explains why a faster adversary changes the operational response clock even without novel exploit knowledge.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:the-locks-still-hold-the-clock-has-changed",
+      "title": "Let Intelligence Be Messy. Make Authority Boring.",
+      "url": "https://shareplane.malott.ai/artifacts/let-intelligence-be-messy-make-authority-boring/",
+      "type": "informs architecture",
+      "reason": "Independent authority enforcement, bounded capabilities, revocation and deterministic admission provide the defensive counterpart to faster AI reasoning without assuming reliable model behavior.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:the-director-is-replaceable-the-scene-is-not",
+      "title": "The Meter Is Not the Measure",
+      "url": "https://shareplane.malott.ai/artifacts/the-meter-is-not-the-measure/",
+      "type": "companion",
+      "reason": "Extends the rental experiment from nominal compute rates to accepted outcomes, including retries, governance and total workflow cost.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:the-director-is-replaceable-the-scene-is-not",
+      "title": "Context Is the Product",
+      "url": "https://shareplane.malott.ai/artifacts/context-is-the-product/",
+      "type": "companion",
+      "reason": "Provides the architectural counterpart to preserving editable creative state rather than mistaking a generated projection for the durable work.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:intelligence-is-accelerating-authority-must-not-drift",
+      "title": "Let Intelligence Be Messy. Make Authority Boring.",
+      "url": "https://shareplane.malott.ai/artifacts/let-intelligence-be-messy-make-authority-boring/",
+      "type": "companion",
+      "reason": "The published architecture thesis separates probabilistic intelligence from deterministic authority. This Reader tests how that principle applies as research and execution rates change.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:the-context-advantage-has-a-ceiling",
+      "title": "The Proof Arrived Before the Understanding",
+      "url": "https://shareplane.malott.ai/artifacts/the-proof-arrived-before-the-understanding/",
+      "type": "companion",
+      "reason": "Separates formal or surface validity from semantic correspondence and justified reliance. This experiment illustrates that distinction: valid citation labels and supported fragments did not establish complete answers.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:intelligence-changes-the-economics-of-coordination",
+      "title": "The Meter Is Not the Measure",
+      "url": "https://shareplane.malott.ai/artifacts/the-meter-is-not-the-measure/",
+      "type": "companion",
+      "reason": "Its worked distinction between a priced token, a tested task and an accepted outcome gives Doshi’s fivefold claim a precise follow-up question. Which part of his team’s bill or review time actually changed?",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:move-the-mountain-keep-the-footing",
+      "title": "The Meter Is Not the Measure",
+      "url": "https://shareplane.malott.ai/artifacts/the-meter-is-not-the-measure/",
+      "type": "companion",
+      "reason": "Use its distinction between a provider’s billing unit and an accepted task when comparing image workflows. A rejected generation incurs a charge, and the person correcting an inscription spends time on the same asset.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:the-architecture-of-perception",
+      "title": "The Proof Arrived Before the Understanding",
+      "url": "https://shareplane.malott.ai/artifacts/the-proof-arrived-before-the-understanding/",
+      "type": "companion",
+      "reason": "Separates formal validity from warranted semantic reliance. This is the closest epistemic complement to the distinction between a plausible generated scene and evidence that its details were recovered from measured neural activity.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:the-frame-astra-left-out",
+      "title": "The Confidence to Delegate",
+      "url": "https://shareplane.malott.ai/artifacts/the-confidence-to-delegate/",
+      "type": "companion",
+      "reason": "Would you let Astra touch the only copy? Start with who can check the repair independently and who can undo it.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:the-frame-astra-left-out",
+      "title": "The Meter Is Not the Measure",
+      "url": "https://shareplane.malott.ai/artifacts/the-meter-is-not-the-measure/",
+      "type": "companion",
+      "reason": "Price a minute of footage you can verify. Does the cheapest model still win once you count the time spent checking its work?",
       "basis": "curated-editorial-comparison"
     }
   ],
@@ -1650,6 +1762,188 @@
           "reader:beyond-vibe-coding-engineering-in-the-age-of-ai-agents"
         ],
         "rationale": "Readers 73 and 74 address the two closest antecedent concepts, durable context and accepted engineering decisions; their actual served versions match approved Production bytes. Other candidates omitted for weaker direct relevance."
+      }
+    },
+    {
+      "id": "reader:persistence-is-not-autonomy",
+      "slug": "persistence-is-not-autonomy",
+      "title": "Persistence Is Not Autonomy",
+      "url": "https://youtube.shareplane.malott.ai/persistence-is-not-autonomy/",
+      "review": {
+        "reviewedAt": "2026-12-05",
+        "reviewedCatalogSize": 75,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:ask-for-the-outcome-keep-the-boundary",
+          "reader:the-cockpit-is-not-the-control-plane",
+          "reader:the-agent-that-remembers-why-it-changed"
+        ],
+        "rationale": "Full Reader inventory screened. The three closest comparisons distinguish outcome and authority, interface and enforcement, and durable decision rationale. Their live canonical page hashes matched the current accepted origin projection."
+      }
+    },
+    {
+      "id": "reader:intelligence-finds-its-voice",
+      "slug": "intelligence-finds-its-voice",
+      "title": "Intelligence Finds Its Voice",
+      "url": "https://youtube.shareplane.malott.ai/intelligence-finds-its-voice/",
+      "review": {
+        "reviewedAt": "2026-12-05",
+        "reviewedCatalogSize": 76,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:persistence-is-not-autonomy",
+          "reader:autonomy-needs-an-interface",
+          "reader:the-robot-is-the-easy-part"
+        ],
+        "rationale": "All 76 Reader titles screened. Selected three closest comparisons after current accepted source and canonical live projection byte parity verification. The cockpit comparison was screened but overlaps the interface comparison."
+      }
+    },
+    {
+      "id": "reader:the-whole-machine-is-the-accelerator",
+      "slug": "the-whole-machine-is-the-accelerator",
+      "title": "The Whole Machine Is the Accelerator",
+      "url": "https://youtube.shareplane.malott.ai/the-whole-machine-is-the-accelerator/",
+      "review": {
+        "reviewedAt": "2026-12-06",
+        "reviewedCatalogSize": 77,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:the-model-fits-does-the-intelligence-survive",
+          "reader:the-12gb-gpu-has-a-three-budget-problem",
+          "reader:the-engine-is-not-the-service"
+        ],
+        "rationale": "All 77 titles screened; three directly relevant source and live canonical byte-parity comparisons selected. A smaller-model comparison also screened but overlaps the quality discussion."
+      }
+    },
+    {
+      "id": "reader:the-locks-still-hold-the-clock-has-changed",
+      "slug": "the-locks-still-hold-the-clock-has-changed",
+      "title": "The Locks Still Hold. The Clock Has Changed.",
+      "url": "https://youtube.shareplane.malott.ai/the-locks-still-hold-the-clock-has-changed/",
+      "review": {
+        "reviewedAt": "2026-12-06",
+        "reviewedCatalogSize": 78,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:the-key-was-the-boundary",
+          "reader:the-scan-never-reached-the-login",
+          "reader:the-stop-button-is-outside-the-chat"
+        ],
+        "rationale": "All 78 Reader titles screened. Four security-related articles verified against accepted source and canonical live projection; selected three covering credential scope, assessment evidence and enforceable containment. Inbox boundary overlaps the authority comparison. Recent-use screen across all 78 preceding Readers confirmed that these three are not repeated among the preceding six. Retained for distinct credential, assessment coverage and containment implications rather than rank alone."
+      }
+    },
+    {
+      "id": "reader:the-director-is-replaceable-the-scene-is-not",
+      "slug": "the-director-is-replaceable-the-scene-is-not",
+      "title": "The Director Is Replaceable. The Scene Is Not.",
+      "url": "https://youtube.shareplane.malott.ai/the-director-is-replaceable-the-scene-is-not/",
+      "review": {
+        "reviewedAt": "2026-12-06",
+        "reviewedCatalogSize": 79,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:the-whole-machine-is-the-accelerator",
+          "reader:the-cheap-answer-can-be-an-expensive-job",
+          "reader:beyond-vibe-coding-engineering-in-the-age-of-ai-agents"
+        ],
+        "rationale": "All 79 preceding records screened. Selected three with recorded accepted production revisions and current live receipts matching local source and normalization records. Distinct roles: hardware execution, total cost, and maintainable accepted work. Two have no recent reuse; Beyond Vibe Coding has one but adds distinct revision and acceptance criteria. The earlier taste and boundary candidates lack equally clear production acceptance records."
+      }
+    },
+    {
+      "id": "reader:intelligence-is-accelerating-authority-must-not-drift",
+      "slug": "intelligence-is-accelerating-authority-must-not-drift",
+      "title": "Intelligence Is Accelerating. Authority Must Not Drift.",
+      "url": "https://youtube.shareplane.malott.ai/intelligence-is-accelerating-authority-must-not-drift/",
+      "review": {
+        "reviewedAt": "2026-12-07",
+        "reviewedCatalogSize": 80,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:the-machine-is-learning-to-improve-the-machine",
+          "reader:persistence-is-not-autonomy"
+        ],
+        "rationale": "Screened all 80 prior Readers. Selected #68 and #76 for distinct research-feedback and authority arguments. Current live HTML equals the canonical-origin output byte-for-byte; live receipts equal repository receipt projections. Merged release PRs #197 and #243. Reader #48 was considered and similarly matched the live projection but omitted because its evidence-versus-output argument overlaps the existing measurement discussion; two more directly complementary comparisons suffice. Independent candidate review remains pending."
+      }
+    },
+    {
+      "id": "reader:the-context-advantage-has-a-ceiling",
+      "slug": "the-context-advantage-has-a-ceiling",
+      "title": "The Context Advantage Has a Ceiling",
+      "url": "https://youtube.shareplane.malott.ai/the-context-advantage-has-a-ceiling/",
+      "review": {
+        "reviewedAt": "2026-12-10",
+        "reviewedCatalogSize": 81,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:a-smaller-model-can-win-the-job-not-the-benchmark-war",
+          "reader:the-agent-that-remembers-why-it-changed"
+        ],
+        "rationale": "Screened 81 prior Readers using incumbent lexical shortlist and reviewed relevant summaries. Reader 70 addresses task-specific model selection, Reader 75 fixed-weight context continuity and evidentiary boundaries. Both live pages normalize byte-exactly to current canonical site output (only hostname and content-addressed shell URLs), receipts match current source, and authored articles/source maps match approved merges 93e76d86 and 0a119439. Reader 70 editorial-depth change is review-evidence hash only; article and evidence revision unchanged. Excluded Reader 43 because political bias is a different construct; Reader 48 because scientific execution integrity is less directly complementary; Reader 47 is useful simple retrieval background but historical approval revision not established in this pass."
+      }
+    },
+    {
+      "id": "reader:intelligence-changes-the-economics-of-coordination",
+      "slug": "intelligence-changes-the-economics-of-coordination",
+      "title": "Intelligence Changes the Economics of Coordination",
+      "url": "https://youtube.shareplane.malott.ai/intelligence-changes-the-economics-of-coordination/",
+      "review": {
+        "reviewedAt": "2026-12-10",
+        "reviewedCatalogSize": 82,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:when-code-gets-cheap-ambition-becomes-the-test",
+          "reader:when-code-gets-cheap-where-does-the-work-wait",
+          "reader:the-director-is-replaceable-the-scene-is-not"
+        ],
+        "rationale": "Screened the 82 preceding Reader records. These three cover the returning guest’s earlier claim, an engineering handoff under load and an actual creative rejection. Each canonical page matched the local canonical projection and each served receipt matched the accepted record. None appeared in the preceding six Readers’ outgoing links. Beyond Vibe Coding also covers review but adds less about queueing than Raji’s account."
+      }
+    },
+    {
+      "id": "reader:move-the-mountain-keep-the-footing",
+      "slug": "move-the-mountain-keep-the-footing",
+      "title": "Move the Mountain, Keep the Footing",
+      "url": "https://youtube.shareplane.malott.ai/move-the-mountain-keep-the-footing/",
+      "review": {
+        "reviewedAt": "2026-12-10",
+        "reviewedCatalogSize": 83,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:the-director-is-replaceable-the-scene-is-not",
+          "reader:when-every-ai-website-looks-good"
+        ],
+        "rationale": "Screened all 83 earlier Readers. Reader 80 recurs once in the recent six and supplies the unusual combination of an editable scene and actual creative rejection. Reader 50 supplies a visitor task for evaluating motion. The Taste Is in the Loop also concerns design iteration but adds less on retained assets or visitor comprehension. Both selected canonical pages matched the accepted main projection and their served receipts matched main byte for byte."
+      }
+    },
+    {
+      "id": "reader:the-architecture-of-perception",
+      "slug": "the-architecture-of-perception",
+      "title": "The Architecture of Perception",
+      "url": "https://youtube.shareplane.malott.ai/the-architecture-of-perception/",
+      "review": {
+        "reviewedAt": "2026-12-11",
+        "reviewedCatalogSize": 84,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:the-agent-that-remembers-why-it-changed",
+          "reader:the-context-advantage-has-a-ceiling"
+        ],
+        "rationale": "Screened 84 prior Readers using the existing lexical shortlist and editorial assessment. Selected Reader 75 for continuity and evidence/authority boundaries, Reader 82 for context coverage versus accepted outcomes. Authenticated Cloudflare Production deployment e1437df4-4acd-43df-ad6b-b5ba04f18958 identifies source 92935d6be4832578b9b2f9251f97c12043b06662. Both authored and receipt blobs match the prior verified release d857f235fa89aa428d4841bba1957943fa1f0216, deployed source and current main 62f96c9f5436440e296b3c923bf41597e81199b8. Reader 75 rendered HTML unchanged; Reader 82 only prior-to-deployed publication-status text changed, deployed/current identical. Prior HTTP 403 not retried. Owner authorized this Reader-specific continuity evidence in place of fresh served-byte proof. Other related themes were excluded in favor of these distinct comparisons; no replication claim."
+      }
+    },
+    {
+      "id": "reader:the-frame-astra-left-out",
+      "slug": "the-frame-astra-left-out",
+      "title": "The Frame Astra Left Out",
+      "url": "https://youtube.shareplane.malott.ai/the-frame-astra-left-out/",
+      "review": {
+        "reviewedAt": "2026-12-12",
+        "reviewedCatalogSize": 85,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:the-architecture-of-perception",
+          "reader:intelligence-changes-the-economics-of-coordination"
+        ],
+        "rationale": "Screened the preceding 85 Reader titles and checked the two canonical articles. Reader 85 supplies a reconstruction comparison and Reader 83 follows the cost of checking an optimization."
       }
     }
   ],
@@ -3726,6 +4020,336 @@
       "provenance": [
         "/the-agent-that-remembers-why-it-changed/",
         "/beyond-vibe-coding-engineering-in-the-age-of-ai-agents/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:persistence-is-not-autonomy",
+      "to": "reader:ask-for-the-outcome-keep-the-boundary",
+      "type": "companion",
+      "reason": "Separates the desired outcome from the permitted means. Reader 76 applies that distinction to recurring responsibilities.",
+      "provenance": [
+        "/persistence-is-not-autonomy/",
+        "/ask-for-the-outcome-keep-the-boundary/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:persistence-is-not-autonomy",
+      "to": "reader:the-cockpit-is-not-the-control-plane",
+      "type": "companion",
+      "reason": "Separates a coordination interface from enforceable policy. A responsibility sheet is useful without being an authorization mechanism.",
+      "provenance": [
+        "/persistence-is-not-autonomy/",
+        "/the-cockpit-is-not-the-control-plane/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:persistence-is-not-autonomy",
+      "to": "reader:the-agent-that-remembers-why-it-changed",
+      "type": "companion",
+      "reason": "Preserves engineering rationale and observed evidence across workers. Reader 76 extends that principle to the lifecycle of standing obligations.",
+      "provenance": [
+        "/persistence-is-not-autonomy/",
+        "/the-agent-that-remembers-why-it-changed/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:intelligence-finds-its-voice",
+      "to": "reader:persistence-is-not-autonomy",
+      "type": "companion",
+      "reason": "Persistent obligations and evidence outlive the conversational session.",
+      "provenance": [
+        "/intelligence-finds-its-voice/",
+        "/persistence-is-not-autonomy/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:intelligence-finds-its-voice",
+      "to": "reader:autonomy-needs-an-interface",
+      "type": "companion",
+      "reason": "A shared entry point exposes specialist intelligence without duplicating its underlying work.",
+      "provenance": [
+        "/intelligence-finds-its-voice/",
+        "/autonomy-needs-an-interface/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:intelligence-finds-its-voice",
+      "to": "reader:the-robot-is-the-easy-part",
+      "type": "companion",
+      "reason": "Physical and voice interaction extend the interface while preserving the system boundary.",
+      "provenance": [
+        "/intelligence-finds-its-voice/",
+        "/the-robot-is-the-easy-part/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-whole-machine-is-the-accelerator",
+      "to": "reader:the-model-fits-does-the-intelligence-survive",
+      "type": "companion",
+      "reason": "Quantization and model fit require separate verification of useful intelligence.",
+      "provenance": [
+        "/the-whole-machine-is-the-accelerator/",
+        "/the-model-fits-does-the-intelligence-survive/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-whole-machine-is-the-accelerator",
+      "to": "reader:the-12gb-gpu-has-a-three-budget-problem",
+      "type": "companion",
+      "reason": "Context, bandwidth and capacity must be evaluated together rather than through VRAM alone.",
+      "provenance": [
+        "/the-whole-machine-is-the-accelerator/",
+        "/the-12gb-gpu-has-a-three-budget-problem/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-whole-machine-is-the-accelerator",
+      "to": "reader:the-engine-is-not-the-service",
+      "type": "companion",
+      "reason": "An inference engine and a measured isolated run are not a qualified service.",
+      "provenance": [
+        "/the-whole-machine-is-the-accelerator/",
+        "/the-engine-is-not-the-service/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-locks-still-hold-the-clock-has-changed",
+      "to": "reader:the-key-was-the-boundary",
+      "type": "companion",
+      "reason": "Credential authority and credential exposure are distinct from model capability.",
+      "provenance": [
+        "/the-locks-still-hold-the-clock-has-changed/",
+        "/the-key-was-the-boundary/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-locks-still-hold-the-clock-has-changed",
+      "to": "reader:the-scan-never-reached-the-login",
+      "type": "companion",
+      "reason": "A security tool run is not proof of coverage or a verified defensive outcome.",
+      "provenance": [
+        "/the-locks-still-hold-the-clock-has-changed/",
+        "/the-scan-never-reached-the-login/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-locks-still-hold-the-clock-has-changed",
+      "to": "reader:the-stop-button-is-outside-the-chat",
+      "type": "companion",
+      "reason": "Containment needs independent enforceable authority outside the model.",
+      "provenance": [
+        "/the-locks-still-hold-the-clock-has-changed/",
+        "/the-stop-button-is-outside-the-chat/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-director-is-replaceable-the-scene-is-not",
+      "to": "reader:the-whole-machine-is-the-accelerator",
+      "type": "companion",
+      "reason": "Measured hardware and runtime placement rather than device prestige; a complementary first-party execution experiment.",
+      "provenance": [
+        "/the-director-is-replaceable-the-scene-is-not/",
+        "/the-whole-machine-is-the-accelerator/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-director-is-replaceable-the-scene-is-not",
+      "to": "reader:the-cheap-answer-can-be-an-expensive-job",
+      "type": "companion",
+      "reason": "Cost per accepted result and total workflow cost, rather than nominal unit pricing.",
+      "provenance": [
+        "/the-director-is-replaceable-the-scene-is-not/",
+        "/the-cheap-answer-can-be-an-expensive-job/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-director-is-replaceable-the-scene-is-not",
+      "to": "reader:beyond-vibe-coding-engineering-in-the-age-of-ai-agents",
+      "type": "companion",
+      "reason": "Preserving intent, bounded revision and independent acceptance across agent-driven engineering work.",
+      "provenance": [
+        "/the-director-is-replaceable-the-scene-is-not/",
+        "/beyond-vibe-coding-engineering-in-the-age-of-ai-agents/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:intelligence-is-accelerating-authority-must-not-drift",
+      "to": "reader:the-machine-is-learning-to-improve-the-machine",
+      "type": "companion",
+      "reason": "Distinguishes automated AI research from fixed-model engineering iteration; this Reader adds the uncertainty of recent acceleration evidence and verification throughput.",
+      "provenance": [
+        "/the-machine-is-learning-to-improve-the-machine/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:intelligence-is-accelerating-authority-must-not-drift",
+      "to": "reader:persistence-is-not-autonomy",
+      "type": "companion",
+      "reason": "Separates persistent responsibility from permission to act; this Reader extends that principle to a potentially accelerating research environment.",
+      "provenance": [
+        "/persistence-is-not-autonomy/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-context-advantage-has-a-ceiling",
+      "to": "reader:a-smaller-model-can-win-the-job-not-the-benchmark-war",
+      "type": "companion",
+      "reason": "Separates success on a narrowly specified classification job from universal model ranking. This calibration tests a different task and cannot transfer that earlier model-size result.",
+      "provenance": [
+        "/a-smaller-model-can-win-the-job-not-the-benchmark-war/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-context-advantage-has-a-ceiling",
+      "to": "reader:the-agent-that-remembers-why-it-changed",
+      "type": "companion",
+      "reason": "Examines continuity and fixed-weight harness evidence without conflating benchmark gains with operational authority. The present calibration isolates selection of context, not model training.",
+      "provenance": [
+        "/the-agent-that-remembers-why-it-changed/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:intelligence-changes-the-economics-of-coordination",
+      "to": "reader:when-code-gets-cheap-ambition-becomes-the-test",
+      "type": "responds to",
+      "reason": "Doshi’s earlier interview with Brown makes cheaper experiments a reason to try more ambitious work. Return to that argument to see exactly what the new kernel story adds to his earlier expectations.",
+      "provenance": [
+        "/intelligence-changes-the-economics-of-coordination/",
+        "/when-code-gets-cheap-ambition-becomes-the-test/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:intelligence-changes-the-economics-of-coordination",
+      "to": "reader:when-code-gets-cheap-where-does-the-work-wait",
+      "type": "companion",
+      "reason": "Vijaye Raji’s account of parallel coding work follows delays into Git, testing and review. It supplies a practical place to look when an agent produces a patch before a colleague can accept it.",
+      "provenance": [
+        "/intelligence-changes-the-economics-of-coordination/",
+        "/when-code-gets-cheap-where-does-the-work-wait/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:intelligence-changes-the-economics-of-coordination",
+      "to": "reader:the-director-is-replaceable-the-scene-is-not",
+      "type": "companion",
+      "reason": "Brown demonstrated an editable filmmaking workflow. GhostMesh later rendered its own 24-second identity film, and the GhostMesh owner rejected it on creative grounds. Brown liked his vlog cut. Both judgments came from someone watching the finished work.",
+      "provenance": [
+        "/intelligence-changes-the-economics-of-coordination/",
+        "/the-director-is-replaceable-the-scene-is-not/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:move-the-mountain-keep-the-footing",
+      "to": "reader:the-director-is-replaceable-the-scene-is-not",
+      "type": "extends",
+      "reason": "Reader 80 follows a film back to the editable scene and records an owner rejecting a technically completed render. Here the editable unit becomes smaller. A designer can keep the approved subject while sending a single background back for revision.",
+      "provenance": [
+        "/move-the-mountain-keep-the-footing/",
+        "/the-director-is-replaceable-the-scene-is-not/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:move-the-mountain-keep-the-footing",
+      "to": "reader:when-every-ai-website-looks-good",
+      "type": "companion",
+      "reason": "Reader 50 asks what a visitor can understand or do on a polished AI-built site. Apply its test of purposeful motion to the headline that slips behind Herk’s ridge. Can a visitor still read the message and find the next action?",
+      "provenance": [
+        "/move-the-mountain-keep-the-footing/",
+        "/when-every-ai-website-looks-good/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-architecture-of-perception",
+      "to": "reader:the-agent-that-remembers-why-it-changed",
+      "type": "companion",
+      "reason": "Continuity of engineering rationale and evidence is distinct from authority to infer or act. This provides a practical contrast to the distinction between neural evidence and generative reconstruction.",
+      "provenance": [
+        "/the-agent-that-remembers-why-it-changed/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-architecture-of-perception",
+      "to": "reader:the-context-advantage-has-a-ceiling",
+      "type": "companion",
+      "reason": "Context coverage and accepted answer quality are separate measures. That bounded calibration complements this paper’s distinction between latent retrieval and fidelity of generated outputs.",
+      "provenance": [
+        "/the-context-advantage-has-a-ceiling/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-frame-astra-left-out",
+      "to": "reader:the-architecture-of-perception",
+      "type": "responds to",
+      "reason": "A brain scan becomes a city skyline. Which details came from the observer, and which did the model supply?",
+      "provenance": [
+        "/the-frame-astra-left-out/",
+        "/the-architecture-of-perception/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-frame-astra-left-out",
+      "to": "reader:intelligence-changes-the-economics-of-coordination",
+      "type": "responds to",
+      "reason": "A team speeds up its software. Follow the patch to the engineer who has to check it.",
+      "provenance": [
+        "/the-frame-astra-left-out/",
+        "/intelligence-changes-the-economics-of-coordination/"
       ],
       "basis": "curated-editorial-comparison",
       "direction": "outgoing"
