@@ -40,10 +40,10 @@
       "dateNote": "Original manuscript publication date unknown; author verified repository metadata for commit 2dd06b003e5b2c469f92052083258948dbc5d800 dated December 10, 2026 UTC. Remote correspondence and date were not independently reverified."
     },
     "published": "2026-12-11",
-    "updated": "2026-12-11T23:13:44.111436+00:00",
-    "overview": "Meta FAIR reconstructs visual, auditory and linguistic features of movies from measured neural activity and learned generative representations.",
-    "whyItMatters": "A compelling reconstruction can combine genuine evidence and plausible invented detail; evaluate the distinction before relying on it.",
-    "ghostMeshTakeaway": "Test the contribution of observed evidence separately from model priors, quantify uncertainty, and abstain when support is inadequate.",
+    "updated": "2026-12-12T00:09:34.427677+00:00",
+    "overview": "A machine reconstructs a world from indirect brain measurements. The remarkable achievement raises a deeper question: which parts of that world come from observed evidence?",
+    "whyItMatters": "A plausible detail can be wrong even when the overall reconstruction is recognizable. The same danger appears when intelligent systems infer from incomplete context.",
+    "ghostMeshTakeaway": "Distinguish evidence from generative assumptions; test inference under controlled changes to context and report uncertainty.",
     "verdict": "Worth studying",
     "architectureImpact": "experiment recommended",
     "falsification": "On held-out stimuli, reject the proposed evidence-dependence measure if matched conditioning fails to improve balanced accuracy by at least 5 percentage points over the strongest supported control or exceeds 10% false positives on absent-feature trials; inconclusive if precision inadequate. Pilot design criteria only.",
@@ -399,9 +399,15 @@
     },
     "review": {
       "status": "accepted-for-owner-review",
-      "summary": "Independent local source, editorial and privacy assessment accepted after focused corrections; relationship admission scoped to this Reader. Owner publication authority and hosted qualification pending."
+      "summary": "Independent creative/source/privacy assessment and exact final wording accepted. Original scientific record preserved; creative revision publication authority and hosted qualification pending."
     },
-    "revisionHistory": [],
+    "revisionHistory": [
+      {
+        "at": "2026-12-12T00:09:34.427677+00:00",
+        "kind": "creative-reconstruction-candidate",
+        "reason": "Owner requested renewed GhostMesh voice, narrative pacing and original cinematic artwork. Prior published article and research record preserved in Git; revised edition pending independent and owner approval. Prior published revision was independently verified at merge 76b34e60d623a58f08ff8ffb4bf84da1b5c98577 on December 11, 2026; historical verification retained in Git."
+      }
+    ],
     "editorialOrder": 84,
     "variant": "editorial",
     "accent": "violet",
@@ -415,8 +421,8 @@
     }
   },
   "editorial": {
-    "overview": "Meta FAIR reconstructs visual, auditory and linguistic features of movies from measured neural activity and learned generative representations.",
-    "whyItMatters": "A compelling reconstruction can combine genuine evidence and plausible invented detail; evaluate the distinction before relying on it.",
-    "ghostMeshTakeaway": "Test the contribution of observed evidence separately from model priors, quantify uncertainty, and abstain when support is inadequate."
+    "overview": "A machine reconstructs a world from indirect brain measurements. The remarkable achievement raises a deeper question: which parts of that world come from observed evidence?",
+    "whyItMatters": "A plausible detail can be wrong even when the overall reconstruction is recognizable. The same danger appears when intelligent systems infer from incomplete context.",
+    "ghostMeshTakeaway": "Distinguish evidence from generative assumptions; test inference under controlled changes to context and report uncertainty."
   }
 }

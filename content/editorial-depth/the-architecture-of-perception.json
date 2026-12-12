@@ -4,10 +4,10 @@
   "sourceId": "meta-brain-perception-decoder-2dd06b0",
   "sourceDigest": "242e9a7ad17f6c1ed240908648d8de66cdec2a22c76ff00309e603bf97b7582c",
   "sourceAidSha256": "10845261046ec380804dc108bf1f3baf94bb9288d09e0c6b5adc0e26cc5b7c42",
-  "articleSha256": "491ccb82308d5366e9e3979ef4a6309c583c476256c6224ff3871bdc852a7ca9",
-  "evidenceRevision": "fa5bc949e55b4fbfa077abb9906aadf1d49965474f8ec8ca0d4ed2d68c28b3a9",
+  "articleSha256": "3c00a45553e0ae0621d80929c80a7626a534ab17d7782ef27fb36cdb14233b5e",
+  "evidenceRevision": "62264ac3fe1b4e93f22cc35fb92280338e63e91b1ba9eb46653f41d1a579cb27",
   "sourceMapEvidenceSha256": "6a1a527acc6fb5b1a3851c380c903430e6a027c091349d8544e07dbcc34c0e5b",
-  "reviewEvidenceSha256": "753f5b7b82c2483777572302ddb8e58e9166796e8dc70a6194f34cf641630e64",
+  "reviewEvidenceSha256": "a5dc9d336fb5a4b75d5998e6d96ada1ef0fd87933da4c2dfbd9b20bc249e626d",
   "candidateAuthor": "pinklon",
   "complexity": {
     "tier": "extended",
@@ -111,7 +111,7 @@
     },
     "originalSynthesis": {
       "disposition": "covered",
-      "rationale": "The reconstruction provenance proposal connects biological decoding and context-aware AI engineering without equating their mechanisms."
+      "rationale": "Revised narrative uses an imagined city and invented detail as a recurring visual metaphor, connecting neural measurement and generative priors to a falsifiable engineering test without equating biological and machine mechanisms."
     },
     "performance": {
       "disposition": "covered",
@@ -127,27 +127,20 @@
     }
   },
   "independentCorroboration": "none",
-  "ownerDecision": {
-    "kind": "conversation",
-    "owner": "Tony Malott",
-    "approval": "Approved. Publish GhostMesh Reader 85, The Architecture of Perception, through PR #268 at exact head b2a4cb02e3959363a12c859b84289770eb283037.\n\nAuthorize the existing protected merge and canonical Cloudflare Production release after all triggered checks and required reviews clear. Preserve the accepted article, artwork, evidence bindings and scoped relationship verification disclosures.\n\nIndependently verify Production, catalog membership, search, relationships, artwork and receipt integrity. No additional infrastructure, credential changes or automatic retries.",
-    "approvalDate": "2026-12-11",
-    "articleSha256": "491ccb82308d5366e9e3979ef4a6309c583c476256c6224ff3871bdc852a7ca9",
-    "evidenceRevision": "fa5bc949e55b4fbfa077abb9906aadf1d49965474f8ec8ca0d4ed2d68c28b3a9"
-  },
+  "ownerDecision": null,
   "decision": "accept",
   "gaps": [
     {
       "type": "evidence",
       "severity": "nonblocking",
-      "rationale": "Historical relationship verification is admitted under scoped owner authority with visible freshness limits. New Reader production verification and publication authority remain pending."
+      "rationale": "Historical relationships admitted under original scoped authority; fresh route verification remains unavailable, and current Work deployment/bytes unknown. No new Reader revision release authorization or current Production verification."
     },
     {
       "type": "evidence",
       "severity": "nonblocking",
-      "rationale": "No independent replication; external supporting passages and remote source revision correspondence remain author-reported."
+      "rationale": "No independent replication; supporting external passages and remote revision correspondence remain author-reported. Local creative screenshot review does not attest actual hosted browser behavior."
     }
   ],
-  "decisionRationale": "Independent final focused local acceptance of corrected authored article and source map; owner publication decision, hosted CI and preview remain separate and pending.",
-  "assessedAt": "2026-12-11T23:18:09.925879+00:00"
+  "decisionRationale": "Retained original scientific and privacy acceptance for unchanged claims, plus actual independent creative assessment and focused wording/binding acceptance on this revised article. Owner review and publication authorization required for the creative revision.",
+  "assessedAt": "2026-12-12T00:19:22.553910+00:00"
 }
