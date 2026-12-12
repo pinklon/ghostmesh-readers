@@ -75,6 +75,14 @@ Reader #85 passed technical and source checks but failed the owner's reading-exp
 - Within the existing independent review, explicitly assess whether the opening earns curiosity, the prose has GhostMesh's distinctive critical voice, the artwork and illustrations carry the argument, and the evidence is accessible without dominating the reading journey. Check semantic template inheritance (e.g. written sources must not say “Video Deconstruction”) and stale lifecycle prose. Report specific defects and correct them in the same normal review.
 - The final owner preview must show the entire creative experience, not just a technical status dashboard. Technical correctness is necessary, not sufficient. Preserve source fidelity, evidence limits, existing security and publishing controls, one independent review and one publication decision.
 
+## Reader 86 onward · Illustrated discovery
+
+Use the approved Reader 86 edition as the working visual baseline. Preserve each story’s distinct composition. Start with one concrete improvement that helps a reader understand the source, then compare the result to the previous accepted edition on mobile and desktop. Keep this in the normal editorial pass.
+
+- Give every issue original editorial art. Use its 1200 × 630 share card for home, archive and category listings, including YouTube Readers from 86 onward. Retain the original video poster and opt-in playback in the article.
+- Place Related Thinking after the verdict, before the evidence. Reuse the catalog relationships and the illustrated projection in scripts/generate_site.py. Choose specific reasons to follow each route. Where both collections have admitted links, include relatedCovers in the existing art manifest keyed by destination, using the published Reader cards and SharePlane portrait covers, original hashes, pinned local thumbnails and their dimensions. Carry the responsive shelf styles from Reader 86. Preserve the explicit reviewed-zero path when a collection has no relevant match.
+- Inspect the generated site, including the real cards, click targets, theme switch, source player and expanded evidence. Verify that the approved links, image proportions and artwork survive projection. A standalone preview alone cannot establish this.
+
 ## Mandatory complete edition: Reader #76 onward
 
 These requirements apply to every new Reader by default, without another owner reminder. They are part of the existing Creative Lock, independent review, site check and exact-candidate preview, not another approval gate. Older published Readers and their receipts remain unchanged.

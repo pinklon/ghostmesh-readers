@@ -23,6 +23,15 @@ PUBLIC_TEXT_PATHS={'robots.txt','_headers','llms.txt','social/previews/home.png'
 # Tony approved publication of this exact standalone source asset on November 7.
 # This admits its fixed path and bytes, not Python files generally or execution.
 PUBLIC_PINNED_TEXT_ASSETS={
+ 'reader86/hero.jpg':'e57db844bc16accb9aa28429860c20dbef42aa3d65a30163fad918fa789bc403',
+ 'reader86/og.png':'27ba5046720c7987eaa1e140cf3faae2bffcff130ef203d58082ca3540a73495',
+ 'reader86/original.png':'9c8ba765dc58ae2840dfa5e821b71e4babc65a874dfc81703b459cebb2db1b74',
+ 'reader86/clone.png':'8e6c700af7c981326446d86b4806548023b13ee31482b88b62aeab8e3e3928bc',
+ 'reader86/delta.png':'8d0c0a88c1f1a4968f0c5cfa47f8737a4c4efa2608fc929d13301832a9f5e0af',
+ 'reader86/r85.jpg':'80f7f0a26c3e205a9c84216262b79681b2f22cac5b459f08204cf23c72e20951',
+ 'reader86/r83.jpg':'dcbae31b9c88f304ce7ce89a6292ec0b0045374033782ecd421e153be4471c2a',
+ 'reader86/w118.jpg':'23c8e08e4eac7d8979317f1e4aa35712098d66c6733aa454e53be6230ebd163b',
+ 'reader86/w119.jpg':'5da3420de59c98cc3d61e9bcbf12347a4d6d9057e08a41a08d056829c9e30343',
  'reader85/hero.png':'4c37ae15ee3fa9daf3b263478e16c84d96a2199c72cd7dced516cc7b8a32bdf9',
  'reader85/participant-transfer.png':'ed68a8cc9e2355cd3ac6d212989fe630ff193cc9768d40a8eb2ed1606901e4d2',
  'reader85/og.png':'3e7c22018dac59f3caea2e14e899859520fdff1dd74f9da6655082e5f2e2234e',
@@ -349,6 +358,9 @@ def check(root=ROOT, *, local_only=False):
    if public_path in PUBLIC_PINNED_TEXT_ASSETS:
     require(hashlib.sha256(payload).hexdigest()==PUBLIC_PINNED_TEXT_ASSETS[public_path],f'Pinned public asset digest mismatch: {public_path}')
    require(not capture_signature(payload),f'Private source capture signature: {p.relative_to(site)}')
+   if p.suffix.lower()=='.jpg' and public_path in PUBLIC_PINNED_TEXT_ASSETS:
+    require(payload.startswith(bytes.fromhex('ffd8ff')) and payload.endswith(bytes.fromhex('ffd9')),f'Invalid pinned JPEG: {public_path}')
+    continue
    if p.suffix.lower()=='.png':
     continue
    try:payload.decode('utf-8')

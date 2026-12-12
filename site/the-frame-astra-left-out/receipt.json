@@ -1,0 +1,445 @@
+{
+  "schema": "ghostmesh-reader-receipt-v2",
+  "source": {
+    "url": "https://www.youtube.com/watch?v=Vxc5N9hhoVI",
+    "videoId": "Vxc5N9hhoVI"
+  },
+  "custody": {
+    "status": "private-automatic-captions-verified",
+    "note": "Retained the original timed English automatic captions and rechecked their digest. Selected frames were inspected against the public video. Full media normalization was stopped. No complete pack verification is claimed."
+  },
+  "sourceInspection": {
+    "method": "Read selected automatic caption passages and inspected frames for the recovery, desktop, cluster diagram and game. Verified upload metadata and chapter list.",
+    "transcriptSha256": "db559aef20f81ad4ac26e08e96e1f69bf057178dca5cb8c5f1f537d96fc60b30",
+    "chapterMethod": "Creator markers are preserved separately from editorial seeks based on actual speech and frames.",
+    "caveat": "Automatic captions are approximate. Neither the damaged OBS recording nor the reported cluster runs were available for independent reproduction.",
+    "publicationBoundary": "Public original commentary, time locators, editorial art, synthetic experiment and sanitized references only."
+  },
+  "normalization": {
+    "id": "reader:the-frame-astra-left-out",
+    "slug": "the-frame-astra-left-out",
+    "title": "The Frame Astra Left Out",
+    "category": "AI & Technology",
+    "tags": [
+      "GPT-6.3 Astra",
+      "AGI",
+      "file recovery",
+      "evaluation",
+      "agent reliability"
+    ],
+    "entities": [],
+    "source": {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=Vxc5N9hhoVI",
+      "videoId": "Vxc5N9hhoVI",
+      "title": "GPT-6.3 Astra Is AGI – These Tests Will CONVINCE You!",
+      "creator": "Bijan Bowen",
+      "mediaAspect": "16:9",
+      "durationSeconds": 2654,
+      "uploadDate": "2026-12-11",
+      "dateNote": "December 11 Pacific, December 12 UTC according to the upload timestamp.",
+      "captionTrack": "en",
+      "captionType": "YouTube automatic English captions and selected frame checks. Creator chapter times differ from the spoken transitions.",
+      "creatorChapters": [
+        {
+          "atSeconds": 0,
+          "label": "Intro"
+        },
+        {
+          "atSeconds": 184,
+          "label": "First Look"
+        },
+        {
+          "atSeconds": 246,
+          "label": "Time for the Hard Tests"
+        },
+        {
+          "atSeconds": 321,
+          "label": "Technical Look"
+        },
+        {
+          "atSeconds": 381,
+          "label": "File Recovery Test"
+        },
+        {
+          "atSeconds": 515,
+          "label": "Browser OS Test"
+        },
+        {
+          "atSeconds": 791,
+          "label": "Runpod Showcase"
+        },
+        {
+          "atSeconds": 875,
+          "label": "C++ BMX Game Test"
+        },
+        {
+          "atSeconds": 1033,
+          "label": "C++ GTA BMX Test"
+        },
+        {
+          "atSeconds": 1149,
+          "label": "3D Transformer Model Test"
+        },
+        {
+          "atSeconds": 1533,
+          "label": "Hardware Reverse Engineering"
+        },
+        {
+          "atSeconds": 1703,
+          "label": "Compute Cluster Speedup"
+        },
+        {
+          "atSeconds": 1941,
+          "label": "Blender & Godot Subway FPS Test"
+        },
+        {
+          "atSeconds": 2248,
+          "label": "3D Photogrammetry Test"
+        },
+        {
+          "atSeconds": 2392,
+          "label": "C++ GTA Final Result"
+        },
+        {
+          "atSeconds": 2608,
+          "label": "Closing Thoughts"
+        }
+      ]
+    },
+    "published": "2026-12-12",
+    "updated": "2026-12-12T12:40:00Z",
+    "overview": "Bijan Bowen asks Astra to rescue an interrupted recording. GhostMesh breaks a five-second film to see what a convincing repair can hide.",
+    "whyItMatters": "A repair can pass a duration check while introducing a picture the camera never recorded.",
+    "ghostMeshTakeaway": "Give Astra the next difficult job. Keep the original.",
+    "verdict": "Worth studying",
+    "architectureImpact": "experiment recommended",
+    "falsification": "Blindly test faithful recovery and creative repair on the same inputs. An undisclosed substitution or changed original fails the preservation task.",
+    "claims": [
+      {
+        "id": "r86-ranking",
+        "proposition": "Bowen ranks Astra first among public OpenAI models and treats the broader lead as possible.",
+        "kind": "participant-report",
+        "status": "unverified",
+        "asOf": "2026-12-12",
+        "assessment": "The qualification matters when comparing the headline with the introduction.",
+        "limits": "Personal judgment using a selected set of demonstrations.",
+        "sourceLocation": "01:10 · license",
+        "references": [
+          "video"
+        ],
+        "counterevidence": []
+      },
+      {
+        "id": "r86-crash",
+        "proposition": "Bowen reports a crash while recording his introduction.",
+        "kind": "participant-report",
+        "status": "unverified",
+        "asOf": "2026-12-12",
+        "assessment": "An accidental interruption gives the recovery task a practical stake.",
+        "limits": "No original system logs or independent diagnosis.",
+        "sourceLocation": "05:26 · opening",
+        "references": [
+          "video"
+        ],
+        "counterevidence": []
+      },
+      {
+        "id": "r86-recovery",
+        "proposition": "The agent reports a 21 minute 24.5 second copy and exclusion of an incomplete final frame.",
+        "kind": "participant-report",
+        "status": "unverified",
+        "asOf": "2026-12-12",
+        "assessment": "The screen distinguishes the live recording from the stopped file.",
+        "limits": "Playback is a spot check. No access to the intact original, full media comparison or execution log.",
+        "sourceLocation": "07:04 · opening",
+        "references": [
+          "video"
+        ],
+        "counterevidence": []
+      },
+      {
+        "id": "r86-desktop",
+        "proposition": "A browser desktop shows a calculator against lighthouse wallpaper.",
+        "kind": "participant-report",
+        "status": "unverified",
+        "asOf": "2026-12-12",
+        "assessment": "The invented landscape illustrates the latitude of a design task.",
+        "limits": "A visible interface does not establish complete application functionality.",
+        "sourceLocation": "11:50 · license",
+        "references": [
+          "video"
+        ],
+        "counterevidence": []
+      },
+      {
+        "id": "r86-speed",
+        "proposition": "The model narration describes distributing work over seven TV boxes and reducing one transfer by 86%.",
+        "kind": "participant-report",
+        "status": "unverified",
+        "asOf": "2026-12-12",
+        "assessment": "Combining values before transmission can reduce the amount of traffic.",
+        "limits": "This is one reported transfer, not a measured network-wide saving.",
+        "sourceLocation": "28:50 · boxes",
+        "references": [
+          "video"
+        ],
+        "counterevidence": []
+      },
+      {
+        "id": "r86-latency",
+        "proposition": "The narrator claims 20,000 matching rows on one routine and a change from 5.92 to 2.20 seconds per text unit across four changes.",
+        "kind": "participant-report",
+        "status": "unverified",
+        "asOf": "2026-12-12",
+        "assessment": "The reported ratio rounds to 2.69. Row equivalence covers one operation.",
+        "limits": "Raw timings, workload and cluster outputs were unavailable.",
+        "sourceLocation": "30:05 · boxes",
+        "references": [
+          "video"
+        ],
+        "counterevidence": []
+      },
+      {
+        "id": "r86-game",
+        "proposition": "A numbered rider approaches a ramp in the BMX scene.",
+        "kind": "participant-report",
+        "status": "unverified",
+        "asOf": "2026-12-12",
+        "assessment": "A game rewards invention while a recovery demands fidelity.",
+        "limits": "Visible gameplay alone cannot establish a clean build or attempt count.",
+        "sourceLocation": "40:00 · license",
+        "references": [
+          "video"
+        ],
+        "counterevidence": []
+      },
+      {
+        "id": "r86-headline",
+        "proposition": "Bowen frames the AGI comparison in terms of what six hours of work would have looked like six years earlier.",
+        "kind": "participant-report",
+        "status": "unverified",
+        "asOf": "2026-12-12",
+        "assessment": "His closing thought experiment narrows the title’s categorical framing.",
+        "limits": "A retrospective impression cannot establish generality, reliability or total repeatable cost.",
+        "sourceLocation": "43:39 · license",
+        "references": [
+          "video"
+        ],
+        "counterevidence": []
+      },
+      {
+        "id": "r86-terminal",
+        "proposition": "The OpenAI launch table reports 67.3% and 65.8% on Terminal-Bench, but 48.4% and 48.8% on FrontierCode for Astra and Fable respectively.",
+        "kind": "reported-result",
+        "status": "unverified",
+        "asOf": "2026-12-12",
+        "assessment": "Task choice changes the order. The reported Terminal-Bench costs are $4.40 and $49.98.",
+        "limits": "These costs do not predict the cost of recovering a recording.",
+        "sourceLocation": "price · Terminal-Bench 4.1 and FrontierCode-AA 2.0",
+        "references": [
+          "launch"
+        ],
+        "counterevidence": []
+      },
+      {
+        "id": "r86-index",
+        "proposition": "Artificial Analysis reports rounded scores of 64 and 65 at $6.13 and $26.54 per task for Astra and Fable.",
+        "kind": "reported-result",
+        "status": "unverified",
+        "asOf": "2026-12-12",
+        "assessment": "Comparable capability on one index can come at different cost.",
+        "limits": "This is a separate workload from Terminal-Bench.",
+        "sourceLocation": "price · Intelligence Index",
+        "references": [
+          "index"
+        ],
+        "counterevidence": []
+      },
+      {
+        "id": "r86-patch",
+        "proposition": "The benchmark author reports 55% solved and 25% meeting merge criteria over 150 runs.",
+        "kind": "reported-result",
+        "status": "unverified",
+        "asOf": "2026-12-12",
+        "assessment": "Changing the acceptance rule changes the apparent success rate.",
+        "limits": "The judge was a model. Three attempts per issue are correlated and the paper predates this result.",
+        "sourceLocation": "price · MergeReady-Bench",
+        "references": [
+          "merge",
+          "method"
+        ],
+        "counterevidence": []
+      },
+      {
+        "id": "r86-frame",
+        "proposition": "In the GhostMesh fixture 119 retained decoded frames matched. Padding to 120 introduced one mismatch.",
+        "kind": "reported-result",
+        "status": "unverified",
+        "asOf": "2026-12-12",
+        "assessment": "Two runs on the same build returned identical results.",
+        "limits": "A synthetic silent indexed intra-frame file cannot certify the repair in the video.",
+        "sourceLocation": "bench · embedded experiment and recorded hashes",
+        "references": [],
+        "counterevidence": []
+      }
+    ],
+    "references": [
+      {
+        "id": "video",
+        "title": "GPT-6.3 Astra Is AGI – These Tests Will CONVINCE You!",
+        "author": "Bijan Bowen",
+        "publisher": "Bijan Bowen",
+        "url": "https://www.youtube.com/watch?v=Vxc5N9hhoVI",
+        "publicationDate": "2026-12-11",
+        "datePrecision": "day",
+        "eventDate": null,
+        "location": "01:10, 05:26–07:31, 09:35, 11:50, 28:16–30:19, 40:00, 43:02–43:52",
+        "sourceType": "primary-creator-video",
+        "independence": "Creator presentation including model self-reports and a Runpod sponsorship. No independent access to the original damaged recording or cluster.",
+        "evidenceFamily": "bowen",
+        "checkedAt": "2026-12-12T12:40:00Z"
+      },
+      {
+        "id": "launch",
+        "title": "Introducing GPT-6.3 Astra",
+        "author": "OpenAI",
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "publicationDate": "2026-12-11",
+        "datePrecision": "day",
+        "eventDate": null,
+        "location": "Terminal-Bench 4.1 and FrontierCode-AA 2.0 rows",
+        "sourceType": "vendor evaluation",
+        "independence": "Vendor table includes third-party results. Overlapping rows are not independent replications.",
+        "evidenceFamily": "launch",
+        "checkedAt": "2026-12-12T12:40:00Z"
+      },
+      {
+        "id": "index",
+        "title": "GPT-6.3 Astra on the Intelligence Index",
+        "author": "Artificial Analysis",
+        "publisher": "Artificial Analysis",
+        "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+        "publicationDate": "2026-12-11",
+        "datePrecision": "day",
+        "eventDate": null,
+        "location": "Intelligence Index scores and cost per task at max effort",
+        "sourceType": "independent evaluation",
+        "independence": "A separate benchmark provider. Its index also appears in the vendor table.",
+        "evidenceFamily": "aa",
+        "checkedAt": "2026-12-12T12:40:00Z"
+      },
+      {
+        "id": "merge",
+        "title": "Codex with GPT-6.3 Astra on 50 merged pull requests",
+        "author": "MergeReady-Bench author on Reddit",
+        "publisher": "MergeReady-Bench author on Reddit",
+        "url": "https://www.reddit.com/r/ChatGPTCoding/comments/1yiswtu/i_benchmarked_gpt63_astra_in_codex_on_50_real_prs/",
+        "publicationDate": "2026-12-12",
+        "datePrecision": "day",
+        "eventDate": null,
+        "location": "Method, medium effort results and caveats",
+        "sourceType": "benchmark author report",
+        "independence": "Self-reported follow-up using a model judge. Multiple attempts per issue.",
+        "evidenceFamily": "merge",
+        "checkedAt": "2026-12-12T12:40:00Z"
+      },
+      {
+        "id": "method",
+        "title": "MergeReady-Bench: Evaluating and Improving Coding Agents Beyond Test Passing",
+        "author": "MergeReady-Bench authors",
+        "publisher": "MergeReady-Bench authors",
+        "url": "https://arxiv.org/abs/2612.02506",
+        "publicationDate": "2026-11-30",
+        "datePrecision": "day",
+        "eventDate": null,
+        "location": "Method and definitions only",
+        "sourceType": "research preprint",
+        "independence": "Earlier method paper, not evidence for the later Astra scores.",
+        "evidenceFamily": "merge",
+        "checkedAt": "2026-12-12T12:40:00Z"
+      }
+    ],
+    "evidenceState": "unverified",
+    "freshness": "December 12, 2026. Source observations and benchmark reports are bounded to the settings described. The independent synthetic experiment tests the measurement method.",
+    "lastEvidenceChecked": "2026-12-12T12:40:00Z",
+    "relationships": [
+      {
+        "target": "reader:the-architecture-of-perception",
+        "type": "responds to",
+        "reason": "A brain scan becomes a city skyline. Which details came from the observer, and which did the model supply?",
+        "provenance": [
+          "/the-frame-astra-left-out/",
+          "/the-architecture-of-perception/"
+        ],
+        "basis": "curated-editorial-comparison",
+        "direction": "outgoing"
+      },
+      {
+        "target": "reader:intelligence-changes-the-economics-of-coordination",
+        "type": "responds to",
+        "reason": "A team speeds up its software. Follow the patch to the engineer who has to check it.",
+        "provenance": [
+          "/the-frame-astra-left-out/",
+          "/intelligence-changes-the-economics-of-coordination/"
+        ],
+        "basis": "curated-editorial-comparison",
+        "direction": "outgoing"
+      }
+    ],
+    "relationshipDisposition": "Two Readers explore the difference between observed and generated detail and the cost of checking a software handoff.",
+    "relationshipReview": {
+      "reviewedAt": "2026-12-12",
+      "reviewedCatalogSize": 85,
+      "decision": "linked",
+      "reviewedTargets": [
+        "reader:the-architecture-of-perception",
+        "reader:intelligence-changes-the-economics-of-coordination"
+      ],
+      "rationale": "Screened the preceding 85 Reader titles and checked the two canonical articles. Reader 85 supplies a reconstruction comparison and Reader 83 follows the cost of checking an optimization."
+    },
+    "sharePlaneRelationships": [
+      {
+        "title": "The Confidence to Delegate",
+        "url": "https://shareplane.malott.ai/artifacts/the-confidence-to-delegate/",
+        "type": "companion",
+        "reason": "Would you let Astra touch the only copy? Start with who can check the repair independently and who can undo it.",
+        "basis": "curated-editorial-comparison"
+      },
+      {
+        "title": "The Meter Is Not the Measure",
+        "url": "https://shareplane.malott.ai/artifacts/the-meter-is-not-the-measure/",
+        "type": "companion",
+        "reason": "Price a minute of footage you can verify. Does the cheapest model still win once you count the time spent checking its work?",
+        "basis": "curated-editorial-comparison"
+      }
+    ],
+    "sharePlaneReview": {
+      "reviewedAt": "2026-12-12",
+      "decision": "linked",
+      "rationale": "Screened the public Work inventory and examined the published essays on evaluation, delegation and cost. Work 118 addresses the decision to grant access to an original. Work 119 addresses cost per accepted outcome. Neither corroborates the video."
+    },
+    "review": {
+      "status": "accepted-for-owner-review",
+      "summary": "Independent editorial, source and privacy review accepted after correcting the attribution of the laptop crash. Publication authorized by the owner."
+    },
+    "revisionHistory": [],
+    "editorialOrder": 85,
+    "variant": "editorial",
+    "accent": "amber",
+    "archiveCall": {
+      "label": "Inspect the missing frame",
+      "text": "Compare the two endings, reveal the pixel difference and check the reproducible five-second experiment."
+    },
+    "editorialDepth": {
+      "schemaVersion": 1,
+      "receiptPath": "content/editorial-depth/the-frame-astra-left-out.json"
+    }
+  },
+  "editorial": {
+    "overview": "Bijan Bowen asks Astra to rescue an interrupted recording. GhostMesh breaks a five-second film to see what a convincing repair can hide.",
+    "whyItMatters": "A repair can pass a duration check while introducing a picture the camera never recorded.",
+    "ghostMeshTakeaway": "Give Astra the next difficult job. Keep the original."
+  }
+}
