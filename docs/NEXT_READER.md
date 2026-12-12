@@ -6,6 +6,20 @@ This is the short working checklist for the next Reader. The [release runbook](R
 
 For Reader #69 onward, preserve the approved GhostMesh identity without cloning the preceding article's composition. Reader #68 is a useful standard for substantive opening, illustration, visual pacing and source polish, **not** a mandatory page layout. Readers #63 through #68 remain a reference collection; select the strongest source-appropriate precedent and explain the choice in the existing PR.
 
+**GhostMesh publications v4 · Forward visual standard**
+
+Use the existing Creative Lock and publication review. Give each edition a visual identity a reader could recognize with its title covered. Keep navigation, attribution, evidence, accessibility and canonical links familiar across both collections.
+
+- **Cover.** Choose an original subject, crop and focal point for the article. Check the 4:5 portrait at actual catalog and related-reading sizes. Keep its description, source, rights and crop with the artwork. Prepare the social image separately. A series badge or generic placeholder cannot stand in for a cover. If a legacy title lacks art, keep its text link usable while the art is prepared.
+- **Interior.** Locate the passage where the argument turns. Choose typography, color and a composition that help explain it. A memoir might need a quiet illustration. A technical comparison might need a diagram with units, a table or an experiment the reader can repeat. A reading question is optional and must be labeled separately from the author's words. Never invent a quotation, relationship or measurement to fill a layout.
+- **Evidence.** Distinguish illustration, observation and simulation. Preserve labels, sources, caveats, meaningful image descriptions and a readable explanation when an interaction is unavailable. If a simpler view is offered, keep the argument and evidence accessible in both views. Keep the original edition reachable.
+- **Discovery.** Use one search field with a few relevant, removable topic suggestions. Keep Newest, Oldest and A–Z directly available on sortable listings. Date order follows publication dates even during search. Never make readers scroll an exhaustive topic menu. Use the approved portrait for linked titles where artwork is available.
+- **Review.** Check phone and desktop widths, both themes, keyboard use and reduced motion. Read long headings, inspect cropped art and follow the evidence links. Preserve column labels when tables stack. Confirm the published destination and visibility of every related link.
+
+Apply this standard as each surface is revised. Existing publication authority, audience boundaries and release procedures remain in force. This guidance adds no approval step.
+
+For Readers, keep the complete-edition requirements below, including original share artwork, supporting graphics, source provenance and the two separately reviewed relationship sets. For video, verify each timestamp against the correct source video and keep a direct link. If the player is unavailable, label the fallback explicitly.
+
 | Design authority | Rule |
 | --- | --- |
 | **Fixed site shell** | Reuse the accepted branded header/footer, navigation, search, sharing, appearance control and functional scripts/styles. Preserve responsive and keyboard behavior. Do not recreate the shell inside a Reader or replace it with a minimal imitation. |
