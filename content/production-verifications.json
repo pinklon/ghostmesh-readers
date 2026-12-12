@@ -250,5 +250,17 @@
       "sitemap-http-200",
       "claim-register-http-200"
     ]
+  },
+  "the-frame-astra-left-out": {
+    "mergeCommit": "562460f407b64eb83028f7443e99ca7afd4a38d6",
+    "url": "https://readers.ghostmesh.ai/the-frame-astra-left-out/",
+    "verifiedAt": "2026-12-12T12:58:06Z",
+    "checks": [
+      "article-http-200",
+      "receipt-http-200",
+      "catalog-http-200",
+      "sitemap-http-200",
+      "claim-register-http-200"
+    ]
   }
 }
