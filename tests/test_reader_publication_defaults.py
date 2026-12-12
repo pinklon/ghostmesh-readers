@@ -15,6 +15,30 @@ from generate_site import projected_publication_status
 
 
 class ReaderPublicationDefaults(unittest.TestCase):
+    def test_illustrated_reader_survives_publication(self):
+        root = Path(__file__).resolve().parents[1]
+        data = json.loads((root / "content/catalog.json").read_text())
+        for reader in data["readers"]:
+            if reader["editorialOrder"] < 85:
+                continue
+            number = reader["editorialOrder"] + 1
+            html = (root / "site" / reader["slug"] / "index.html").read_text()
+            if reader["source"].get("platform") == "YouTube":
+                self.assertIn(f'src="/reader{number}/og.png"', card(reader))
+                self.assertIn("vi/" + reader["source"]["videoId"] + "/", html)
+            if not reader.get("relationships") or not reader.get("sharePlaneRelationships"):
+                continue
+            art = json.loads((root / "content/reader-artwork" / f"reader{number}-art-manifest.json").read_text())
+            routes = {"/" + edge["target"].removeprefix("reader:") + "/" for edge in reader["relationships"]}
+            routes.update(edge["url"] for edge in reader["sharePlaneRelationships"])
+            self.assertEqual(routes, set(art["relatedCovers"]))
+            for url, entry in art["relatedCovers"].items():
+                image = f'/reader{number}/' + entry["file"]
+                self.assertIn(f'href="{url}"><img src="{image}"', html)
+                self.assertEqual(entry["thumbnail"], hashlib.sha256((root / "site" / image[1:]).read_bytes()).hexdigest())
+            self.assertLess(html.index('id="ghostmesh-verdict"'), html.index('id="related-thinking"'))
+            self.assertLess(html.index('id="shareplane-thinking"'), html.index('id="sources-and-evidence"'))
+
     def test_new_reader_archive_call_lives_in_catalog_not_generator_code(self):
         reader = {
             'slug': 'test-future-reader', 'title': 'Test future Reader',

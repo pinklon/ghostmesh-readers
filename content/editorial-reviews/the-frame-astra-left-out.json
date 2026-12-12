@@ -1,0 +1,22 @@
+{
+  "readerId": "reader:the-frame-astra-left-out",
+  "sourceId": "Vxc5N9hhoVI",
+  "sourceAidSha256": "db559aef20f81ad4ac26e08e96e1f69bf057178dca5cb8c5f1f537d96fc60b30",
+  "articleSha256": "a1e21041f8a3b096610376cac6998ad499566a7c87dd056514a5e9f4f4e36d20",
+  "evidenceRevision": "94d45fcc8728d3800d86a11a5c68fc1874bde5d0c186512310c0d6e4f7f3d37d",
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-12T12:47:01Z",
+  "provenance": {
+    "kind": "codex-task-agent",
+    "reference": "Independent read-only Codex task agent reader86_review, December 12, 2026, including a focused recheck of the corrected introduction and Work link styles.",
+    "limits": "Automatic caption and sampled frame checks. No continuous listening, original OBS recording, cluster logs or independent production inspection."
+  },
+  "summary": "Accepted after correcting the crash attribution. The opening distinguishes a faithful recovery from a plausible edit, and the experiment makes the distinction visible.",
+  "findings": [
+    "The laptop crashed while recording in OBS. Corrected the earlier application attribution and rechecked it against 05:22–05:33.",
+    "Eight source cues were supported by captions or frames. The 07:04 response is a report by the agent. Bowen’s closing comparison is conditional.",
+    "Checked the benchmark and method citations. Reproduction of the embedded experiment matched the logged result with 119 matching frames and one padded mismatch.",
+    "Checked the four illustrated routes on phone and desktop and verified nine asset digests. The authored article contains no private captures or local paths."
+  ],
+  "conclusion": "accept-for-owner-review"
+}

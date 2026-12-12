@@ -1141,6 +1141,18 @@
         "path": "site/the-architecture-of-perception/index.html",
         "sha256": "b334da231d13f235fefc16185de9250253a13074220f2837cdd4797abf5c5d03"
       }
+    },
+    {
+      "id": "urn:ghostmesh-readers:reader:the-frame-astra-left-out",
+      "type": "Reader",
+      "visibility": "public",
+      "epistemicStatus": "source-editorial",
+      "label": "The Frame Astra Left Out",
+      "url": "https://youtube.shareplane.malott.ai/the-frame-astra-left-out/",
+      "source": {
+        "path": "site/the-frame-astra-left-out/index.html",
+        "sha256": "6ffb05b7bedd9eedec0da968a17e30dafe1eb0b1ac4bd48e2c16160a5700d82d"
+      }
     }
   ],
   "relationships": [

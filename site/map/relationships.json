@@ -3,11 +3,11 @@
   "scope": "Local public editorial reading routes; no independent corroboration or cross-site graph admission.",
   "authority": "catalog-curated-editorial",
   "visibility": "public",
-  "readerCount": 85,
-  "assessmentCount": 85,
-  "relationshipCount": 199,
-  "sharePlaneRelationshipCount": 65,
-  "sharePlaneReviewCount": 45,
+  "readerCount": 86,
+  "assessmentCount": 86,
+  "relationshipCount": 201,
+  "sharePlaneRelationshipCount": 67,
+  "sharePlaneReviewCount": 46,
   "sharePlaneEdges": [
     {
       "from": "reader:when-code-gets-cheap-where-does-the-work-wait",
@@ -525,6 +525,22 @@
       "url": "https://shareplane.malott.ai/artifacts/the-proof-arrived-before-the-understanding/",
       "type": "companion",
       "reason": "Separates formal validity from warranted semantic reliance. This is the closest epistemic complement to the distinction between a plausible generated scene and evidence that its details were recovered from measured neural activity.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:the-frame-astra-left-out",
+      "title": "The Confidence to Delegate",
+      "url": "https://shareplane.malott.ai/artifacts/the-confidence-to-delegate/",
+      "type": "companion",
+      "reason": "Would you let Astra touch the only copy? Start with who can check the repair independently and who can undo it.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:the-frame-astra-left-out",
+      "title": "The Meter Is Not the Measure",
+      "url": "https://shareplane.malott.ai/artifacts/the-meter-is-not-the-measure/",
+      "type": "companion",
+      "reason": "Price a minute of footage you can verify. Does the cheapest model still win once you count the time spent checking its work?",
       "basis": "curated-editorial-comparison"
     }
   ],
@@ -1912,6 +1928,22 @@
           "reader:the-context-advantage-has-a-ceiling"
         ],
         "rationale": "Screened 84 prior Readers using the existing lexical shortlist and editorial assessment. Selected Reader 75 for continuity and evidence/authority boundaries, Reader 82 for context coverage versus accepted outcomes. Authenticated Cloudflare Production deployment e1437df4-4acd-43df-ad6b-b5ba04f18958 identifies source 92935d6be4832578b9b2f9251f97c12043b06662. Both authored and receipt blobs match the prior verified release d857f235fa89aa428d4841bba1957943fa1f0216, deployed source and current main 62f96c9f5436440e296b3c923bf41597e81199b8. Reader 75 rendered HTML unchanged; Reader 82 only prior-to-deployed publication-status text changed, deployed/current identical. Prior HTTP 403 not retried. Owner authorized this Reader-specific continuity evidence in place of fresh served-byte proof. Other related themes were excluded in favor of these distinct comparisons; no replication claim."
+      }
+    },
+    {
+      "id": "reader:the-frame-astra-left-out",
+      "slug": "the-frame-astra-left-out",
+      "title": "The Frame Astra Left Out",
+      "url": "https://youtube.shareplane.malott.ai/the-frame-astra-left-out/",
+      "review": {
+        "reviewedAt": "2026-12-12",
+        "reviewedCatalogSize": 85,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:the-architecture-of-perception",
+          "reader:intelligence-changes-the-economics-of-coordination"
+        ],
+        "rationale": "Screened the preceding 85 Reader titles and checked the two canonical articles. Reader 85 supplies a reconstruction comparison and Reader 83 follows the cost of checking an optimization."
       }
     }
   ],
@@ -4294,6 +4326,30 @@
       "reason": "Context coverage and accepted answer quality are separate measures. That bounded calibration complements this paper’s distinction between latent retrieval and fidelity of generated outputs.",
       "provenance": [
         "/the-context-advantage-has-a-ceiling/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-frame-astra-left-out",
+      "to": "reader:the-architecture-of-perception",
+      "type": "responds to",
+      "reason": "A brain scan becomes a city skyline. Which details came from the observer, and which did the model supply?",
+      "provenance": [
+        "/the-frame-astra-left-out/",
+        "/the-architecture-of-perception/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:the-frame-astra-left-out",
+      "to": "reader:intelligence-changes-the-economics-of-coordination",
+      "type": "responds to",
+      "reason": "A team speeds up its software. Follow the patch to the engineer who has to check it.",
+      "provenance": [
+        "/the-frame-astra-left-out/",
+        "/intelligence-changes-the-economics-of-coordination/"
       ],
       "basis": "curated-editorial-comparison",
       "direction": "outgoing"

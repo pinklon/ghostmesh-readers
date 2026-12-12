@@ -94,8 +94,10 @@ CALLS = {
 
 
 def written_editorial_cover(reader):
-    """Reuse the mandatory, separately validated artwork of written Readers 76+."""
-    if reader['source'].get('kind') not in {'article', 'repository', 'paper'} or reader.get('editorialOrder', -1) < 75:
+    """Use original editorial art for written Readers 76+ and video listings 86+."""
+    order = reader.get('editorialOrder', -1)
+    written = reader['source'].get('kind') in {'article', 'repository', 'paper'}
+    if not ((written and order >= 75) or (reader['source'].get('platform') == 'YouTube' and order >= 85)):
         return None
     number = reader['editorialOrder'] + 1
     return (f'<img class="gm-reader-cover" src="/reader{number}/og.png" '
@@ -111,7 +113,7 @@ def _poster(reader):
                 'width="800" height="800" loading="lazy" decoding="async" '
                 'alt="GhostMesh Reader 71 editorial thumbnail: Claude, Lean, and the Riemann Hypothesis. Conceptual illustration, not a proof diagram.">')
     cover = written_editorial_cover(reader)
-    if cover:
+    if cover and reader["source"].get("platform") != "YouTube":
         return cover
     source = reader['source']
     if source.get('kind') in {'article', 'repository'}:
@@ -129,7 +131,7 @@ def _poster(reader):
     pattern = r'[A-Za-z0-9_-]{11}' if platform == 'YouTube' else r'[A-Za-z0-9_-]+'
     if not isinstance(source_id, str) or not re.fullmatch(pattern, source_id):
         raise ValueError('Unsafe catalog source ID')
-    preview = (f'<img src="https://i.ytimg.com/vi/{_e(source_id)}/hqdefault.jpg" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="">'
+    preview = cover or (f'<img src="https://i.ytimg.com/vi/{_e(source_id)}/hqdefault.jpg" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="">'
                if platform == 'YouTube' else '<span class="gm-home-source-fallback">Original Instagram Reel<br>Source image unavailable</span>')
     return (f'<div class="gm-library-frame gm-archive-source-frame" data-home-player data-source-platform="{_e(platform)}" '
             f'data-source-id="{_e(source_id)}" data-gm-aspect="{_e(aspect)}">'

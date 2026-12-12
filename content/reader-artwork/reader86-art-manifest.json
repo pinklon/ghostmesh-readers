@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "reader": "reader:the-frame-astra-left-out",
+  "purpose": "Original lighthouse and film illustration, separately composed social card and actual synthetic comparison frames.",
+  "masters": {
+    "hero": {
+      "sha256": "cf794ec7ff3f1b6b690546ac4c1f28aebbac69f2122b64b9e012e4bac7d6e302",
+      "dimensions": [
+        1774,
+        887
+      ]
+    }
+  },
+  "published": {
+    "hero": {
+      "url": "/reader86/hero.jpg",
+      "sha256": "e57db844bc16accb9aa28429860c20dbef42aa3d65a30163fad918fa789bc403",
+      "dimensions": [
+        1512,
+        756
+      ]
+    },
+    "og": {
+      "url": "/reader86/og.png",
+      "sha256": "27ba5046720c7987eaa1e140cf3faae2bffcff130ef203d58082ca3540a73495",
+      "dimensions": [
+        1200,
+        630
+      ]
+    },
+    "original": {
+      "url": "/reader86/original.png",
+      "sha256": "9c8ba765dc58ae2840dfa5e821b71e4babc65a874dfc81703b459cebb2db1b74",
+      "dimensions": [
+        320,
+        180
+      ]
+    },
+    "clone": {
+      "url": "/reader86/clone.png",
+      "sha256": "8e6c700af7c981326446d86b4806548023b13ee31482b88b62aeab8e3e3928bc",
+      "dimensions": [
+        320,
+        180
+      ]
+    },
+    "delta": {
+      "url": "/reader86/delta.png",
+      "sha256": "8d0c0a88c1f1a4968f0c5cfa47f8737a4c4efa2608fc929d13301832a9f5e0af",
+      "dimensions": [
+        320,
+        180
+      ]
+    },
+    "r85": {
+      "url": "/reader86/r85.jpg",
+      "sha256": "80f7f0a26c3e205a9c84216262b79681b2f22cac5b459f08204cf23c72e20951",
+      "dimensions": [
+        720,
+        378
+      ]
+    },
+    "r83": {
+      "url": "/reader86/r83.jpg",
+      "sha256": "dcbae31b9c88f304ce7ce89a6292ec0b0045374033782ecd421e153be4471c2a",
+      "dimensions": [
+        720,
+        378
+      ]
+    },
+    "w118": {
+      "url": "/reader86/w118.jpg",
+      "sha256": "23c8e08e4eac7d8979317f1e4aa35712098d66c6733aa454e53be6230ebd163b",
+      "dimensions": [
+        240,
+        300
+      ]
+    },
+    "w119": {
+      "url": "/reader86/w119.jpg",
+      "sha256": "5da3420de59c98cc3d61e9bcbf12347a4d6d9057e08a41a08d056829c9e30343",
+      "dimensions": [
+        240,
+        300
+      ]
+    }
+  },
+  "relatedCovers": {
+    "/the-architecture-of-perception/": {
+      "file": "r85.jpg",
+      "label": "Reader 85",
+      "source": "https://readers.ghostmesh.ai/reader85/og.png",
+      "original": "3e7c22018dac59f3caea2e14e899859520fdff1dd74f9da6655082e5f2e2234e",
+      "thumbnail": "80f7f0a26c3e205a9c84216262b79681b2f22cac5b459f08204cf23c72e20951"
+    },
+    "/intelligence-changes-the-economics-of-coordination/": {
+      "file": "r83.jpg",
+      "label": "Reader 83",
+      "source": "https://readers.ghostmesh.ai/reader83/og.png",
+      "original": "c84af70d65c1b9bcfe3ce60fce5f9ca20a6688c4e682c108163d96a9abbce3a4",
+      "thumbnail": "dcbae31b9c88f304ce7ce89a6292ec0b0045374033782ecd421e153be4471c2a"
+    },
+    "https://shareplane.malott.ai/artifacts/the-confidence-to-delegate/": {
+      "file": "w118.jpg",
+      "label": "Work 118",
+      "source": "https://shareplane.malott.ai/_folio/static/b7a4fc8daffce5538be52d4fecabcef7e5ebdcf61f317ecaf8ed90c3a049956a/folio-work118-portrait.png",
+      "original": "b7a4fc8daffce5538be52d4fecabcef7e5ebdcf61f317ecaf8ed90c3a049956a",
+      "thumbnail": "23c8e08e4eac7d8979317f1e4aa35712098d66c6733aa454e53be6230ebd163b"
+    },
+    "https://shareplane.malott.ai/artifacts/the-meter-is-not-the-measure/": {
+      "file": "w119.jpg",
+      "label": "Work 119",
+      "source": "https://shareplane.malott.ai/_folio/static/d632590f84f985c0bfe17b6b833cb29bb41cce55223a4090a879668bf6f23e60/folio-work119-portrait.png",
+      "original": "d632590f84f985c0bfe17b6b833cb29bb41cce55223a4090a879668bf6f23e60",
+      "thumbnail": "5da3420de59c98cc3d61e9bcbf12347a4d6d9057e08a41a08d056829c9e30343"
+    }
+  },
+  "limits": "The editorial illustration is AI-generated. The frame comparison uses our synthetic footage. Linked covers retain their original proportions."
+}
