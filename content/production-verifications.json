@@ -238,5 +238,17 @@
       "sitemap-http-200",
       "claim-register-http-200"
     ]
+  },
+  "the-architecture-of-perception": {
+    "mergeCommit": "6b74bcf22c86253bbf687b08e710a2afe4b0d70b",
+    "url": "https://readers.ghostmesh.ai/the-architecture-of-perception/",
+    "verifiedAt": "2026-12-12T01:19:32Z",
+    "checks": [
+      "article-http-200",
+      "receipt-http-200",
+      "catalog-http-200",
+      "sitemap-http-200",
+      "claim-register-http-200"
+    ]
   }
 }
