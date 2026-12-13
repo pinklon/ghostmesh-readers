@@ -11,11 +11,11 @@ class ArtReview(unittest.TestCase):
 
     def test_receipt(self):
         head = "a" * 40
-        ok = dict(context=CONTEXT, sha=head, state="success",
-                  creator={"login": "pinklon"}, description="sha256:" + "b" * 64)
+        ok = dict(context=CONTEXT, state="success",
+                  creator={"login": "pinklon"}, description=head + " sha256:" + "b" * 64)
         self.assertTrue(accepted([ok], head))
         self.assertFalse(accepted([], head))
-        for patch in (dict(sha="c" * 40), dict(state="pending"), dict(state="failure"),
+        for patch in (dict(description="c" * 40 + " sha256:" + "b" * 64), dict(state="pending"), dict(state="failure"),
                       dict(creator={"login": "other"}), dict(description="approved")):
             self.assertFalse(accepted([{**ok, **patch}, ok], head))
         self.assertFalse(accepted([{**ok, "context": "other"}], head))

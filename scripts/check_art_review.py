@@ -20,9 +20,9 @@ def sensitive(path):
 def accepted(statuses, head):
     # Newest first. Never look past a newer hold to find an old success.
     s = next((s for s in statuses if s["context"].lower() == CONTEXT), None)
-    return bool(s and s["sha"] == head and s["state"] == "success"
+    return bool(s and s["state"] == "success"
                 and s["creator"]["login"] == "pinklon"
-                and re.fullmatch(r"sha256:[0-9a-f]{64}", s["description"] or ""))
+                and re.fullmatch(re.escape(head) + r" sha256:[0-9a-f]{64}", s["description"] or ""))
 
 
 def main():
