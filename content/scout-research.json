@@ -3,6 +3,27 @@
   "note": "Only approved public works. Six historical essays have an evidenced October 23 public-by bound from the released nine-work Library, but their exact first-publication day remains unverified; they do not gain retroactive RSS events.",
   "records": [
     {
+      "id": "method:copy-finished-mirror-still-disagreed",
+      "slug": "copy-finished-mirror-still-disagreed",
+      "type": "method",
+      "status": "published",
+      "title": "The Copy Finished. The Mirror Still Disagreed.",
+      "url": "/scout/essays/copy-finished-mirror-still-disagreed/",
+      "sourcePath": "site/scout/essays/copy-finished-mirror-still-disagreed/index.html",
+      "provenance": "Rolling rsync and OpenBSD openrsync manuals inspected November 26, 2026; disposable local Apple openrsync replay independently reproduced the same day. Exact unchanged copy and current cross-catalog relationship review December 2, 2026.",
+      "evidenceLimits": "Older but relevant. The OpenBSD openrsync manual is dated December 29, 2025. Its size-and-time shortcut remains relevant to migration sign-off. The rolling rsync and OpenBSD manuals were checked November 26, 2026; the independent local replay used Apple’s installed openrsync (protocol 29, rsync 2.6.9 compatible), not a newly released GNU rsync or an Unraid qualification. The manual documents a related implementation; the synthetic replay, not that manual alone, supports the observed Apple behavior. Synthetic two-regular-file test only; no remote I/O, live array, ACL/xattr qualification, interrupted-transfer recovery or timing benchmark.",
+      "summary": "A tiny rsync test shows that an error-free run can remove an obsolete file and still miss its replacement. Verify path membership separately from byte identity.",
+      "topics": [
+        "storage-migration",
+        "evidence-coverage"
+      ],
+      "reviewedOn": "2026-12-02",
+      "releaseEventId": "scout:copy-finished-mirror-still-disagreed:first-public-release",
+      "relatedIds": [
+        "essay:the-context-is-there-the-state-is-wrong"
+      ]
+    },
+    {
       "id": "essay:silence-is-not-security-coverage",
       "slug": "silence-is-not-security-coverage",
       "type": "essay",

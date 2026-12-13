@@ -3,8 +3,8 @@
   "scope": "Public Scout research reading routes; links are editorial, not corroboration.",
   "authority": "scout-research-curated-editorial",
   "visibility": "public",
-  "recordCount": 29,
-  "relationshipCount": 20,
+  "recordCount": 30,
+  "relationshipCount": 21,
   "nodes": [
     {
       "id": "scout:cloudflare-security-audit-skill",
@@ -168,6 +168,13 @@
       "url": "https://youtube.shareplane.malott.ai/scout/essays/before-the-model-sees-the-spreadsheet/"
     },
     {
+      "id": "scout:method:copy-finished-mirror-still-disagreed",
+      "sourceId": "method:copy-finished-mirror-still-disagreed",
+      "type": "method",
+      "title": "The Copy Finished. The Mirror Still Disagreed.",
+      "url": "https://youtube.shareplane.malott.ai/scout/essays/copy-finished-mirror-still-disagreed/"
+    },
+    {
       "id": "scout:method:qualifying-a-connected-apps-integration-before-building-it",
       "sourceId": "method:qualifying-a-connected-apps-integration-before-building-it",
       "type": "method",
@@ -322,6 +329,13 @@
       "type": "approved related work",
       "fromUrl": "https://youtube.shareplane.malott.ai/scout/essays/before-the-model-sees-the-spreadsheet/",
       "toUrl": "https://youtube.shareplane.malott.ai/scout/research-journal/"
+    },
+    {
+      "from": "scout:method:copy-finished-mirror-still-disagreed",
+      "to": "scout:essay:the-context-is-there-the-state-is-wrong",
+      "type": "approved related work",
+      "fromUrl": "https://youtube.shareplane.malott.ai/scout/essays/copy-finished-mirror-still-disagreed/",
+      "toUrl": "https://youtube.shareplane.malott.ai/scout/essays/the-context-is-there-the-state-is-wrong/"
     },
     {
       "from": "scout:method:qualifying-a-connected-apps-integration-before-building-it",
