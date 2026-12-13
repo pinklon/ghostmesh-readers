@@ -8,12 +8,26 @@ from xml.etree import ElementTree as ET
 
 from scripts.build_unified_search_index import build
 from scripts.knowledge_contract import build_claim_register, validate_contract
-from scripts.project_public_origin import OLD, NEW, RECEIPT, project, project_html, shell_asset_refs
+from scripts.project_public_origin import OLD, NEW, RECEIPT, project, project_html, project_navigation, shell_asset_refs
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class PublicOriginTests(unittest.TestCase):
+    def test_navigation_only_changes_global_chrome(self):
+        outside = b'<article><a href="/">Home</a><a href="https://shareplane.malott.ai/">SharePlane</a></article>'
+        self.assertEqual(project_navigation(outside), outside)
+        for record in json.loads((ROOT / "site/catalog.json").read_text())["readers"]:
+            raw = (ROOT / "site" / record["slug"] / "index.html").read_bytes()
+            projected = project_navigation(raw)
+            self.assertEqual(project_navigation(projected), projected)
+            self.assertIn(b'class="gm-site-brand" href="https://ghostmesh.ai/"', projected)
+            self.assertIn(b'class="gm-footer-brand" href="https://ghostmesh.ai/"', projected)
+            self.assertIn(b'href="https://ghostmesh.ai/library/?kind=reader">Library</a>', projected)
+            self.assertIn(b'href="https://ghostmesh.ai/library/?kind=work">SharePlane', projected)
+            self.assertEqual(raw.split(b'</header>',1)[1].rsplit(b'<footer ',1)[0],
+                             projected.split(b'</header>',1)[1].rsplit(b'<footer ',1)[0])
+
     def test_only_url_attributes_are_projected(self):
         original = f'<link rel="canonical" href="{OLD}/reader/"><a href="{OLD}/reader/#claim">Exact prose</a>'.encode()
         self.assertEqual(project_html(original), original.replace(OLD.encode(), NEW.encode()))
@@ -77,7 +91,7 @@ class PublicOriginTests(unittest.TestCase):
                 self.assertEqual(entry["sourceSha256"], hashlib.sha256(before[path]).hexdigest())
                 self.assertEqual(entry["projectedSha256"], hashlib.sha256(after[path]).hexdigest())
                 if path.endswith(".html"):
-                    self.assertEqual(after[path], shell_asset_refs(before[path].replace(OLD.encode(), NEW.encode()), addressed))
+                    self.assertEqual(after[path], shell_asset_refs(project_navigation(before[path].replace(OLD.encode(), NEW.encode())), addressed))
             self.assertTrue(all(before[p] == after[p] for p in before if p.endswith("/receipt.json")))
             new_catalog = json.loads(after["catalog.json"])
             self.assertEqual(new_catalog, dict(catalog, host=NEW))

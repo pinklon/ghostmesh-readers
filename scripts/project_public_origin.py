@@ -2,7 +2,7 @@
 
 Only the staged deployment is transformed. Historical GUIDs, schema identities,
 source files and release receipts stay unchanged. Derived knowledge hashes are
-rebound only after an exact old-byte witness and a host-only HTML projection.
+rebound only after an exact old-byte witness and the origin and shell navigation projection.
 """
 from __future__ import annotations
 
@@ -117,6 +117,28 @@ def stage_shell_assets(root):
     return records
 
 
+def project_navigation(raw: bytes) -> bytes:
+    """Rebind only the shared public chrome, never article or evidence links."""
+    def navigation(match):
+        shell = match.group()
+        for before, after in (
+            (b'class="gm-site-brand" href="/" aria-label="GhostMesh Readers home"',
+             b'class="gm-site-brand" href="https://ghostmesh.ai/" aria-label="GhostMesh home"'),
+            (b'class="gm-footer-brand" href="/"', b'class="gm-footer-brand" href="https://ghostmesh.ai/"'),
+            (b'href="/">Home</a>', b'href="https://ghostmesh.ai/">Home</a>'),
+            (b'href="/">Readers home</a>', b'href="https://ghostmesh.ai/">GhostMesh home</a>'),
+            (b'href="/readers/">Readers</a>', b'href="https://ghostmesh.ai/library/?kind=reader">Library</a>'),
+            (b'href="/readers/">All Readers</a>', b'href="https://ghostmesh.ai/library/?kind=reader">Reader Library</a>'),
+            (b'href="/readers/">Browse all Readers</a>', b'href="https://ghostmesh.ai/library/?kind=reader">Browse all Readers</a>'),
+            (b'href="https://shareplane.malott.ai/">SharePlane', b'href="https://ghostmesh.ai/library/?kind=work">SharePlane'),
+        ):
+            shell = shell.replace(before, after)
+        return shell
+    return re.sub(rb'<header class="gm-site-header">.*?</header>|'
+                  rb'<footer [^>]*class="[^"]*gm-site-footer[^"]*"[^>]*>.*?</footer>',
+                  navigation, raw, flags=re.S)
+
+
 def project(root: Path):
     """Project an isolated, fully-built public directory to its new origin."""
     root = root.resolve()
@@ -149,7 +171,7 @@ def project(root: Path):
         rel = path.relative_to(root).as_posix()
         raw = read(rel)
         projected = project_html(raw) if OLD_HOST.encode() in raw else raw
-        write(rel, shell_asset_refs(projected, addressed))
+        write(rel, shell_asset_refs(project_navigation(projected), addressed))
 
     catalog = load("catalog.json")
     if catalog["host"] != OLD:
@@ -276,7 +298,7 @@ def project(root: Path):
                 raise ValueError(f"Unclassified legacy hostname: {rel}")
     receipt = {"schema": "ghostmesh-public-origin-projection-v1",
                "originalOrigin": OLD, "canonicalOrigin": NEW,
-               "scope": "delivery URLs, content-addressed shell references and derived published-page digest bindings only",
+               "scope": "delivery URLs, shared return links, content-addressed shell references and derived published-page digest bindings only",
                "addressedAssets": addressed_assets,
                "files": [changes[key] for key in sorted(changes)]}
     (root / RECEIPT).write_bytes(encoded(receipt))
