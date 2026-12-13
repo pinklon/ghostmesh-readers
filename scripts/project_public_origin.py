@@ -13,6 +13,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from .original_cards import OriginalCards
+
 OLD = "https://youtube.shareplane.malott.ai"
 NEW = "https://readers.ghostmesh.ai"
 OLD_HOST = urlsplit(OLD).hostname
@@ -167,11 +169,12 @@ def project(root: Path):
 
     # One write per HTML file keeps original source and final projected digests
     # bound together. No article text or reviewed source file changes.
+    cards = OriginalCards(root, load("catalog.json"))
     for path in sorted(root.rglob("*.html")):
         rel = path.relative_to(root).as_posix()
         raw = read(rel)
         projected = project_html(raw) if OLD_HOST.encode() in raw else raw
-        write(rel, shell_asset_refs(project_navigation(projected), addressed))
+        write(rel, cards.apply(rel, shell_asset_refs(project_navigation(projected), addressed)))
 
     catalog = load("catalog.json")
     if catalog["host"] != OLD:

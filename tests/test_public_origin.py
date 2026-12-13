@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from xml.etree import ElementTree as ET
 
+from scripts.original_cards import OriginalCards
 from scripts.build_unified_search_index import build
 from scripts.knowledge_contract import build_claim_register, validate_contract
 from scripts.project_public_origin import OLD, NEW, RECEIPT, project, project_html, project_navigation, shell_asset_refs
@@ -71,6 +72,7 @@ class PublicOriginTests(unittest.TestCase):
             (output / "readers/unified-search-index.json").write_text(json.dumps(index))
             before = {p.relative_to(output).as_posix(): p.read_bytes()
                       for p in output.rglob("*") if p.is_file()}
+            originals = OriginalCards(output, catalog)
             receipt = project(output)
             after = {p.relative_to(output).as_posix(): p.read_bytes()
                      for p in output.rglob("*") if p.is_file()}
@@ -91,7 +93,14 @@ class PublicOriginTests(unittest.TestCase):
                 self.assertEqual(entry["sourceSha256"], hashlib.sha256(before[path]).hexdigest())
                 self.assertEqual(entry["projectedSha256"], hashlib.sha256(after[path]).hexdigest())
                 if path.endswith(".html"):
-                    self.assertEqual(after[path], shell_asset_refs(project_navigation(before[path].replace(OLD.encode(), NEW.encode())), addressed))
+                    expected_html = shell_asset_refs(project_navigation(before[path].replace(OLD.encode(), NEW.encode())), addressed)
+                    self.assertEqual(after[path], originals.apply(path, expected_html))
+                    self.assertNotIn(b'ytimg.com', after[path])
+                    if path in originals.routes:
+                        self.assertEqual(after[path].count(b'property="og:image"'), 1)
+                        self.assertEqual(after[path].count(b'name="twitter:image"'), 1)
+                        for url in originals.routes[path][2]:
+                            self.assertIn((NEW + url).encode(), after[path])
             self.assertTrue(all(before[p] == after[p] for p in before if p.endswith("/receipt.json")))
             new_catalog = json.loads(after["catalog.json"])
             self.assertEqual(new_catalog, dict(catalog, host=NEW))
