@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:what-did-we-approve",
+  "sourceId": "github-docs-protected-branches",
+  "sourceAidSha256": "7f2865b2649cd211123eb68dac8ea5bcf263b487add947ab50ba013878d55cb1",
+  "articleSha256": "48d0d7b5300b80f2a1dc94e05a1320f6a5c8c461f33231ec0d72010799e272c6",
+  "evidenceRevision": "e3165d79bbe2f276914ea2eda678acb80130a0ec8785d41b052da01be66ebfb4",
+  "reviewedAt": "2026-12-14T22:49:43Z",
+  "provenance": {
+    "kind": "codex-task-agent",
+    "reference": "Independent native Codex task 01a276ad-3a63-7581-9de1-d54538d7f468, follow-up editorial review of e3f6b357055fe464c381a6de8a29962177ff3136 against 9d2f1e7e6592254b9336dc7722a9b59651ab7e82.",
+    "limits": "The same task reviewed the parent. This offline assessment retains findings only where the source and editorial inputs were unchanged. The task reference is self-reported. No live qualification, owner decision, artwork clearance or publication is implied."
+  },
+  "summary": "Accept the corrected article for owner review. The three written sections now provide direct source links, the opening explains the optional rule, and the verdict states when a full affected review is required. The corrected labels and limitations carry through to the shared page and search records.",
+  "findings": [
+    "The Folio names GitHub Docs, dates the revision and links directly to the evidence. The brief separates the optional stale-review rule from the question GhostMesh asks. The bus scene still earns the closing joke about the photographer.",
+    "Each mapped section links the exact GitHub source. The difference anchor now identifies a section. The setting concerns merge eligibility when enabled. It establishes no editorial mandate and says nothing about the actual configuration of a particular repository.",
+    "The fictional numerator is now explicit. Roadwork accounts for 8 of 12 late arrivals and 8 of 21 total trips. The rounded percentages are correct, and the change of population rules out treating the contrast as an observed improvement.",
+    "The Git explanation now names the reviewed and proposed revisions. An earlier sentence still compresses identification and comparison. Read it with the explicit two-version instruction. The SLSA discussion limits provenance to the build process and recorded inputs. Neither source supplies image permission.",
+    "The verdict now tells the editor to repeat the full affected review when propagation is uncertain or a rule demands it. That qualification makes the recommendation usable even when read apart from the story. The held-out comparison remains a proposal with no measured benefit.",
+    "The generated share bar and both search projections identify a Reader. Fixed draft wording is gone. The supplied preview truthfully reflects its pre-review status. The canonical page matches the shared preview byte for byte and all four claim entries bind that page.",
+    "Both Reader companions still illustrate distinct failure modes, a changed grader and a missed detail. The two Works separately address who can authorize use and where verification effort moves. The unchanged routes add context only.",
+    "No new private-source disclosure was found in the changed files or reviewed projections. The unchanged aid and witness checksums preserve the original source assessment. This finding does not establish rights or live target parity."
+  ],
+  "conclusion": "accept-for-owner-review"
+}

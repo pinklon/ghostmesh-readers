@@ -62,19 +62,22 @@ class ReaderPublicationDefaults(unittest.TestCase):
             card(reader)
 
     def test_release_status_is_projection_not_an_edited_reviewed_article(self):
-        source = ('<article><p class="gm-publication-status" data-gm-release-status="">'
+        request_noindex = '<meta name="robots" content="noindex,nofollow">\n'
+        source = (request_noindex + '<article><p class="gm-publication-status" data-gm-release-status="">'
                   'Status inserted by site generator</p></article>')
         authored_sha = hashlib.sha256(source.encode()).hexdigest()
         reader = {'slug': 'test-future-reader'}
         self.assertEqual(source, source[:])
         draft = projected_publication_status(source, reader)
         self.assertIn('Editorial draft', draft)
+        self.assertIn(request_noindex, draft)
         receipt = {'decision': 'accept', 'articleSha256': authored_sha,
                    'evidenceRevision': 'original-review',
                    'ownerDecision': {'pullNumber': 999, 'commentId': None}}
         reviewed = projected_publication_status(source, reader, receipt)
         self.assertIn('Independent editorial review accepted', reviewed)
         self.assertNotIn('Owner-approved', reviewed)
+        self.assertIn(request_noindex, reviewed)
         receipt['ownerDecision'] = {'kind': 'conversation', 'owner': 'Tony Malott',
                                     'approvalDate': '2026-11-11',
                                     'approval': 'Approved after editorial review and bound to the unchanged authored source.',
@@ -83,6 +86,7 @@ class ReaderPublicationDefaults(unittest.TestCase):
         approved = projected_publication_status(source, reader, receipt)
         self.assertIn('Owner-approved for release', approved)
         self.assertIn('does not attest deployment', approved)
+        self.assertNotIn(request_noindex, approved)
         self.assertEqual(hashlib.sha256(source.encode()).hexdigest(), authored_sha)
         self.assertEqual(projected_publication_status(source.replace('Status inserted', 'Changed'), reader, receipt).count('Owner-approved'), 0)
 

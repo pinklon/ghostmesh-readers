@@ -115,7 +115,12 @@ def projected_publication_status(raw, reader, depth=None):
  else:
   status='Editorial draft. Independent acceptance and owner publication authorization are pending.'
  match=matches[0]
- return raw[:match.start(2)]+'<strong>Publication status:</strong> '+esc(status)+raw[match.end(2):]
+ projected=raw[:match.start(2)]+'<strong>Publication status:</strong> '+esc(status)+raw[match.end(2):]
+ # Keep the authored draft private while making the authorized output indexable.
+ # The Cloudflare preview has its own noindex response header.
+ if authorized:
+  projected=projected.replace('<meta name="robots" content="noindex,nofollow">\n','',1)
+ return projected
 
 def brief(r):
  first={'paper':'What the paper studied','article':'What the article argues','repository':'What the repository contains'}.get(r['source'].get('kind'),'What the video is about')
