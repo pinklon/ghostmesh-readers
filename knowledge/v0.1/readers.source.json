@@ -1153,6 +1153,18 @@
         "path": "site/the-frame-astra-left-out/index.html",
         "sha256": "c5e8b23d2351c88cf7588e2ab6ea38b05a6a7dc05e1a0cf6285ae1d946cd43ed"
       }
+    },
+    {
+      "id": "urn:ghostmesh-readers:reader:what-did-we-approve",
+      "type": "Reader",
+      "visibility": "public",
+      "epistemicStatus": "source-editorial",
+      "label": "What Did We Approve?",
+      "url": "https://youtube.shareplane.malott.ai/what-did-we-approve/",
+      "source": {
+        "path": "site/what-did-we-approve/index.html",
+        "sha256": "ac8db4eb0bc869a779279119ab00bcca5fd04aa43fd2e63025bbf05024c9573d"
+      }
     }
   ],
   "relationships": [

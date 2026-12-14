@@ -3,11 +3,11 @@
   "scope": "Local public editorial reading routes; no independent corroboration or cross-site graph admission.",
   "authority": "catalog-curated-editorial",
   "visibility": "public",
-  "readerCount": 86,
-  "assessmentCount": 86,
-  "relationshipCount": 201,
-  "sharePlaneRelationshipCount": 67,
-  "sharePlaneReviewCount": 46,
+  "readerCount": 87,
+  "assessmentCount": 87,
+  "relationshipCount": 203,
+  "sharePlaneRelationshipCount": 69,
+  "sharePlaneReviewCount": 47,
   "sharePlaneEdges": [
     {
       "from": "reader:when-code-gets-cheap-where-does-the-work-wait",
@@ -541,6 +541,22 @@
       "url": "https://shareplane.malott.ai/artifacts/the-meter-is-not-the-measure/",
       "type": "companion",
       "reason": "Price a minute of footage you can verify. Does the cheapest model still win once you count the time spent checking its work?",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:what-did-we-approve",
+      "title": "Let Intelligence Be Messy. Make Authority Boring.",
+      "url": "https://shareplane.malott.ai/artifacts/let-intelligence-be-messy-make-authority-boring/",
+      "type": "companion",
+      "reason": "Separates probabilistic judgment from deterministic authority. The Reader applies that distinction to the exact action and audience that an editorial approval covers.",
+      "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:what-did-we-approve",
+      "title": "When the Gate Moves",
+      "url": "https://shareplane.malott.ai/artifacts/when-the-gate-moves/",
+      "type": "companion",
+      "reason": "Examines where the scarce review work moves. The Reader makes the next decision concrete by showing how a caption correction, a denominator change, and a new use change different obligations.",
       "basis": "curated-editorial-comparison"
     }
   ],
@@ -1944,6 +1960,22 @@
           "reader:intelligence-changes-the-economics-of-coordination"
         ],
         "rationale": "Screened the preceding 85 Reader titles and checked the two canonical articles. Reader 85 supplies a reconstruction comparison and Reader 83 follows the cost of checking an optimization."
+      }
+    },
+    {
+      "id": "reader:what-did-we-approve",
+      "slug": "what-did-we-approve",
+      "title": "What Did We Approve?",
+      "url": "https://youtube.shareplane.malott.ai/what-did-we-approve/",
+      "review": {
+        "reviewedAt": "2026-12-14",
+        "reviewedCatalogSize": 86,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:the-grader-is-part-of-the-harness",
+          "reader:the-frame-astra-left-out"
+        ],
+        "rationale": "Screened the complete available Reader catalog by title and synopsis. Selected two comparisons for specific differences in what verifies a changed result and what can remain bound."
       }
     }
   ],
@@ -4350,6 +4382,28 @@
       "provenance": [
         "/the-frame-astra-left-out/",
         "/intelligence-changes-the-economics-of-coordination/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:what-did-we-approve",
+      "to": "reader:the-grader-is-part-of-the-harness",
+      "type": "companion",
+      "reason": "A change in what judges the result can change what the earlier evidence means.",
+      "provenance": [
+        "/the-grader-is-part-of-the-harness/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:what-did-we-approve",
+      "to": "reader:the-frame-astra-left-out",
+      "type": "companion",
+      "reason": "A convincing repair still needs evidence for the one element that changed.",
+      "provenance": [
+        "/the-frame-astra-left-out/"
       ],
       "basis": "curated-editorial-comparison",
       "direction": "outgoing"

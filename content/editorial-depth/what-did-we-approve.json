@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:what-did-we-approve",
+  "sourceId": "github-docs-protected-branches",
+  "sourceDigest": "6a37e85cacc6eaf5448f3f913c47ae6b37af98d4fe752e9a5d38affef0a80715",
+  "sourceAidSha256": "7f2865b2649cd211123eb68dac8ea5bcf263b487add947ab50ba013878d55cb1",
+  "articleSha256": "48d0d7b5300b80f2a1dc94e05a1320f6a5c8c461f33231ec0d72010799e272c6",
+  "evidenceRevision": "e3165d79bbe2f276914ea2eda678acb80130a0ec8785d41b052da01be66ebfb4",
+  "sourceMapEvidenceSha256": "ef023e4016c8670a9efa8c5e60a83b8dd4687aec07c157f91414390540caf2a0",
+  "reviewEvidenceSha256": "3d336886d7031e7efeb232786963ffd38c479253b8225bd8c7fcd94fdc71a605",
+  "candidateAuthor": "UNKNOWN",
+  "complexity": {
+    "tier": "extended",
+    "factors": [
+      "Three technical sources and four claims",
+      "A proposed change to review practice",
+      "Consequences for evidence reuse and unchanged assets in a new context"
+    ],
+    "rationale": "A short narrative crosses merge settings, comparison, provenance and authorization. The proposed workflow change requires distinct checks of what each source supports and where the editorial inference begins."
+  },
+  "sourceMap": [
+    {
+      "atSeconds": null,
+      "sectionId": "recheck",
+      "claimIds": [
+        "approve-merge-rule"
+      ],
+      "rationale": "The linked conditional GitHub rule governs review freshness for merging. The surrounding argument distinguishes the cost and purpose of repeating editorial work."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "evidence",
+      "claimIds": [
+        "approve-fictional-numbers",
+        "approve-evidence-scope"
+      ],
+      "rationale": "The exact primary link bounds the merge claim. The separate Git and SLSA links explain comparison and build provenance. Explicit fictional counts permit an arithmetic check without implying transit evidence."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "difference",
+      "claimIds": [
+        "approve-decision-scope"
+      ],
+      "rationale": "The linked rule is a point of comparison. The new section explicitly assigns reuse and the full-review fallback to editorial judgment, with separate treatment of changed use."
+    }
+  ],
+  "assessment": {
+    "sourceCoverage": {
+      "disposition": "covered",
+      "rationale": "All three written locators contain the direct primary link, with null times and four claims. The Folio and brief identify the original source and conditional behavior. The evidence section keeps the two supporting references distinct."
+    },
+    "supportingArgument": {
+      "disposition": "covered",
+      "rationale": "A tiny directional edit can reverse a fact while an identical photograph can require another permission for syndication. Evidence remains useful only to the extent that its subject, action and audience still match."
+    },
+    "evidenceRoles": {
+      "disposition": "covered",
+      "rationale": "GitHub documents an optional merge rule. Git compares revisions. SLSA describes the build and recorded inputs. The scenario is fictional, the two fractions are checkable, and the proposed editorial practice is an inference."
+    },
+    "counterargument": {
+      "disposition": "covered",
+      "rationale": "An unseen template dependency can invalidate many outputs. The verdict now explicitly requires a full affected review when the impact cannot be bounded or fresh approval is mandatory."
+    },
+    "tradeoffs": {
+      "disposition": "covered",
+      "rationale": "Avoiding redundant checks depends on retaining the versions, downstream copies and scope of permission. Maintaining that record takes effort. A missed obligation can outweigh any time saved."
+    },
+    "falsifiability": {
+      "disposition": "covered",
+      "rationale": "Proposed only. Compare scoped and full reviews on matched held-out edits using a predefined key. A material error or permission change missed only under scoped review defeats reuse for that class. Compare time separately. No such trial is reported."
+    },
+    "originalSynthesis": {
+      "disposition": "covered",
+      "rationale": "The handoff combines a before-and-after comparison, affected uses, supporting counts and permission boundaries. Adding the fallback closes the practical decision loop without claiming that source control decides who may publish."
+    },
+    "performance": {
+      "disposition": "not-applicable",
+      "rationale": "The article reports no measured speed, throughput or latency. Review time belongs to a possible future comparison."
+    },
+    "economics": {
+      "disposition": "not-applicable",
+      "rationale": "Calling a reviewer back illustrates inconvenience. No monetary benefit, staffing effect or financial model is asserted."
+    },
+    "threatGovernance": {
+      "disposition": "not-applicable",
+      "rationale": "The article concerns routine editorial changes and permission scope. It evaluates no adversarial threat model or security enforcement mechanism."
+    }
+  },
+  "independentCorroboration": "none",
+  "ownerDecision": {
+    "kind": "conversation",
+    "owner": "Tony Malott",
+    "approval": "Tony Malott replied “Approved” on December 14, 2026 to the request to authorize publication of the reviewed What Did We Approve? revision e3f6b357055fe464c381a6de8a29962177ff3136, including its Reader and SharePlane related links.",
+    "approvalDate": "2026-12-14",
+    "articleSha256": "48d0d7b5300b80f2a1dc94e05a1320f6a5c8c461f33231ec0d72010799e272c6",
+    "evidenceRevision": "e3165d79bbe2f276914ea2eda678acb80130a0ec8785d41b052da01be66ebfb4"
+  },
+  "decision": "accept",
+  "gaps": [
+    {
+      "type": "claim",
+      "severity": "nonblocking",
+      "rationale": "The revision-identifier sentence is shorthand. The adjacent instruction to keep the difference and the explicit two-endpoint comparison in Sources and limits make the intended operation clear. A lone identifier cannot establish the delta."
+    }
+  ],
+  "decisionRationale": "Both prior mapping failures and the Folio, share-label and status defects are resolved. The corrected verdict and evidence limits support owner review. The unchanged comparison and source findings carry forward. Publication remains a separate decision.",
+  "assessedAt": "2026-12-14T22:49:43Z"
+}

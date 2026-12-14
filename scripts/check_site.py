@@ -23,6 +23,15 @@ PUBLIC_TEXT_PATHS={'robots.txt','_headers','llms.txt','social/previews/home.png'
 # Tony approved publication of this exact standalone source asset on November 7.
 # This admits its fixed path and bytes, not Python files generally or execution.
 PUBLIC_PINNED_TEXT_ASSETS={
+ 'reader87/cover.jpg':'ddac391dd854020efc7aa108c9ba4c0c89edfe419b04851c852414fb45915c6f',
+ 'reader87/interior.jpg':'ab3b450ff5b5270f8746e894c72b7405f5593a7ffcb4749d6379f66bcf2043cc',
+ 'reader87/let-intelligence-be-messy-make-authority-boring.jpg':'ecaeba1fc34026b18bf2442dc9d2dc436e631157ff9ec847bc565bd78531de6c',
+ 'reader87/og.png':'0edda67c65875a00c675a39d2b59a04355e35d5d691b031211faf998e28a551d',
+ 'reader87/the-frame-astra-left-out.jpg':'046cd6bd24cdb73b7602bcf9d155002ec2b31be9b86fc97d8b14a4cc423b97fa',
+ 'reader87/the-grader-is-part-of-the-harness.jpg':'86074ab07f6596ca760daf49992463d95fcd3ed7e1502beec65ad9255e9c5f84',
+ 'reader87/when-the-gate-moves.jpg':'034baea66ea3c3fb27094d767c0564b118001525f14f3189eeafdbcf027943a8',
+ 'social/originals/what-did-we-approve-link.jpg':'f916228c4f4cdc71b8264b5c3af16f5b955075336195585ebb3bc0c8f3da0d77',
+ 'social/originals/what-did-we-approve-wide.jpg':'f4725ed3f2a03f49724c6c9405c0016f68e7d5108cf9aed534d69d95cc0db891',
  # Original GhostMesh cards. Only these exact paths and JPEG bytes.
  'social/originals/a-challenge-is-not-a-verdict-link.jpg':'42c7bb3abab3db8c47fe3a0b5d86c2b091de039cec0a219153873537cb3eecc6',
  'social/originals/a-challenge-is-not-a-verdict-wide.jpg':'5b1fa88835ff6c7dbfb4fc57d7d115752583664a0abe11e7023b0c14cff6ef99',

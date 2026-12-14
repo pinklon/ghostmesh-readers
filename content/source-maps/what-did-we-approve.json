@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:what-did-we-approve",
+  "sourceId": "github-docs-protected-branches",
+  "sourceAidSha256": "7f2865b2649cd211123eb68dac8ea5bcf263b487add947ab50ba013878d55cb1",
+  "points": [
+    {
+      "atSeconds": null,
+      "sectionId": "recheck",
+      "claimIds": [
+        "approve-merge-rule"
+      ],
+      "cueParaphrase": "GitHub can dismiss prior pull request approvals when the reviewed diff changes.",
+      "privateAidCheck": "Bound to the retained authored section and exact public source witness where applicable."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "evidence",
+      "claimIds": [
+        "approve-fictional-numbers",
+        "approve-evidence-scope"
+      ],
+      "cueParaphrase": "Changing eight of twelve late arrivals to eight of twenty-one trips changes the rate and the population. A revision comparison and build provenance can identify changed material and its origin.",
+      "privateAidCheck": "Bound to the retained authored section and exact public source witness where applicable."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "difference",
+      "claimIds": [
+        "approve-decision-scope"
+      ],
+      "cueParaphrase": "Carry forward review evidence only where the reviewed inputs and intended use still apply.",
+      "privateAidCheck": "Bound to the retained authored section and exact public source witness where applicable."
+    }
+  ]
+}

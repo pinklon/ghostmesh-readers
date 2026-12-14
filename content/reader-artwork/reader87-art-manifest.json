@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "reader": "reader:what-did-we-approve",
+  "purpose": "New print-proof artwork. The editable source PNG digests are in private editorial custody.",
+  "masters": {
+    "hero": {
+      "sha256": "f1a3c77b8bd818090dd54ff92a7f40093b44627ea7d683859a978ca443164b03",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    "cover": {
+      "sha256": "9ce6283eda517b746abfaad42343d4dda11775dca2b5a02a53a26f684c872614",
+      "dimensions": [
+        1122,
+        1402
+      ]
+    }
+  },
+  "published": {
+    "cover": {
+      "url": "/reader87/cover.jpg",
+      "sha256": "ddac391dd854020efc7aa108c9ba4c0c89edfe419b04851c852414fb45915c6f",
+      "dimensions": [
+        1120,
+        1400
+      ]
+    },
+    "interior": {
+      "url": "/reader87/interior.jpg",
+      "sha256": "ab3b450ff5b5270f8746e894c72b7405f5593a7ffcb4749d6379f66bcf2043cc",
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    "og": {
+      "url": "/reader87/og.png",
+      "sha256": "0edda67c65875a00c675a39d2b59a04355e35d5d691b031211faf998e28a551d",
+      "dimensions": [
+        1200,
+        630
+      ]
+    },
+    "the-grader-is-part-of-the-harness": {
+      "url": "/reader87/the-grader-is-part-of-the-harness.jpg",
+      "sha256": "86074ab07f6596ca760daf49992463d95fcd3ed7e1502beec65ad9255e9c5f84",
+      "dimensions": [
+        560,
+        340
+      ]
+    },
+    "the-frame-astra-left-out": {
+      "url": "/reader87/the-frame-astra-left-out.jpg",
+      "sha256": "046cd6bd24cdb73b7602bcf9d155002ec2b31be9b86fc97d8b14a4cc423b97fa",
+      "dimensions": [
+        560,
+        340
+      ]
+    },
+    "let-intelligence-be-messy-make-authority-boring": {
+      "url": "/reader87/let-intelligence-be-messy-make-authority-boring.jpg",
+      "sha256": "ecaeba1fc34026b18bf2442dc9d2dc436e631157ff9ec847bc565bd78531de6c",
+      "dimensions": [
+        560,
+        340
+      ]
+    },
+    "when-the-gate-moves": {
+      "url": "/reader87/when-the-gate-moves.jpg",
+      "sha256": "034baea66ea3c3fb27094d767c0564b118001525f14f3189eeafdbcf027943a8",
+      "dimensions": [
+        560,
+        340
+      ]
+    }
+  },
+  "relatedCovers": {
+    "/the-grader-is-part-of-the-harness/": {
+      "file": "the-grader-is-part-of-the-harness.jpg",
+      "label": "GhostMesh Reader",
+      "source": "https://ghostmesh.ai/library/art/plate-74.webp",
+      "original": "2b70f43f96e57a520194dbf861c563c92982f98c1fba566727f9948b8271b17e",
+      "thumbnail": "86074ab07f6596ca760daf49992463d95fcd3ed7e1502beec65ad9255e9c5f84"
+    },
+    "/the-frame-astra-left-out/": {
+      "file": "the-frame-astra-left-out.jpg",
+      "label": "GhostMesh Reader",
+      "source": "https://ghostmesh.ai/library/reader-art/the-frame-astra-left-out.webp",
+      "original": "a73ad5b99ede48bf7e0b4ab4874aa2296fff55ef117b7c67953ac29f574f45c4",
+      "thumbnail": "046cd6bd24cdb73b7602bcf9d155002ec2b31be9b86fc97d8b14a4cc423b97fa"
+    },
+    "https://shareplane.malott.ai/artifacts/let-intelligence-be-messy-make-authority-boring/": {
+      "file": "let-intelligence-be-messy-make-authority-boring.jpg",
+      "label": "SharePlane Work",
+      "source": "https://ghostmesh.ai/library/art/plate-107.webp",
+      "original": "1c5b99ef7dadca3c7286bddc0de9a796764288a7e4d1083c906547d1205b8d68",
+      "thumbnail": "ecaeba1fc34026b18bf2442dc9d2dc436e631157ff9ec847bc565bd78531de6c"
+    },
+    "https://shareplane.malott.ai/artifacts/when-the-gate-moves/": {
+      "file": "when-the-gate-moves.jpg",
+      "label": "SharePlane Work",
+      "source": "https://ghostmesh.ai/library/art/scene-20.webp",
+      "original": "1c96419adf4d16d45d0b9fbb48039bc1174723ba56f28e0db7d5a785250f4a0d",
+      "thumbnail": "034baea66ea3c3fb27094d767c0564b118001525f14f3189eeafdbcf027943a8"
+    }
+  },
+  "limits": "Conceptual AI-generated editorial artwork, not empirical evidence. Native candidate media remains pending independent clearance."
+}
