@@ -62,7 +62,8 @@ def footer(include_email=True):return ('<footer aria-label="GhostMesh destinatio
  '<nav aria-label="Reader footer navigation" class="gm-footer-links"><a href="/">Readers home</a><a href="/readers/">All Readers</a><a href="/map/">Relationship map</a><a href="/knowledge/">Public knowledge</a><a href="/scout/">Scout</a><a href="/feed.xml">Subscribe via RSS</a>'
  '<a href="https://ghostmesh.ai/">GhostMesh.ai ↗</a><a href="https://shareplane.malott.ai/">SharePlane ↗</a><a href="https://malott.ai/">Tony Malott ↗</a>'
  +('<a href="mailto:ghostmesh@malott.ai?subject=GhostMesh%20Reader%20feedback">Contact GhostMesh ✉</a>' if include_email else '')+'</nav></div></footer>')
-def head():return '<link rel="alternate" type="application/rss+xml" title="GhostMesh Readers and Scout" href="/feed.xml"><script src="/assets/theme.js"></script><script src="/assets/reader-search.js" defer></script><link rel="stylesheet" href="/assets/reader-chrome.css"><link rel="stylesheet" href="/assets/knowledge.css"><link rel="stylesheet" href="/assets/reader-refresh.css">'
+SITE_SHELL_STYLESHEET = '<link rel="stylesheet" href="/assets/knowledge.css">'
+def head():return '<link rel="alternate" type="application/rss+xml" title="GhostMesh Readers and Scout" href="/feed.xml"><script src="/assets/theme.js"></script><script src="/assets/reader-search.js" defer></script><link rel="stylesheet" href="/assets/reader-chrome.css">'+SITE_SHELL_STYLESHEET+'<link rel="stylesheet" href="/assets/reader-refresh.css">'
 def presentation_only_match(receipt, authored_html):
  """Check CSS-only equivalence without requiring a sibling module in isolated builds."""
  pinned=receipt.get('presentationMarkupSha256')
@@ -571,6 +572,11 @@ def projections():
   # authored page omits the optional GM_HEAD slot.
   if '/assets/reader-search.js' not in raw:
    raw=raw.replace('</head>','<script src="/assets/reader-search.js" defer></script></head>',1)
+  # Complete-edition Readers always get the styles for the projected header
+  # and footer, even when the manuscript does not use the optional HEAD slot.
+  if r['editorialOrder'] >= 75 and not re.search(
+    r'<link\b[^>]*\bhref=["\x27]/assets/knowledge\.css["\x27]', raw, re.I):
+   raw=re.sub(r'<head\b[^>]*>', lambda match: match[0]+SITE_SHELL_STYLESHEET, raw, count=1, flags=re.I)
   old_header=re.search(r'<header(?:\s[^>]*)?>.*?</header>',raw,re.S)
   if not old_header:raise ValueError(f'{r["slug"]}: expected one site header')
   new_header=controls()

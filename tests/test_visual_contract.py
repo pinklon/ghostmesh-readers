@@ -214,6 +214,20 @@ class VisualContractTest(unittest.TestCase):
                 numbers.append(int(label.group(1)))
         self.assertEqual(len(numbers), len(set(numbers)))
 
+    def test_complete_readers_load_the_shared_header_and_footer_styles(self):
+        catalog = json.loads((ROOT / 'content/catalog.json').read_text())
+        for reader in catalog['readers']:
+            if reader['editorialOrder'] < 75:
+                continue
+            with self.subTest(reader=reader['slug']):
+                page = (ROOT / 'site' / reader['slug'] / 'index.html').read_text()
+                parsed = Tags()
+                parsed.feed(page)
+                styles = [attrs['href'] for tag, attrs in parsed.tags
+                          if tag == 'link' and attrs.get('rel') == 'stylesheet'
+                          and attrs.get('href') == '/assets/knowledge.css']
+                self.assertEqual(styles, ['/assets/knowledge.css'])
+
     def test_light_signal_has_distinct_theme_tokens(self):
         css = (ROOT / 'site/assets/knowledge.css').read_text()
         svg = (ROOT / 'content/home-signal.svg').read_text()
