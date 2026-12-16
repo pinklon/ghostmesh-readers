@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:who-got-tuesday-back",
+  "sourceId": "the-convergence-paradox",
+  "sourceAidSha256": "629fa23b266b30f7d8c3dca1afaf40785d08fdb87531be3775211ebf497c07ea",
+  "points": [
+    {
+      "atSeconds": null,
+      "sectionId": "tuesday-b",
+      "claimIds": [
+        "r88-actor"
+      ],
+      "cueParaphrase": "A completed restore can leave the requester with the wrong version.",
+      "privateAidCheck": "Compared with the published recovery discussion in sections b17 and b46. The second attempt in Tuesday B distinguishes completion from usefulness."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "tuesday-c",
+      "claimIds": [
+        "r88-deadline"
+      ],
+      "cueParaphrase": "At 8:44 the requester has sixteen minutes before the nine o’clock meeting.",
+      "privateAidCheck": "Compared with the published recovery discussion in sections b17 and b46. Subtracting the time of the usable copy from the meeting time gives sixteen minutes."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "backward",
+      "claimIds": [
+        "r88-queue"
+      ],
+      "cueParaphrase": "In Tuesday A the ticket waits thirty-three minutes before pickup.",
+      "privateAidCheck": "Compared with the published recovery discussion in sections b17 and b46. The interval from 8:42 to 9:15 exceeds the eleven seconds spent restoring the file."
+    }
+  ]
+}

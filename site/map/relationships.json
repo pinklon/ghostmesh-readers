@@ -3,11 +3,11 @@
   "scope": "Local public editorial reading routes; no independent corroboration or cross-site graph admission.",
   "authority": "catalog-curated-editorial",
   "visibility": "public",
-  "readerCount": 87,
-  "assessmentCount": 87,
-  "relationshipCount": 203,
-  "sharePlaneRelationshipCount": 69,
-  "sharePlaneReviewCount": 47,
+  "readerCount": 88,
+  "assessmentCount": 88,
+  "relationshipCount": 205,
+  "sharePlaneRelationshipCount": 71,
+  "sharePlaneReviewCount": 48,
   "sharePlaneEdges": [
     {
       "from": "reader:when-code-gets-cheap-where-does-the-work-wait",
@@ -558,6 +558,22 @@
       "type": "companion",
       "reason": "Examines where the scarce review work moves. The Reader makes the next decision concrete by showing how a caption correction, a denominator change, and a new use change different obligations.",
       "basis": "curated-editorial-comparison"
+    },
+    {
+      "from": "reader:who-got-tuesday-back",
+      "type": "companion",
+      "reason": "The source essay asks who gets the time back. Three attempts to recover a spreadsheet put that question on a clock.",
+      "basis": "curated-editorial-comparison",
+      "title": "The Convergence Paradox",
+      "url": "https://shareplane.malott.ai/artifacts/the-convergence-paradox/"
+    },
+    {
+      "from": "reader:who-got-tuesday-back",
+      "type": "companion",
+      "reason": "A green status light records the restore. The person heading into a meeting still has to open the right file and check the figures.",
+      "basis": "curated-editorial-comparison",
+      "title": "The Meter Is Not the Measure",
+      "url": "https://shareplane.malott.ai/artifacts/the-meter-is-not-the-measure/"
     }
   ],
   "nodes": [
@@ -1976,6 +1992,22 @@
           "reader:the-frame-astra-left-out"
         ],
         "rationale": "Screened the complete available Reader catalog by title and synopsis. Selected two comparisons for specific differences in what verifies a changed result and what can remain bound."
+      }
+    },
+    {
+      "id": "reader:who-got-tuesday-back",
+      "slug": "who-got-tuesday-back",
+      "title": "Who Got Tuesday Back?",
+      "url": "https://youtube.shareplane.malott.ai/who-got-tuesday-back/",
+      "review": {
+        "reviewedAt": "2026-12-15",
+        "reviewedCatalogSize": 87,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:move-the-mountain-keep-the-footing",
+          "reader:the-harness-keeps-the-receipt"
+        ],
+        "rationale": "The first comparison follows continuity during a change. The second asks what a record of completion can establish for the person waiting."
       }
     }
   ],
@@ -4404,6 +4436,28 @@
       "reason": "A convincing repair still needs evidence for the one element that changed.",
       "provenance": [
         "/the-frame-astra-left-out/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:who-got-tuesday-back",
+      "to": "reader:move-the-mountain-keep-the-footing",
+      "type": "companion",
+      "reason": "What has to keep working while the system changes?",
+      "provenance": [
+        "/move-the-mountain-keep-the-footing/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:who-got-tuesday-back",
+      "to": "reader:the-harness-keeps-the-receipt",
+      "type": "companion",
+      "reason": "What would prove that the person waiting could use the file?",
+      "provenance": [
+        "/the-harness-keeps-the-receipt/"
       ],
       "basis": "curated-editorial-comparison",
       "direction": "outgoing"

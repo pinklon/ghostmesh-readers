@@ -23,6 +23,13 @@ PUBLIC_TEXT_PATHS={'robots.txt','_headers','llms.txt','social/previews/home.png'
 # Tony approved publication of this exact standalone source asset on November 7.
 # This admits its fixed path and bytes, not Python files generally or execution.
 PUBLIC_PINNED_TEXT_ASSETS={
+ 'reader88/move-the-mountain-keep-the-footing.jpg':'0b809c3b43132dc5cc9ee99d759482f3178adb76d2eefe04edeb4707db216e3b',
+ 'reader88/og.png':'0030c5293c5596b5f4df9378e9326e84f1ac177915e190a15ef6f630126b2bbe',
+ 'reader88/the-convergence-paradox.jpg':'dacffb9974bdd6077370d804c9b40d71257044dcb12f35c18c5b6abfa6920855',
+ 'reader88/the-harness-keeps-the-receipt.jpg':'5e2a1203bb7baf873ce56b0777ef3cbf05a3ecd8f8f9dc1a30bb97cc36d97450',
+ 'reader88/the-meter-is-not-the-measure.jpg':'02f2adcb4a19661325f3718f25ec1a3017ca24a0af1c5d7c5bea5d977a024451',
+ 'social/originals/who-got-tuesday-back-link.jpg':'2de1d93750da3664bd4d0df3432f890a8e43d1816f5c05d47e79a68c9a40c34f',
+ 'social/originals/who-got-tuesday-back-wide.jpg':'e77dd159b9d56766789c20b231ead3db31e82073e4c526d7d535854664f56491',
  'reader87/cover.jpg':'ddac391dd854020efc7aa108c9ba4c0c89edfe419b04851c852414fb45915c6f',
  'reader87/interior.jpg':'ab3b450ff5b5270f8746e894c72b7405f5593a7ffcb4749d6379f66bcf2043cc',
  'reader87/let-intelligence-be-messy-make-authority-boring.jpg':'ecaeba1fc34026b18bf2442dc9d2dc436e631157ff9ec847bc565bd78531de6c',

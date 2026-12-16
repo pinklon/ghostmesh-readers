@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:who-got-tuesday-back",
+  "sourceId": "the-convergence-paradox",
+  "sourceDigest": "62787ecfd85f78f71c2eb24fbd07837342fcf321c690f490df30c0ad8d11feaa",
+  "sourceAidSha256": "629fa23b266b30f7d8c3dca1afaf40785d08fdb87531be3775211ebf497c07ea",
+  "articleSha256": "5bb6c7f86e07b0b74b2c3ceb66bd1c87ad9ffd7bd8760fee9f7033c02aa41bb9",
+  "evidenceRevision": "b200db15e426c97a244255bd39a6464fc76c2b953c972db9bf5702c52e8a8e5f",
+  "sourceMapEvidenceSha256": "1c7cbb12fe5bd2b2d1e53a4f9da2fe3123b6804bf7fb70b72250ba8a223763c5",
+  "reviewEvidenceSha256": "d02c9482822733ae096ac24aa4935a22d3c6da29694629a1a3a2ab46cb231349",
+  "candidateAuthor": "segfault",
+  "complexity": {
+    "tier": "extended",
+    "factors": [
+      "Three scenarios with different endpoints",
+      "A proposed change in how recovery is measured"
+    ],
+    "rationale": "The measurement recommendation could change the order in which a team addresses recovery bottlenecks. The review checks the example arithmetic, competing explanations and the field test."
+  },
+  "sourceMap": [
+    {
+      "atSeconds": null,
+      "sectionId": "tuesday-b",
+      "claimIds": [
+        "r88-actor"
+      ],
+      "rationale": "Compared with the published recovery discussion in sections b17 and b46. The second attempt in Tuesday B distinguishes completion from usefulness."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "tuesday-c",
+      "claimIds": [
+        "r88-deadline"
+      ],
+      "rationale": "Compared with the published recovery discussion in sections b17 and b46. Subtracting the time of the usable copy from the meeting time gives sixteen minutes."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "backward",
+      "claimIds": [
+        "r88-queue"
+      ],
+      "rationale": "Compared with the published recovery discussion in sections b17 and b46. The interval from 8:42 to 9:15 exceeds the eleven seconds spent restoring the file."
+    }
+  ],
+  "assessment": {
+    "sourceCoverage": {
+      "disposition": "covered",
+      "rationale": "Work 126 sections b17 and b46 distinguish a completed restore from the intended user recovering the correct version in time."
+    },
+    "supportingArgument": {
+      "disposition": "covered",
+      "rationale": "Tuesday B makes the strongest case. Two operations succeed and only the second returns the file the requester needs."
+    },
+    "evidenceRoles": {
+      "disposition": "covered",
+      "rationale": "All three mapped examples are fictional. The four related readings provide context without independent corroboration."
+    },
+    "counterargument": {
+      "disposition": "covered",
+      "rationale": "For serial recoveries the duration of each transfer can outweigh the queue. Optimizing transfer speed can be the right decision."
+    },
+    "tradeoffs": {
+      "disposition": "covered",
+      "rationale": "Removing apparent delay can remove a necessary check. Inspect the work on both sides of the application boundary."
+    },
+    "falsifiability": {
+      "disposition": "covered",
+      "rationale": "Measure the queue, selection and transfer separately. Transfer dominating the elapsed time would change the recommendation."
+    },
+    "originalSynthesis": {
+      "disposition": "covered",
+      "rationale": "The three schedules turn a general question about the benefit of faster recovery into a specific test at a meeting deadline."
+    },
+    "performance": {
+      "disposition": "covered",
+      "rationale": "The queue lasts 33 minutes. The six and sixteen minute margins are correct. A ends at confirmation and B and C end at usable copies, as the caption explains."
+    },
+    "economics": {
+      "disposition": "covered",
+      "rationale": "The preview adds ten minutes. Forty orders fit Friday. The absent colleague and routine duplicate check challenge overtime attribution."
+    },
+    "threatGovernance": {
+      "disposition": "not-applicable",
+      "rationale": "No signed URL markers or local paths appeared in the inspected material. No threat model or access policy change is proposed."
+    }
+  },
+  "independentCorroboration": "none",
+  "ownerDecision": {
+    "kind": "conversation",
+    "owner": "Tony Malott",
+    "approval": "Tony Malott selected “Publish this reviewed Reader 88 candidate” for PR #280 at d8149cf1b65fecd5b73a33775594cdbbefd4810e subject to successful CI, including the acceptance record, protected merge and Readers deployment.",
+    "approvalDate": "2026-12-15",
+    "articleSha256": "5bb6c7f86e07b0b74b2c3ceb66bd1c87ad9ffd7bd8760fee9f7033c02aa41bb9",
+    "evidenceRevision": "b200db15e426c97a244255bd39a6464fc76c2b953c972db9bf5702c52e8a8e5f"
+  },
+  "decision": "accept",
+  "gaps": [],
+  "decisionRationale": "Independent review accepted the fictional examples, timeline and source boundaries. Tony Malott authorized publication of the reviewed candidate subject to successful checks.",
+  "assessedAt": "2026-12-16T00:37:34Z"
+}

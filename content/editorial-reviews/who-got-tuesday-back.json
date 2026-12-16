@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:who-got-tuesday-back",
+  "sourceId": "the-convergence-paradox",
+  "sourceAidSha256": "629fa23b266b30f7d8c3dca1afaf40785d08fdb87531be3775211ebf497c07ea",
+  "articleSha256": "5bb6c7f86e07b0b74b2c3ceb66bd1c87ad9ffd7bd8760fee9f7033c02aa41bb9",
+  "evidenceRevision": "b200db15e426c97a244255bd39a6464fc76c2b953c972db9bf5702c52e8a8e5f",
+  "reviewedAt": "2026-12-16T00:34:52Z",
+  "provenance": {
+    "kind": "codex-task-agent",
+    "reference": "Independent read-only Codex task /root/reviewv4 inspected 99612c857a207ce64d6bd3bd2c28445e52e08841 and confirmed the assessment heading correction and restoration of three public source links at the article SHA-256 recorded here.",
+    "limits": "The reviewer inspected the retained Work 126 HTML, v4 proof, article, catalog claims and source map. No independent service observations or production checks."
+  },
+  "summary": "The three fictional recoveries distinguish a completed job from a usable copy. The ordinary duplicate check and the absent colleague challenge overtime attribution. No blockers. The reviewer suggested distinguishing ticket submission from pickup more explicitly in a future pass.",
+  "findings": [
+    "Work 126 sections b17 and b46 distinguish a completed restore from the intended user recovering the correct version in time.",
+    "Tuesday B makes the strongest case. Two operations succeed and only the second returns the file the requester needs.",
+    "All three mapped examples are fictional. The four related readings provide context without independent corroboration.",
+    "For serial recoveries the duration of each transfer can outweigh the queue. Optimizing transfer speed can be the right decision.",
+    "Removing apparent delay can remove a necessary check. Inspect the work on both sides of the application boundary.",
+    "Measure the queue, selection and transfer separately. Transfer dominating the elapsed time would change the recommendation.",
+    "The three schedules turn a general question about the benefit of faster recovery into a specific test at a meeting deadline.",
+    "The queue lasts 33 minutes. The six and sixteen minute margins are correct. A ends at confirmation and B and C end at usable copies, as the caption explains.",
+    "The preview adds ten minutes. Forty orders fit Friday. The absent colleague and routine duplicate check challenge overtime attribution.",
+    "No signed URL markers or local paths appeared in the inspected material. No threat model or access policy change is proposed."
+  ],
+  "conclusion": "accept-for-owner-review"
+}

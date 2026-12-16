@@ -1165,6 +1165,18 @@
         "path": "site/what-did-we-approve/index.html",
         "sha256": "7452f13c1b95dbfa5585edaf07e6b1c2d6ded8d4f612cf6f11e7da3d2b85cd86"
       }
+    },
+    {
+      "id": "urn:ghostmesh-readers:reader:who-got-tuesday-back",
+      "type": "Reader",
+      "visibility": "public",
+      "epistemicStatus": "source-editorial",
+      "label": "Who Got Tuesday Back?",
+      "url": "https://youtube.shareplane.malott.ai/who-got-tuesday-back/",
+      "source": {
+        "path": "site/who-got-tuesday-back/index.html",
+        "sha256": "9d38b0c1712c1936bdec79fd88c2069991246c93ed2db9707c46314eb8b5ee92"
+      }
     }
   ],
   "relationships": [

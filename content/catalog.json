@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "host": "https://youtube.shareplane.malott.ai",
-  "revision": "2026-12-14T19:57:35Z",
+  "revision": "2026-12-15T23:44:00Z",
   "categories": [
     "AI & Technology",
     "Society & Politics",
@@ -32501,7 +32501,190 @@
         "sourceNoteSha256": "7f2865b2649cd211123eb68dac8ea5bcf263b487add947ab50ba013878d55cb1"
       },
       "falsification": "Compare scoped and full reviews on the same held-out revisions. Reconsider scope-based reuse if it misses consequential changes after accounting for the time reviewers save."
+    },
+    {
+      "slug": "who-got-tuesday-back",
+      "editorialOrder": 87,
+      "relationships": [
+        {
+          "type": "companion",
+          "reason": "What has to keep working while the system changes?",
+          "basis": "curated-editorial-comparison",
+          "target": "reader:move-the-mountain-keep-the-footing",
+          "provenance": [
+            "/move-the-mountain-keep-the-footing/"
+          ],
+          "direction": "outgoing"
+        },
+        {
+          "type": "companion",
+          "reason": "What would prove that the person waiting could use the file?",
+          "basis": "curated-editorial-comparison",
+          "target": "reader:the-harness-keeps-the-receipt",
+          "provenance": [
+            "/the-harness-keeps-the-receipt/"
+          ],
+          "direction": "outgoing"
+        }
+      ],
+      "sharePlaneRelationships": [
+        {
+          "type": "companion",
+          "reason": "The source essay asks who gets the time back. Three attempts to recover a spreadsheet put that question on a clock.",
+          "basis": "curated-editorial-comparison",
+          "title": "The Convergence Paradox",
+          "url": "https://shareplane.malott.ai/artifacts/the-convergence-paradox/"
+        },
+        {
+          "type": "companion",
+          "reason": "A green status light records the restore. The person heading into a meeting still has to open the right file and check the figures.",
+          "basis": "curated-editorial-comparison",
+          "title": "The Meter Is Not the Measure",
+          "url": "https://shareplane.malott.ai/artifacts/the-meter-is-not-the-measure/"
+        }
+      ],
+      "id": "reader:who-got-tuesday-back",
+      "title": "Who Got Tuesday Back?",
+      "category": "AI & Technology",
+      "tags": [
+        "Recovery",
+        "Service design",
+        "Measurement"
+      ],
+      "entities": [],
+      "source": {
+        "kind": "article",
+        "identity": "the-convergence-paradox",
+        "url": "https://shareplane.malott.ai/artifacts/the-convergence-paradox/",
+        "title": "The Convergence Paradox",
+        "authors": "Tony Malott",
+        "publisher": "SharePlane",
+        "publicationDate": "2026-12-14",
+        "updatedDate": "2026-12-15",
+        "dateNote": "The catalog dates the essay December 14. The public edition was verified December 15."
+      },
+      "published": "2026-12-15",
+      "updated": "2026-12-15T23:44:00Z",
+      "overview": "Three restores succeed. Only one gives the person waiting sixteen minutes to think before a nine o’clock meeting.",
+      "whyItMatters": "A fast restore can hide a long queue or a second trip to find the right version.",
+      "ghostMeshTakeaway": "Start the clock when the file goes missing. Stop it when the person can use the right copy.",
+      "verdict": "Worth studying",
+      "architectureImpact": "change proposed",
+      "evidenceState": "unverified",
+      "freshness": "The public essay was checked December 15, 2026. The three examples are fictional.",
+      "lastEvidenceChecked": "2026-12-15T23:44:00Z",
+      "claims": [
+        {
+          "id": "r88-actor",
+          "proposition": "A completed restore can leave the requester with the wrong version.",
+          "kind": "framework-example",
+          "asOf": "2026-12-15",
+          "status": "unverified",
+          "assessment": "The second attempt in Tuesday B distinguishes completion from usefulness.",
+          "limits": "The example cannot estimate the frequency of a wrong selection.",
+          "sourceLocation": "tuesday-b",
+          "references": [
+            "paradox"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r88-deadline",
+          "proposition": "At 8:44 the requester has sixteen minutes before the nine o’clock meeting.",
+          "kind": "framework-example",
+          "asOf": "2026-12-15",
+          "status": "unverified",
+          "assessment": "Subtracting the time of the usable copy from the meeting time gives sixteen minutes.",
+          "limits": "The numbers are fictional and say nothing about the value of the meeting.",
+          "sourceLocation": "tuesday-c",
+          "references": [
+            "paradox"
+          ],
+          "counterevidence": []
+        },
+        {
+          "id": "r88-queue",
+          "proposition": "In Tuesday A the ticket waits thirty-three minutes before pickup.",
+          "kind": "framework-example",
+          "asOf": "2026-12-15",
+          "status": "unverified",
+          "assessment": "The interval from 8:42 to 9:15 exceeds the eleven seconds spent restoring the file.",
+          "limits": "At scale, serial recovery time could dominate the wait.",
+          "sourceLocation": "backward",
+          "references": [
+            "paradox"
+          ],
+          "counterevidence": []
+        }
+      ],
+      "references": [
+        {
+          "id": "paradox",
+          "title": "The Convergence Paradox",
+          "author": "Tony Malott",
+          "publisher": "SharePlane",
+          "url": "https://shareplane.malott.ai/artifacts/the-convergence-paradox/",
+          "publicationDate": "2026-12-14",
+          "datePrecision": "day",
+          "dateNote": "The catalog dates the essay December 14. The public edition was verified December 15.",
+          "eventDate": null,
+          "location": "I still want the damn thing fixed and What I’d like to know tomorrow morning",
+          "sourceType": "article",
+          "independence": "The originating essay supplies the recovery example. It contains no measurements of the fictional Tuesdays.",
+          "evidenceFamily": "the-convergence-paradox",
+          "checkedAt": "2026-12-15T23:44:00Z"
+        }
+      ],
+      "relationshipDisposition": "Two comparisons follow the work through a transition and examine the evidence of completion.",
+      "relationshipReview": {
+        "reviewedAt": "2026-12-15",
+        "reviewedCatalogSize": 87,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:move-the-mountain-keep-the-footing",
+          "reader:the-harness-keeps-the-receipt"
+        ],
+        "rationale": "The first comparison follows continuity during a change. The second asks what a record of completion can establish for the person waiting."
+      },
+      "sharePlaneReview": {
+        "reviewedAt": "2026-12-15",
+        "decision": "linked",
+        "rationale": "One Work supplies the original recovery question. The other distinguishes an operational measure from the experience it is meant to describe."
+      },
+      "review": {
+        "status": "pending",
+        "summary": "Independent editorial review and owner publication decision pending."
+      },
+      "revisionHistory": [],
+      "variant": "editorial",
+      "accent": "amber",
+      "archiveCall": {
+        "label": "Follow the missing file",
+        "text": "Which clock would you use to judge the restore?"
+      },
+      "editorialDepth": {
+        "schemaVersion": 1,
+        "receiptPath": "content/editorial-depth/who-got-tuesday-back.json"
+      },
+      "legacyReceipt": {
+        "schema": "ghostmesh-reader-receipt-v2",
+        "source": {
+          "url": "https://shareplane.malott.ai/artifacts/the-convergence-paradox/"
+        },
+        "custody": {
+          "status": "public-documents-inspected",
+          "note": "Public SharePlane article retained and checked against the published edition."
+        },
+        "sourceInspection": {
+          "method": "Compared the recovery passages with each fictional sequence and recalculated the intervals.",
+          "caveat": "The three schedules are illustrations. No production service was measured.",
+          "publicationBoundary": "Original commentary, a fictional timeline and links to public sources.",
+          "sourceAidSha256": "629fa23b266b30f7d8c3dca1afaf40785d08fdb87531be3775211ebf497c07ea"
+        },
+        "sourceNoteSha256": "629fa23b266b30f7d8c3dca1afaf40785d08fdb87531be3775211ebf497c07ea"
+      },
+      "falsification": "Compare queue, selection and restore durations in the next recovery. If transfer dominates elapsed time, prioritize transfer speed."
     }
   ],
-  "featuredId": "reader:what-did-we-approve"
+  "featuredId": "reader:who-got-tuesday-back"
 }
