@@ -86,9 +86,16 @@
     }
   },
   "independentCorroboration": "none",
-  "ownerDecision": null,
-  "decision": "hold",
+  "ownerDecision": {
+    "kind": "conversation",
+    "owner": "Tony Malott",
+    "approval": "Tony Malott selected “Publish this reviewed Reader 88 candidate” for PR #280 at d8149cf1b65fecd5b73a33775594cdbbefd4810e subject to successful CI, including the acceptance record, protected merge and Readers deployment.",
+    "approvalDate": "2026-12-15",
+    "articleSha256": "5bb6c7f86e07b0b74b2c3ceb66bd1c87ad9ffd7bd8760fee9f7033c02aa41bb9",
+    "evidenceRevision": "b200db15e426c97a244255bd39a6464fc76c2b953c972db9bf5702c52e8a8e5f"
+  },
+  "decision": "accept",
   "gaps": [],
-  "decisionRationale": "Independent review accepted the candidate for owner inspection. The owner accepted the v4 proof. Explicit publication of the reviewed candidate remains pending.",
-  "assessedAt": "2026-12-16T00:34:52Z"
+  "decisionRationale": "Independent review accepted the fictional examples, timeline and source boundaries. Tony Malott authorized publication of the reviewed candidate subject to successful checks.",
+  "assessedAt": "2026-12-16T00:37:34Z"
 }
