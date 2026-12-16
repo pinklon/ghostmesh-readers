@@ -4,10 +4,10 @@
   "sourceId": "the-intelligence-an-organization-inherits",
   "sourceDigest": "de7eb8413c758829cbce664fc39b87adfafd51472462fb8b5776ee636c105ee4",
   "sourceAidSha256": "384ef24f7c5d8e32fadbfc87f5b99e95f22334dd262c57ce224f4b087264226b",
-  "articleSha256": "e50f432a1bdc3832fff0da9d2d1530a648704974d44f842a155fd0530e50c5cf",
+  "articleSha256": "74a8e3b2174ae16a7c1144380ab489e4a2c6b6769dcf60f59f0aeae61699b745",
   "evidenceRevision": "74736ce486f54c9b9529d1d1fc4242588a6da1d9a6d06bfe1b8ac1dab537da00",
   "sourceMapEvidenceSha256": "a9985285915aba6acfaebff88c1e0a0e94440946bf4cfcd0d2a8494b3d7a170f",
-  "reviewEvidenceSha256": "48ca8f0a20220ffc69de107a5ae01f208da4fe15e8d9ec0f0160f4beb944cb66",
+  "reviewEvidenceSha256": "f55e7a65132f02502aba42062eb6b1a35631744a125c24784f19f7f39347ec23",
   "candidateAuthor": "segfault",
   "complexity": {
     "tier": "extended",
@@ -89,13 +89,13 @@
   "ownerDecision": {
     "kind": "conversation",
     "owner": "Tony Malott",
-    "approval": "Tony Malott approved the illustrated Reader 89 at ff450c04e2822f084e1b497a583175deaa511acd for public review and publication after CI, Work 127 and Library readiness.",
+    "approval": "Tony Malott approved the illustrated Reader 89 at ff450c04e2822f084e1b497a583175deaa511acd for public review and publication after CI, Work 127 and Library readiness. The subsequent markup correction preserves the approved text and links. Independent review confirmed the unchanged evidence revision.",
     "approvalDate": "2026-12-16",
-    "articleSha256": "e50f432a1bdc3832fff0da9d2d1530a648704974d44f842a155fd0530e50c5cf",
+    "articleSha256": "74a8e3b2174ae16a7c1144380ab489e4a2c6b6769dcf60f59f0aeae61699b745",
     "evidenceRevision": "74736ce486f54c9b9529d1d1fc4242588a6da1d9a6d06bfe1b8ac1dab537da00"
   },
   "decision": "accept",
   "gaps": [],
   "decisionRationale": "Independent editorial review passed. Owner accepted the illustrated edition. Deployment remains conditional on CI, Work 127 and Library readiness.",
-  "assessedAt": "2026-12-16T23:16:45.383422+00:00"
+  "assessedAt": "2026-12-16T23:25:02.632971+00:00"
 }
