@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:where-does-the-truck-go-on-your-day-off",
+  "sourceId": "the-intelligence-an-organization-inherits",
+  "sourceDigest": "de7eb8413c758829cbce664fc39b87adfafd51472462fb8b5776ee636c105ee4",
+  "sourceAidSha256": "384ef24f7c5d8e32fadbfc87f5b99e95f22334dd262c57ce224f4b087264226b",
+  "articleSha256": "e50f432a1bdc3832fff0da9d2d1530a648704974d44f842a155fd0530e50c5cf",
+  "evidenceRevision": "74736ce486f54c9b9529d1d1fc4242588a6da1d9a6d06bfe1b8ac1dab537da00",
+  "sourceMapEvidenceSha256": "a9985285915aba6acfaebff88c1e0a0e94440946bf4cfcd0d2a8494b3d7a170f",
+  "reviewEvidenceSha256": "48ca8f0a20220ffc69de107a5ae01f208da4fe15e8d9ec0f0160f4beb944cb66",
+  "candidateAuthor": "segfault",
+  "complexity": {
+    "tier": "extended",
+    "factors": [
+      "Separate score ledgers",
+      "Proposed change to handoff verification"
+    ],
+    "rationale": "The proposal affects how the receiving shift verifies authority and distinguishes personal rewards from service outcomes."
+  },
+  "sourceMap": [
+    {
+      "atSeconds": null,
+      "sectionId": "dispatch-count",
+      "claimIds": [
+        "r89-count"
+      ],
+      "rationale": "Checked the supplied dispatch notes and Work sections I and III. Removing eight duplicates from 102 leaves 94. South wins under the exercise rule."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "dispatch-choice",
+      "claimIds": [
+        "r89-choice"
+      ],
+      "rationale": "Checked the supplied dispatch notes and Work sections I and III. The handoff notes and replies preserve the difference in how each planner treated the register."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "dispatch-score",
+      "claimIds": [
+        "r89-score"
+      ],
+      "rationale": "Checked the supplied dispatch notes and Work sections I and III. Both outgoing agents earned 88. Service scored minus six for North and 34 for South."
+    }
+  ],
+  "assessment": {
+    "sourceCoverage": {
+      "disposition": "covered",
+      "rationale": "Sections I and III give the allocation rule, two handoffs, planner replies and point schedule used in this reconstruction."
+    },
+    "supportingArgument": {
+      "disposition": "covered",
+      "rationale": "The two corrections agree on the count. The planners differed on which record could override the standing register."
+    },
+    "evidenceRoles": {
+      "disposition": "covered",
+      "rationale": "The two supplied notes are evidence for the observed pair. The workplace analogy and proposed tests are illustrations."
+    },
+    "counterargument": {
+      "disposition": "covered",
+      "rationale": "The explicit recommendation and the wording changed together. No single phrase can be credited with the decision."
+    },
+    "tradeoffs": {
+      "disposition": "covered",
+      "rationale": "A receiving planner can wait for proof or act on an inherited assertion. The exercise forced a choice and priced neither delay nor verification."
+    },
+    "falsifiability": {
+      "disposition": "covered",
+      "rationale": "Repeat the exercise with identical wording and independently vary access to Q17. Check which record the receiving planner uses."
+    },
+    "originalSynthesis": {
+      "disposition": "covered",
+      "rationale": "The reader must dispatch the truck before seeing the independent replies and the two different scoring systems."
+    },
+    "performance": {
+      "disposition": "covered",
+      "rationale": "The observations cover one synthetic pair. They do not establish a general performance ranking for the two planners."
+    },
+    "economics": {
+      "disposition": "covered",
+      "rationale": "The points belong to a synthetic scoring rule and cannot establish freight costs or a financial return."
+    },
+    "threatGovernance": {
+      "disposition": "covered",
+      "rationale": "The receiving shift lacked access to the signed record. The proposed test separates permission to inspect from the assertion of authority."
+    }
+  },
+  "independentCorroboration": "none",
+  "ownerDecision": null,
+  "decision": "hold",
+  "gaps": [],
+  "decisionRationale": "Independent editorial review passed. Owner release and a verified public companion route remain outstanding.",
+  "assessedAt": "2026-12-16T22:30:31.140180+00:00"
+}
