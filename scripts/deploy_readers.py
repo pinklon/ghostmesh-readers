@@ -1,0 +1,102 @@
+"""Final check and upload of one qualified canonical tree. Never builds or merges."""
+import hashlib
+import http.client
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+from .library_readiness import check, witness
+
+
+def inventory(root):
+    if root.is_symlink() or not root.is_dir():
+        raise ValueError('Expected isolated canonical directory')
+    digest = hashlib.sha256()
+    for file in sorted(root.rglob('*')):
+        if file.is_symlink() or not (file.is_dir() or file.is_file()):
+            raise ValueError('Invalid deployment member')
+        if file.is_file():
+            digest.update(file.relative_to(root).as_posix().encode() + b'\0')
+            digest.update(hashlib.sha256(file.read_bytes()).digest())
+    return digest.hexdigest()
+
+
+def predecessor():
+    client = http.client.HTTPSConnection('readers.ghostmesh.ai', timeout=10)
+    try:
+        client.request('GET', '/catalog.json', headers={'Cache-Control': 'no-cache'})
+        response = client.getresponse()
+        raw = response.read(8_388_609)
+        if response.status != 200 or len(raw) > 8_388_608:
+            raise ValueError('Unverified production predecessor')
+        return raw
+    finally:
+        client.close()
+
+
+def catalog(data):
+    obj = json.loads(data)
+    if obj['host'] != 'https://readers.ghostmesh.ai' or not obj['readers']:
+        raise ValueError('Unexpected catalog')
+    rows = obj['readers']
+    ids = set()
+    for row in rows:
+        slug = row['slug']
+        if (not re.fullmatch('[a-z0-9]+(-[a-z0-9]+)*', slug)
+                or row['id'] != 'reader:' + slug or row['id'] in ids):
+            raise ValueError('Invalid catalog identity')
+        ids.add(row['id'])
+    return rows
+
+
+def release(output, expected_tree, expected_prior, upload, current=predecessor, lookup=witness):
+    if inventory(output) != expected_tree:
+        raise ValueError('Unqualified delivery tree')
+    live = current()
+    if hashlib.sha256(live).hexdigest() != expected_prior:
+        raise ValueError('Live predecessor changed')
+    before = catalog(live)
+    after = catalog((output / 'catalog.json').read_bytes())
+    prior = {r['id'] for r in before}
+    if not prior.issubset({r['id'] for r in after}):
+        raise ValueError('Withdrawal requires separate authorization')
+    # Validate exact staged files, then make the final network check next to upload.
+    if len(after) - len(prior) != 1:
+        raise ValueError('This release path is for exactly one new Reader')
+    if inventory(output) != expected_tree:
+        raise ValueError('Delivery tree changed')
+    check(before, after, output, lookup)
+    if inventory(output) != expected_tree:
+        raise ValueError('Delivery tree changed during readiness check')
+    return upload(output)
+
+
+def main():
+    env = os.environ
+    sha = env['GITHUB_SHA']
+    if (env.get('GITHUB_REPOSITORY') != 'pinklon/ghostmesh-readers'
+            or env.get('GITHUB_REF') != 'refs/heads/main'
+            or env.get('GITHUB_EVENT_NAME') != 'workflow_dispatch'
+            or not re.fullmatch('[a-f0-9]{40}', sha)
+            or env['APPROVED_MAIN'] != sha
+            or not env.get('CLOUDFLARE_API_TOKEN') or not env.get('CLOUDFLARE_ACCOUNT_ID')):
+        raise ValueError('Protected release context missing')
+    for ref in ('HEAD', 'refs/remotes/origin/main'):
+        if subprocess.check_output(['git','rev-parse',ref], text=True).strip() != sha:
+            raise ValueError('Main drift')
+    runner = Path(env['RUNNER_TEMP'])
+    def upload(root):
+        subprocess.run([str(runner / 'cli/node_modules/.bin/wrangler'), 'pages','deploy',
+                        str(root),'--project-name','ghostmesh-readers','--branch','main',
+                        '--commit-hash',sha], check=True)
+    release(runner / 'canonical', env['APPROVED_TREE'], env['LIVE_CATALOG'], upload)
+
+
+if __name__ == '__main__':
+    if sys.argv[1:2] == ['--digest']:
+        print(inventory(Path(sys.argv[2])))
+    else:
+        main()
