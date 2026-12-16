@@ -2,6 +2,15 @@
   "schema": "ghostmesh-public-release-events-v1",
   "events": [
     {
+      "id": "reader:who-got-tuesday-back:first-release",
+      "kind": "new-reader",
+      "subjectId": "reader:who-got-tuesday-back",
+      "url": "https://youtube.shareplane.malott.ai/who-got-tuesday-back/",
+      "title": "Who Got Tuesday Back?",
+      "summary": "An eleven-second restore, a missing spreadsheet and eight people waiting to hear whether they have to work Saturday. Three fictional Tuesdays put a recovery service on the clock.",
+      "publicDate": "2026-12-15"
+    },
+    {
       "id": "scout:validate-the-association-not-just-the-extracted-value:source-boundary-update-20261116",
       "kind": "material-scout-update",
       "subjectId": "validate-the-association-not-just-the-extracted-value",

@@ -262,5 +262,17 @@
       "sitemap-http-200",
       "claim-register-http-200"
     ]
+  },
+  "who-got-tuesday-back": {
+    "mergeCommit": "de423da8971c782d5d4149790900d6549f19b65e",
+    "url": "https://readers.ghostmesh.ai/who-got-tuesday-back/",
+    "verifiedAt": "2026-12-16T00:43:52Z",
+    "checks": [
+      "article-http-200",
+      "receipt-http-200",
+      "catalog-http-200",
+      "sitemap-http-200",
+      "claim-register-http-200"
+    ]
   }
 }
