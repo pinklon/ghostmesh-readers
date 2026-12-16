@@ -1177,6 +1177,18 @@
         "path": "site/who-got-tuesday-back/index.html",
         "sha256": "d4f7cbe913c77aed01a90ca61ed1706f85b257aa5e1680eabbc433bd19df270e"
       }
+    },
+    {
+      "id": "urn:ghostmesh-readers:reader:where-does-the-truck-go-on-your-day-off",
+      "type": "Reader",
+      "visibility": "public",
+      "epistemicStatus": "source-editorial",
+      "label": "Where Does the Truck Go on Your Day Off?",
+      "url": "https://youtube.shareplane.malott.ai/where-does-the-truck-go-on-your-day-off/",
+      "source": {
+        "path": "site/where-does-the-truck-go-on-your-day-off/index.html",
+        "sha256": "5e05c0ca323183b7f1931f61172d5f0803cbec364dff4ec110f9e270eb56bb21"
+      }
     }
   ],
   "relationships": [

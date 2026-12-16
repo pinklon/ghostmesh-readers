@@ -86,9 +86,16 @@
     }
   },
   "independentCorroboration": "none",
-  "ownerDecision": null,
-  "decision": "hold",
+  "ownerDecision": {
+    "kind": "conversation",
+    "owner": "Tony Malott",
+    "approval": "Tony Malott approved the illustrated Reader 89 at ff450c04e2822f084e1b497a583175deaa511acd for public review and publication after CI, Work 127 and Library readiness.",
+    "approvalDate": "2026-12-16",
+    "articleSha256": "e50f432a1bdc3832fff0da9d2d1530a648704974d44f842a155fd0530e50c5cf",
+    "evidenceRevision": "74736ce486f54c9b9529d1d1fc4242588a6da1d9a6d06bfe1b8ac1dab537da00"
+  },
+  "decision": "accept",
   "gaps": [],
-  "decisionRationale": "Independent editorial review passed. Owner release and a verified public companion route remain outstanding.",
-  "assessedAt": "2026-12-16T22:30:31.140180+00:00"
+  "decisionRationale": "Independent editorial review passed. Owner accepted the illustrated edition. Deployment remains conditional on CI, Work 127 and Library readiness.",
+  "assessedAt": "2026-12-16T23:16:45.383422+00:00"
 }
