@@ -2,6 +2,15 @@
   "schema": "ghostmesh-public-release-events-v1",
   "events": [
     {
+      "id": "reader:where-does-the-truck-go-on-your-day-off:first-release",
+      "kind": "new-reader",
+      "subjectId": "reader:where-does-the-truck-go-on-your-day-off",
+      "url": "https://youtube.shareplane.malott.ai/where-does-the-truck-go-on-your-day-off/",
+      "title": "Where Does the Truck Go on Your Day Off?",
+      "summary": "Two planners inherit the same corrected count. Only one chooses the right destination. What makes a correction usable by the next shift?",
+      "publicDate": "2026-12-16"
+    },
+    {
       "id": "reader:who-got-tuesday-back:first-release",
       "kind": "new-reader",
       "subjectId": "reader:who-got-tuesday-back",
