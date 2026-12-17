@@ -23,6 +23,14 @@ Use the immutable preview URL returned by Wrangler for the normal owner UAT; pre
 
 After the owner's exact-head publication decision and protected merge, confirm the admitted tree matches the qualified candidate (including every public input); requalify material drift. Reuse the qualified output, or deterministically rebuild it from the admitted tree and compare the bytes. The accountable publisher uses the existing scoped Cloudflare Pages authority to deploy that output to project `ghostmesh-readers`, branch `main`, with the actual admitted SHA. Check the provider's Production deployment ID and exact source, then the live canonical URL, rendered article/player/share, receipt, catalog, both relationship planes, sitemap, claim register, and cross-search counts. Record `production-verifications.json` with the actual new hostname, merge SHA, verification time and existing checks only after verified production. Preserve historical verification URLs and old source identities verbatim. Netlify is legacy continuity only and must not be used as the success witness for new publishing.
 
+As part of that same production readback, search for the new Reader and one
+previously published item on both GhostMesh Readers and SharePlane. Check that
+each result opens its canonical page. If the Reader is live but either index is
+stale, record `PUBLISHED / DISCOVERY PENDING` in the release receipt and hand
+only the affected index refresh to that site's existing publisher under its
+normal authority. Do not republish the Reader or bypass an existing freshness
+gate.
+
 If Cloudflare authentication, preview, merge or verification fails, hold and report the precise failure; do not switch back to Netlify. The legacy Netlify automatic build interface is retired; the prior deployment is rollback custody only. The former SharePlane refresh hook is retired and the reconciliation workflow is read-only; until a canonical refresh is independently commissioned, update search with the same authorized canonical build on release, not a second publisher.
 
 For #76 onward, include the Reader-specific original social artwork and matching canonical metadata as part of the normal Creative Lock and preview. The visible article, exact title, summary, date and source attribution rule the SEO metadata. Do not fabricate authors, dates, citations or visuals. Keep the opt-in source player and genuine video thumbnail distinct from the editorial social card. Reuse the Reader #71 approved artwork pattern: a dedicated article asset directory with original master and exact rendered 1200×630 PNG, article-specific metadata and content-hash admission in the existing public asset allowlist. Do not expand the separate two-card issue #45 scope or use source-video imagery as original artwork.
