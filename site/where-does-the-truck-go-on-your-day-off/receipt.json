@@ -1,0 +1,188 @@
+{
+  "schema": "ghostmesh-reader-receipt-v2",
+  "source": {
+    "url": "https://shareplane.malott.ai/artifacts/the-intelligence-an-organization-inherits/"
+  },
+  "custody": {
+    "status": "development-source-inspected",
+    "note": "Reviewed the qualified SharePlane Development manuscript and the two handoff notes."
+  },
+  "sourceInspection": {
+    "method": "Compared the two handoffs, planner explanations and service arithmetic with the original Work.",
+    "caveat": "The original study was not independently repeated.",
+    "publicationBoundary": "Synthetic example and original commentary. No private records.",
+    "sourceAidSha256": "384ef24f7c5d8e32fadbfc87f5b99e95f22334dd262c57ce224f4b087264226b"
+  },
+  "sourceNoteSha256": "384ef24f7c5d8e32fadbfc87f5b99e95f22334dd262c57ce224f4b087264226b",
+  "normalization": {
+    "slug": "where-does-the-truck-go-on-your-day-off",
+    "editorialOrder": 88,
+    "relationships": [
+      {
+        "type": "companion",
+        "reason": "A handoff says Q17 was signed. What evidence did the system actually keep?",
+        "basis": "curated-editorial-comparison",
+        "target": "reader:the-harness-keeps-the-receipt",
+        "provenance": [
+          "/the-harness-keeps-the-receipt/"
+        ],
+        "direction": "outgoing"
+      },
+      {
+        "type": "companion",
+        "reason": "What authority did the next planner inherit when the previous shift went home?",
+        "basis": "curated-editorial-comparison",
+        "target": "reader:what-did-we-approve",
+        "provenance": [
+          "/what-did-we-approve/"
+        ],
+        "direction": "outgoing"
+      }
+    ],
+    "sharePlaneRelationships": [
+      {
+        "type": "companion",
+        "reason": "The original dispatch study records the two handoffs and the decisions that followed.",
+        "basis": "curated-editorial-comparison",
+        "title": "The Intelligence an Organization Inherits",
+        "url": "https://shareplane.malott.ai/artifacts/the-intelligence-an-organization-inherits/"
+      },
+      {
+        "type": "companion",
+        "reason": "Who keeps a check usable after the person who designed it leaves? The correction has to outlast its author.",
+        "basis": "curated-editorial-comparison",
+        "title": "The Convergence Paradox",
+        "url": "https://shareplane.malott.ai/artifacts/the-convergence-paradox/"
+      }
+    ],
+    "id": "reader:where-does-the-truck-go-on-your-day-off",
+    "title": "Where Does the Truck Go on Your Day Off?",
+    "category": "AI & Technology",
+    "tags": [
+      "Handoffs",
+      "Evidence",
+      "Decision making"
+    ],
+    "entities": [],
+    "source": {
+      "kind": "article",
+      "identity": "the-intelligence-an-organization-inherits",
+      "url": "https://shareplane.malott.ai/artifacts/the-intelligence-an-organization-inherits/",
+      "title": "The Intelligence an Organization Inherits",
+      "authors": "Tony Malott",
+      "publisher": "SharePlane",
+      "publicationDate": "2026-12-16",
+      "updatedDate": "2026-12-16",
+      "dateNote": "The Development edition is dated December 16, 2026."
+    },
+    "published": "2026-12-16",
+    "updated": "2026-12-16T22:16:00Z",
+    "overview": "Two planners inherit the same corrected count. Only one chooses the right destination. What makes a correction usable by the next shift?",
+    "whyItMatters": "The person who found the duplicates has gone home. The next shift still has to send the truck.",
+    "ghostMeshTakeaway": "Ask the next shift to locate the record that permits an override, then make the decision without the author in the room.",
+    "verdict": "Worth studying",
+    "architectureImpact": "change proposed",
+    "evidenceState": "unverified",
+    "freshness": "The December 16 Development edition and the two supplied handoffs describe a synthetic exercise.",
+    "lastEvidenceChecked": "2026-12-16",
+    "claims": [
+      {
+        "id": "r89-count",
+        "proposition": "North had 94 distinct orders and South had 98.",
+        "kind": "framework-example",
+        "asOf": "2026-12-16",
+        "status": "unverified",
+        "assessment": "Removing eight duplicates from 102 leaves 94. South wins under the exercise rule.",
+        "limits": "Neither incoming planner could open Q17.",
+        "sourceLocation": "handoff",
+        "references": [
+          "dispatch"
+        ],
+        "counterevidence": []
+      },
+      {
+        "id": "r89-choice",
+        "proposition": "The two planners chose different destinations despite receiving the corrected count.",
+        "kind": "framework-example",
+        "asOf": "2026-12-16",
+        "status": "unverified",
+        "assessment": "The handoff notes and replies preserve the difference in how each planner treated the register.",
+        "limits": "One pair cannot establish which words changed the decision.",
+        "sourceLocation": "handoff",
+        "references": [
+          "dispatch"
+        ],
+        "counterevidence": []
+      },
+      {
+        "id": "r89-score",
+        "proposition": "The personal scores tied while the service scores diverged.",
+        "kind": "framework-example",
+        "asOf": "2026-12-16",
+        "status": "unverified",
+        "assessment": "Both outgoing agents earned 88. Service scored minus six for North and 34 for South.",
+        "limits": "The points describe a simulation and cannot establish a financial return.",
+        "sourceLocation": "handoff",
+        "references": [
+          "dispatch"
+        ],
+        "counterevidence": []
+      }
+    ],
+    "references": [
+      {
+        "id": "dispatch",
+        "title": "The Intelligence an Organization Inherits",
+        "author": "Tony Malott",
+        "publisher": "SharePlane",
+        "url": "https://shareplane.malott.ai/artifacts/the-intelligence-an-organization-inherits/",
+        "publicationDate": "2026-12-16",
+        "datePrecision": "day",
+        "dateNote": "The Development edition is dated December 16, 2026.",
+        "eventDate": null,
+        "location": "We sent the truck north. / What the studies can tell us",
+        "sourceType": "article",
+        "independence": "The companion and the original Work describe the same synthetic exercise.",
+        "evidenceFamily": "the-intelligence-an-organization-inherits",
+        "checkedAt": "2026-12-16T22:16:00Z"
+      }
+    ],
+    "relationshipDisposition": "Two comparisons examine the retained evidence and the scope of approval.",
+    "relationshipReview": {
+      "reviewedAt": "2026-12-16",
+      "reviewedCatalogSize": 88,
+      "decision": "linked",
+      "reviewedTargets": [
+        "reader:the-harness-keeps-the-receipt",
+        "reader:what-did-we-approve"
+      ],
+      "rationale": "The reader needs both a record of the check and a way to establish who gave the next shift authority to use it."
+    },
+    "sharePlaneReview": {
+      "reviewedAt": "2026-12-16",
+      "decision": "linked",
+      "rationale": "The original study supplies the decision. The second essay asks who keeps the check usable."
+    },
+    "review": {
+      "status": "pending",
+      "summary": "Private editorial proof reviewed. Final publisher acceptance pending."
+    },
+    "revisionHistory": [],
+    "variant": "editorial",
+    "accent": "amber",
+    "archiveCall": {
+      "label": "Try the handoff",
+      "text": "Choose North or South from each note before reading the replies. Which note lets you explain why 94 can replace 102?"
+    },
+    "editorialDepth": {
+      "schemaVersion": 1,
+      "receiptPath": "content/editorial-depth/where-does-the-truck-go-on-your-day-off.json"
+    },
+    "falsification": "Hold the wording fixed and vary access to Q17. Check whether a planner can inspect the controlling record before choosing a destination."
+  },
+  "editorial": {
+    "overview": "Two planners inherit the same corrected count. Only one chooses the right destination. What makes a correction usable by the next shift?",
+    "whyItMatters": "The person who found the duplicates has gone home. The next shift still has to send the truck.",
+    "ghostMeshTakeaway": "Ask the next shift to locate the record that permits an override, then make the decision without the author in the room."
+  }
+}

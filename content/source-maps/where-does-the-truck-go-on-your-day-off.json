@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:where-does-the-truck-go-on-your-day-off",
+  "sourceId": "the-intelligence-an-organization-inherits",
+  "sourceAidSha256": "384ef24f7c5d8e32fadbfc87f5b99e95f22334dd262c57ce224f4b087264226b",
+  "points": [
+    {
+      "atSeconds": null,
+      "sectionId": "dispatch-count",
+      "claimIds": [
+        "r89-count"
+      ],
+      "cueParaphrase": "North had 94 distinct orders and South had 98.",
+      "privateAidCheck": "Checked the supplied dispatch notes and Work sections I and III. Removing eight duplicates from 102 leaves 94. South wins under the exercise rule."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "dispatch-choice",
+      "claimIds": [
+        "r89-choice"
+      ],
+      "cueParaphrase": "The two planners chose different destinations despite receiving the corrected count.",
+      "privateAidCheck": "Checked the supplied dispatch notes and Work sections I and III. The handoff notes and replies preserve the difference in how each planner treated the register."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "dispatch-score",
+      "claimIds": [
+        "r89-score"
+      ],
+      "cueParaphrase": "The personal scores tied while the service scores diverged.",
+      "privateAidCheck": "Checked the supplied dispatch notes and Work sections I and III. Both outgoing agents earned 88. Service scored minus six for North and 34 for South."
+    }
+  ]
+}

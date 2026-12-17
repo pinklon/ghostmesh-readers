@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:where-does-the-truck-go-on-your-day-off",
+  "sourceId": "the-intelligence-an-organization-inherits",
+  "sourceAidSha256": "384ef24f7c5d8e32fadbfc87f5b99e95f22334dd262c57ce224f4b087264226b",
+  "articleSha256": "74a8e3b2174ae16a7c1144380ab489e4a2c6b6769dcf60f59f0aeae61699b745",
+  "evidenceRevision": "74736ce486f54c9b9529d1d1fc4242588a6da1d9a6d06bfe1b8ac1dab537da00",
+  "reviewedAt": "2026-12-16T23:25:02.632971+00:00",
+  "provenance": {
+    "kind": "codex-task-agent",
+    "reference": "Independent Reader 89 review by Codex task reader89_review on December 16, 2026. Final publisher HTML and evidence revision checked via binding().",
+    "limits": "Static source and editorial comparison. No replication of the original exercise, public availability check or release authority."
+  },
+  "summary": "The two handoffs, allocation rule and distinct score ledgers match the supplied Work and notes. The limits on inference are explicit.",
+  "findings": [
+    "Both handoffs carry 94. Neither planner could inspect Q17. The receiving planners made different choices.",
+    "The 88/88 personal scores and the service outcomes of minus six and 34 agree with the original exercise.",
+    "All 17 locked paragraphs, the four choice responses and the qualification on causal inference remain intact.",
+    "The summary, caption, four related targets and direct references are consistent. Verify public availability and publication date before release.",
+    "Independent markup recheck passed. All text and links match the approved article. Assessment, Folio, Verdict and Sources now anchor to their respective sections."
+  ],
+  "conclusion": "accept-for-owner-review"
+}
