@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "reader": "reader:where-does-the-truck-go-on-your-day-off",
+  "status": "editorial-candidate",
+  "purpose": "Dispatch-board publication derivative for the next-shift docket. The original master remains private.",
+  "masters": {
+    "hero": {
+      "sha256": "9104bdc864666839b3e4a448ec2ccb4f13df1ae93c32b30e3d909ae0f6b01acd",
+      "dimensions": [
+        2160,
+        1215
+      ]
+    }
+  },
+  "published": {
+    "the-harness-keeps-the-receipt": {
+      "url": "/reader89/the-harness-keeps-the-receipt.jpg",
+      "sha256": "ad61028bd473dd44efb86f9cdb5fb582eccffabf651969993118c1bdd88a72b6",
+      "dimensions": [
+        1200,
+        630
+      ]
+    },
+    "what-did-we-approve": {
+      "url": "/reader89/what-did-we-approve.jpg",
+      "sha256": "f916228c4f4cdc71b8264b5c3af16f5b955075336195585ebb3bc0c8f3da0d77",
+      "dimensions": [
+        1200,
+        630
+      ]
+    },
+    "the-intelligence-an-organization-inherits": {
+      "url": "/reader89/the-intelligence-an-organization-inherits.jpg",
+      "sha256": "5f39b1c79afc2d5a77efb79fe047e6371df45f0511a1455a22df1fa03e8f81c0",
+      "dimensions": [
+        1200,
+        630
+      ]
+    },
+    "the-convergence-paradox": {
+      "url": "/reader89/the-convergence-paradox.jpg",
+      "sha256": "e39fff4301cd9d4ecae6958c393af6cf27122c56025757f73c1e7e8b827129c5",
+      "dimensions": [
+        1200,
+        630
+      ]
+    },
+    "og": {
+      "url": "/reader89/og.png",
+      "dimensions": [
+        1200,
+        630
+      ],
+      "sha256": "63ed6f612d913834bf24266257ab6fdc9d86c9c5f157019e46f34085c0c94dd6"
+    }
+  },
+  "limits": "Editorial illustration of a synthetic exercise. No original operational documents.",
+  "relatedCovers": {
+    "/the-harness-keeps-the-receipt/": {
+      "file": "the-harness-keeps-the-receipt.jpg",
+      "label": "GhostMesh Reader",
+      "source": "https://readers.ghostmesh.ai/social/originals/the-harness-keeps-the-receipt-link.jpg",
+      "original": "ad61028bd473dd44efb86f9cdb5fb582eccffabf651969993118c1bdd88a72b6",
+      "thumbnail": "ad61028bd473dd44efb86f9cdb5fb582eccffabf651969993118c1bdd88a72b6"
+    },
+    "/what-did-we-approve/": {
+      "file": "what-did-we-approve.jpg",
+      "label": "GhostMesh Reader",
+      "source": "https://readers.ghostmesh.ai/social/originals/what-did-we-approve-link.jpg",
+      "original": "f916228c4f4cdc71b8264b5c3af16f5b955075336195585ebb3bc0c8f3da0d77",
+      "thumbnail": "f916228c4f4cdc71b8264b5c3af16f5b955075336195585ebb3bc0c8f3da0d77"
+    },
+    "https://shareplane.malott.ai/artifacts/the-intelligence-an-organization-inherits/": {
+      "file": "the-intelligence-an-organization-inherits.jpg",
+      "label": "SharePlane Work",
+      "source": "https://ghostmesh.ai/assets/cards/work/the-intelligence-an-organization-inherits-link.jpg",
+      "original": "5f39b1c79afc2d5a77efb79fe047e6371df45f0511a1455a22df1fa03e8f81c0",
+      "thumbnail": "5f39b1c79afc2d5a77efb79fe047e6371df45f0511a1455a22df1fa03e8f81c0"
+    },
+    "https://shareplane.malott.ai/artifacts/the-convergence-paradox/": {
+      "file": "the-convergence-paradox.jpg",
+      "label": "SharePlane Work",
+      "source": "https://ghostmesh.ai/assets/cards/work/the-convergence-paradox-link.jpg",
+      "original": "e39fff4301cd9d4ecae6958c393af6cf27122c56025757f73c1e7e8b827129c5",
+      "thumbnail": "e39fff4301cd9d4ecae6958c393af6cf27122c56025757f73c1e7e8b827129c5"
+    }
+  }
+}

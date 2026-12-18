@@ -23,6 +23,13 @@ PUBLIC_TEXT_PATHS={'robots.txt','_headers','llms.txt','social/previews/home.png'
 # Tony approved publication of this exact standalone source asset on November 7.
 # This admits its fixed path and bytes, not Python files generally or execution.
 PUBLIC_PINNED_TEXT_ASSETS={
+ 'reader89/og.png':'63ed6f612d913834bf24266257ab6fdc9d86c9c5f157019e46f34085c0c94dd6',
+ 'reader89/the-convergence-paradox.jpg':'e39fff4301cd9d4ecae6958c393af6cf27122c56025757f73c1e7e8b827129c5',
+ 'reader89/the-harness-keeps-the-receipt.jpg':'ad61028bd473dd44efb86f9cdb5fb582eccffabf651969993118c1bdd88a72b6',
+ 'reader89/the-intelligence-an-organization-inherits.jpg':'5f39b1c79afc2d5a77efb79fe047e6371df45f0511a1455a22df1fa03e8f81c0',
+ 'reader89/what-did-we-approve.jpg':'f916228c4f4cdc71b8264b5c3af16f5b955075336195585ebb3bc0c8f3da0d77',
+ 'social/originals/where-does-the-truck-go-on-your-day-off-link.jpg':'64215f93a05b333f7025dd6dca406621a917179719193f278e265d2c1c979656',
+ 'social/originals/where-does-the-truck-go-on-your-day-off-wide.jpg':'6ef3bfa171f689b7272250a61e6544a59fb129d64e190e4f74f3a5d06fdb4583',
  'reader88/move-the-mountain-keep-the-footing.jpg':'0b809c3b43132dc5cc9ee99d759482f3178adb76d2eefe04edeb4707db216e3b',
  'reader88/og.png':'0030c5293c5596b5f4df9378e9326e84f1ac177915e190a15ef6f630126b2bbe',
  'reader88/the-convergence-paradox.jpg':'dacffb9974bdd6077370d804c9b40d71257044dcb12f35c18c5b6abfa6920855',

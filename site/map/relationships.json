@@ -3,11 +3,11 @@
   "scope": "Local public editorial reading routes; no independent corroboration or cross-site graph admission.",
   "authority": "catalog-curated-editorial",
   "visibility": "public",
-  "readerCount": 88,
-  "assessmentCount": 88,
-  "relationshipCount": 205,
-  "sharePlaneRelationshipCount": 71,
-  "sharePlaneReviewCount": 48,
+  "readerCount": 89,
+  "assessmentCount": 89,
+  "relationshipCount": 207,
+  "sharePlaneRelationshipCount": 73,
+  "sharePlaneReviewCount": 49,
   "sharePlaneEdges": [
     {
       "from": "reader:when-code-gets-cheap-where-does-the-work-wait",
@@ -574,6 +574,22 @@
       "basis": "curated-editorial-comparison",
       "title": "The Meter Is Not the Measure",
       "url": "https://shareplane.malott.ai/artifacts/the-meter-is-not-the-measure/"
+    },
+    {
+      "from": "reader:where-does-the-truck-go-on-your-day-off",
+      "type": "companion",
+      "reason": "The original dispatch study records the two handoffs and the decisions that followed.",
+      "basis": "curated-editorial-comparison",
+      "title": "The Intelligence an Organization Inherits",
+      "url": "https://shareplane.malott.ai/artifacts/the-intelligence-an-organization-inherits/"
+    },
+    {
+      "from": "reader:where-does-the-truck-go-on-your-day-off",
+      "type": "companion",
+      "reason": "Who keeps a check usable after the person who designed it leaves? The correction has to outlast its author.",
+      "basis": "curated-editorial-comparison",
+      "title": "The Convergence Paradox",
+      "url": "https://shareplane.malott.ai/artifacts/the-convergence-paradox/"
     }
   ],
   "nodes": [
@@ -2008,6 +2024,22 @@
           "reader:the-harness-keeps-the-receipt"
         ],
         "rationale": "The first comparison follows continuity during a change. The second asks what a record of completion can establish for the person waiting."
+      }
+    },
+    {
+      "id": "reader:where-does-the-truck-go-on-your-day-off",
+      "slug": "where-does-the-truck-go-on-your-day-off",
+      "title": "Where Does the Truck Go on Your Day Off?",
+      "url": "https://youtube.shareplane.malott.ai/where-does-the-truck-go-on-your-day-off/",
+      "review": {
+        "reviewedAt": "2026-12-16",
+        "reviewedCatalogSize": 88,
+        "decision": "linked",
+        "reviewedTargets": [
+          "reader:the-harness-keeps-the-receipt",
+          "reader:what-did-we-approve"
+        ],
+        "rationale": "The reader needs both a record of the check and a way to establish who gave the next shift authority to use it."
       }
     }
   ],
@@ -4458,6 +4490,28 @@
       "reason": "What would prove that the person waiting could use the file?",
       "provenance": [
         "/the-harness-keeps-the-receipt/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:where-does-the-truck-go-on-your-day-off",
+      "to": "reader:the-harness-keeps-the-receipt",
+      "type": "companion",
+      "reason": "A handoff says Q17 was signed. What evidence did the system actually keep?",
+      "provenance": [
+        "/the-harness-keeps-the-receipt/"
+      ],
+      "basis": "curated-editorial-comparison",
+      "direction": "outgoing"
+    },
+    {
+      "from": "reader:where-does-the-truck-go-on-your-day-off",
+      "to": "reader:what-did-we-approve",
+      "type": "companion",
+      "reason": "What authority did the next planner inherit when the previous shift went home?",
+      "provenance": [
+        "/what-did-we-approve/"
       ],
       "basis": "curated-editorial-comparison",
       "direction": "outgoing"

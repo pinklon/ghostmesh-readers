@@ -274,5 +274,17 @@
       "sitemap-http-200",
       "claim-register-http-200"
     ]
+  },
+  "where-does-the-truck-go-on-your-day-off": {
+    "mergeCommit": "a257a1503d2aa2544983615f0affcdc586d2eba2",
+    "url": "https://readers.ghostmesh.ai/where-does-the-truck-go-on-your-day-off/",
+    "verifiedAt": "2026-12-17T01:32:32Z",
+    "checks": [
+      "article-http-200",
+      "receipt-http-200",
+      "catalog-http-200",
+      "sitemap-http-200",
+      "claim-register-http-200"
+    ]
   }
 }

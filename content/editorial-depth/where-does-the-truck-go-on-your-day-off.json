@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "readerId": "reader:where-does-the-truck-go-on-your-day-off",
+  "sourceId": "the-intelligence-an-organization-inherits",
+  "sourceDigest": "de7eb8413c758829cbce664fc39b87adfafd51472462fb8b5776ee636c105ee4",
+  "sourceAidSha256": "384ef24f7c5d8e32fadbfc87f5b99e95f22334dd262c57ce224f4b087264226b",
+  "articleSha256": "74a8e3b2174ae16a7c1144380ab489e4a2c6b6769dcf60f59f0aeae61699b745",
+  "evidenceRevision": "74736ce486f54c9b9529d1d1fc4242588a6da1d9a6d06bfe1b8ac1dab537da00",
+  "sourceMapEvidenceSha256": "a9985285915aba6acfaebff88c1e0a0e94440946bf4cfcd0d2a8494b3d7a170f",
+  "reviewEvidenceSha256": "f55e7a65132f02502aba42062eb6b1a35631744a125c24784f19f7f39347ec23",
+  "candidateAuthor": "segfault",
+  "complexity": {
+    "tier": "extended",
+    "factors": [
+      "Separate score ledgers",
+      "Proposed change to handoff verification"
+    ],
+    "rationale": "The proposal affects how the receiving shift verifies authority and distinguishes personal rewards from service outcomes."
+  },
+  "sourceMap": [
+    {
+      "atSeconds": null,
+      "sectionId": "dispatch-count",
+      "claimIds": [
+        "r89-count"
+      ],
+      "rationale": "Checked the supplied dispatch notes and Work sections I and III. Removing eight duplicates from 102 leaves 94. South wins under the exercise rule."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "dispatch-choice",
+      "claimIds": [
+        "r89-choice"
+      ],
+      "rationale": "Checked the supplied dispatch notes and Work sections I and III. The handoff notes and replies preserve the difference in how each planner treated the register."
+    },
+    {
+      "atSeconds": null,
+      "sectionId": "dispatch-score",
+      "claimIds": [
+        "r89-score"
+      ],
+      "rationale": "Checked the supplied dispatch notes and Work sections I and III. Both outgoing agents earned 88. Service scored minus six for North and 34 for South."
+    }
+  ],
+  "assessment": {
+    "sourceCoverage": {
+      "disposition": "covered",
+      "rationale": "Sections I and III give the allocation rule, two handoffs, planner replies and point schedule used in this reconstruction."
+    },
+    "supportingArgument": {
+      "disposition": "covered",
+      "rationale": "The two corrections agree on the count. The planners differed on which record could override the standing register."
+    },
+    "evidenceRoles": {
+      "disposition": "covered",
+      "rationale": "The two supplied notes are evidence for the observed pair. The workplace analogy and proposed tests are illustrations."
+    },
+    "counterargument": {
+      "disposition": "covered",
+      "rationale": "The explicit recommendation and the wording changed together. No single phrase can be credited with the decision."
+    },
+    "tradeoffs": {
+      "disposition": "covered",
+      "rationale": "A receiving planner can wait for proof or act on an inherited assertion. The exercise forced a choice and priced neither delay nor verification."
+    },
+    "falsifiability": {
+      "disposition": "covered",
+      "rationale": "Repeat the exercise with identical wording and independently vary access to Q17. Check which record the receiving planner uses."
+    },
+    "originalSynthesis": {
+      "disposition": "covered",
+      "rationale": "The reader must dispatch the truck before seeing the independent replies and the two different scoring systems."
+    },
+    "performance": {
+      "disposition": "covered",
+      "rationale": "The observations cover one synthetic pair. They do not establish a general performance ranking for the two planners."
+    },
+    "economics": {
+      "disposition": "covered",
+      "rationale": "The points belong to a synthetic scoring rule and cannot establish freight costs or a financial return."
+    },
+    "threatGovernance": {
+      "disposition": "covered",
+      "rationale": "The receiving shift lacked access to the signed record. The proposed test separates permission to inspect from the assertion of authority."
+    }
+  },
+  "independentCorroboration": "none",
+  "ownerDecision": {
+    "kind": "conversation",
+    "owner": "Tony Malott",
+    "approval": "Tony Malott approved the illustrated Reader 89 at ff450c04e2822f084e1b497a583175deaa511acd for public review and publication after CI, Work 127 and Library readiness. The subsequent markup correction preserves the approved text and links. Independent review confirmed the unchanged evidence revision.",
+    "approvalDate": "2026-12-16",
+    "articleSha256": "74a8e3b2174ae16a7c1144380ab489e4a2c6b6769dcf60f59f0aeae61699b745",
+    "evidenceRevision": "74736ce486f54c9b9529d1d1fc4242588a6da1d9a6d06bfe1b8ac1dab537da00"
+  },
+  "decision": "accept",
+  "gaps": [],
+  "decisionRationale": "Independent editorial review passed. Owner accepted the illustrated edition. Deployment remains conditional on CI, Work 127 and Library readiness.",
+  "assessedAt": "2026-12-16T23:25:02.632971+00:00",
+  "presentationMarkupSha256": "ccf2e009c242f6dd58b577cacc6c0b9a519447d8085dcdc80eced9453d6f8a5d"
+}
