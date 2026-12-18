@@ -1,0 +1,52 @@
+name: Publish one qualified Reader
+on:
+  workflow_dispatch:
+    inputs:
+      approved_main:
+        description: Owner-authorized admitted main SHA
+        required: true
+        type: string
+      approved_tree:
+        description: SHA-256 inventory of the qualified canonical preview
+        required: true
+        type: string
+      live_catalog:
+        description: SHA-256 of the verified predecessor catalog
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: readers-production
+  cancel-in-progress: false
+jobs:
+  production:
+    if: github.repository == 'pinklon/ghostmesh-readers' && github.ref == 'refs/heads/main' && github.sha == inputs.approved_main && github.actor == 'pinklon' && github.triggering_actor == 'pinklon'
+    environment: readers-production
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Prepare the existing canonical delivery and pinned CLI without credentials
+        run: |
+          set -eu
+          python3 -m scripts.build_public_site --canonical-output "$RUNNER_TEMP/canonical"
+          npm install --prefix "$RUNNER_TEMP/cli" --no-audit --no-fund wrangler@4.121.0
+          git fetch --no-tags https://github.com/pinklon/ghostmesh-readers.git +refs/heads/main:refs/remotes/origin/main
+      - name: Require live Library evidence and upload the same qualified directory
+        env:
+          APPROVED_MAIN: ${{ inputs.approved_main }}
+          APPROVED_TREE: ${{ inputs.approved_tree }}
+          LIVE_CATALOG: ${{ inputs.live_catalog }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.READERS_PRODUCTION_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.READERS_ACCOUNT_ID }}
+        run: python3 -m scripts.deploy_readers

@@ -28,3 +28,8 @@ jobs:
       # Only the two owner-selected issue 45 cards may enter this release.
       # The normal PR and exact-head publication decisions remain separate.
       - run: python3 scripts/check_social.py --release
+      - name: Verify new Reader Library readiness against canonical bytes
+        if: github.event_name == 'pull_request'
+        env:
+          TRUSTED_BASE: ${{ github.event.pull_request.base.sha }}
+        run: python3 -m scripts.library_readiness "$TRUSTED_BASE"
