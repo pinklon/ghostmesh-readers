@@ -71,7 +71,44 @@ def check(before, after, output, lookup=witness, *, version='v3'):
     return grants
 
 
-def main(base):
+def preview(before, after, output, head, tested):
+    """Validate existing canonical projection, never create authority or a witness."""
+    if not all(re.fullmatch('[a-f0-9]{40}', x) for x in (head, tested)):
+        raise ValueError('Missing preview revision')
+    tree = inventory(output)
+    origin = json.loads((output / '.well-known/ghostmesh-origin-migration.json').read_bytes())
+    if (origin.get('schema') != 'ghostmesh-public-origin-projection-v1'
+            or origin.get('canonicalOrigin') != 'https://readers.ghostmesh.ai'):
+        raise ValueError('Canonical origin receipt mismatch')
+    projected = {}
+    for item in origin['files']:
+        path = item['path']
+        member = output / path
+        if (member.resolve().is_relative_to(output.resolve()) is False
+                or path in projected or not member.is_file()
+                or hashlib.sha256(member.read_bytes()).hexdigest() != item['projectedSha256']):
+            raise ValueError('Canonical origin receipt member mismatch')
+        projected[path] = item['projectedSha256']
+    old = {r['id'] for r in before}
+    new = []
+    for row in after:
+        slug = row['slug']
+        if not re.fullmatch('[a-z0-9]+(-[a-z0-9]+)*', slug) or row['id'] != 'reader:' + slug:
+            raise ValueError('Invalid Reader identity')
+        if row['id'] in old:
+            continue
+        path = slug + '/index.html'
+        body = (output / path).read_bytes()
+        if not body or projected.get(path) != hashlib.sha256(body).hexdigest():
+            raise ValueError('New Reader lacks canonical origin binding')
+        new.append({'id': row['id'], 'html': projected[path]})
+    if inventory(output) != tree:
+        raise ValueError('Canonical preview changed')
+    return {'result': 'NON_AUTHORIZING_PREVIEW_ONLY', 'candidate_head': head,
+            'tested_head': tested, 'tree': tree, 'readers': new}
+
+
+def main(base, preview_head=None):
     from .build_public_site import main as build
     if not re.fullmatch('[0-9a-f]{40}', base):
         raise ValueError('Missing trusted base')
@@ -82,6 +119,13 @@ def main(base):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / 'canonical'
             build(['--canonical-output', str(output)])
+            if preview_head is not None:
+                if not re.fullmatch('[a-f0-9]{40}', preview_head):
+                    raise ValueError('Missing candidate head')
+                tested = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+                subprocess.run(['git', 'merge-base', '--is-ancestor', preview_head, tested], check=True)
+                print(json.dumps(preview(before, after, output, preview_head, tested), sort_keys=True))
+                return
             policy=os.environ.get('READERS_CLAIM_POLICY')
             if policy not in ('owner-controlled-v3','owner-controlled-v4'):
                 raise ValueError('Explicit Library readiness policy missing')
@@ -89,4 +133,9 @@ def main(base):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    if len(sys.argv) == 4 and sys.argv[2] == '--preview':
+        main(sys.argv[1], sys.argv[3])
+    elif len(sys.argv) == 2:
+        main(sys.argv[1])
+    else:
+        raise SystemExit('Expected trusted base and optional --preview candidate-head')

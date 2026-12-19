@@ -20,51 +20,7 @@ concurrency:
   group: readers-production
   cancel-in-progress: false
 jobs:
-  prepare:
-    if: github.repository == 'pinklon/ghostmesh-readers' && github.ref == 'refs/heads/main' && github.sha == inputs.approved_main && github.actor == 'pinklon' && github.triggering_actor == 'pinklon' && github.run_attempt == 1
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    outputs:
-      archive_digest: ${{ steps.pack.outputs.digest }}
-      artifact_id: ${{ steps.artifact.outputs.artifact-id }}
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        with:
-          python-version: '3.12'
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
-        with:
-          node-version: '24'
-          package-manager-cache: false
-      - name: Prepare canonical output and pinned CLI without production credentials or OIDC
-        run: |
-          set -eu
-          python3 -m scripts.build_public_site --canonical-output "$RUNNER_TEMP/canonical"
-          npm install --prefix "$RUNNER_TEMP/cli" --no-audit --no-fund wrangler@4.121.0
-      - name: Verify exact public-intent tree and package same-run delivery
-        id: pack
-        env:
-          APPROVED_TREE: ${{ inputs.approved_tree }}
-        run: |
-          set -eu
-          actual="$(python3 -m scripts.deploy_readers --digest "$RUNNER_TEMP/canonical")"
-          test "$actual" = "$APPROVED_TREE"
-          tar -czf "$RUNNER_TEMP/reader-payload.tgz" -C "$RUNNER_TEMP" canonical cli
-          digest="$(sha256sum "$RUNNER_TEMP/reader-payload.tgz" | cut -d' ' -f1)"
-          echo "digest=$digest" >> "$GITHUB_OUTPUT"
-      - name: Transfer only public-intent delivery and CLI, never authority bytes
-        id: artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: reader-payload-${{ github.run_id }}
-          path: ${{ runner.temp }}/reader-payload.tgz
-          if-no-files-found: error
-          retention-days: 1
   production:
-    needs: prepare
     if: github.repository == 'pinklon/ghostmesh-readers' && github.ref == 'refs/heads/main' && github.sha == inputs.approved_main && github.actor == 'pinklon' && github.triggering_actor == 'pinklon' && github.run_attempt == 1
     environment: readers-production
     permissions:
@@ -92,33 +48,22 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          artifact-ids: ${{ needs.prepare.outputs.artifact_id }}
-          path: ${{ runner.temp }}/qualified
-      - name: Verify same-run archive and exact delivery in protected job
+      - name: Rebuild exact canonical tree and install locked existing uploader
         env:
-          ARCHIVE_DIGEST: ${{ needs.prepare.outputs.archive_digest }}
           APPROVED_TREE: ${{ inputs.approved_tree }}
         run: |
           set -eu
-          archive="$RUNNER_TEMP/qualified/reader-payload.tgz"
-          test "$(sha256sum "$archive" | cut -d' ' -f1)" = "$ARCHIVE_DIGEST"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test ! -e "$RUNNER_TEMP/canonical"
           test ! -e "$RUNNER_TEMP/cli"
-          python3 - "$archive" "$RUNNER_TEMP" <<'PYCODE'
-          import sys, tarfile
-          from pathlib import PurePosixPath
-          with tarfile.open(sys.argv[1], 'r:gz') as archive:
-              for member in archive.getmembers():
-                  name=PurePosixPath(member.name)
-                  if name.is_absolute() or '..' in name.parts or not name.parts or name.parts[0] not in ('canonical','cli'):
-                      raise ValueError('Unexpected artifact member')
-                  if not (member.isfile() or member.isdir() or (name.parts[0]=='cli' and member.issym())):
-                      raise ValueError('Unexpected artifact member type')
-              archive.extractall(sys.argv[2], filter='data')
-          PYCODE
+          mkdir "$RUNNER_TEMP/cli"
+          cp tools/reader-uploader/package.json tools/reader-uploader/package-lock.json "$RUNNER_TEMP/cli/"
+          (cd "$RUNNER_TEMP/cli" && printf '%s\n' 'f3a4455d2d681c34bb1ff5468c832006386ceda04c5b2552254f686653926013  package.json' '904223679579009d7c40d07864b8e60730a84ce3a0e4c7b4a6ec49de7e1201d1  package-lock.json' | sha256sum -c -)
+          env -u ACTIONS_ID_TOKEN_REQUEST_URL -u ACTIONS_ID_TOKEN_REQUEST_TOKEN python3 -m scripts.build_public_site --canonical-output "$RUNNER_TEMP/canonical"
           test "$(python3 -m scripts.deploy_readers --digest "$RUNNER_TEMP/canonical")" = "$APPROVED_TREE"
+          env -u ACTIONS_ID_TOKEN_REQUEST_URL -u ACTIONS_ID_TOKEN_REQUEST_TOKEN npm ci --prefix "$RUNNER_TEMP/cli" --ignore-scripts --no-audit --no-fund
+          test -x "$RUNNER_TEMP/cli/node_modules/.bin/wrangler"
+          test "$(node -p "require('$RUNNER_TEMP/cli/node_modules/wrangler/package.json').version")" = 4.130.0
           git fetch --no-tags https://github.com/pinklon/ghostmesh-readers.git +refs/heads/main:refs/remotes/origin/main
       - name: Require live Library evidence and upload the same qualified directory
         env:

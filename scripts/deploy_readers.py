@@ -91,9 +91,11 @@ def main():
             raise ValueError('Main drift')
     runner = Path(env['RUNNER_TEMP'])
     def upload(root):
+        upload_env = {k: env[k] for k in ('PATH', 'HOME', 'TMPDIR', 'CLOUDFLARE_API_TOKEN',
+                      'CLOUDFLARE_ACCOUNT_ID') if k in env}
         subprocess.run([str(runner / 'cli/node_modules/.bin/wrangler'), 'pages','deploy',
                         str(root),'--project-name','ghostmesh-readers','--branch','main',
-                        '--commit-hash',sha], check=True)
+                        '--commit-hash',sha], check=True, env=upload_env)
     # Activation remains a separate protected-workflow commissioning action.
     # Existing owner-dispatch checks stay in force. No fallback to an unclaimed upload.
     if env.get('READERS_CLAIM_CLIENT_ENABLED') != 'true':
@@ -103,8 +105,10 @@ def main():
     policy=env.get('READERS_CLAIM_POLICY')
     if policy not in ('owner-controlled-v3','owner-controlled-v4'):
         raise ValueError('Explicit Library readiness policy missing')
+    claim_env = {k: env[k] for k in ('GITHUB_REPOSITORY', 'GITHUB_EVENT_NAME', 'GITHUB_REF',
+                 'GITHUB_SHA', 'ACTIONS_ID_TOKEN_REQUEST_URL', 'ACTIONS_ID_TOKEN_REQUEST_TOKEN') if k in env}
     release(runner / 'canonical', env['APPROVED_TREE'], env['LIVE_CATALOG'], upload,
-            admitted_sha=sha, claim=lambda scope: claim_approval(scope, env), version=policy[-2:])
+            admitted_sha=sha, claim=lambda scope: claim_approval(scope, claim_env), version=policy[-2:])
 
 
 if __name__ == '__main__':
