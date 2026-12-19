@@ -40,7 +40,7 @@ def catalog(data):
     return rows
 
 
-def release(output, expected_tree, expected_prior, upload, current=predecessor, lookup=witness, *, admitted_sha=None, claim=None):
+def release(output, expected_tree, expected_prior, upload, current=predecessor, lookup=witness, *, admitted_sha=None, claim=None, version='v3'):
     if inventory(output) != expected_tree:
         raise ValueError('Unqualified delivery tree')
     live = current()
@@ -56,7 +56,7 @@ def release(output, expected_tree, expected_prior, upload, current=predecessor, 
         raise ValueError('This release path is for exactly one new Reader')
     if inventory(output) != expected_tree:
         raise ValueError('Delivery tree changed')
-    grants = check(before, after, output, lookup)
+    grants = check(before, after, output, lookup, version=version)
     if len(grants) != 1 or not re.fullmatch('[a-f0-9]{40}', admitted_sha or ''):
         raise ValueError('Exact admitted release authority missing')
     if claim is None:
@@ -69,7 +69,7 @@ def release(output, expected_tree, expected_prior, upload, current=predecessor, 
         raise ValueError('READERS_APPROVAL_ALREADY_SPENT_OR_UNKNOWN')
     if hashlib.sha256(current()).hexdigest() != expected_prior:
         raise ValueError('Predecessor changed after claim; reconcile')
-    if check(before, after, output, lookup) != grants:
+    if check(before, after, output, lookup, version=version) != grants:
         raise ValueError('Decision changed after claim; reconcile')
     if inventory(output) != expected_tree:
         raise ValueError('Delivery tree changed during readiness check')
@@ -100,8 +100,11 @@ def main():
         raise ValueError('READERS_DURABLE_CLAIM_WRITER_UNQUALIFIED')
     if env.get('GITHUB_ACTOR') != 'pinklon' or env.get('GITHUB_TRIGGERING_ACTOR') != 'pinklon':
         raise ValueError('Protected owner dispatch context missing')
+    policy=env.get('READERS_CLAIM_POLICY')
+    if policy not in ('owner-controlled-v3','owner-controlled-v4'):
+        raise ValueError('Explicit Library readiness policy missing')
     release(runner / 'canonical', env['APPROVED_TREE'], env['LIVE_CATALOG'], upload,
-            admitted_sha=sha, claim=lambda scope: claim_approval(scope, env))
+            admitted_sha=sha, claim=lambda scope: claim_approval(scope, env), version=policy[-2:])
 
 
 if __name__ == '__main__':

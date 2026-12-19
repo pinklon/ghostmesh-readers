@@ -2,6 +2,7 @@
 import hashlib
 import http.client
 import json
+import os
 import re
 import subprocess
 import sys
@@ -24,11 +25,13 @@ def inventory(root):
     return digest.hexdigest()
 
 
-def commitment(identity, body, revision):
+def commitment(identity, body, revision, *, version='v3'):
+    if version not in ('v3','v4'):
+        raise ValueError('Unknown Library readiness version')
     digest = hashlib.sha256(body).hexdigest()
     if not re.fullmatch('[0-9a-f]{64}', revision):
         raise ValueError('Invalid canonical revision')
-    return hashlib.sha256(f'library-ready-v3\nreader\n{identity}\n{digest}\n{revision}\n'.encode()).hexdigest()
+    return hashlib.sha256(f'library-ready-{version}\nreader\n{identity}\n{digest}\n{revision}\n'.encode()).hexdigest()
 
 def witness(key):
     connection = http.client.HTTPSConnection('ghostmesh.ai', timeout=10)
@@ -43,7 +46,9 @@ def witness(key):
         connection.close()
 
 
-def check(before, after, output, lookup=witness):
+def check(before, after, output, lookup=witness, *, version='v3'):
+    if version not in ('v3','v4'):
+        raise ValueError('Unknown Library readiness version')
     revision = inventory(output)
     grants = []
     old = {r['id'] for r in before}
@@ -54,9 +59,9 @@ def check(before, after, output, lookup=witness):
         if row['id'] in old:
             continue
         body = (output / slug / 'index.html').read_bytes()
-        key = commitment(row['id'], body, revision)
+        key = commitment(row['id'], body, revision, version=version)
         response = lookup(key)
-        match = re.fullmatch(rb'library-ready-v3 '+key.encode()+rb' ([a-f0-9]{64}) ([a-f0-9]{64})\n', response)
+        match = re.fullmatch(('library-ready-'+version+' ').encode()+key.encode()+rb' ([a-f0-9]{64}) ([a-f0-9]{64})\n', response)
         if not body or not match:
             raise ValueError('Missing or stale Library readiness for ' + slug)
         grants.append({'approval': match[1].decode(), 'decision': match[2].decode(),
@@ -77,7 +82,10 @@ def main(base):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / 'canonical'
             build(['--canonical-output', str(output)])
-            check(before, after, output)
+            policy=os.environ.get('READERS_CLAIM_POLICY')
+            if policy not in ('owner-controlled-v3','owner-controlled-v4'):
+                raise ValueError('Explicit Library readiness policy missing')
+            check(before, after, output, version=policy[-2:])
 
 
 if __name__ == '__main__':

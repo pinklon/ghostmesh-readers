@@ -25,8 +25,13 @@ class MainEntrypoint(unittest.TestCase):
                 deploy_readers.main()
             release.assert_not_called()
             os.environ['GITHUB_TRIGGERING_ACTOR']='pinklon'
+            with self.assertRaisesRegex(ValueError,'policy missing'):
+                deploy_readers.main()
+            release.assert_not_called()
+            os.environ['READERS_CLAIM_POLICY']='owner-controlled-v4'
             deploy_readers.main()
             release.assert_called_once()
+            self.assertEqual(release.call_args.kwargs['version'],'v4')
             scope={'inert':'test'}
             self.assertTrue(release.call_args.kwargs['claim'](scope))
             claim.assert_called_once_with(scope,os.environ)
