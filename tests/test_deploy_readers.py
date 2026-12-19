@@ -108,3 +108,21 @@ class Deployment(unittest.TestCase):
         self.assertEqual(results.count('ValueError'),11)
         self.assertEqual(len(self.claims),1)
         self.assertFalse(self.uploads)
+
+    def test_exact_admitted_sha_and_postclaim_rechecks(self):
+        for bad in (None,'not-a-sha'):
+            with self.assertRaises(ValueError):
+                release(self.root,self.tree,hashlib.sha256(self.prior).hexdigest(),
+                        self.uploads.append,lambda:self.prior,self.good,admitted_sha=bad,claim=self.claim)
+        self.assertFalse(self.claims)
+        calls=0
+        def current():
+            nonlocal calls
+            calls+=1
+            return self.prior if calls==1 else make('prior','other')
+        with self.assertRaises(ValueError):
+            self.run_gate(self.good,current)
+        self.assertTrue(self.claims)
+        with self.assertRaises(ValueError):
+            self.run_gate(self.good)
+        self.assertFalse(self.uploads)
