@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
+from threading import Lock
 
 from scripts.deploy_readers import inventory, release
 from scripts.library_readiness import commitment
@@ -26,15 +28,26 @@ class Deployment(unittest.TestCase):
         self.prior = make('prior')
         self.tree = inventory(self.root)
         self.uploads = []
-        self.key = commitment('reader:sample',self.page.read_bytes())
+        self.key = commitment('reader:sample',self.page.read_bytes(),self.tree)
 
-    def run_gate(self, lookup, current=None):
+        self.claims = {}
+        self.lock = Lock()
+
+    def claim(self, scope):
+        with self.lock:
+            if scope['approval'] in self.claims:
+                return False
+            self.claims[scope['approval']] = dict(scope)
+            return True
+
+    def run_gate(self, lookup, current=None, claim=None, upload=None):
         release(self.root,self.tree,hashlib.sha256(self.prior).hexdigest(),
-                self.uploads.append,current or (lambda:self.prior),lookup)
+                upload or self.uploads.append,current or (lambda:self.prior),lookup,
+                admitted_sha='a'*40,claim=self.claim if claim is None else claim)
 
     def good(self,key):
         self.assertEqual(self.key,key)
-        return f'library-ready-v1 {key}\n'.encode()
+        return (f'library-ready-v3 {key} '+'a'*64+' '+'b'*64+'\n').encode()
 
     def test_qualified_same_directory(self):
         self.run_gate(self.good)
@@ -67,4 +80,31 @@ class Deployment(unittest.TestCase):
             self.tree = inventory(self.root)
             with self.assertRaises(ValueError):
                 self.run_gate(self.good)
+        self.assertFalse(self.uploads)
+
+    def test_required_claim_and_retry(self):
+        with self.assertRaises(ValueError):
+            release(self.root,self.tree,hashlib.sha256(self.prior).hexdigest(),self.uploads.append,lambda:self.prior,self.good,admitted_sha='a'*40)
+        for bad in (False,None):
+            with self.assertRaises(ValueError):
+                self.run_gate(self.good,claim=lambda _:bad)
+        with self.assertRaises(OSError):
+            self.run_gate(self.good,claim=lambda _:(_ for _ in ()).throw(OSError('uncertain')))
+        self.assertFalse(self.uploads)
+        self.run_gate(self.good)
+        with self.assertRaises(ValueError):
+            self.run_gate(self.good)
+        self.assertEqual(len(self.uploads),1)
+
+    def test_concurrent_and_interrupted_upload(self):
+        def attempt(_):
+            try:
+                self.run_gate(self.good,upload=lambda _:(_ for _ in ()).throw(OSError('uncertain upload')))
+            except (ValueError,OSError) as error:
+                return type(error).__name__
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            results=list(pool.map(attempt,range(12)))
+        self.assertEqual(results.count('OSError'),1)
+        self.assertEqual(results.count('ValueError'),11)
+        self.assertEqual(len(self.claims),1)
         self.assertFalse(self.uploads)

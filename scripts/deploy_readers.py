@@ -8,20 +8,7 @@ import re
 import subprocess
 import sys
 
-from .library_readiness import check, witness
-
-
-def inventory(root):
-    if root.is_symlink() or not root.is_dir():
-        raise ValueError('Expected isolated canonical directory')
-    digest = hashlib.sha256()
-    for file in sorted(root.rglob('*')):
-        if file.is_symlink() or not (file.is_dir() or file.is_file()):
-            raise ValueError('Invalid deployment member')
-        if file.is_file():
-            digest.update(file.relative_to(root).as_posix().encode() + b'\0')
-            digest.update(hashlib.sha256(file.read_bytes()).digest())
-    return digest.hexdigest()
+from .library_readiness import check, witness, inventory
 
 
 def predecessor():
@@ -52,7 +39,7 @@ def catalog(data):
     return rows
 
 
-def release(output, expected_tree, expected_prior, upload, current=predecessor, lookup=witness):
+def release(output, expected_tree, expected_prior, upload, current=predecessor, lookup=witness, *, admitted_sha=None, claim=None):
     if inventory(output) != expected_tree:
         raise ValueError('Unqualified delivery tree')
     live = current()
@@ -68,7 +55,21 @@ def release(output, expected_tree, expected_prior, upload, current=predecessor, 
         raise ValueError('This release path is for exactly one new Reader')
     if inventory(output) != expected_tree:
         raise ValueError('Delivery tree changed')
-    check(before, after, output, lookup)
+    grants = check(before, after, output, lookup)
+    if len(grants) != 1 or not re.fullmatch('[a-f0-9]{40}', admitted_sha or ''):
+        raise ValueError('Exact admitted release authority missing')
+    if claim is None:
+        raise ValueError('READERS_DURABLE_CLAIM_WRITER_UNQUALIFIED')
+    scope = {'project': 'ghostmesh-readers', 'main': admitted_sha,
+             'tree': expected_tree, 'predecessor': expected_prior, **grants[0]}
+    # Adapter MUST perform atomic create-if-absent and exact readback.
+    # A returned False, error or unknown is never retry authority.
+    if claim(scope) is not True:
+        raise ValueError('READERS_APPROVAL_ALREADY_SPENT_OR_UNKNOWN')
+    if hashlib.sha256(current()).hexdigest() != expected_prior:
+        raise ValueError('Predecessor changed after claim; reconcile')
+    if check(before, after, output, lookup) != grants:
+        raise ValueError('Decision changed after claim; reconcile')
     if inventory(output) != expected_tree:
         raise ValueError('Delivery tree changed during readiness check')
     return upload(output)
@@ -92,7 +93,7 @@ def main():
         subprocess.run([str(runner / 'cli/node_modules/.bin/wrangler'), 'pages','deploy',
                         str(root),'--project-name','ghostmesh-readers','--branch','main',
                         '--commit-hash',sha], check=True)
-    release(runner / 'canonical', env['APPROVED_TREE'], env['LIVE_CATALOG'], upload)
+    release(runner / 'canonical', env['APPROVED_TREE'], env['LIVE_CATALOG'], upload, admitted_sha=sha)
 
 
 if __name__ == '__main__':
@@ -100,3 +101,4 @@ if __name__ == '__main__':
         print(inventory(Path(sys.argv[2])))
     else:
         main()
+

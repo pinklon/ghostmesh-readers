@@ -8,13 +8,27 @@ import sys
 import tempfile
 from pathlib import Path
 
-from .build_public_site import main as build
 
 
-def commitment(identity, body):
+
+def inventory(root):
+    if root.is_symlink() or not root.is_dir():
+        raise ValueError('Expected isolated canonical directory')
+    digest = hashlib.sha256()
+    for file in sorted(root.rglob('*')):
+        if file.is_symlink() or not (file.is_dir() or file.is_file()):
+            raise ValueError('Invalid deployment member')
+        if file.is_file():
+            digest.update(file.relative_to(root).as_posix().encode() + b'\0')
+            digest.update(hashlib.sha256(file.read_bytes()).digest())
+    return digest.hexdigest()
+
+
+def commitment(identity, body, revision):
     digest = hashlib.sha256(body).hexdigest()
-    return hashlib.sha256(f'library-ready-v1\n{identity}\n{digest}'.encode()).hexdigest()
-
+    if not re.fullmatch('[0-9a-f]{64}', revision):
+        raise ValueError('Invalid canonical revision')
+    return hashlib.sha256(f'library-ready-v3\nreader\n{identity}\n{digest}\n{revision}\n'.encode()).hexdigest()
 
 def witness(key):
     connection = http.client.HTTPSConnection('ghostmesh.ai', timeout=10)
@@ -24,12 +38,14 @@ def witness(key):
         response = connection.getresponse()
         if response.status != 200:
             raise ValueError('Library readiness unavailable')
-        return response.read(128)
+        return response.read(257)
     finally:
         connection.close()
 
 
 def check(before, after, output, lookup=witness):
+    revision = inventory(output)
+    grants = []
     old = {r['id'] for r in before}
     for row in after:
         slug = row['slug']
@@ -38,12 +54,20 @@ def check(before, after, output, lookup=witness):
         if row['id'] in old:
             continue
         body = (output / slug / 'index.html').read_bytes()
-        key = commitment(row['id'], body)
-        if not body or lookup(key) != f'library-ready-v1 {key}\n'.encode():
+        key = commitment(row['id'], body, revision)
+        response = lookup(key)
+        match = re.fullmatch(rb'library-ready-v3 '+key.encode()+rb' ([a-f0-9]{64}) ([a-f0-9]{64})\n', response)
+        if not body or not match:
             raise ValueError('Missing or stale Library readiness for ' + slug)
+        grants.append({'approval': match[1].decode(), 'decision': match[2].decode(),
+                       'html': hashlib.sha256(body).hexdigest(), 'id': row['id']})
+    if inventory(output) != revision:
+        raise ValueError('Canonical revision changed during witness')
+    return grants
 
 
 def main(base):
+    from .build_public_site import main as build
     if not re.fullmatch('[0-9a-f]{40}', base):
         raise ValueError('Missing trusted base')
     before = json.loads(subprocess.check_output(
@@ -58,3 +82,4 @@ def main(base):
 
 if __name__ == '__main__':
     main(sys.argv[1])
+
