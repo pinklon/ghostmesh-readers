@@ -9,6 +9,7 @@ import subprocess
 import sys
 
 from .library_readiness import check, witness, inventory
+from .reader_claim import claim as claim_approval
 
 
 def predecessor():
@@ -93,7 +94,14 @@ def main():
         subprocess.run([str(runner / 'cli/node_modules/.bin/wrangler'), 'pages','deploy',
                         str(root),'--project-name','ghostmesh-readers','--branch','main',
                         '--commit-hash',sha], check=True)
-    release(runner / 'canonical', env['APPROVED_TREE'], env['LIVE_CATALOG'], upload, admitted_sha=sha)
+    # Activation remains a separate protected-workflow commissioning action.
+    # Existing owner-dispatch checks stay in force. No fallback to an unclaimed upload.
+    if env.get('READERS_CLAIM_CLIENT_ENABLED') != 'true':
+        raise ValueError('READERS_DURABLE_CLAIM_WRITER_UNQUALIFIED')
+    if env.get('GITHUB_ACTOR') != 'pinklon' or env.get('GITHUB_TRIGGERING_ACTOR') != 'pinklon':
+        raise ValueError('Protected owner dispatch context missing')
+    release(runner / 'canonical', env['APPROVED_TREE'], env['LIVE_CATALOG'], upload,
+            admitted_sha=sha, claim=lambda scope: claim_approval(scope, env))
 
 
 if __name__ == '__main__':
