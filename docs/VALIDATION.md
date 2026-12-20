@@ -1,5 +1,7 @@
 # Validation receipt
 
+The counts and outcomes below belong to the recorded revision. For a new candidate, [check the current tree](../AGENTS.md#prepare-and-check-once). Local results establish source quality only. Use the [release runbook](READER_RELEASE_RUNBOOK.md) for qualified preview, independent review and live verification.
+
 The final exact Git head and PR URL are reported in the delivery receipt outside the commit, avoiding a self-referential commit hash. These commands are reproducible from the repository root.
 
 ```sh

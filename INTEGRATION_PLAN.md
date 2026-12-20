@@ -1,5 +1,7 @@
 # Integration plan: designed adapters, inactive
 
+The designs below remain inactive. Use the [release runbook](docs/READER_RELEASE_RUNBOOK.md) for the accepted static build. Keep data imports, automatic refresh and additional writers outside that process.
+
 ## Source custody and no duplicate writer
 
 The Readers generator is a local static compiler from checked-in Reader HTML and a reviewed projection source file. It writes only generated files under this repository's `site/`. It does not invoke SharePlane, Control Tower, Tony Brain, Library Atlas, Netlify, Cloudflare, or a database.

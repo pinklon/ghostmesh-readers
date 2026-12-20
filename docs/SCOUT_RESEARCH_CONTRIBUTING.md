@@ -1,5 +1,7 @@
 # Scout Research Library: content-only tranches
 
+First check [bounded Scout authority](#bounded-scout-authority-owner-approved-november-17-2026-utc) and any active hold. Follow the [release runbook](READER_RELEASE_RUNBOOK.md) and [Scout and feed contract](SCOUT_AND_FEED.md). Preserve the distinction between a research record, its release or update event, and a reviewed Reader relationship. Inclusion in the catalog or feed alone cannot create a relationship.
+
 The canonical public register is `content/scout-research.json`. The generated searchable catalog is `/scout/research/`. The earlier `/scout/archive/` and `/scout/essays/` addresses remain stable.
 
 1. Secure Tony's editorial approval of the complete public Markdown or static essay, evidence boundary, provenance, topic tags and the relationship disposition defined below. Source-only findings remain private research input under the suspended standing-publication rule below. Do not export private Scout scans or internal experiments.

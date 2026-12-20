@@ -1,5 +1,7 @@
 # Independent source review
 
+This receipt applies only to the reviewed revision. For a new candidate, follow the [Reader checklist](NEXT_READER.md) or [Scout requirements](SCOUT_RESEARCH_CONTRIBUTING.md) and the [release runbook](READER_RELEASE_RUNBOOK.md). Bind independent findings to the exact reviewed inputs.
+
 Reviewer: independent read-only Codex reviewer, separate from the sole implementation writer. The reviewer made no edits.
 
 Reviewed implementation head: `06c64eecdcc053548b14427f62d0c8c2d4f91f47`.
