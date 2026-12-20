@@ -54,8 +54,7 @@ def attempt(root, db, mode, start):
     start.wait(15)
     try:
         release(root, tree, hashlib.sha256(prior).hexdigest(), upload,
-                lambda: prior, witness, admitted_sha='c'*40, claim=claim,
-                postflight=lambda *_: {'postflight':'verified'})
+                lambda: prior, witness, admitted_sha='c'*40, claim=claim)
     except (OSError, ValueError):
         raise SystemExit(10)
 

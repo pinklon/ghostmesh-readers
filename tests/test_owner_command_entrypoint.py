@@ -16,6 +16,7 @@ class MainEntrypoint(unittest.TestCase):
         with patch.dict(os.environ,env,clear=True), \
              patch.object(deploy_readers.subprocess,'check_output',return_value=sha+'\n'), \
              patch.object(deploy_readers,'release') as release, \
+             patch.object(deploy_readers,'verify_postflight') as postflight, \
              patch.object(deploy_readers,'claim_approval',return_value=True) as claim, \
              patch.object(deploy_readers.subprocess,'run') as run:
             with self.assertRaisesRegex(ValueError,'UNQUALIFIED'):
@@ -31,8 +32,10 @@ class MainEntrypoint(unittest.TestCase):
                 deploy_readers.main()
             release.assert_not_called()
             os.environ['READERS_CLAIM_POLICY']='owner-controlled-v4'
+            release.return_value={'id':'reader:sample','html_sha256':'d'*64}
             deploy_readers.main()
             release.assert_called_once()
+            postflight.assert_called_once()
             self.assertEqual(release.call_args.kwargs['version'],'v4')
             scope={'inert':'test'}
             self.assertTrue(release.call_args.kwargs['claim'](scope))

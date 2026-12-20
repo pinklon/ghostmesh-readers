@@ -1,12 +1,15 @@
 import hashlib
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from threading import Lock
+from unittest.mock import patch
 
-from scripts.deploy_readers import inventory, release
+from scripts.deploy_readers import inventory, main, release
+from scripts.reader_postflight import verify
 from scripts.library_readiness import commitment
 
 
@@ -41,18 +44,19 @@ class Deployment(unittest.TestCase):
             return True
 
     def run_gate(self, lookup, current=None, claim=None, upload=None):
-        release(self.root,self.tree,hashlib.sha256(self.prior).hexdigest(),
-                upload or self.uploads.append,current or (lambda:self.prior),lookup,
-                admitted_sha='a'*40,claim=self.claim if claim is None else claim,
-                postflight=lambda _, scope:{'postflight':'verified','reader':scope['id']})
+        return release(self.root,self.tree,hashlib.sha256(self.prior).hexdigest(),
+                       upload or self.uploads.append,current or (lambda:self.prior),lookup,
+                       admitted_sha='a'*40,claim=self.claim if claim is None else claim)
 
     def good(self,key):
         self.assertEqual(self.key,key)
         return (f'library-ready-v3 {key} '+'a'*64+' '+'b'*64+'\n').encode()
 
     def test_qualified_same_directory(self):
-        self.run_gate(self.good)
+        scope = self.run_gate(self.good)
         self.assertEqual([self.root],self.uploads)
+        self.assertEqual(scope['id'], 'reader:sample')
+        self.assertEqual(scope['html_sha256'], hashlib.sha256(self.page.read_bytes()).hexdigest())
 
     def test_green_ci_then_revoke(self):
         self.good(self.key)
@@ -97,18 +101,47 @@ class Deployment(unittest.TestCase):
             self.run_gate(self.good)
         self.assertEqual(len(self.uploads),1)
 
-    def test_postflight_is_required_and_cannot_unspend_claim(self):
-        with self.assertRaisesRegex(ValueError, 'POSTFLIGHT_REQUIRED'):
-            release(self.root,self.tree,hashlib.sha256(self.prior).hexdigest(),self.uploads.append,
-                    lambda:self.prior,self.good,admitted_sha='a'*40,claim=self.claim)
-        self.assertFalse(self.claims)
+    def test_postflight_failure_after_upload_cannot_unspend_claim(self):
+        scope = self.run_gate(self.good)
         with self.assertRaisesRegex(ValueError, 'PRODUCTION_UNVERIFIED'):
-            release(self.root,self.tree,hashlib.sha256(self.prior).hexdigest(),self.uploads.append,
-                    lambda:self.prior,self.good,admitted_sha='a'*40,claim=self.claim,
-                    postflight=lambda *_:{'postflight':'partial'})
+            verify(self.root, scope, {}, get=lambda *_: self.fail('candidate failure precedes fetch'))
+        self.assertEqual(len(self.uploads), 1)
         self.assertEqual(len(self.claims),1)
         with self.assertRaises(ValueError):
             self.run_gate(self.good)
+
+    def test_tree_is_rechecked_after_upload(self):
+        def mutate_after_upload(root):
+            (root / 'sample/index.html').write_bytes(b'changed after upload')
+        with self.assertRaisesRegex(ValueError, 'after upload'):
+            self.run_gate(self.good, upload=mutate_after_upload)
+        self.assertEqual(len(self.claims), 1)
+
+    def test_protected_main_always_runs_postflight_after_release(self):
+        sha = 'a' * 40
+        env = {'GITHUB_SHA': sha, 'GITHUB_REPOSITORY': 'pinklon/ghostmesh-readers',
+               'GITHUB_REF': 'refs/heads/main', 'GITHUB_EVENT_NAME': 'workflow_dispatch',
+               'APPROVED_MAIN': sha, 'APPROVED_TREE': 'b' * 64, 'LIVE_CATALOG': 'c' * 64,
+               'CLOUDFLARE_API_TOKEN': 'test', 'CLOUDFLARE_ACCOUNT_ID': 'test',
+               'RUNNER_TEMP': str(self.root), 'READERS_CLAIM_CLIENT_ENABLED': 'true',
+               'GITHUB_ACTOR': 'pinklon', 'GITHUB_TRIGGERING_ACTOR': 'pinklon',
+               'READERS_CLAIM_POLICY': 'owner-controlled-v4'}
+        scope = {'id': 'reader:sample', 'html_sha256': 'd' * 64}
+        observed = {}
+        def reject(output, received_scope, job_env):
+            observed.update(output=output, scope=received_scope,
+                            policy=job_env['READERS_CLAIM_POLICY'])
+            raise ValueError('PRODUCTION_UNVERIFIED')
+        with patch.dict(os.environ, env, clear=True), \
+             patch('scripts.deploy_readers.subprocess.check_output', return_value=sha + '\n'), \
+             patch('scripts.deploy_readers.release', return_value=scope) as release_call, \
+             patch('scripts.deploy_readers.verify_postflight', side_effect=reject) as verify_call:
+            with self.assertRaisesRegex(ValueError, 'PRODUCTION_UNVERIFIED'):
+                main()
+        release_call.assert_called_once()
+        verify_call.assert_called_once()
+        self.assertEqual(observed, {'output': self.root / 'canonical', 'scope': scope,
+                                    'policy': 'owner-controlled-v4'})
 
     def test_concurrent_and_interrupted_upload(self):
         def attempt(_):

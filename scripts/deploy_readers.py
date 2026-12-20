@@ -10,7 +10,7 @@ import sys
 
 from .library_readiness import check, witness, inventory
 from .reader_claim import claim as claim_approval
-from .reader_postflight import observe, emit
+from .reader_postflight import verify as verify_postflight
 
 
 def predecessor():
@@ -41,7 +41,7 @@ def catalog(data):
     return rows
 
 
-def release(output, expected_tree, expected_prior, upload, current=predecessor, lookup=witness, *, admitted_sha=None, claim=None, version='v3', postflight=None):
+def release(output, expected_tree, expected_prior, upload, current=predecessor, lookup=witness, *, admitted_sha=None, claim=None, version='v3'):
     if inventory(output) != expected_tree:
         raise ValueError('Unqualified delivery tree')
     live = current()
@@ -62,8 +62,6 @@ def release(output, expected_tree, expected_prior, upload, current=predecessor, 
         raise ValueError('Exact admitted release authority missing')
     if claim is None:
         raise ValueError('READERS_DURABLE_CLAIM_WRITER_UNQUALIFIED')
-    if postflight is None:
-        raise ValueError('POSTFLIGHT_REQUIRED')
     scope = {'project': 'ghostmesh-readers', 'main': admitted_sha,
              'tree': expected_tree, 'predecessor': expected_prior, **grants[0]}
     # Adapter MUST perform atomic create-if-absent and exact readback.
@@ -77,10 +75,13 @@ def release(output, expected_tree, expected_prior, upload, current=predecessor, 
     if inventory(output) != expected_tree:
         raise ValueError('Delivery tree changed during readiness check')
     upload(output)
-    receipt = (postflight or observe)(output, scope)
-    if not isinstance(receipt, dict) or receipt.get('postflight') != 'verified':
-        raise ValueError('PRODUCTION_UNVERIFIED')
-    return receipt
+    if inventory(output) != expected_tree:
+        raise ValueError('Delivery tree changed after upload')
+    # Bind postflight's canonical /slug/ bytes to the same approved Reader body.
+    # The simulation boundary returns this scope without requiring credentials.
+    scope['html_sha256'] = hashlib.sha256(
+        (output / scope['id'].removeprefix('reader:') / 'index.html').read_bytes()).hexdigest()
+    return scope
 
 
 def main():
@@ -114,15 +115,10 @@ def main():
         raise ValueError('Explicit Library readiness policy missing')
     claim_env = {k: env[k] for k in ('GITHUB_REPOSITORY', 'GITHUB_EVENT_NAME', 'GITHUB_REF',
                  'GITHUB_SHA', 'ACTIONS_ID_TOKEN_REQUEST_URL', 'ACTIONS_ID_TOKEN_REQUEST_TOKEN') if k in env}
-    receipt = None
-    def postflight(output, scope):
-        nonlocal receipt
-        receipt = observe(output, scope)
-        emit(receipt, env)
-        return receipt
-    release(runner / 'canonical', env['APPROVED_TREE'], env['LIVE_CATALOG'], upload,
-            admitted_sha=sha, claim=lambda scope: claim_approval(scope, claim_env), version=policy[-2:],
-            postflight=postflight)
+    scope = release(runner / 'canonical', env['APPROVED_TREE'], env['LIVE_CATALOG'], upload,
+                    admitted_sha=sha, claim=lambda scope: claim_approval(scope, claim_env),
+                    version=policy[-2:])
+    verify_postflight(runner / 'canonical', scope, env)
 
 
 if __name__ == '__main__':
