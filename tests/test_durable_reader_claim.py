@@ -1,4 +1,5 @@
 """Provider-free qualification only; SQLite is NOT a production claim backend."""
+from contextlib import closing
 import hashlib
 import json
 import multiprocessing as mp
@@ -25,7 +26,7 @@ def attempt(root, db, mode, start):
 
     def claim(scope):
         raw = json.dumps(scope, sort_keys=True, separators=(',', ':')).encode()
-        with sqlite3.connect(db, timeout=10) as conn:
+        with closing(sqlite3.connect(db, timeout=10)) as conn, conn:
             conn.execute('PRAGMA synchronous=FULL')
             try:
                 conn.execute('INSERT INTO claims VALUES (?,?)', (scope['approval'], raw))
@@ -36,12 +37,12 @@ def attempt(root, db, mode, start):
             os._exit(42)
         if mode == 'ambiguous':
             raise OSError('commit response lost')
-        with sqlite3.connect(db) as conn:
+        with closing(sqlite3.connect(db)) as conn:
             row = conn.execute('SELECT body FROM claims WHERE approval=?', (scope['approval'],)).fetchone()
         return mode != 'readback-mismatch' and row == (raw,)
 
     def upload(_):
-        with sqlite3.connect(db) as conn:
+        with closing(sqlite3.connect(db)) as conn, conn:
             conn.execute('INSERT INTO uploads VALUES (?)', (key,))
         if mode == 'upload-crash':
             os._exit(43)
@@ -66,7 +67,7 @@ class DurableClaim(unittest.TestCase):
         (root / 'sample/index.html').write_bytes(b'fixture')
         (root / 'catalog.json').write_bytes(fixture_catalog('prior', 'sample'))
         db = str(Path(tmp) / 'claim.sqlite')
-        with sqlite3.connect(db) as conn:
+        with closing(sqlite3.connect(db)) as conn, conn:
             conn.executescript('CREATE TABLE claims(approval TEXT PRIMARY KEY, body BLOB NOT NULL);'
                                'CREATE TABLE uploads(key TEXT NOT NULL);')
         return root, db
@@ -90,7 +91,7 @@ class DurableClaim(unittest.TestCase):
                     p.join()
 
     def count(self, db):
-        with sqlite3.connect(db) as conn:
+        with closing(sqlite3.connect(db)) as conn:
             return tuple(conn.execute('SELECT count(*) FROM '+table).fetchone()[0]
                          for table in ('claims', 'uploads'))
 
