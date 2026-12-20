@@ -43,7 +43,8 @@ class Deployment(unittest.TestCase):
     def run_gate(self, lookup, current=None, claim=None, upload=None):
         release(self.root,self.tree,hashlib.sha256(self.prior).hexdigest(),
                 upload or self.uploads.append,current or (lambda:self.prior),lookup,
-                admitted_sha='a'*40,claim=self.claim if claim is None else claim)
+                admitted_sha='a'*40,claim=self.claim if claim is None else claim,
+                postflight=lambda _, scope:{'postflight':'verified','reader':scope['id']})
 
     def good(self,key):
         self.assertEqual(self.key,key)
@@ -95,6 +96,19 @@ class Deployment(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.run_gate(self.good)
         self.assertEqual(len(self.uploads),1)
+
+    def test_postflight_is_required_and_cannot_unspend_claim(self):
+        with self.assertRaisesRegex(ValueError, 'POSTFLIGHT_REQUIRED'):
+            release(self.root,self.tree,hashlib.sha256(self.prior).hexdigest(),self.uploads.append,
+                    lambda:self.prior,self.good,admitted_sha='a'*40,claim=self.claim)
+        self.assertFalse(self.claims)
+        with self.assertRaisesRegex(ValueError, 'PRODUCTION_UNVERIFIED'):
+            release(self.root,self.tree,hashlib.sha256(self.prior).hexdigest(),self.uploads.append,
+                    lambda:self.prior,self.good,admitted_sha='a'*40,claim=self.claim,
+                    postflight=lambda *_:{'postflight':'partial'})
+        self.assertEqual(len(self.claims),1)
+        with self.assertRaises(ValueError):
+            self.run_gate(self.good)
 
     def test_concurrent_and_interrupted_upload(self):
         def attempt(_):
