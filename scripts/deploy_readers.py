@@ -10,7 +10,7 @@ import sys
 
 from .library_readiness import check, witness, inventory
 from .reader_claim import claim as claim_approval
-from .reader_postflight import verify as verify_postflight
+from .reader_postflight import verify as verify_postflight, verify_uploaded_tree
 
 
 def predecessor():
@@ -75,12 +75,8 @@ def release(output, expected_tree, expected_prior, upload, current=predecessor, 
     if inventory(output) != expected_tree:
         raise ValueError('Delivery tree changed during readiness check')
     upload(output)
-    if inventory(output) != expected_tree:
-        raise ValueError('Delivery tree changed after upload')
-    # Bind postflight's canonical /slug/ bytes to the same approved Reader body.
-    # The simulation boundary returns this scope without requiring credentials.
-    scope['html_sha256'] = hashlib.sha256(
-        (output / scope['id'].removeprefix('reader:') / 'index.html').read_bytes()).hexdigest()
+    verify_uploaded_tree(output, scope, os.environ)
+    # Use the exact HTML digest already bound by the pre-upload approval.
     return scope
 
 

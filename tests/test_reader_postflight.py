@@ -26,7 +26,7 @@ class ReaderPostflight(unittest.TestCase):
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes(body)
         return root, files, {'id':'reader:sample','main':'a'*40,'tree':'b'*64,
-                             'html_sha256':hashlib.sha256(files[slug + '/index.html']).hexdigest()}
+                             'html':hashlib.sha256(files[slug + '/index.html']).hexdigest()}
 
     def test_exact_fixed_routes_match_the_qualified_tree(self):
         root, files, scope = self.fixture()
@@ -47,7 +47,7 @@ class ReaderPostflight(unittest.TestCase):
                          ['/sample/','/sample/receipt.json',
                           '/social/originals/sample-link.jpg','/social/originals/sample-wide.jpg',
                           *['/' + path for path in STATIC_PATHS]])
-        self.assertEqual(receipt['checks'][0]['sha256'], scope['html_sha256'])
+        self.assertEqual(receipt['checks'][0]['sha256'], scope['html'])
 
     def test_mismatch_is_partial_with_stable_first_failure(self):
         root, files, scope = self.fixture()

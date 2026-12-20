@@ -32,7 +32,7 @@ class MainEntrypoint(unittest.TestCase):
                 deploy_readers.main()
             release.assert_not_called()
             os.environ['READERS_CLAIM_POLICY']='owner-controlled-v4'
-            release.return_value={'id':'reader:sample','html_sha256':'d'*64}
+            release.return_value={'id':'reader:sample','html':'d'*64}
             deploy_readers.main()
             release.assert_called_once()
             postflight.assert_called_once()

@@ -56,7 +56,7 @@ class Deployment(unittest.TestCase):
         scope = self.run_gate(self.good)
         self.assertEqual([self.root],self.uploads)
         self.assertEqual(scope['id'], 'reader:sample')
-        self.assertEqual(scope['html_sha256'], hashlib.sha256(self.page.read_bytes()).hexdigest())
+        self.assertEqual(scope['html'], hashlib.sha256(self.page.read_bytes()).hexdigest())
 
     def test_green_ci_then_revoke(self):
         self.good(self.key)
@@ -112,10 +112,39 @@ class Deployment(unittest.TestCase):
 
     def test_tree_is_rechecked_after_upload(self):
         def mutate_after_upload(root):
+            self.uploads.append(root)
             (root / 'sample/index.html').write_bytes(b'changed after upload')
-        with self.assertRaisesRegex(ValueError, 'after upload'):
-            self.run_gate(self.good, upload=mutate_after_upload)
+        with patch('scripts.reader_postflight.http.client.HTTPSConnection') as network, \
+             patch('scripts.reader_postflight.emit') as emit:
+            with self.assertRaisesRegex(ValueError, 'PRODUCTION_UNVERIFIED'):
+                self.run_gate(self.good, upload=mutate_after_upload)
+            network.assert_not_called()
+            emit.assert_called_once()
+            receipt = emit.call_args.args[0]
+            self.assertEqual(receipt['upload'], 'command-succeeded')
+            self.assertEqual(receipt['postflight'], 'unverified')
+            self.assertEqual(receipt['reason_code'], 'POST_UPLOAD_TREE_DRIFT')
+            self.assertIsNone(receipt['failed_projection'])
+            self.assertEqual(receipt['checks'], [])
+            self.assertEqual(receipt['tree'], self.tree)
+        self.page.write_bytes(b'canonical HTML')
+        with self.assertRaisesRegex(ValueError, 'ALREADY_SPENT_OR_UNKNOWN'):
+            self.run_gate(self.good)
+        self.assertEqual(self.uploads, [self.root])
         self.assertEqual(len(self.claims), 1)
+
+    def test_unreadable_post_upload_tree_reports_only_stable_code(self):
+        def invalid_member(root):
+            (root / 'post-upload-link').symlink_to(self.page)
+        with patch('scripts.reader_postflight.http.client.HTTPSConnection') as network, \
+             patch('scripts.reader_postflight.emit') as emit:
+            with self.assertRaisesRegex(ValueError, 'PRODUCTION_UNVERIFIED'):
+                self.run_gate(self.good, upload=invalid_member)
+            network.assert_not_called()
+            emit.assert_called_once()
+            receipt = emit.call_args.args[0]
+            self.assertEqual(receipt['reason_code'], 'POST_UPLOAD_TREE_UNREADABLE')
+            self.assertNotIn(str(self.root), json.dumps(receipt))
 
     def test_protected_main_always_runs_postflight_after_release(self):
         sha = 'a' * 40
@@ -126,7 +155,7 @@ class Deployment(unittest.TestCase):
                'RUNNER_TEMP': str(self.root), 'READERS_CLAIM_CLIENT_ENABLED': 'true',
                'GITHUB_ACTOR': 'pinklon', 'GITHUB_TRIGGERING_ACTOR': 'pinklon',
                'READERS_CLAIM_POLICY': 'owner-controlled-v4'}
-        scope = {'id': 'reader:sample', 'html_sha256': 'd' * 64}
+        scope = {'id': 'reader:sample', 'html': 'd' * 64}
         observed = {}
         def reject(output, received_scope, job_env):
             observed.update(output=output, scope=received_scope,

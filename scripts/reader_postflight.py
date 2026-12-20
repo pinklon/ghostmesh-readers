@@ -6,6 +6,7 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .library_readiness import inventory
 
 HOST = 'readers.ghostmesh.ai'
 SLUG = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
@@ -33,7 +34,7 @@ def _identity(scope):
 def _expected(output, scope):
     """Return (canonical route, candidate body) pairs from one fixed tree."""
     _, slug = _identity(scope)
-    html = scope.get('html_sha256') if isinstance(scope, dict) else None
+    html = scope.get('html')
     if not isinstance(html, str) or not re.fullmatch('[a-f0-9]{64}', html):
         raise PostflightFailure('INVALID_SCOPE_HTML_HASH', '/' + slug + '/')
     projections = (('/' + slug + '/', slug + '/index.html'),
@@ -85,15 +86,33 @@ def _timestamp(now):
     return value.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
 
 
-def observe(output, scope, get=fetch, *, now=None):
-    """Return a public-safe receipt. Observation failure never creates retry authority."""
+def _receipt(scope, now):
     tree = scope.get('tree') if isinstance(scope, dict) else None
     main = scope.get('main') if isinstance(scope, dict) else None
     reader_id = scope.get('id') if isinstance(scope, dict) else None
-    receipt = {'schema': 'ghostmesh-reader-postflight-v1',
-               'observed_at': _timestamp(now), 'upload': 'command-succeeded',
-               'reader': reader_id, 'main': main, 'tree': tree,
-               'checks': [], 'postflight': 'unverified'}
+    return {'schema': 'ghostmesh-reader-postflight-v1',
+            'observed_at': _timestamp(now), 'upload': 'command-succeeded',
+            'reader': reader_id, 'main': main, 'tree': tree,
+            'checks': [], 'postflight': 'unverified'}
+
+
+def verify_uploaded_tree(output, scope, env):
+    """A successful uploader return requires a receipt even if the local tree changed."""
+    try:
+        if inventory(output) == scope['tree']:
+            return
+        code = 'POST_UPLOAD_TREE_DRIFT'
+    except (OSError, ValueError):
+        code = 'POST_UPLOAD_TREE_UNREADABLE'
+    receipt = _receipt(scope, None)
+    receipt.update(reason_code=code, failed_projection=None)
+    emit(receipt, env)
+    raise ValueError('PRODUCTION_UNVERIFIED')
+
+
+def observe(output, scope, get=fetch, *, now=None):
+    """Compare the ten projections after the protected job verifies the uploaded tree."""
+    receipt = _receipt(scope, now)
     try:
         for route, expected in _expected(Path(output), scope):
             try:
