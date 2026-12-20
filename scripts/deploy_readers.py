@@ -8,7 +8,7 @@ import re
 import subprocess
 import sys
 
-from .library_readiness import check, witness, inventory
+from .library_readiness import check, witness, inventory, preview
 from .reader_claim import claim as claim_approval
 from .reader_postflight import verify as verify_postflight, verify_uploaded_tree
 
@@ -41,20 +41,73 @@ def catalog(data):
     return rows
 
 
+def single_addition(output, prior_bytes):
+    before = catalog(prior_bytes)
+    after = catalog((output / 'catalog.json').read_bytes())
+    prior = {r['id'] for r in before}
+    if not prior.issubset({r['id'] for r in after}):
+        raise ValueError('Withdrawal requires separate authorization')
+    if len(after) - len(prior) != 1:
+        raise ValueError('This release path is for exactly one new Reader')
+    return before, after
+
+
+REPOSITORY = 'pinklon/ghostmesh-readers'
+
+
+def public_metadata(path):
+    """Read public repository metadata directly without a token or redirects."""
+    client = http.client.HTTPSConnection('api.github.com', timeout=10)
+    try:
+        client.request('GET', f'/repos/{REPOSITORY}/{path}',
+                       headers={'Cache-Control': 'no-cache', 'User-Agent': 'Reader-preparation'})
+        response = client.getresponse()
+        raw = response.read(1_048_577)
+        if response.status != 200 or len(raw) > 1_048_576:
+            raise ValueError('Unverified GitHub metadata')
+        return json.loads(raw)
+    finally:
+        client.close()
+
+
+def prepare(number, output, retained, prior_bytes, *, current=predecessor, read=public_metadata):
+    """Derive input values only. No claim, decision, workflow or uploader."""
+    if not re.fullmatch('[1-9][0-9]{0,9}', number):
+        raise ValueError('Expected a PR number')
+    if inventory(output) != retained['tree']:
+        raise ValueError('Preview tree changed')
+    before, after = single_addition(output, prior_bytes)
+    candidate = retained['candidate_head']
+    if retained != preview(before, after, output, candidate, retained['tested_head']):
+        raise ValueError('Preview receipt mismatch')
+    pr = read('pulls/' + number)
+    merged = pr['merge_commit_sha']
+    if (pr['number'] != int(number) or pr['merged'] is not True or pr['state'] != 'closed'
+            or pr['base']['repo']['full_name'] != REPOSITORY or pr['base']['ref'] != 'main'
+            or pr['head']['repo']['full_name'] != REPOSITORY or pr['head']['sha'] != candidate
+            or not isinstance(merged, str) or not re.fullmatch('[0-9a-f]{40}', merged)):
+        raise ValueError('Reviewed PR was not admitted to main')
+    if current() != prior_bytes:
+        raise ValueError('Live predecessor changed')
+    ref = read('git/ref/heads/main')
+    if (ref['ref'] != 'refs/heads/main' or ref['object']['type'] != 'commit'
+            or ref['object']['sha'] != merged):
+        raise ValueError('Main drift')
+    if inventory(output) != retained['tree']:
+        raise ValueError('Preview tree changed during preparation')
+    return {'status': 'NON_AUTHORIZING', 'inputs': {
+        'approved_main': merged, 'approved_tree': retained['tree'],
+        'live_catalog': hashlib.sha256(prior_bytes).hexdigest()}}
+
+
 def release(output, expected_tree, expected_prior, upload, current=predecessor, lookup=witness, *, admitted_sha=None, claim=None, version='v3'):
     if inventory(output) != expected_tree:
         raise ValueError('Unqualified delivery tree')
     live = current()
     if hashlib.sha256(live).hexdigest() != expected_prior:
         raise ValueError('Live predecessor changed')
-    before = catalog(live)
-    after = catalog((output / 'catalog.json').read_bytes())
-    prior = {r['id'] for r in before}
-    if not prior.issubset({r['id'] for r in after}):
-        raise ValueError('Withdrawal requires separate authorization')
+    before, after = single_addition(output, live)
     # Validate exact staged files, then make the final network check next to upload.
-    if len(after) - len(prior) != 1:
-        raise ValueError('This release path is for exactly one new Reader')
     if inventory(output) != expected_tree:
         raise ValueError('Delivery tree changed')
     grants = check(before, after, output, lookup, version=version)
@@ -117,8 +170,19 @@ def main():
     verify_postflight(runner / 'canonical', scope, env)
 
 
-if __name__ == '__main__':
-    if sys.argv[1:2] == ['--digest']:
-        print(inventory(Path(sys.argv[2])))
-    else:
+def cli(args):
+    if not args:
         main()
+    elif len(args) == 2 and args[0] == '--digest':
+        print(inventory(Path(args[1])))
+    elif len(args) == 5 and args[0] == '--prepare':
+        _, number, root, receipt, prior = args
+        result = prepare(number, Path(root), json.loads(Path(receipt).read_bytes()),
+                         Path(prior).read_bytes())
+        print(json.dumps(result, sort_keys=True))
+    else:
+        raise SystemExit('Expected --digest TREE or --prepare PR TREE PREVIEW PRIOR_CATALOG')
+
+
+if __name__ == '__main__':
+    cli(sys.argv[1:])
