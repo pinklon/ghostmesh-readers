@@ -9,6 +9,7 @@ import subprocess
 import sys
 
 from .library_readiness import check, witness, inventory, preview
+from . import reader_scope
 from .reader_claim import claim as claim_approval
 from .reader_postflight import verify as verify_postflight, verify_uploaded_tree
 
@@ -49,6 +50,7 @@ def single_addition(output, prior_bytes):
         raise ValueError('Withdrawal requires separate authorization')
     if len(after) - len(prior) != 1:
         raise ValueError('This release path is for exactly one new Reader')
+    reader_scope.addition(before, after)
     return before, after
 
 
@@ -70,7 +72,7 @@ def public_metadata(path):
         client.close()
 
 
-def prepare(number, output, retained, prior_bytes, *, current=predecessor, read=public_metadata):
+def prepare(number, output, retained, prior_bytes, *, prior_root=None, current=predecessor, read=public_metadata):
     """Derive input values only. No claim, decision, workflow or uploader."""
     if not re.fullmatch('[1-9][0-9]{0,9}', number):
         raise ValueError('Expected a PR number')
@@ -95,6 +97,11 @@ def prepare(number, output, retained, prior_bytes, *, current=predecessor, read=
         raise ValueError('Main drift')
     if inventory(output) != retained['tree']:
         raise ValueError('Preview tree changed during preparation')
+    basis = reader_scope.previous(merged)
+    if prior_root is None or inventory(prior_root) != basis['tree']:
+        raise ValueError('Verified retained delivery required')
+    reader_scope.isolate(output, reader_scope.addition(before, after)['id'], basis, retained['tree'],
+                         hashlib.sha256(prior_bytes).hexdigest())
     return {'status': 'NON_AUTHORIZING', 'inputs': {
         'approved_main': merged, 'approved_tree': retained['tree'],
         'live_catalog': hashlib.sha256(prior_bytes).hexdigest()}}
@@ -147,12 +154,6 @@ def main():
         if subprocess.check_output(['git','rev-parse',ref], text=True).strip() != sha:
             raise ValueError('Main drift')
     runner = Path(env['RUNNER_TEMP'])
-    def upload(root):
-        upload_env = {k: env[k] for k in ('PATH', 'HOME', 'TMPDIR', 'CLOUDFLARE_API_TOKEN',
-                      'CLOUDFLARE_ACCOUNT_ID') if k in env}
-        subprocess.run([str(runner / 'cli/node_modules/.bin/wrangler'), 'pages','deploy',
-                        str(root),'--project-name','ghostmesh-readers','--branch','main',
-                        '--commit-hash',sha], check=True, env=upload_env)
     # Activation remains a separate protected-workflow commissioning action.
     # Existing owner-dispatch checks stay in force. No fallback to an unclaimed upload.
     if env.get('READERS_CLAIM_CLIENT_ENABLED') != 'true':
@@ -164,10 +165,47 @@ def main():
         raise ValueError('Explicit Library readiness policy missing')
     claim_env = {k: env[k] for k in ('GITHUB_REPOSITORY', 'GITHUB_EVENT_NAME', 'GITHUB_REF',
                  'GITHUB_SHA', 'ACTIONS_ID_TOKEN_REQUEST_URL', 'ACTIONS_ID_TOKEN_REQUEST_TOKEN') if k in env}
-    scope = release(runner / 'canonical', env['APPROVED_TREE'], env['LIVE_CATALOG'], upload,
-                    admitted_sha=sha, claim=lambda scope: claim_approval(scope, claim_env),
-                    version=policy[-2:])
-    verify_postflight(runner / 'canonical', scope, env)
+    root = runner / 'canonical'
+    basis = reader_scope.previous(sha)
+    projections = []
+
+    claimed = False
+
+    def verify_serving():
+        # Only the protected job has provider access. Recheck this same deployment
+        # and exact directory at both effects, still under exclusive custody.
+        reader_scope.require_serving(basis, env)
+        if inventory(root) != env['APPROVED_TREE']:
+            raise ValueError('Reader delivery changed during verification')
+
+    def protected_claim(scope):
+        nonlocal claimed
+        if (projections or scope['tree'] != env['APPROVED_TREE']
+                or scope['predecessor'] != env['LIVE_CATALOG'] or scope['main'] != sha):
+            raise ValueError('Reader scope mismatch')
+        projections.extend(reader_scope.isolate(root, scope['id'], basis,
+                                                scope['tree'], scope['predecessor']))
+        if not projections:
+            raise ValueError('Missing Reader projections')
+        verify_serving()
+        claimed = claim_approval(scope, claim_env) is True
+        return claimed
+
+    def protected_upload(ready):
+        nonlocal claimed
+        if not claimed or ready != root:
+            raise ValueError('Unclaimed Reader delivery')
+        claimed = False
+        verify_serving()
+        upload_env = {k: env[k] for k in ('PATH', 'HOME', 'TMPDIR', 'CLOUDFLARE_API_TOKEN',
+                      'CLOUDFLARE_ACCOUNT_ID') if k in env}
+        subprocess.run([str(runner / 'cli/node_modules/.bin/wrangler'), 'pages','deploy',
+                        str(root),'--project-name','ghostmesh-readers','--branch','main',
+                        '--commit-hash',sha], check=True, env=upload_env)
+
+    scope = release(root, env['APPROVED_TREE'], env['LIVE_CATALOG'], protected_upload,
+                    admitted_sha=sha, claim=protected_claim, version=policy[-2:])
+    verify_postflight(root, scope, env, projections=[*projections, 'feed.xml'])
 
 
 def cli(args):
@@ -175,13 +213,17 @@ def cli(args):
         main()
     elif len(args) == 2 and args[0] == '--digest':
         print(inventory(Path(args[1])))
+    elif len(args) == 3 and args[0] == '--retain':
+        # No provider, publication or repository write. Independently authenticate inputs.
+        record = reader_scope.retained(Path(args[1]), json.loads(Path(args[2]).read_bytes()))
+        print(json.dumps(record, sort_keys=True, indent=2))
     elif len(args) == 5 and args[0] == '--prepare':
         _, number, root, receipt, prior = args
         result = prepare(number, Path(root), json.loads(Path(receipt).read_bytes()),
-                         Path(prior).read_bytes())
+                         Path(prior).read_bytes(), prior_root=Path(prior).parent)
         print(json.dumps(result, sort_keys=True))
     else:
-        raise SystemExit('Expected --digest TREE or --prepare PR TREE PREVIEW PRIOR_CATALOG')
+        raise SystemExit('Expected --digest TREE, --retain TREE VERIFIED or --prepare PR TREE PREVIEW PRIOR_CATALOG')
 
 
 if __name__ == '__main__':

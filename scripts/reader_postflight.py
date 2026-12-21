@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .library_readiness import inventory
+from .reader_scope import GENERATED
 
 HOST = 'readers.ghostmesh.ai'
 SLUG = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
@@ -31,7 +32,7 @@ def _identity(scope):
     return reader_id, slug
 
 
-def _expected(output, scope):
+def _expected(output, scope, changes=()):
     """Return (canonical route, candidate body) pairs from one fixed tree."""
     _, slug = _identity(scope)
     html = scope.get('html')
@@ -44,8 +45,16 @@ def _expected(output, scope):
                    ('/social/originals/' + slug + '-wide.jpg',
                     'social/originals/' + slug + '-wide.jpg'),
                    *(('/' + path, path) for path in STATIC_PATHS))
+    required = {p for _, p in projections}
+    extra = []
+    for path in sorted(set(changes) - required):
+        if path not in GENERATED and path != 'feed.xml' and not re.fullmatch(
+                r'reader[1-9][0-9]*/[a-z0-9][a-z0-9._-]*\.(?:jpg|jpeg|png|webp)', path):
+            raise PostflightFailure('INVALID_PROJECTION_ROUTE')
+        route = '/' + path.removesuffix('index.html')
+        extra.append((route, path))
     result = []
-    for route, path in projections:
+    for route, path in (*projections, *extra):
         member = output / path
         if not member.is_file() or member.is_symlink():
             raise PostflightFailure('MISSING_CANDIDATE_PROJECTION', route)
@@ -110,11 +119,11 @@ def verify_uploaded_tree(output, scope, env):
     raise ValueError('PRODUCTION_UNVERIFIED')
 
 
-def observe(output, scope, get=fetch, *, now=None):
-    """Compare the ten projections after the protected job verifies the uploaded tree."""
+def observe(output, scope, get=fetch, *, now=None, projections=()):
+    """Compare the fixed and changed projections after the protected job verifies the uploaded tree."""
     receipt = _receipt(scope, now)
     try:
-        for route, expected in _expected(Path(output), scope):
+        for route, expected in _expected(Path(output), scope, projections):
             try:
                 actual = get(route, len(expected))
             except PostflightFailure:
@@ -144,9 +153,9 @@ def emit(receipt, env):
             handle.write('## Reader postflight\n\n```json\n' + encoded + '\n```\n')
 
 
-def verify(output, scope, env, *, get=fetch, now=None):
+def verify(output, scope, env, *, get=fetch, now=None, projections=()):
     """Emit the post-upload receipt and fail closed unless every route matched."""
-    receipt = observe(output, scope, get, now=now)
+    receipt = observe(output, scope, get, now=now, projections=projections)
     emit(receipt, env)
     if receipt['postflight'] != 'verified':
         raise ValueError('PRODUCTION_UNVERIFIED')

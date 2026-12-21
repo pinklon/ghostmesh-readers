@@ -10,19 +10,29 @@ import tempfile
 from pathlib import Path
 
 
-
-
-def inventory(root):
+def file_digests(root):
     if root.is_symlink() or not root.is_dir():
         raise ValueError('Expected isolated canonical directory')
-    digest = hashlib.sha256()
-    for file in sorted(root.rglob('*')):
+    result = {}
+    for file in root.rglob('*'):
         if file.is_symlink() or not (file.is_dir() or file.is_file()):
             raise ValueError('Invalid deployment member')
         if file.is_file():
-            digest.update(file.relative_to(root).as_posix().encode() + b'\0')
-            digest.update(hashlib.sha256(file.read_bytes()).digest())
+            result[file.relative_to(root).as_posix()] = hashlib.sha256(file.read_bytes()).hexdigest()
+    return result
+
+
+def tree_digest(files):
+    # Preserve the existing v3/v4 Path sort order and binary digest format.
+    digest = hashlib.sha256()
+    for name in sorted(files, key=Path):
+        digest.update(name.encode() + b'\0')
+        digest.update(bytes.fromhex(files[name]))
     return digest.hexdigest()
+
+
+def inventory(root):
+    return tree_digest(file_digests(root))
 
 
 def commitment(identity, body, revision, *, version='v3'):
@@ -116,9 +126,13 @@ def main(base, preview_head=None):
         ['git', 'show', base + ':content/catalog.json']))['readers']
     after = json.loads(Path('content/catalog.json').read_bytes())['readers']
     if {r['id'] for r in after} - {r['id'] for r in before}:
+        from . import reader_scope
+        row = reader_scope.addition(before, after)
+        basis = reader_scope.trusted(base, row)
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / 'canonical'
             build(['--canonical-output', str(output)])
+            reader_scope.isolate(output, row['id'], basis, inventory(output), basis['generated']['catalog.json'])
             if preview_head is not None:
                 if not re.fullmatch('[a-f0-9]{40}', preview_head):
                     raise ValueError('Missing candidate head')

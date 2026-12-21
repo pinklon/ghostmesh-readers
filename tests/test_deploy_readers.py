@@ -52,6 +52,15 @@ class Deployment(unittest.TestCase):
         self.assertEqual(self.key,key)
         return (f'library-ready-v3 {key} '+'a'*64+' '+'b'*64+'\n').encode()
 
+    def test_mixed_correction_is_not_an_addition(self):
+        mixed = json.loads(self.catalog.read_bytes())
+        mixed['readers'][0]['title'] = 'Also edited'
+        self.catalog.write_text(json.dumps(mixed))
+        self.tree = inventory(self.root)
+        with self.assertRaisesRegex(ValueError, 'prior catalog readers changed'):
+            self.run_gate(self.good)
+        self.assertFalse(self.claims or self.uploads)
+
     def test_qualified_same_directory(self):
         scope = self.run_gate(self.good)
         self.assertEqual([self.root],self.uploads)
@@ -157,12 +166,13 @@ class Deployment(unittest.TestCase):
                'READERS_CLAIM_POLICY': 'owner-controlled-v4'}
         scope = {'id': 'reader:sample', 'html': 'd' * 64}
         observed = {}
-        def reject(output, received_scope, job_env):
+        def reject(output, received_scope, job_env, *, projections):
             observed.update(output=output, scope=received_scope,
                             policy=job_env['READERS_CLAIM_POLICY'])
             raise ValueError('PRODUCTION_UNVERIFIED')
         with patch.dict(os.environ, env, clear=True), \
              patch('scripts.deploy_readers.subprocess.check_output', return_value=sha + '\n'), \
+             patch('scripts.reader_scope.previous', return_value={}), \
              patch('scripts.deploy_readers.release', return_value=scope) as release_call, \
              patch('scripts.deploy_readers.verify_postflight', side_effect=reject) as verify_call:
             with self.assertRaisesRegex(ValueError, 'PRODUCTION_UNVERIFIED'):

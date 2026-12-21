@@ -32,6 +32,16 @@ class Preparation(TestCase):
             'files': [{'path': 'new/index.html',
                        'projectedSha256': hashlib.sha256(self.page.read_bytes()).hexdigest()}]}))
         self.previous = catalog('old')
+        self.prior_root = self.root.parent / 'retained'
+        self.prior_root.mkdir()
+        (self.prior_root / 'catalog.json').write_bytes(self.previous)
+        self.basis = {'tree': deploy.inventory(self.prior_root)}
+        previous = patch('scripts.reader_scope.previous', return_value=self.basis)
+        isolate = patch('scripts.reader_scope.isolate', return_value=[])
+        self.addCleanup(previous.stop)
+        self.addCleanup(isolate.stop)
+        self.previous_read = previous.start()
+        self.isolation = isolate.start()
         self.after = catalog('old', 'new')
         (self.root / 'catalog.json').write_bytes(self.after)
         self.retained = deploy.preview(deploy.catalog(self.previous), deploy.catalog(self.after),
@@ -47,12 +57,17 @@ class Preparation(TestCase):
     def prepare(self, prior=None, pr=None, main=None, current=None, receipt=None):
         read = Mock(side_effect=[pr or self.pr, main or self.main])
         result = deploy.prepare('9', self.root, receipt or self.retained, prior or self.previous,
-                                current=current or (lambda: self.previous), read=read)
+                                prior_root=self.prior_root, current=current or (lambda: self.previous), read=read)
         self.assertEqual(read.call_args_list, [call('pulls/9'), call('git/ref/heads/main')])
         return result
 
     def test_three_fields_from_preview_and_exact_merged_main(self):
         self.assertEqual(self.prepare(), self.expected)
+        self.previous_read.assert_called_once_with('c' * 40)
+        self.isolation.assert_called_once()
+        (self.prior_root / 'other').write_text('unexpected')
+        with self.assertRaisesRegex(ValueError, 'Verified retained'):
+            self.prepare()
 
     def test_preview_and_prior_drift(self):
         for key, value in [('result', 'VERIFIED'), ('readers', []), ('tree', '0' * 64)]:
@@ -104,7 +119,7 @@ class Preparation(TestCase):
                 return_value=self.expected) as prepare, contextlib.redirect_stdout(io.StringIO()) as log:
             deploy.cli(args)
             self.assertEqual(json.loads(log.getvalue()), self.expected)
-            prepare.assert_called_once_with('9', self.root, self.retained, self.previous)
+            prepare.assert_called_once_with('9', self.root, self.retained, self.previous, prior_root=prior.parent)
             for bad in (args[:-1], ['--digest'], ['--prepar'], args + ['--publish']):
                 with self.assertRaises(SystemExit):
                     deploy.cli(bad)

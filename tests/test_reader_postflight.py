@@ -49,6 +49,29 @@ class ReaderPostflight(unittest.TestCase):
                           *['/' + path for path in STATIC_PATHS]])
         self.assertEqual(receipt['checks'][0]['sha256'], scope['html'])
 
+    def test_changed_routes_use_the_canonical_location_once(self):
+        root, files, scope = self.fixture()
+        extra = ('index.html', 'readers/index.html', 'readers/categories/2/index.html',
+                 'map/index.html', 'reader77/og.png', 'feed.xml', 'catalog.json')
+        for path in extra:
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
+            if path not in files:
+                (root / path).write_bytes(b'projection')
+        def read(route, _):
+            return (root / route[1:] / 'index.html' if route.endswith('/') else root / route[1:]).read_bytes()
+        log = observe(root, scope, read, projections=extra)
+        checks = [row['path'] for row in log['checks']]
+        self.assertEqual(log['postflight'], 'verified')
+        self.assertEqual(len(checks), len(set(checks)))
+        self.assertTrue({'/', '/readers/', '/readers/categories/2/', '/map/',
+                         '/reader77/og.png', '/feed.xml'} <= set(checks))
+        log = observe(root, scope, lambda route, n: b'bad' if route == '/' else read(route, n),
+                      projections=extra)
+        self.assertEqual((log['postflight'], log['failed_projection']), ('partial', '/'))
+        for path in ('../other', '//other', 'assets/reader-search.js', 'reader77/extra.py'):
+            log = observe(root, scope, self.fail, projections=[path])
+            self.assertEqual(log['reason_code'], 'INVALID_PROJECTION_ROUTE')
+
     def test_mismatch_is_partial_with_stable_first_failure(self):
         root, files, scope = self.fixture()
         paths = {'/sample/': 'sample/index.html',
