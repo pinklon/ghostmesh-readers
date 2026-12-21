@@ -274,7 +274,11 @@ Generate the small comparison record during verified closeout using the trusted 
 python3 -m scripts.deploy_readers --retain VERIFIED_DIRECTORY VERIFIED_JSON
 ```
 
-Include the reviewed hash record as `content/verified-reader-delivery.json` alongside the existing verification records outside the public site. Keep raw provider evidence and account details private. This file must already be on the trusted base before the next article. An article cannot introduce or change its own baseline. A subsequent deployment, including a correction or feed update, needs a matching verified closeout. Never copy the previous identity across a new deployment.
+The publisher handles this during independent verification of the completed release. Save the command output privately first. This repository is public. Use the tracked record only if every projected field is cleared for repository visibility. Otherwise hold. Keep raw receipts, deployment identifiers, account details and retained directories private.
+
+Under the applicable source and merge authority, use the exact output as the only changed file, `content/verified-reader-delivery.json`. The existing PR check requires that format, an admitted ancestor and the same tracked site. Compare the record against the independent evidence and confirm the canonical inventory remains byte-identical. The check cannot authenticate private evidence. A record alone cannot trigger the dispatch-only publisher. Do not bundle status, RSS, artwork, search or delivery changes. They keep their own review and release boundaries.
+
+The record must be on the trusted base before the next article. An article cannot introduce or change its own baseline. A subsequent delivery, even with an identical catalog, requires a matching verified closeout. This administrative step creates no publishing authority and requires no repeat editorial decision for unchanged content.
 
 #### Prepare and verify once
 

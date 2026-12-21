@@ -119,6 +119,7 @@ def preview(before, after, output, head, tested):
 
 
 def main(base, preview_head=None):
+    from . import reader_scope
     from .build_public_site import main as build
     if not re.fullmatch('[0-9a-f]{40}', base):
         raise ValueError('Missing trusted base')
@@ -126,7 +127,6 @@ def main(base, preview_head=None):
         ['git', 'show', base + ':content/catalog.json']))['readers']
     after = json.loads(Path('content/catalog.json').read_bytes())['readers']
     if {r['id'] for r in after} - {r['id'] for r in before}:
-        from . import reader_scope
         row = reader_scope.addition(before, after)
         basis = reader_scope.trusted(base, row)
         with tempfile.TemporaryDirectory() as tmp:
@@ -144,6 +144,8 @@ def main(base, preview_head=None):
             if policy not in ('owner-controlled-v3','owner-controlled-v4'):
                 raise ValueError('Explicit Library readiness policy missing')
             check(before, after, output, version=policy[-2:])
+    else:
+        reader_scope.check_closeout(base)
 
 
 if __name__ == '__main__':

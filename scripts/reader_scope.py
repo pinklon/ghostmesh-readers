@@ -104,27 +104,55 @@ def article_sources(paths, title):
                 'separate publisher changes from article changes')
 
 
+def git(*args):
+    return subprocess.check_output(['git', *args], stderr=subprocess.DEVNULL)
+
+
+def checked_record(data, base):
+    require(len(data) <= 8192, 'oversized predecessor')
+    row = json.loads(data)
+    require(isinstance(row, dict)
+            and set(row) == {'project', 'deploymentSha256', 'main', 'tree', 'records', 'feature', 'generated'}
+            and row['project'] == PROJECT and hex_value(row['main'], 40)
+            and all(hex_value(row[k]) for k in ('deploymentSha256', 'tree', 'records', 'feature'))
+            and isinstance(row['generated'], dict) and set(row['generated']) == set(GENERATED)
+            and all(hex_value(v) for v in row['generated'].values()), 'invalid predecessor')
+    git('merge-base', '--is-ancestor', row['main'], base)
+    return row
+
+
+def check_closeout(base):
+    """Check a record-only change. Independent review authenticates private evidence."""
+    require(hex_value(base, 40), 'missing trusted parent')
+    try:
+        names = git('diff', '--no-renames', '--name-only', '-z', base, 'HEAD', '--').split(b'\0')
+        if RECORD.encode() not in names:
+            return
+        require(names == [RECORD.encode(), b''], 'closeout must change the record only')
+        require(git('ls-tree', 'HEAD', '--', RECORD).startswith(b'100644 blob '),
+                'expected a regular closeout record')
+        data = git('show', 'HEAD:' + RECORD)
+        row = checked_record(data, base)
+        # Use the exact --retain representation, including one newline.
+        # Duplicate JSON fields could otherwise conceal unreviewed values.
+        require(data == (json.dumps(row, sort_keys=True, indent=2) + '\n').encode(),
+                'expected the original hash-only record')
+        trees = git('rev-parse', row['main'] + ':site', base + ':site').splitlines()
+        require(len(trees) == 2 and trees[0] == trees[1], 'different site at closeout')
+    except (subprocess.CalledProcessError, json.JSONDecodeError):
+        raise ValueError('Reader isolation: invalid closeout') from None
+
+
 def trusted(base, title):
     """The last independently verified delivery must predate the article PR."""
     require(hex_value(base, 40), 'missing trusted parent')
-    def git(*args):
-        return subprocess.check_output(['git', *args], stderr=subprocess.DEVNULL)
     try:
         raw = git('diff', '--no-renames', '--name-status', '-z', base, 'HEAD', '--')
         changes = raw.decode().rstrip('\0').split('\0')
         article_sources(zip(changes[::2], changes[1::2], strict=True), title)
         require(not git('status', '--porcelain', '-z', '--untracked-files=normal'),
                 'clean checkout required')
-        data = git('show', base + ':' + RECORD)
-        require(len(data) <= 8192, 'oversized predecessor')
-        row = json.loads(data)
-        require(set(row) == {'project', 'deploymentSha256', 'main', 'tree', 'records', 'feature', 'generated'}
-                and row['project'] == PROJECT and hex_value(row['main'], 40)
-                and all(hex_value(row[k]) for k in ('deploymentSha256', 'tree', 'records', 'feature'))
-                and set(row['generated']) == set(GENERATED)
-                and all(hex_value(v) for v in row['generated'].values()), 'invalid predecessor')
-        git('merge-base', '--is-ancestor', row['main'], base)
-        return row
+        return checked_record(git('show', base + ':' + RECORD), base)
     except (subprocess.CalledProcessError, TypeError, KeyError, json.JSONDecodeError):
         raise ValueError('Reader isolation: missing verified predecessor') from None
 

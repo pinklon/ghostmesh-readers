@@ -221,6 +221,40 @@ class Scope(unittest.TestCase):
             with self.assertRaises(ValueError):
                 scope.trusted(base, self.row)
 
+    def test_record_only_closeout_uses_existing_pr_check(self):
+        from scripts import library_readiness as readiness
+        base = 'b' * 40
+        name = scope.RECORD.encode() + b'\0'
+        record = (json.dumps(self.basis, sort_keys=True, indent=2) + '\n').encode()
+        catalog = (self.old / 'catalog.json').read_bytes()
+
+        def run(paths=name, mode=b'100644 blob ', raw=record, tree=b'a\na\n'):
+            with (patch.object(scope.subprocess, 'check_output',
+                               side_effect=[catalog, paths, mode, raw, b'', tree]) as git,
+                  patch.object(Path, 'read_bytes', return_value=catalog),
+                  patch('scripts.build_public_site.main') as build):
+                readiness.main(base, 'c' * 40)
+                build.assert_not_called()
+                return [c.args[0] for c in git.call_args_list]
+
+        self.assertEqual(len(run(paths=b'docs/guide.md\0')), 2)
+        calls = run()
+        self.assertIn(['git', 'merge-base', '--is-ancestor', self.basis['main'], base], calls)
+        self.assertIn(['git', 'rev-parse', self.basis['main'] + ':site', base + ':site'], calls)
+        for extra in ('site/feed.xml', 'content/production-verifications.json',
+                      'scripts/publish.py', 'site/card.jpg', '.github/workflows/publish.yml'):
+            with self.subTest(path=extra), self.assertRaisesRegex(ValueError, 'record only'):
+                run(paths=name + extra.encode() + b'\0')
+        for mode in (b'', b'120000 blob ', b'100755 blob '):
+            with self.subTest(mode=mode), self.assertRaises(ValueError):
+                run(mode=mode)
+        for raw in (b'{}', b'{"project":"extra",' + record[1:], record + b' '*8192,
+                    json.dumps(dict(self.basis, account='unexpected')).encode()):
+            with self.subTest(size=len(raw)), self.assertRaises(ValueError):
+                run(raw=raw)
+        with self.assertRaisesRegex(ValueError, 'different site'):
+            run(tree=b'a\nb\n')
+
     @patch('scripts.reader_scope.http.client.HTTPSConnection')
     def test_updated_provider_is_a_hold_even_with_the_same_catalog(self, connection):
         env = {'CLOUDFLARE_ACCOUNT_ID': 'f'*32, 'CLOUDFLARE_API_TOKEN': 'fake'}
