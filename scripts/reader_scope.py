@@ -173,6 +173,12 @@ def generated_files(root, repo, current):
         require(digest((repo / 'site' / name).read_bytes()) == source, 'source projection drift')
 
 
+def reject_nonstandard_number(_):
+    # Python otherwise accepts NaN and infinities. A browser rejects the
+    # entire catalog even when the number is in an unused field.
+    raise ValueError('Reader isolation: Library catalog JSON has a non-finite number')
+
+
 def check_library_entry(catalog, row):
     """Library accepts the catalog as a whole. Check the proposed public row."""
     def text(value, limit):
@@ -216,7 +222,7 @@ def isolate(root, identity, basis, expected_tree, prior_catalog, *, repo=Path('.
     require(previous['catalog.json'] == prior_catalog, 'different predecessor catalog')
     raw_catalog = (root / 'catalog.json').read_bytes()
     require(len(raw_catalog) <= 8 * 1024 * 1024, 'Library catalog size')
-    catalog = json.loads(raw_catalog.decode('utf-8'))
+    catalog = json.loads(raw_catalog.decode('utf-8'), parse_constant=reject_nonstandard_number)
     # The editorial row contains source-only receipt fields. Bind by the
     # stable identity and validate the actual projected row, including rank.
     matches = [r for r in catalog['readers'] if r['id'] == identity]

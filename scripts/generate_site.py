@@ -14,7 +14,7 @@ CATEGORIES=['AI & Technology','Society & Politics','Science','Business','Ethics 
 READER_COUNT=0
 MEDIA_SOURCE_FIELDS={'url','platform','mediaAspect','videoId','shortcode','channel','creator','creatorChapters','captionTrack','captionType','durationSeconds','title','uploadDate','publicationDate','dateNote','unknownAspectPlayerApproved'}
 def esc(x):return escape(str(x),quote=True)
-def dump(x):return json.dumps(x,indent=2,ensure_ascii=False)+'\n'
+def dump(x):return json.dumps(x,indent=2,ensure_ascii=False,allow_nan=False)+'\n'
 def ensure_reader_description(raw,reader):
  # Preserve existing authored metadata; fill only the missing description from the accepted catalog.
  head=re.search(r'<head\b[^>]*>.*?</head>',raw,re.I|re.S)

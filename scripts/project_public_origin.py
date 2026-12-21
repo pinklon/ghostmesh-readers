@@ -28,9 +28,9 @@ def digest(data):
 
 def encoded(value, compact=False):
     if compact:
-        return (json.dumps(value, ensure_ascii=False, sort_keys=True,
+        return (json.dumps(value, ensure_ascii=False, allow_nan=False, sort_keys=True,
                            separators=(",", ":")) + "\n").encode()
-    return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
+    return (json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2) + "\n").encode()
 
 
 def new_url(value):

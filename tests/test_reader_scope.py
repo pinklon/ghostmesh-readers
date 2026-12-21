@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import shutil
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -110,6 +111,22 @@ class Scope(unittest.TestCase):
         for revision in ('', '2026-02-31T00:00:00Z', '2026-W05-2', '2026-02-01T00:00+02:60', None):
             with self.subTest(revision=revision), self.assertRaisesRegex(ValueError, 'Library.*revision'):
                 self.proposed_catalog(envelope={'revision':revision})
+
+    def test_unused_number_must_still_be_valid_public_json(self):
+        from scripts.project_public_origin import encoded
+        # The static generator also runs as a standalone script.
+        scripts = str(Path(__file__).resolve().parents[1] / 'scripts')
+        with patch.object(sys, 'path', [scripts, *sys.path]):
+            from scripts.generate_site import dump
+
+        self.proposed_catalog(row={'extra': {'reading': 1.5, 'label': 'NaN'}})
+        for value in (float('nan'), float('inf'), float('-inf')):
+            row = {'extra': {'reading': value}}
+            for encode in (dump, encoded, lambda data: encoded(data, compact=True)):
+                with self.subTest(value=value, encode=encode), self.assertRaises(ValueError):
+                    encode(row)
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'Library catalog JSON'):
+                self.proposed_catalog(row=row)
 
     def test_only_one_title(self):
         changed = self.compare()
