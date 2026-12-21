@@ -1,4 +1,5 @@
 """One-title scope for the existing canonical Reader build. No release authority."""
+from datetime import date, datetime
 import hashlib
 import http.client
 import json
@@ -172,13 +173,50 @@ def generated_files(root, repo, current):
         require(digest((repo / 'site' / name).read_bytes()) == source, 'source projection drift')
 
 
+def check_library_entry(catalog, row):
+    """Library accepts the catalog as a whole. Check the proposed public row."""
+    def text(value, limit):
+        # Browser string lengths are UTF-16 code units. A byte cap applies
+        # separately to the entire response, including its JSON framing.
+        return (isinstance(value, str) and len(value.encode('utf-16-le')) <= 2 * limit
+                and bool(re.search(r'[^\s\ufeff]', value)))
+
+    require(type(catalog.get('schemaVersion')) is int and catalog['schemaVersion'] == 1,
+            'Library catalog schema')
+    revision = catalog.get('revision')
+    stamp = r'\d{4}-\d\d-\d\d(?:T\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:[0-5]\d)?)?'
+    require(isinstance(revision, str) and re.fullmatch(stamp, revision, re.ASCII),
+            'Library catalog revision')
+    try:
+        datetime.fromisoformat(revision)
+    except ValueError:
+        raise ValueError('Reader isolation: Library catalog revision') from None
+
+    slug = row.get('slug')
+    require(text(slug, 180) and re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug)
+            and row['id'] == 'reader:' + slug, 'Library slug')
+    require(text(row.get('title'), 600), 'Library title')
+    require(text(row.get('overview'), 5000), 'Library overview')
+    tags = row.get('tags')
+    require(isinstance(tags, list) and len(tags) <= 100 and all(text(t, 300) for t in tags),
+            'Library tags')
+    published = row.get('published')
+    try:
+        valid = isinstance(published, str) and date.fromisoformat(published).isoformat() == published
+    except ValueError:
+        valid = False
+    require(valid, 'Library published date')
+
+
 def isolate(root, identity, basis, expected_tree, prior_catalog, *, repo=Path('.')):
     """Reverse only the named data delta in memory, then reproduce the full prior tree."""
     current = file_digests(root)
     require(tree_digest(current) == expected_tree, 'candidate tree drift')
     previous = basis['generated']
     require(previous['catalog.json'] == prior_catalog, 'different predecessor catalog')
-    catalog = json.loads((root / 'catalog.json').read_bytes())
+    raw_catalog = (root / 'catalog.json').read_bytes()
+    require(len(raw_catalog) <= 8 * 1024 * 1024, 'Library catalog size')
+    catalog = json.loads(raw_catalog.decode('utf-8'))
     # The editorial row contains source-only receipt fields. Bind by the
     # stable identity and validate the actual projected row, including rank.
     matches = [r for r in catalog['readers'] if r['id'] == identity]
@@ -188,6 +226,7 @@ def isolate(root, identity, basis, expected_tree, prior_catalog, *, repo=Path('.
     require(catalog['host'] == HOST and row['rank'] == row['editorialOrder']
             and (feature == identity or digest(feature.encode()) == basis['feature']),
             'unexpected catalog change')
+    check_library_entry(catalog, row)
     category = CATEGORIES[catalog['categories'].index(row['category'])]
     added = title_files(root, row, repo)
     require(added.isdisjoint(GENERATED) and added.issubset(current)

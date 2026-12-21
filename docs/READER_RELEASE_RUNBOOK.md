@@ -260,6 +260,8 @@ For new titles after the historical image allowlist, fill in the existing number
 
 The required PR check regenerates the public projections and builds the canonical directory. It verifies the previous delivery from the trusted base, preserves prior discovery records and tests that reversing only the new paths and named generated changes in memory recovers the entire previous inventory. Hold on any unrelated drift, including a separate change in the Work search corpus. Resolve that change through its publisher before qualifying the new article again.
 
+The same check protects Library discovery before review and approval use. If it flags a field, return that field to the editor. Limit the title to 600 characters and the overview to 5,000. Use up to 100 nonblank tags of at most 300 characters each. The browser counts some characters, including many emoji, as two UTF-16 units. Keep the slug within 180 lowercase letters, digits and separating hyphens. Use a real publication date in YYYY-MM-DD form. The complete catalog must fit 8 MiB. Investigate size or revision drift in the generated catalog without truncating content or discarding earlier titles.
+
 Keep the authenticated `NON_AUTHORIZING_PREVIEW_ONLY` result with the exact PR head, tested revision, canonical origin receipt, new HTML digest, whole tree digest and reviewed output directory. Show the complete preview and scope to the owner, obtain independent review and use the normal single release decision and protected merge. No second approval or duplicate visual review is needed for identical bytes.
 
 #### Retain the previous delivery

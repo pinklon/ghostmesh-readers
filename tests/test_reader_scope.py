@@ -16,7 +16,9 @@ class Scope(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.repo = Path(tmp.name)
         self.old, self.new = self.repo / 'old', self.repo / 'new'
-        self.row = {'slug': 'new', 'id': 'reader:new', 'editorialOrder': 1, 'category': 'A'}
+        self.row = {'slug': 'new', 'id': 'reader:new', 'editorialOrder': 1, 'category': 'A',
+                    'title': 'A new title', 'overview': 'A summary', 'tags': ['science'],
+                    'published': '2026-01-01'}
         self.verified = {'main': 'a'*40, 'deploymentSha256': scope.digest(b'retained'),
                          'project': scope.PROJECT}
         self.added = {'new/index.html', 'new/receipt.json'}
@@ -25,7 +27,8 @@ class Scope(unittest.TestCase):
                                                                    editorialOrder=0, rank=0) for s in names]
             meta = {'canonicalOrigin': scope.HOST, 'addressedAssets': [], 'files': []}
             content = {name: {} for name in scope.GENERATED}
-            content.update({'catalog.json': {'host': scope.HOST, 'categories': ['A'],
+            content.update({'catalog.json': {'host': scope.HOST, 'categories': ['A'], 'schemaVersion': 1,
+                                             'revision': '2026-01-01T00:00:00Z',
                                              'readers': rows, 'featuredId': rows[0]['id']},
                             scope.SOCIAL: {s: {'title': s} for s in names},
                             scope.LOCAL: {'readers': rows},
@@ -67,6 +70,46 @@ class Scope(unittest.TestCase):
         catalog.write_text(json.dumps(data))
         with self.assertRaisesRegex(ValueError, 'unexpected catalog'):
             self.compare()
+
+    def proposed_catalog(self, *, row=None, envelope=None, size=None):
+        # Rebuild both copies and the expected inventory so the metadata check
+        # has to catch the error independently of the existing file bindings.
+        data = json.loads((self.new / 'catalog.json').read_bytes())
+        data['readers'][0] = dict(self.row, rank=1)
+        data['readers'][0].update(row or {})
+        data.update(envelope or {})
+        raw = json.dumps(data, ensure_ascii=False).encode()
+        if size:
+            raw = raw.ljust(size)
+        for parent in (self.new, self.repo / 'site'):
+            (parent / 'catalog.json').write_bytes(raw)
+        return self.compare()
+
+    def test_library_row_limits_follow_browser_length_and_real_dates(self):
+        self.proposed_catalog(row={'title':'😀'*300, 'overview':'a'*5000,
+                                   'tags':['😀'*150]*100, 'published':'2028-02-29'})
+        for field, invalid in (
+            ('title', [' ', 'x'*601, '😀'*300+'x', None]),
+            ('overview', ['', 'a'*5001, 1]),
+            ('tags', ['topic', [None], ['\ufeff '], ['x'*301], ['😀'*150+'x'], ['t']*101]),
+            ('published', ['2026-02-29', '2026-02-31', '2026-W05-2', '20260101', None])
+        ):
+            for value in invalid:
+                with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'Library.*'+field):
+                    self.proposed_catalog(row={field:value})
+
+    def test_library_catalog_size_and_revision(self):
+        self.proposed_catalog(size=8*1024*1024)
+        with self.assertRaisesRegex(ValueError, 'Library.*size'):
+            self.proposed_catalog(size=8*1024*1024+1)
+        with self.assertRaisesRegex(ValueError, 'Library.*schema'):
+            self.proposed_catalog(envelope={'schemaVersion':True})
+        self.proposed_catalog(envelope={'schemaVersion':1})
+        with self.assertRaisesRegex(ValueError, 'Library.*slug'):
+            self.proposed_catalog(row={'slug':'s'*181})
+        for revision in ('', '2026-02-31T00:00:00Z', '2026-W05-2', '2026-02-01T00:00+02:60', None):
+            with self.subTest(revision=revision), self.assertRaisesRegex(ValueError, 'Library.*revision'):
+                self.proposed_catalog(envelope={'revision':revision})
 
     def test_only_one_title(self):
         changed = self.compare()
