@@ -1,0 +1,77 @@
+name: Publish one qualified Reader
+on:
+  workflow_dispatch:
+    inputs:
+      approved_main:
+        description: Owner-authorized admitted main SHA
+        required: true
+        type: string
+      approved_tree:
+        description: SHA-256 inventory of the qualified canonical preview
+        required: true
+        type: string
+      live_catalog:
+        description: SHA-256 of the verified predecessor catalog
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: readers-production
+  cancel-in-progress: false
+jobs:
+  production:
+    if: github.repository == 'pinklon/ghostmesh-readers' && github.ref == 'refs/heads/main' && github.sha == inputs.approved_main && github.actor == 'pinklon' && github.triggering_actor == 'pinklon' && github.run_attempt == 1
+    environment: readers-production
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Hold unless exact candidate is commissioned
+        env:
+          ENABLED: ${{ vars.READERS_CLAIM_CLIENT_ENABLED }}
+          POLICY: ${{ vars.READERS_CLAIM_POLICY }}
+        run: |
+          set -eu
+          test "$ENABLED" = true
+          test "$POLICY" = owner-controlled-v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Rebuild exact canonical tree and install locked existing uploader
+        env:
+          APPROVED_TREE: ${{ inputs.approved_tree }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e "$RUNNER_TEMP/canonical"
+          test ! -e "$RUNNER_TEMP/cli"
+          mkdir "$RUNNER_TEMP/cli"
+          cp tools/reader-uploader/package.json tools/reader-uploader/package-lock.json "$RUNNER_TEMP/cli/"
+          (cd "$RUNNER_TEMP/cli" && printf '%s\n' 'f3a4455d2d681c34bb1ff5468c832006386ceda04c5b2552254f686653926013  package.json' '904223679579009d7c40d07864b8e60730a84ce3a0e4c7b4a6ec49de7e1201d1  package-lock.json' | sha256sum -c -)
+          env -u ACTIONS_ID_TOKEN_REQUEST_URL -u ACTIONS_ID_TOKEN_REQUEST_TOKEN python3 -m scripts.build_public_site --canonical-output "$RUNNER_TEMP/canonical"
+          test "$(python3 -m scripts.deploy_readers --digest "$RUNNER_TEMP/canonical")" = "$APPROVED_TREE"
+          env -u ACTIONS_ID_TOKEN_REQUEST_URL -u ACTIONS_ID_TOKEN_REQUEST_TOKEN npm ci --prefix "$RUNNER_TEMP/cli" --ignore-scripts --no-audit --no-fund
+          test -x "$RUNNER_TEMP/cli/node_modules/.bin/wrangler"
+          test "$(node -p "require('$RUNNER_TEMP/cli/node_modules/wrangler/package.json').version")" = 4.130.0
+          git fetch --no-tags https://github.com/pinklon/ghostmesh-readers.git +refs/heads/main:refs/remotes/origin/main
+      - name: Require live Library evidence and upload the same qualified directory
+        env:
+          APPROVED_MAIN: ${{ inputs.approved_main }}
+          APPROVED_TREE: ${{ inputs.approved_tree }}
+          LIVE_CATALOG: ${{ inputs.live_catalog }}
+          READERS_CLAIM_CLIENT_ENABLED: ${{ vars.READERS_CLAIM_CLIENT_ENABLED }}
+          READERS_CLAIM_POLICY: ${{ vars.READERS_CLAIM_POLICY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.READERS_PRODUCTION_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.READERS_ACCOUNT_ID }}
+        run: python3 -m scripts.deploy_readers

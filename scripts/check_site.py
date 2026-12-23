@@ -278,7 +278,21 @@ def new_reader_canonical_errors(reader, authored):
   errors.append(f'{slug}: new Reader needs one projected publication-status marker before independent review')
  return errors
 
-def forward_reader_artwork_errors(root, reader, html, host):
+def public_asset_pins(site, readers, root):
+ # Historical approvals remain exact. New reviewed art must never replace a pin.
+ from reader_artwork import forward_artwork_pins
+ pins = PUBLIC_PINNED_TEXT_ASSETS.copy()
+ last = max(int(m[1]) for path in pins if (m := re.fullmatch(r'reader([1-9][0-9]*)/og[.]png',path)))
+ for reader in readers:
+  if reader['editorialOrder'] < last:
+   continue
+  added = forward_artwork_pins(site, reader, root)
+  if pins.keys() & added.keys():
+   raise ValueError('Reader artwork collides with an existing public asset')
+  pins.update(added)
+ return pins
+
+def forward_reader_artwork_errors(root, reader, html, host, pins=None):
  """Use the existing article artwork and pinned asset policy, forward only."""
  if reader.get('editorialOrder',0)<75:return []
  slug=reader['slug']; number=reader['editorialOrder']+1; prefix=f'reader{number}'; errors=[]
@@ -296,7 +310,8 @@ def forward_reader_artwork_errors(root, reader, html, host):
  image=root/'site'/route.lstrip('/'); payload=image.read_bytes() if image.is_file() else b''
  digest=hashlib.sha256(payload).hexdigest()
  need(bool(payload) and png_size(payload)==(1200,630),'decodable 1200x630 article share image')
- need(PUBLIC_PINNED_TEXT_ASSETS.get(route.lstrip('/'))==digest,'share image exact-byte asset allowlist admission')
+ if pins is None:pins=PUBLIC_PINNED_TEXT_ASSETS
+ need(pins.get(route.lstrip('/'))==digest,'share image exact-byte asset allowlist admission')
  manifest=root/'content/reader-artwork'/f'{prefix}-art-manifest.json'
  try:
   m=json.loads(manifest.read_text()); og=m['published']['og']; masters=m['masters']
@@ -381,6 +396,9 @@ def check(root=ROOT, *, local_only=False):
    if parsed.tzinfo:require(parsed<=datetime.now(timezone.utc),label+': future timestamp')
   except (ValueError,TypeError):errors.append(label+': invalid timestamp')
  readers=data['readers'];ids={r['id'] for r in readers};slugs={r['slug'] for r in readers}
+ try:pins=public_asset_pins(site,readers,root)
+ except (OSError,KeyError,ValueError,TypeError,AttributeError):
+  return ['Reader artwork inventory or image bytes are invalid']
  baseline=json.loads((root/'docs/baseline-audit.json').read_text())['readers']
  require({r['slug'] for r in baseline}<=slugs,'Existing permalink removed')
  require(len(ids)==len(readers)==len(slugs),'Duplicate Reader identity')
@@ -411,7 +429,7 @@ def check(root=ROOT, *, local_only=False):
   slug=r['slug'];p=site/slug/'index.html';raw=p.read_text();a=pages[p]
   annotated=(slug=='uncensored-private-or-sovereign' and 'data-layout-family="annotated-editorial"' in raw)
   errors.extend(canonical_reader_errors(r,raw))
-  errors.extend(forward_reader_artwork_errors(root,r,raw,data['host']))
+  errors.extend(forward_reader_artwork_errors(root,r,raw,data['host'],pins))
   require(raw.count('src="/assets/reader-search.js"')==1,
           f'{slug}: shared Search controller missing or duplicated')
   if r['editorialOrder'] >= 67:  # Reader #68 forward; historical metadata remains unchanged.
@@ -552,12 +570,12 @@ def check(root=ROOT, *, local_only=False):
   require(not p.name.lower().startswith(('transcript','captions','subtitles')),f'Private source artifact: {p.relative_to(root)}')
   if p.is_relative_to(site):
    public_path=p.relative_to(site).as_posix()
-   require(p.suffix.lower() in PUBLIC_TEXT_EXTENSIONS or public_path in PUBLIC_TEXT_PATHS or public_path in PUBLIC_PINNED_TEXT_ASSETS,f'Unapproved public file type: {p.relative_to(site)}')
+   require(p.suffix.lower() in PUBLIC_TEXT_EXTENSIONS or public_path in PUBLIC_TEXT_PATHS or public_path in pins,f'Unapproved public file type: {p.relative_to(site)}')
    payload=p.read_bytes()
-   if public_path in PUBLIC_PINNED_TEXT_ASSETS:
-    require(hashlib.sha256(payload).hexdigest()==PUBLIC_PINNED_TEXT_ASSETS[public_path],f'Pinned public asset digest mismatch: {public_path}')
+   if public_path in pins:
+    require(hashlib.sha256(payload).hexdigest()==pins[public_path],f'Pinned public asset digest mismatch: {public_path}')
    require(not capture_signature(payload),f'Private source capture signature: {p.relative_to(site)}')
-   if p.suffix.lower()=='.jpg' and public_path in PUBLIC_PINNED_TEXT_ASSETS:
+   if p.suffix.lower()=='.jpg' and public_path in pins:
     require(payload.startswith(bytes.fromhex('ffd8ff')) and payload.endswith(bytes.fromhex('ffd9')),f'Invalid pinned JPEG: {public_path}')
     continue
    if p.suffix.lower()=='.png':
@@ -566,7 +584,7 @@ def check(root=ROOT, *, local_only=False):
    except UnicodeDecodeError:
     errors.append(f'Non-text public asset: {p.relative_to(site)}');continue
    require(b'\x00' not in payload,f'Binary public asset: {p.relative_to(site)}')
-  if p.is_relative_to(site) and (p.suffix in {'.html','.json','.jsonld','.js','.css','.xml'} or p.relative_to(site).as_posix() in PUBLIC_PINNED_TEXT_ASSETS):
+  if p.is_relative_to(site) and (p.suffix in {'.html','.json','.jsonld','.js','.css','.xml'} or p.relative_to(site).as_posix() in pins):
    raw=p.read_text();require(not re.search(r'/Users/|/srv/ghostmesh/|/private/var/|gh[pousr]_[A-Za-z0-9]{20,}|(?:X-Amz-Signature|access_token|client_secret)=',raw),f'Private marker: {p.relative_to(site)}')
    if p.suffix in {'.json','.jsonld'}:
     try:validate_text(json.loads(raw))
