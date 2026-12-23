@@ -1,8 +1,10 @@
 # GhostMesh Public Knowledge Contract v0.1
 
+The knowledge projection below documents its own version and inputs. Follow [current publication instructions](AGENTS.md) for the delivery build, search verification and recovery. Historical counts and hosting references describe their original checks.
+
 ## Scope and authority
 
-This is a **public, source-only projection** of existing GhostMesh Reader text. It identifies all 13 normalized Reader pages, and transcribes one exact claim and citation from the evidence ledger at `/the-inbox-was-a-boundary/`. Other Readers have identity records only; absence of projected claims does not mean their claims were verified or absent. The site remains a static Netlify publication. Reader routes, layouts, playback behavior, and GhostMesh identity remain the source experience. The contract does not assert live deployment parity.
+This is a **public, source-only projection** of existing GhostMesh Reader text. It identifies all 13 normalized Reader pages, and transcribes one exact claim and citation from the evidence ledger at `/the-inbox-was-a-boundary/`. Other Readers have identity records only; absence of projected claims does not mean their claims were verified or absent. At the time of that projection, Netlify hosted the static site. Reader routes, layouts, playback behavior, and GhostMesh identity remain the source experience. The contract does not assert live deployment parity.
 
 The projection is not a new canonical knowledge graph, SharePlane KOS admission, Library Atlas corpus authority, Tony Brain context export, or Control Tower writer. Its `urn:ghostmesh-readers:*` IDs identify records only within this Reader projection. They must not be treated as SharePlane `artifact:*` or `relationship:*` IDs. `source-declared` means an exact public page already contains the claim and link; it does not mean an owner accepted a mesh relationship.
 
