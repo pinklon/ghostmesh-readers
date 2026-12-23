@@ -1,0 +1,30 @@
+name: Editorial receipt
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+  status:
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+jobs:
+  review:
+    if: github.event_name == 'pull_request_target' || github.event.context == 'editorial/original-art'
+    concurrency:
+      group: art-receipt-${{ github.event.pull_request.head.sha || github.event.sha }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    steps:
+      # Never check out PR files or use the PR head as an executable ref.
+      - uses: actions/checkout@v6
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tests
+      - run: python3 -B -m unittest discover -s tests -p 'test_art_review.py'
+      - run: python3 -I scripts/check_art_review.py
+        env:
+          GH_TOKEN: ${{ github.token }}
